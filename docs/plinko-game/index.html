@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plinko Game Online: Play the Math, Not the Money</title>
+  <meta name="description" content="Play a plinko game in the browser. Drop balls, match the slot counts to the binomial paths, and read the house edge of each risk strip.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/plinko-game/">
+  <link rel="alternate" hreflang="en" href="https://labelgeneraltypify.github.io/provably-fair-guide/plinko-game/">
+  <link rel="alternate" hreflang="x-default" href="https://labelgeneraltypify.github.io/provably-fair-guide/plinko-game/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Plinko Game Online: Play the Math, Not the Money">
+  <meta property="og:description" content="Play a plinko game in the browser. Drop balls, match the slot counts to the binomial paths, and read the house edge of each risk strip.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/plinko-game/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/plinko-game/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/plinko-game/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <style>
+    table.strips { font-size: 0.92rem; }
+    table.strips th, table.strips td { padding: 0.4rem 0.35rem; }
+    form.calc .rowbtns { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    form.calc .rowbtns button { margin-top: 0.4rem; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Plinko Game Online: Play the Math, Not the Money",
+      "description": "Play a plinko game in the browser. Drop balls, match the slot counts to the binomial paths, and read the house edge of each risk strip.",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "inLanguage": "en-CA",
+      "image": "https://labelgeneraltypify.github.io/provably-fair-guide/plinko-game/cover.webp",
+      "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/plinko-game/",
+      "author": {
+        "@type": "Organization",
+        "name": "Provably Fair Guide"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Provably Fair Guide"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Plinko game session board",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isAccessibleForFree": true,
+      "description": "Drops fair left-or-right balls in the browser, compares slot shares with binomial path counts, and prints the house edge of the multiplier strip. Not a wager."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do you play plinko on this board?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Set the rows, press Low, Medium, or High, and look at the strip that loads. Drop 1 ball to watch a single path, or add 1,000 or 5,000 to build a session, and press Reset to start over. You can also type your own multipliers, and the house edge updates from whatever numbers are in the box. None of the buttons places a bet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the session mean tell me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is the average multiplier of the balls you have dropped since the last reset. It moves around from session to session, while the strip mean, the expected multiplier shown under the chart, stays fixed. The standard error tells you roughly how far a session mean usually sits from the strip mean after that many drops."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do results swing so much more on the high strip?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The high strip puts big multipliers on the rare outer slots and small ones in the middle. On 16 rows its standard deviation is 1.9422, against 0.1514 on the low strip, while the house edge stays near 0.01 on all three. Higher risk spreads your results wider, but it doesn't raise the expected return."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Add 1,000 the same as auto-play?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It works like the auto-play mode in most online versions: it drops 1,000 balls in one go and adds them to your session. Here no stake is placed, so you can see how a long automatic run spreads out before any money is involved. Running balls in bulk doesn't change the odds of any single ball."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did my session finish above 1?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because a session is one sample. On the 16-row high strip the standard error after 1,000 drops is 0.061418, and sessions can land further out than that. Finishing above 1 doesn't change the next ball, and the strip mean stays under 1, as it does on all 27 strips in the table."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../plinko/">Plinko paths</a>
+        <span aria-current="page">Plinko game</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 7 December 2026</p>
+      <h1>Plinko Game Online: Play the Math, Not the Money</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Plinko game: balls of light dropping through a tall peg board">
+      <p class="lead">A plinko game drops a ball through rows of pegs and pays the multiplier printed on the slot where it lands. You can play plinko for free on this page: pick 8 to 16 rows, load a low, medium, or high risk strip, and watch the balls pile up next to the true path odds, with the house edge of that strip shown right under the chart.</p>
+      <p>Behind the animation the rule is simple. At every row the ball goes left or right with equal chance, and the slot it ends in is just the number of right turns, which is the number of 1 bits drawn for that ball. The multiplier is your whole return on 1 unit, not a profit added on top of the stake. No money changes hands here, and closing the tab wipes the counts.</p>
+
+      <h2>Play plinko on this board</h2>
+      <p>Set the number of rows, then press Low, Medium, or High to load that strip into the multiplier box. You can overwrite the numbers with your own, one per slot from left to right, and every figure under the chart is worked out from whatever is in the box. Drop 1 shows a single ball. Add 1,000 or Add 5,000 stacks up a session, much like the auto-play mode in most online versions. Reset session clears the stack but keeps the strip.</p>
+      <p>The bars show where your balls actually landed, as a share of all drops. The black tick over each slot is where they should land in the long run: the number of paths to that slot, C(n, k), divided by 2 to the power n. Under the chart you get the strip's expected multiplier, its house edge (1 minus that multiplier), the standard deviation of a single drop, your session mean, and the standard error of that mean. Each row's direction comes from one bit of <code>crypto.getRandomValues</code> in your browser. So this is a fair demo, but there is no server seed behind it and no record that anyone was paid. On a real board, a published hash is checked from the server seed, the client seed and the nonce.</p>
+      <p>If the controls don't respond, the 27-row table further down lists the same house edges.</p>
+      <form class="calc" id="board">
+        <label>Rows
+          <input id="rows" type="number" min="8" max="16" step="1" value="8">
+        </label>
+        <p class="hint">Pick 8 to 16. Each row is one fair step, so there is always one more slot than rows. Changing the rows reloads the selected risk. If you have typed your own list, the board keeps it and asks you to enter one number for each slot of the new row count, or you can press Low, Medium, or High to load a preset again.</p>
+        <label>Risk</label>
+        <div class="rowbtns">
+          <button type="button" id="use-low">Low</button>
+          <button type="button" id="use-medium">Medium</button>
+          <button type="button" id="use-high">High</button>
+        </div>
+        <label>Multipliers, left to right
+          <input id="mults" type="text" spellcheck="false" value="">
+        </label>
+        <p class="hint">Use four decimal places, as in the table. Once you edit the box, the preset risk no longer applies and the board works out the numbers you typed. Everything is per 1 unit, and nothing is deposited.</p>
+        <div class="rowbtns">
+          <button type="button" id="drop-1">Drop 1</button>
+          <button type="button" id="drop-1000">Add 1,000</button>
+          <button type="button" id="drop-5000">Add 5,000</button>
+          <button type="button" id="reset">Reset session</button>
+        </div>
+      </form>
+      <figure class="scheme" id="chart"></figure>
+      <p class="hint" id="caption"></p>
+      <dl class="out" id="out"></dl>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>What one drop pays on each strip</h2>
+      <p>The slot is just the count of right steps, so switching risk changes what a slot pays, never how often it comes up. Say a ball's eight bits come out 1, 0, 1, 1, 0, 1, 0, 1: that is five right steps and slot 5, and from the same bits the low strip pays 0.9156, the medium strip 0.5630, and the high strip 0.2271. On the low strip the centre pays 0.7764, a shortfall of 0.2236 on 1 unit, while the outer slots pay 2.0552 but are reached by only 1 path in 256. If you want to see why the centre comes up so much more often than the edges, here is <a href="../plinko/">how the path math works in our plinko guide</a>.</p>
+
+      <h2>In online plinko, risk only changes the multipliers</h2>
+      <p>Changing risk in online plinko leaves the path odds alone and only swaps the payouts. So choosing high doesn't raise your long-run return per unit. It just spreads the results wider.</p>
+      <p>The three strips are built on this page for teaching, not copied from a real game. For slot k on n rows, let t be the absolute value of (k minus n/2) divided by (n/2). The raw multiplier is then 0.85 + 1.4 t<sup>1.6</sup> on low, 0.35 + 8 t<sup>2.4</sup> on medium, and 0.12 + 40 t<sup>3.2</sup> on high. Each raw list is scaled so its path-weighted mean is 0.99, and every slot is then rounded to 4 decimal places. The board pays the rounded numbers, so rounding nudges the mean slightly. Across all 27 lists the biggest nudge is 0.0000328125, on 9 rows at medium risk, which gives an expected return of 0.9900328125 and a house edge of 0.0099671875. The table rounds those to 8 places, 0.99003281 and 0.00996719.</p>
+      <p>In the table, house edge means 1 minus the expected multiplier. An edge near 0.01 means you lose about one hundredth of a unit per unit played, on average. It is not a fee taken from your wins. On a high strip most balls miss the outer slots and land on a small centre multiplier, and it is the rare big hit at the edge that pulls the average back up to about 0.99.</p>
+      <p>Big multipliers count for less in the average than you might expect. On the 8-row low strip, the centre contributes 70 times 0.7764 divided by 256, or 0.212296875, to the expected multiplier. The two outer slots pay 2.0552 each but add only 2 times 2.0552 divided by 256, or 0.01605625, between them: the payout is bigger, the slot is far rarer. On 16 rows the effect is stronger still. One outer slot is 1 path in 65,536, so the high strip's 41.7728 adds just 41.7728 / 65536 = 0.00063740234375, while the centre of that strip pays 0.1249.</p>
+      <p>Standard deviation shows how widely single drops swing around the average. It is the square root of the path-weighted average of (multiplier minus expected multiplier) squared. On 8 rows, low, medium, and high come out at 0.2351, 1.0642, and 1.9701, and on 16 rows at 0.1514, 0.7953, and 1.9422. The house edge stays close to 0.01 in every case, but the swings do not. Odd row counts have two middle slots with the same multiplier, and the Centre column shows one of them.</p>
+      <table class="strips">
+        <thead>
+          <tr>
+            <th>Rows</th>
+            <th>Risk</th>
+            <th>Edge</th>
+            <th>Centre</th>
+            <th>Expected return</th>
+            <th>House edge</th>
+            <th>SD</th>
+          </tr>
+        </thead>
+        <tbody>
+<tr><td>8</td><td>low</td><td>2.0552</td><td>0.7764</td><td>0.99002500</td><td>0.00997500</td><td>0.2351</td></tr>
+<tr><td>9</td><td>low</td><td>2.0916</td><td>0.8289</td><td>0.99001758</td><td>0.00998242</td><td>0.2165</td></tr>
+<tr><td>10</td><td>low</td><td>2.1302</td><td>0.8047</td><td>0.98999980</td><td>0.01000020</td><td>0.2053</td></tr>
+<tr><td>11</td><td>low</td><td>2.1570</td><td>0.8438</td><td>0.99000635</td><td>0.00999365</td><td>0.1918</td></tr>
+<tr><td>12</td><td>low</td><td>2.1857</td><td>0.8257</td><td>0.98998452</td><td>0.01001548</td><td>0.1829</td></tr>
+<tr><td>13</td><td>low</td><td>2.2063</td><td>0.8561</td><td>0.98998560</td><td>0.01001440</td><td>0.1726</td></tr>
+<tr><td>14</td><td>low</td><td>2.2285</td><td>0.8419</td><td>0.98998306</td><td>0.01001694</td><td>0.1654</td></tr>
+<tr><td>15</td><td>low</td><td>2.2450</td><td>0.8664</td><td>0.99000415</td><td>0.00999585</td><td>0.1572</td></tr>
+<tr><td>16</td><td>low</td><td>2.2628</td><td>0.8548</td><td>0.99000939</td><td>0.00999061</td><td>0.1514</td></tr>
+<tr><td>8</td><td>medium</td><td>7.3783</td><td>0.3093</td><td>0.98999844</td><td>0.01000156</td><td>1.0642</td></tr>
+<tr><td>9</td><td>medium</td><td>8.1225</td><td>0.3804</td><td>0.99003281</td><td>0.00996719</td><td>1.0303</td></tr>
+<tr><td>10</td><td>medium</td><td>8.7911</td><td>0.3685</td><td>0.99001875</td><td>0.00998125</td><td>0.9906</td></tr>
+<tr><td>11</td><td>medium</td><td>9.4378</td><td>0.4242</td><td>0.99000195</td><td>0.00999805</td><td>0.9564</td></tr>
+<tr><td>12</td><td>medium</td><td>10.0221</td><td>0.4201</td><td>0.98998892</td><td>0.01001108</td><td>0.9198</td></tr>
+<tr><td>13</td><td>medium</td><td>10.5851</td><td>0.4652</td><td>0.99000693</td><td>0.00999307</td><td>0.8875</td></tr>
+<tr><td>14</td><td>medium</td><td>11.0967</td><td>0.4651</td><td>0.98999584</td><td>0.01000416</td><td>0.8545</td></tr>
+<tr><td>15</td><td>medium</td><td>11.5889</td><td>0.5025</td><td>0.99001611</td><td>0.00998389</td><td>0.8249</td></tr>
+<tr><td>16</td><td>medium</td><td>12.0384</td><td>0.5046</td><td>0.98997652</td><td>0.01002348</td><td>0.7953</td></tr>
+<tr><td>8</td><td>high</td><td>15.3496</td><td>0.0459</td><td>0.98997578</td><td>0.01002422</td><td>1.9701</td></tr>
+<tr><td>9</td><td>high</td><td>18.2983</td><td>0.0709</td><td>0.99001328</td><td>0.00998672</td><td>1.9881</td></tr>
+<tr><td>10</td><td>high</td><td>21.3433</td><td>0.0638</td><td>0.98998652</td><td>0.01001348</td><td>1.9921</td></tr>
+<tr><td>11</td><td>high</td><td>24.5481</td><td>0.0848</td><td>0.98999297</td><td>0.01000703</td><td>1.9945</td></tr>
+<tr><td>12</td><td>high</td><td>27.8227</td><td>0.0832</td><td>0.98999893</td><td>0.01000107</td><td>1.9886</td></tr>
+<tr><td>13</td><td>high</td><td>31.2212</td><td>0.1019</td><td>0.99000786</td><td>0.00999214</td><td>1.9821</td></tr>
+<tr><td>14</td><td>high</td><td>34.6665</td><td>0.1037</td><td>0.99002787</td><td>0.00997213</td><td>1.9702</td></tr>
+<tr><td>15</td><td>high</td><td>38.2060</td><td>0.1208</td><td>0.98997241</td><td>0.01002759</td><td>1.9580</td></tr>
+<tr><td>16</td><td>high</td><td>41.7728</td><td>0.1249</td><td>0.98998172</td><td>0.01001828</td><td>1.9422</td></tr>
+        </tbody>
+      </table>
+      <p>If you want to check the table yourself, this script recomputes the edge, centre, expected return, and house edge for 8-row low and 16-row high.</p>
+      <pre><code>from math import comb
+
+def strip(n, kind):
+    raw = []
+    for k in range(n + 1):
+        t = abs(k - n / 2) / (n / 2)
+        if kind == "low":
+            raw.append(0.85 + 1.4 * t ** 1.6)
+        elif kind == "medium":
+            raw.append(0.35 + 8 * t ** 2.4)
+        else:
+            raw.append(0.12 + 40 * t ** 3.2)
+    counts = [comb(n, k) for k in range(n + 1)]
+    total = 2 ** n
+    mean = sum(c * m for c, m in zip(counts, raw)) / total
+    scale = 0.99 / mean
+    shown = [round(m * scale, 4) for m in raw]
+    ev = sum(c * m for c, m in zip(counts, shown)) / total
+    mid = n // 2
+    print(f"{shown[0]:.4f} {shown[mid]:.4f} {ev:.8f} {1 - ev:.8f}")
+
+strip(8, "low")
+strip(16, "high")</code></pre>
+      <p>Output:</p>
+      <pre><code>2.0552 0.7764 0.99002500 0.00997500
+41.7728 0.1249 0.98998172 0.01001828</code></pre>
+
+      <h2>Where a plinko online game piles the balls</h2>
+      <p>In a real-money plinko online game you place a stake and get it back times the multiplier, while this board follows the same paths and counts in units of 1. The more balls you drop, the closer each bar gets to its black tick, and the closer your session mean gets to the strip mean, not to anything above it.</p>
+      <p>You can't aim the ball: every drop follows one fair bit per row, the ideal <a href="https://mathworld.wolfram.com/GaltonBoard.html">Galton board</a> that the ticks on the chart are drawn from. The television game on <a href="https://priceisright.com/game-page/?id=plinko">The Price Is Right</a> uses a physical board with cash slots of up to $10,000 a chip, so its counts are not these strips.</p>
+
+      <h2>Longer sessions track the strip mean</h2>
+      <p>Your session mean is the average multiplier of the balls you have dropped, so it jumps around from session to session while the strip mean stays put. Reset, and the next stack is a fresh sample from the same list. Dropping thousands of balls shows you the shape of the distribution, but it doesn't buy you a better expected return.</p>
+      <p>The standard error on the board is the strip's standard deviation divided by the square root of the number of drops. It gives a sense of how far a session mean usually sits from the strip mean, not a limit it can't cross. On the 16-row high strip the standard deviation is 1.9422, so after 1,000 drops the standard error is 1.9422 divided by the square root of 1000, or 0.061418 to 6 decimal places. Sessions can land further out than that, and some finish above 1. That doesn't change the next ball or raise the expected multiplier.</p>
+      <p>There is no button that raises your stake after a loss, and it wouldn't help if there were. The path odds don't remember the previous drop, and no pattern of bet sizes turns an expected multiplier under 1 into an expected profit. None of the 27 strips has an expected return of 1 or more.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Plinko game questions</h2>
+      <h3>How do you play plinko on this board?</h3>
+      <p>Set the rows, press Low, Medium, or High, and look at the strip that loads. Drop 1 ball to watch a single path, or add 1,000 or 5,000 to build a session, and press Reset to start over. You can also type your own multipliers, and the house edge updates from whatever numbers are in the box. None of the buttons places a bet.</p>
+      <h3>What does the session mean tell me?</h3>
+      <p>It is the average multiplier of the balls you have dropped since the last reset. It moves around from session to session, while the strip mean, the expected multiplier shown under the chart, stays fixed. The standard error tells you roughly how far a session mean usually sits from the strip mean after that many drops.</p>
+      <h3>Why do results swing so much more on the high strip?</h3>
+      <p>The high strip puts big multipliers on the rare outer slots and small ones in the middle. On 16 rows its standard deviation is 1.9422, against 0.1514 on the low strip, while the house edge stays near 0.01 on all three. Higher risk spreads your results wider, but it doesn't raise the expected return.</p>
+      <h3>Is Add 1,000 the same as auto-play?</h3>
+      <p>It works like the auto-play mode in most online versions: it drops 1,000 balls in one go and adds them to your session. Here no stake is placed, so you can see how a long automatic run spreads out before any money is involved. Running balls in bulk doesn't change the odds of any single ball.</p>
+      <h3>Why did my session finish above 1?</h3>
+      <p>Because a session is one sample. On the 16-row high strip the standard error after 1,000 drops is 0.061418, and sessions can land further out than that. Finishing above 1 doesn't change the next ball, and the strip mean stays under 1, as it does on all 27 strips in the table.</p>
+
+      <h2>What a plinko casino game adds</h2>
+      <p>A plinko casino game takes real money: you get back your stake times the house multiplier, under the rules of the site that offers it. This board has no cashier and counts in units of 1. If you want to know how the game is treated province by province, see our guide to plinko in Canada. Plinko also sits next to dice, limbo, mines, and hi-lo among the other provably fair games we cover. Keep in mind what a check can and can't prove: a result that matches the formula shows the directions followed that formula, but not that the multipliers average 0.99, and not that a withdrawal will be paid.</p>
+      <p>The strips here are teaching examples, scaled on this page. To score the multipliers of a real game with the same weighted sum, use the house-edge table for each row and risk. One more difference from animated versions: balls on this board never bump into each other, because each one is its own run of bits.</p>
+      <p>The same board and strips are also available in Spanish, if you would rather play plinko in that language. For more on fair games and the math behind them, head back to the <a href="../index.html">provably fair guide</a>.</p>
+
+      <div class="note">
+        <p>Gambling involves risk. Play responsibly. Every strip in the table has an expected multiplier under 1, so a session that ends above 1 is one lucky sample, not a way to play for profit.</p>
+      </div>
+    </article>
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+      <p>This page is not directed at residents of the United States, the United Kingdom, France, the Netherlands, Slovakia, Brazil, Germany, Japan, India, Argentina, Kazakhstan, or Australia. The strips are built here. They are not a casino paytable, and the browser bits are not a bet check.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var PRESET = {
+  low: {
+    8: [2.0552,1.5835,1.1983,0.9156,0.7764,0.9156,1.1983,1.5835,2.0552],
+    9: [2.0916,1.6607,1.2983,1.0146,0.8289,0.8289,1.0146,1.2983,1.6607,2.0916],
+    10: [2.1302,1.7322,1.3901,1.1107,0.9057,0.8047,0.9057,1.1107,1.3901,1.7322,2.1302],
+    11: [2.1570,1.7884,1.4661,1.1950,0.9827,0.8438,0.8438,0.9827,1.1950,1.4661,1.7884,2.1570],
+    12: [2.1857,1.8416,1.5365,1.2743,1.0602,0.9030,0.8257,0.9030,1.0602,1.2743,1.5365,1.8416,2.1857],
+    13: [2.2063,1.8843,1.5957,1.3433,1.1311,0.9649,0.8561,0.8561,0.9649,1.1311,1.3433,1.5957,1.8843,2.2063],
+    14: [2.2285,1.9254,1.6513,1.4083,1.1993,1.0287,0.9035,0.8419,0.9035,1.0287,1.1993,1.4083,1.6513,1.9254,2.2285],
+    15: [2.2450,1.9591,1.6985,1.4650,1.2607,1.0890,0.9545,0.8664,0.8664,0.9545,1.0890,1.2607,1.4650,1.6985,1.9591,2.2450],
+    16: [2.2628,1.9920,1.7434,1.5186,1.3193,1.1480,1.0081,0.9054,0.8548,0.9054,1.0081,1.1480,1.3193,1.5186,1.7434,1.9920,2.2628],
+  },
+  medium: {
+    8: [7.3783,3.8534,1.6486,0.5630,0.3093,0.5630,1.6486,3.8534,7.3783],
+    9: [8.1225,4.5979,2.2391,0.8977,0.3804,0.3804,0.8977,2.2391,4.5979,8.1225],
+    10: [8.7911,5.2987,2.8403,1.3026,0.5455,0.3685,0.5455,1.3026,2.8403,5.2987,8.7911],
+    11: [9.4378,5.9818,3.4517,1.7585,0.7956,0.4242,0.4242,0.7956,1.7585,3.4517,5.9818,9.4378],
+    12: [10.0221,6.6191,4.0487,2.2393,1.1076,0.5503,0.4201,0.5503,1.1076,2.2393,4.0487,6.6191,10.0221],
+    13: [10.5851,7.2354,4.6395,2.7392,1.4674,0.7441,0.4652,0.4652,0.7441,1.4674,2.7392,4.6395,7.2354,10.5851],
+    14: [11.0967,7.8090,5.2063,3.2404,1.8565,0.9909,0.5648,0.4651,0.5648,0.9909,1.8565,3.2404,5.2063,7.8090,11.0967],
+    15: [11.5889,8.3615,5.7601,3.7442,2.2684,1.2807,0.7191,0.5025,0.5025,0.7191,1.2807,2.2684,3.7442,5.7601,8.3615,11.5889],
+    16: [12.0384,8.8758,6.2871,4.2378,2.6898,1.6002,0.9186,0.5830,0.5046,0.5830,0.9186,1.6002,2.6898,4.2378,6.2871,8.8758,12.0384],
+  },
+  high: {
+    8: [15.3496,6.1412,1.7112,0.2271,0.0459,0.2271,1.7112,6.1412,15.3496],
+    9: [18.2983,8.2177,2.8360,0.5971,0.0709,0.0709,0.5971,2.8360,8.2177,18.2983],
+    10: [21.3433,10.4834,4.2138,1.1977,0.1872,0.0638,0.1872,1.1977,4.2138,10.4834,21.3433],
+    11: [24.5481,12.9511,5.8354,2.0366,0.4563,0.0848,0.0848,0.4563,2.0366,5.8354,12.9511,24.5481],
+    12: [27.8227,15.5613,7.6621,3.1018,0.9079,0.1730,0.0832,0.1730,0.9079,3.1018,7.6621,15.5613,27.8227],
+    13: [31.2212,18.3318,9.6897,4.3872,1.5563,0.3787,0.1019,0.1019,0.3787,1.5563,4.3872,9.6897,18.3318,31.2212],
+    14: [34.6665,21.2084,11.8797,5.8699,2.4003,0.7312,0.1720,0.1037,0.1720,0.7312,2.4003,5.8699,11.8797,21.2084,34.6665],
+    15: [38.2060,24.2110,14.2330,7.5430,3.4382,1.2468,0.3351,0.1208,0.1208,0.3351,1.2468,3.4382,7.5430,14.2330,24.2110,38.2060],
+    16: [41.7728,27.2905,16.7127,9.3806,4.6570,1.9300,0.6181,0.1786,0.1249,0.1786,0.6181,1.9300,4.6570,9.3806,16.7127,27.2905,41.7728],
+  },
+};
+    var rowsInput = document.getElementById("rows");
+    var multInput = document.getElementById("mults");
+    var chart = document.getElementById("chart");
+    var caption = document.getElementById("caption");
+    var out = document.getElementById("out");
+    var mode = "low";
+    var hits = [];
+    var drops = 0;
+    var sumMult = 0;
+    var lastSlot = -1;
+
+    function comb(n, k) {
+      if (k < 0 || k > n) return 0;
+      if (k > n - k) k = n - k;
+      var c = 1;
+      for (var i = 0; i < k; i++) c = (c * (n - i)) / (i + 1);
+      return Math.round(c);
+    }
+
+    function rowCount() {
+      var n = parseInt(rowsInput.value, 10);
+      if (!isFinite(n) || n < 8 || n > 16) return null;
+      return n;
+    }
+
+    function parseMults(n) {
+      var parts = multInput.value.trim().split(/[\s,]+/).filter(Boolean);
+      if (parts.length !== n + 1) return null;
+      var vals = [];
+      for (var i = 0; i < parts.length; i++) {
+        var v = Number(parts[i]);
+        if (!isFinite(v)) return null;
+        vals.push(v);
+      }
+      return vals;
+    }
+
+    function fillPreset() {
+      var n = rowCount();
+      if (n === null || !PRESET[mode]) return;
+      var list = PRESET[mode][String(n)] || PRESET[mode][n];
+      var bits = [];
+      for (var i = 0; i < list.length; i++) bits.push(Number(list[i]).toFixed(4));
+      multInput.value = bits.join(" ");
+    }
+
+    function stats(n, mults) {
+      var counts = [];
+      var total = Math.pow(2, n);
+      var sum = 0;
+      for (var k = 0; k <= n; k++) {
+        var c = comb(n, k);
+        counts.push(c);
+        sum += c * mults[k];
+      }
+      var ev = sum / total;
+      var varSum = 0;
+      for (var j = 0; j <= n; j++) {
+        var d = mults[j] - ev;
+        varSum += counts[j] * d * d;
+      }
+      return { counts: counts, total: total, ev: ev, sd: Math.sqrt(varSum / total) };
+    }
+
+    function resetSession() {
+      var n = rowCount();
+      hits = [];
+      var slots = n === null ? 0 : n + 1;
+      for (var i = 0; i < slots; i++) hits.push(0);
+      drops = 0;
+      sumMult = 0;
+      lastSlot = -1;
+    }
+
+    function draw() {
+      var n = rowCount();
+      if (n === null) {
+        out.innerHTML = "<dt>Rows</dt><dd class=\"bad\">Enter a whole number from 8 to 16.</dd>";
+        return;
+      }
+      if (hits.length !== n + 1) resetSession();
+      var mults = parseMults(n);
+      if (!mults) {
+        out.innerHTML = "<dt>Multipliers</dt><dd class=\"bad\">Need " + (n + 1) + " numbers, one per slot.</dd>";
+        chart.innerHTML = "";
+        return;
+      }
+      var st = stats(n, mults);
+      var sample = [];
+      var maxP = 0;
+      for (var k = 0; k <= n; k++) {
+        var sp = drops ? hits[k] / drops : 0;
+        var tp = st.counts[k] / st.total;
+        sample.push(sp);
+        if (sp > maxP) maxP = sp;
+        if (tp > maxP) maxP = tp;
+      }
+      if (maxP === 0) maxP = 1;
+      var w = 680;
+      var h = 240;
+      var pad = 16;
+      var gap = 4;
+      var bw = (w - pad * 2 - gap * n) / (n + 1);
+      var bars = "";
+      for (var s = 0; s <= n; s++) {
+        var bh = (sample[s] / maxP) * 160;
+        var th = (st.counts[s] / st.total / maxP) * 160;
+        var x = pad + s * (bw + gap);
+        var y = 190 - bh;
+        var fill = (s === lastSlot) ? "#9a3412" : "#0f5c56";
+        bars += "<rect x=\"" + x.toFixed(2) + "\" y=\"" + y.toFixed(2) + "\" width=\"" + Math.max(bw, 1).toFixed(2) + "\" height=\"" + Math.max(bh, 0).toFixed(2) + "\" fill=\"" + fill + "\"></rect>";
+        bars += "<rect x=\"" + x.toFixed(2) + "\" y=\"" + (190 - th).toFixed(2) + "\" width=\"" + Math.max(bw, 1).toFixed(2) + "\" height=\"2\" fill=\"#1c1915\"></rect>";
+      }
+      chart.innerHTML = "<svg viewBox=\"0 0 " + w + " " + h + "\" role=\"img\" aria-label=\"Session slot shares against path shares for " + n + " rows\"><rect width=\"" + w + "\" height=\"" + h + "\" fill=\"#fffaf3\"></rect>" + bars + "</svg>";
+      var sessionMean = drops ? sumMult / drops : 0;
+      var se = drops ? st.sd / Math.sqrt(drops) : 0;
+      var worstK = 0;
+      var worstGap = -1;
+      for (var g = 0; g <= n; g++) {
+        var slotGap = Math.abs(sample[g] - st.counts[g] / st.total);
+        if (slotGap > worstGap) { worstGap = slotGap; worstK = g; }
+      }
+      caption.textContent = n + " rows. Bars show where this session's balls landed. The black tick is the long-run path share. Strip: " + mode + ".";
+      var sessionLine = drops
+        ? "<dt>Session mean</dt><dd>" + sessionMean.toFixed(8) + " over " + drops + " drops</dd>" +
+          "<dt>Session minus strip</dt><dd>" + (sessionMean - st.ev).toFixed(8) + "</dd>" +
+          "<dt>Standard error</dt><dd>" + se.toFixed(6) + " (standard deviation divided by the square root of the drops)</dd>" +
+          "<dt>Widest slot gap</dt><dd>slot " + worstK + ", " + (worstGap * 100).toFixed(4) + " percentage points</dd>"
+        : "<dt>Session</dt><dd>No drops yet. The ticks show the long-run path shares.</dd>";
+      out.innerHTML =
+        "<dt>Expected multiplier</dt><dd class=\"ok\">" + st.ev.toFixed(8) + " per 1 unit</dd>" +
+        "<dt>House edge</dt><dd>" + (1 - st.ev).toFixed(8) + "</dd>" +
+        "<dt>Standard deviation</dt><dd>" + st.sd.toFixed(4) + "</dd>" +
+        sessionLine;
+    }
+
+    function addDrops(count) {
+      var n = rowCount();
+      var mults = n === null ? null : parseMults(n);
+      if (!mults) { draw(); return; }
+      if (hits.length !== n + 1) resetSession();
+      var left = count;
+      while (left > 0) {
+        var batch = Math.min(left, 200);
+        var buf = new Uint32Array(batch * n);
+        crypto.getRandomValues(buf);
+        for (var b = 0; b < batch; b++) {
+          var rights = 0;
+          var base = b * n;
+          for (var i = 0; i < n; i++) if ((buf[base + i] & 1) === 1) rights += 1;
+          hits[rights] += 1;
+          sumMult += mults[rights];
+          lastSlot = rights;
+        }
+        left -= batch;
+        drops += batch;
+      }
+      if (count !== 1) lastSlot = -1;
+      draw();
+    }
+
+    document.getElementById("use-low").addEventListener("click", function () { mode = "low"; fillPreset(); resetSession(); draw(); });
+    document.getElementById("use-medium").addEventListener("click", function () { mode = "medium"; fillPreset(); resetSession(); draw(); });
+    document.getElementById("use-high").addEventListener("click", function () { mode = "high"; fillPreset(); resetSession(); draw(); });
+    document.getElementById("drop-1").addEventListener("click", function () { addDrops(1); });
+    document.getElementById("drop-1000").addEventListener("click", function () { addDrops(1000); });
+    document.getElementById("drop-5000").addEventListener("click", function () { addDrops(5000); });
+    document.getElementById("reset").addEventListener("click", function () { resetSession(); draw(); });
+    rowsInput.addEventListener("change", function () {
+      if (mode !== "custom") fillPreset();
+      resetSession();
+      draw();
+    });
+    multInput.addEventListener("input", function () { mode = "custom"; resetSession(); draw(); });
+    fillPreset();
+    resetSession();
+    draw();
+  })();
+
+  </script>
+</body>
+</html>

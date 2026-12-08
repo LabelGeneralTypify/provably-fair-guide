@@ -1,0 +1,15 @@
+{"geo_endpoint": "",
+ "banners": [
+  {"slot": "in-article", "img": "promo/coinplay-1.webp", "href": "https://promotioncoinplay.com/L?tag=d_4078250m_57509c_ourseo&site=4078250&ad=57509", "alt": "CoinPlay: Plinko", "w": 1200, "h": 400},
+  {"slot": "in-article", "img": "promo/coinplay-2.webp", "href": "https://promotioncoinplay.com/L?tag=d_4078250m_57509c_ourseo&site=4078250&ad=57509", "alt": "CoinPlay: Aviator and crash games", "w": 1200, "h": 400},
+  {"slot": "in-article", "img": "promo/coinplay-3.webp", "href": "https://promotioncoinplay.com/L?tag=d_4078250m_57509c_ourseo&site=4078250&ad=57509", "alt": "CoinPlay: crypto casino games", "w": 1200, "h": 400},
+  {"slot": "in-article", "img": "promo/coinplay-4.webp", "href": "https://promotioncoinplay.com/L?tag=d_4078250m_57509c_ourseo&site=4078250&ad=57509", "alt": "CoinPlay: dice", "w": 1200, "h": 400},
+  {"slot": "in-article", "img": "promo/coinplay-5.webp", "href": "https://promotioncoinplay.com/L?tag=d_4078250m_57509c_ourseo&site=4078250&ad=57509", "alt": "CoinPlay: Mines", "w": 1200, "h": 400},
+  {"slot": "in-article", "img": "promo/coinplay-6.webp", "href": "https://promotioncoinplay.com/L?tag=d_4078250m_57509c_ourseo&site=4078250&ad=57509", "alt": "CoinPlay: crash game", "w": 1200, "h": 400},
+  {"slot": "end", "img": "promo/coinplay-1.webp", "href": "https://promotioncoinplay.com/L?tag=d_4078250m_57509c_ourseo&site=4078250&ad=57509", "alt": "CoinPlay: Plinko", "w": 1200, "h": 400},
+  {"slot": "end", "img": "promo/coinplay-2.webp", "href": "https://promotioncoinplay.com/L?tag=d_4078250m_57509c_ourseo&site=4078250&ad=57509", "alt": "CoinPlay: Aviator and crash games", "w": 1200, "h": 400},
+  {"slot": "end", "img": "promo/coinplay-3.webp", "href": "https://promotioncoinplay.com/L?tag=d_4078250m_57509c_ourseo&site=4078250&ad=57509", "alt": "CoinPlay: crypto casino games", "w": 1200, "h": 400},
+  {"slot": "end", "img": "promo/coinplay-4.webp", "href": "https://promotioncoinplay.com/L?tag=d_4078250m_57509c_ourseo&site=4078250&ad=57509", "alt": "CoinPlay: dice", "w": 1200, "h": 400},
+  {"slot": "end", "img": "promo/coinplay-5.webp", "href": "https://promotioncoinplay.com/L?tag=d_4078250m_57509c_ourseo&site=4078250&ad=57509", "alt": "CoinPlay: Mines", "w": 1200, "h": 400},
+  {"slot": "end", "img": "promo/coinplay-6.webp", "href": "https://promotioncoinplay.com/L?tag=d_4078250m_57509c_ourseo&site=4078250&ad=57509", "alt": "CoinPlay: crash game", "w": 1200, "h": 400}
+ ]}

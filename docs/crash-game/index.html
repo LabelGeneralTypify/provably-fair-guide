@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crash Game: How Crash Gambling Works, With Real Odds</title>
+  <meta name="description" content="A crash game is a bet on a multiplier that climbs until it stops. See cash-out and auto cash-out, why every target loses, and play 500 demo rounds.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/crash-game/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Crash Game: How Crash Gambling Works, With Real Odds">
+  <meta property="og:description" content="A crash game is a bet on a multiplier that climbs until it stops. See cash-out and auto cash-out, why every target loses, and play 500 demo rounds.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/crash-game/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/crash-game/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/crash-game/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Crash Game: How Crash Gambling Works, With Real Odds",
+        "description": "A crash game is a bet on a multiplier that climbs until it stops. See cash-out and auto cash-out, why every target loses, and play 500 demo rounds.",
+        "datePublished": "2026-12-08",
+        "dateModified": "2026-12-08",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/crash-game/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/crash-game/",
+        "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+        "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a crash game?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A crash game is a casino game where you bet on a multiplier that starts at 1.00x and climbs until it suddenly stops. If you cash out before the stop, you get your stake times the multiplier at that moment. If you are still in when it crashes, you lose the stake."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a crash game luck or skill?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Luck. The crash point is fixed before the round starts, and your only choice is when to leave. Every cash-out point returns the same share of your stake on average, so timing changes how often you win and how much, not the house edge."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does auto cash-out do in a crash game?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It cashes your bet out for you as soon as the multiplier reaches the number you set before the round. It removes slow clicks and lag from the picture, but it pays the same on average as cashing out by hand at that number."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a crash game strategy beat the house edge?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A game with a 99% return pays back about 99 cents per dollar at every target, and a 97% game about 97 cents. Doubling after losses, waiting out a run of low rounds or switching targets only changes the swings, never the average."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I play a crash game for free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Many crash games have a demo mode with play money, and the chart on this page replays 500 demo rounds with practice bets. A demo shows the controls and the swings without any money at risk."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    .crash-lab { background: var(--panel); border: 1px solid var(--line); padding: 0.9rem 1rem 1.1rem; margin: 1.2rem 0 1.4rem; }
+    .crash-lab canvas { display: block; width: 100%; background: #fff; border: 1px solid var(--line); margin-top: 0.7rem; }
+    .crash-lab .row { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: end; font-family: "Segoe UI", "Avenir Next", "Trebuchet MS", sans-serif; font-size: 0.9rem; }
+    .crash-lab label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; }
+    .crash-lab label.check { flex-direction: row; align-items: center; text-transform: none; letter-spacing: 0; font-size: 0.9rem; }
+    .crash-lab input[type=number] { width: 7.5rem; font: 0.95rem/1.4 "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace; padding: 0.4rem 0.5rem; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+    .crash-lab button { background: var(--teal); color: #fffaf3; border: 0; font: 0.92rem "Segoe UI", "Avenir Next", "Trebuchet MS", sans-serif; padding: 0.5rem 0.85rem; cursor: pointer; }
+    .crash-lab button:hover { background: var(--accent); }
+    .crash-lab button:disabled { background: #b9ad9c; cursor: default; }
+    .crash-lab .status { font-family: "Segoe UI", "Avenir Next", "Trebuchet MS", sans-serif; font-size: 0.95rem; margin: 0.7rem 0 0; min-height: 1.5em; }
+    .crash-lab h3 { margin: 1.1rem 0 0; font-size: 1rem; }
+    .crash-lab dl.out { margin-top: 0.8rem; }
+  </style>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../aviator-game/">Aviator game</a>
+        <span aria-current="page">Crash game</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 8 December 2026</p>
+      <h1>Crash Game: How Crash Gambling Works, With Real Odds</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Crash game: a paper plane climbs a curve of light that suddenly ends">
+      <p class="lead">A crash game is a casino bet on a number that climbs. The multiplier starts at 1.00x and rises until it suddenly stops, and you win your stake times the multiplier if you cash out before that moment, or lose the stake if you're still in. Whatever point you aim for, the game pays back a little less than you put in over many rounds, for example 97 or 99 cents per dollar, depending on the game.</p>
+      <p>If you've never seen one, this guide walks through a round, the cash-out buttons and the maths that keeps every target slightly below break-even. Further down there's a chart where you can play 500 demo rounds with practice bets and watch the numbers settle.</p>
+
+      <h2>What a crash gambling game is</h2>
+      <p>The crash gambling game is a fairly new format in online casinos. A study in the <a href="https://oasis.library.unlv.edu/grrj/vol30/iss1/1/">UNLV Gaming Research &amp; Review Journal</a> traces the first one to a cryptocurrency casino, and the idea later spread to mainstream sites that built their own versions. Part of the appeal is how little there is to learn. There are no reels or cards, a round lasts seconds, and the one decision you make is when to leave.</p>
+      <p>The look changes far more than the rules. Some games draw a line on a chart, others launch a rocket, a balloon or a plane, and plane-style crash games have a guide of their own. One of them, <a href="../aviator-game/">the Aviator game</a>, comes with its own rules on ties, two bets and the speed of the climb. Under every skin sits the same thing, a hidden crash point fixed before the round and an animation that climbs toward it.</p>
+      <p>Many crash games are multiplayer. Everyone in a room rides the same curve, sees the same crash point and watches the others' bets and cash-outs scroll past in a live panel, often next to a chat. Single-player versions also exist, where each bet gets its own result, but the choice you face is the same.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>How one round plays out</h2>
+      <ol class="steps">
+        <li>A betting window of a few seconds opens between rounds. You choose a stake and, if you want, an auto cash-out number.</li>
+        <li>The round starts at 1.00x and the multiplier rises, slowly at first and faster the longer it runs.</li>
+        <li>You cash out whenever you like. The payout is your stake times the multiplier at that instant, and the bet is closed.</li>
+        <li>At the crash point the round ends. Any bet still open loses its stake.</li>
+        <li>The crash point joins the history bar at the top of the screen, and the next betting window opens.</li>
+      </ol>
+      <p>Take round 1 of the demo further down, which crashes at 1.98x. A $1 bet cashed out at 1.50x comes back as $1.50, a profit of 50 cents. A $1 bet waiting for 2.00x never gets there and loses the dollar. Round 3 of the same demo crashes at 1.00x, the moment it starts, so every bet in it loses. On the formula used in the demo about 1 round in 50 ends this way, and those rounds are part of how the house earns its margin.</p>
+
+      <h2>Cash-out and auto cash-out</h2>
+      <p>Cashing out by hand means pressing the button while the number climbs. It feels like control, but you're racing a clock that was set before you pressed Bet, and a slow tap or a laggy connection can cost you the round. That's why crash games usually come with auto cash-out as well. You type a target such as 2.00x before the round, and the game closes the bet the moment the multiplier gets there. If the round crashes first, the bet loses as usual.</p>
+      <p>Auto cash-out is often paired with auto bet, which repeats the same stake every round and can stop after a set number of rounds or when your balance moves by a set amount. Many games also let you place two bets on one round, for example one with an early target to cover the stake and one left to run. Each is a separate bet with the same edge, so splitting doesn't make the pair any safer on average.</p>
+      <p>One rule varies between games and is worth checking in the rules panel. In some, an auto cash-out set exactly at the crash point pays. In others the multiplier must pass your target, so a round that crashes at 2.00x loses a bet set at 2.00x. Aviator works the second way.</p>
+
+      <h2>Play 500 demo rounds</h2>
+      <p>The chart below replays 500 rounds from a demo hash chain we generated, with $1 practice bets and no real money. Each crash point comes from the usual 1%-edge formula, which turns 52 bits of a round's hash into a multiplier so that the chance of reaching any value m is 0.99 / m. The crash game algorithm page works through that formula step by step and has a checker. Paste round 1's hash, <code>8019c7e0baf752d46609593c621aaad48974fa86b714c9d44d9e1e0c2fbe4f24</code>, together with the chain's published end, <code>b1fbc44cd5034f8721d243efda6f32ef3ef9d956d2c91633c31e6d465dce868a</code>, and it returns the same 1.98x.</p>
+      <p>Set a target, press Play next round and watch the curve. You can cash out by hand while it climbs, or switch auto cash-out off and see how it feels to hold. In this demo a target equal to the crash point pays, and the climb is sped up so a 2x takes 2.5 seconds.</p>
+
+      <div class="crash-lab" id="lab">
+        <div class="row">
+          <label>Auto cash-out at (x)
+            <input id="lab-target" type="number" min="1.01" max="10000" step="0.01" value="2.00">
+          </label>
+          <label class="check"><input id="lab-auto" type="checkbox" checked>&nbsp;Auto cash-out on</label>
+        </div>
+        <div class="row" style="margin-top:0.7rem">
+          <button type="button" id="lab-play">Play next round</button>
+          <button type="button" id="lab-cash" disabled>Cash out now</button>
+          <button type="button" id="lab-rest">Play the rest instantly</button>
+          <button type="button" id="lab-reset">Start over</button>
+        </div>
+        <p class="status" id="lab-status" aria-live="polite"></p>
+        <canvas id="lab-curve" height="240" aria-label="Multiplier curve of the current demo round"></canvas>
+        <h3>Crash points so far</h3>
+        <canvas id="lab-dots" height="200" aria-label="Crash point of every demo round played, on a log scale, with the cash-out target as a line"></canvas>
+        <h3>Where rounds ended, demo against the formula</h3>
+        <canvas id="lab-dist" height="210" aria-label="Share of demo rounds in each multiplier range, next to the share the formula predicts"></canvas>
+        <dl class="out" id="lab-out"></dl>
+      </div>
+
+      <h2>Why every target pays back less than you bet</h2>
+      <p>The whole game hangs on one relationship. If a game returns 99% and the chance of reaching a multiplier m is 0.99 / m, then a bet at target m pays m times your stake with probability 0.99 / m. Multiply the two and you get 0.99 for every m. At 1.50x you win about 66% of rounds and collect 1.5 times your stake, at 10x you win 9.9% of rounds and collect ten times. Both come to 99 cents per dollar. A game with a 97% return, such as Aviator, lands on 97 cents at every target in the same way.</p>
+      <p>Cashing out by hand doesn't escape this. While the curve climbs, the only thing you learn is that it hasn't crashed yet, and the crash point was fixed before you bet. So any rule you follow, however it feels in the moment, works out to some target picked in advance, sometimes a mix of several. Each of those returns the same 99 cents, and so does any blend of them. Strategies built on doubling after a loss, on two bets with different targets or on sitting out cold streaks rearrange wins and losses without moving the average.</p>
+      <p>Here's what that looks like on the 500 demo rounds, betting $1 on every round with auto cash-out. At 1% edge the expected result is the same at every target, 500 × −$0.01 = −$5.</p>
+      <table>
+        <caption>500 demo rounds, $1 per round, auto cash-out</caption>
+        <thead>
+          <tr><th>Target</th><th>Rounds won</th><th>Actual result</th><th>Expected result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1.10x</td><td>444 (88.8%)</td><td>−$11.60</td><td>−$5.00</td></tr>
+          <tr><td>2.00x</td><td>236 (47.2%)</td><td>−$28.00</td><td>−$5.00</td></tr>
+          <tr><td>10.00x</td><td>50 (10.0%)</td><td>$0.00</td><td>−$5.00</td></tr>
+          <tr><td>100.00x</td><td>2 (0.4%)</td><td>−$300.00</td><td>−$5.00</td></tr>
+        </tbody>
+      </table>
+      <p>This chain happened to run a little cold, so most rows came out below the −$5 the formula expects, and the 10x row broke even. With 500 bets that's normal noise. The high targets swing the most because a handful of wins decides the whole session, and two hits at 100x instead of the expected five turned −$5 into −$300. Over many thousands of rounds the results close in on 99 cents per dollar staked, at every target.</p>
+
+      <h2>What the history bar can and can't tell you</h2>
+      <p>Most crash games keep a strip of recent crash points on screen, and it's tempting to read them like a weather forecast. They only describe the past. In the demo chain, half of the 500 rounds ended below 1.86x, yet the average crash point was 5.37x, pulled up by a few big ones such as a 176.69x. That gap is why a feed full of large multipliers says little about the rounds you'll actually play.</p>
+      <p>Streaks fool people too. On the 1% formula, 50.5% of rounds stop below 2x, so five of them in a row happens about 3.3% of the time, and over 500 rounds a run of six or more is close to certain, about 98.7%. The demo had eight runs of five or more, the longest being six. None of them made the next round more likely to go high, because each crash point comes from its own hash.</p>
+      <p>Wins that could have been bigger matter as well. A <a href="https://doi.org/10.31234/osf.io/yr6b8_v1">2026 preprint on crypto crash gambling</a> looked at tracking data from 2,000 players and then 15,000 more, and found that the bigger the win a player missed by cashing out early, the more likely they were to change their next bet, more often upward than down, and to bust in the next round. If you notice that pull after watching a round fly past your exit, that's the moment to step back.</p>
+
+      <h2>Playing a crash casino game online</h2>
+      <p>At any crash game casino the basic round is the same, but a few details change from site to site, and they change what you get back. Before you bet, open the rules panel of the game you're in and look for these.</p>
+      <ul>
+        <li>The return to player (RTP). The gap between 97% and 99% triples the house edge, from 1% to 3% of everything you stake.</li>
+        <li>The bet limits and the maximum win per bet. Some games close the bet automatically once a win reaches that cap, however high the curve goes.</li>
+        <li>The tie rule at the crash point, covered above.</li>
+        <li>What happens to an open bet if your connection drops. Some games cash it out at the current multiplier, others count it as lost.</li>
+        <li>How a round can be checked. Provably fair versions reveal each round's hash or seeds so you can recompute the result, and our page on crash crypto games explains what a real check involves.</li>
+      </ul>
+      <p>Crash game online gambling moves quickly. Rounds follow each other within seconds, and auto bet can play hundreds of them without a click. If you want to learn the controls first, a free crash game demo costs nothing. If you play for money, set a budget and a time limit before the first round and stop when either runs out. Check that the site is licensed where you live, and our checklist on how to tell if a crypto casino is legit shows what to look at.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Crash game questions</h2>
+      <h3>What is a crash game?</h3>
+      <p>A crash game is a casino game where you bet on a multiplier that starts at 1.00x and climbs until it suddenly stops. If you cash out before the stop, you get your stake times the multiplier at that moment. If you are still in when it crashes, you lose the stake.</p>
+      <h3>Is a crash game luck or skill?</h3>
+      <p>Luck. The crash point is fixed before the round starts, and your only choice is when to leave. Every cash-out point returns the same share of your stake on average, so timing changes how often you win and how much, not the house edge.</p>
+      <h3>What does auto cash-out do in a crash game?</h3>
+      <p>It cashes your bet out for you as soon as the multiplier reaches the number you set before the round. It removes slow clicks and lag from the picture, but it pays the same on average as cashing out by hand at that number.</p>
+      <h3>Can a crash game strategy beat the house edge?</h3>
+      <p>No. A game with a 99% return pays back about 99 cents per dollar at every target, and a 97% game about 97 cents. Doubling after losses, waiting out a run of low rounds or switching targets only changes the swings, never the average.</p>
+      <h3>Can I play a crash game for free?</h3>
+      <p>Yes. Many crash games have a demo mode with play money, and the chart on this page replays 500 demo rounds with practice bets. A demo shows the controls and the swings without any money at risk.</p>
+      <p>More guides to crash games, dice, plinko and keno are on the <a href="../">Provably Fair Guide</a> home page.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+      <p>This page is not directed at residents of the United States, the United Kingdom, France, the Netherlands, Slovakia, Brazil, Germany, Japan, India, Argentina, Kazakhstan, or Australia.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var PTS = [198,142,100,111,166,888,2231,107,2462,184,406,550,109,186,129,121,214,991,219,210,300,145,422,111,314,113,962,137,203,103,109,101,4853,1045,133,167,107,225,123,243,182,2615,167,122,168,328,440,117,148,193,160,381,114,279,475,173,156,254,155,392,131,304,241,189,175,100,125,686,236,147,138,245,105,493,143,103,133,112,693,103,105,134,101,225,369,118,117,115,257,144,341,116,115,435,289,103,114,228,311,109,9405,202,190,131,139,1141,148,112,116,100,243,310,164,179,107,2206,381,158,114,300,1018,206,104,751,130,190,227,1580,394,138,123,249,281,114,218,3503,141,1209,353,128,680,121,224,409,123,120,147,470,130,236,433,364,176,106,198,1825,203,466,146,236,137,364,979,241,106,202,121,2767,172,619,648,621,133,142,821,712,252,320,149,129,567,448,232,176,431,101,111,223,143,160,224,118,161,153,1173,101,110,181,166,147,234,118,114,162,131,564,689,106,824,841,526,131,110,236,100,453,1059,131,863,275,214,107,1063,100,317,113,554,17669,407,118,351,420,135,119,175,364,232,151,144,1057,304,204,467,129,156,102,100,254,122,4770,133,171,532,210,101,682,428,138,311,141,160,367,129,176,170,162,228,101,1474,102,4256,152,183,129,1689,204,2419,186,118,2005,101,131,689,249,458,1072,112,289,196,423,181,119,827,171,248,4925,137,100,233,2379,2105,112,166,447,338,1897,191,323,267,715,102,544,285,279,178,315,3560,121,155,146,111,179,1260,127,142,155,298,107,6975,108,102,703,2376,112,1949,100,143,153,195,146,230,6582,231,126,134,203,119,6476,123,121,128,150,101,256,300,3186,117,224,109,113,108,144,106,163,523,245,113,136,1175,102,165,168,303,447,159,274,185,102,280,2043,134,250,368,119,276,229,112,411,186,589,114,239,139,1518,1874,100,103,215,253,266,2407,642,621,166,686,1107,132,112,108,134,293,371,157,235,123,172,108,924,356,10549,136,114,100,281,137,162,114,376,159,329,104,322,450,486,211,956,216,681,119,143,178,378,713,117,177,123,1284,111,357,122,127,108,241,379,153,225,386,159,123,100,125,114,2792,309,158,238,144,251,140,102,341,3495,158,535,122,194,969,297,132,104,220,287,199,513,102,129,112,120,160,1438,124,135,212,7796,139,849,501,100,652,176];
+    /* core */
+    var EDGE = 0.99;
+    var K = Math.LN2 / 2500;
+    function share(k) { return k <= 100 ? 1 : Math.min(1, EDGE * 100 / k); }
+    var BUCKETS = [[100, 150], [150, 200], [200, 300], [300, 500], [500, 1000], [1000, 10000], [10000, Infinity]];
+    var BLABEL = ["1-1.5x", "1.5-2x", "2-3x", "3-5x", "5-10x", "10-100x", "100x+"];
+    function bucketTheory(i) { var b = BUCKETS[i]; return share(b[0]) - (b[1] === Infinity ? 0 : share(b[1])); }
+    function bucketOf(p) { for (var i = 0; i < BUCKETS.length; i++) if (p >= BUCKETS[i][0] && p < BUCKETS[i][1]) return i; return -1; }
+    function settle(crash, targetK) { return crash >= targetK ? targetK / 100 : 0; }
+    function shownAt(ms) { return Math.floor(100 * Math.exp(K * ms)); }
+    function msFor(k) { return Math.log(k / 100) / K; }
+    /* end core */
+
+    var $ = function (id) { return document.getElementById(id); };
+    var targetIn = $("lab-target"), autoIn = $("lab-auto"), status = $("lab-status"), out = $("lab-out");
+    var bPlay = $("lab-play"), bCash = $("lab-cash"), bRest = $("lab-rest"), bReset = $("lab-reset");
+    var cCurve = $("lab-curve"), cDots = $("lab-dots"), cDist = $("lab-dist");
+    var INK = "#1c1915", TEAL = "#0f5c56", RED = "#9a3412", LINE = "#d9cbb6", MUTED = "#5e564c";
+    var st, anim = null;
+
+    function reset() {
+      if (anim) { cancelAnimationFrame(anim.raf); anim = null; }
+      st = { i: 0, played: [], staked: 0, ret: 0, wins: 0 };
+      status.textContent = "Round 1 of 500 is ready. Press Play next round.";
+      bCash.disabled = true; bPlay.disabled = false; bRest.disabled = false;
+      drawCurve(0, null, false); drawDots(); drawDist(); summary();
+    }
+    function targetK() {
+      var t = Number(String(targetIn.value).replace(",", "."));
+      if (!isFinite(t) || t < 1.01) t = 1.01;
+      if (t > 10000) t = 10000;
+      return Math.round(t * 100);
+    }
+    function fmt(k) { return (k / 100).toFixed(2) + "x"; }
+    function money(v) { var s = Math.abs(v).toFixed(2); return (v < 0 ? "−$" : "$") + s; }
+
+    function setup(c) {
+      var dpr = window.devicePixelRatio || 1, w = c.clientWidth || 600, h = Number(c.dataset.h || (c.dataset.h = c.getAttribute("height")));
+      c.style.height = h + "px";
+      c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+      var g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.font = "12px 'Segoe UI', 'Avenir Next', sans-serif";
+      return { g: g, w: w, h: h };
+    }
+
+    function drawCurve(ms, crashK, crashed, cashK) {
+      var s = setup(cCurve), g = s.g, w = s.w, h = s.h, L = 44, R = 12, T = 12, B = 26;
+      var cur = Math.max(100, shownAt(ms));
+      var tk = targetK();
+      var maxMs = Math.max(5000, ms * 1.15), maxY = Math.max(250, cur * 1.2, autoIn.checked ? Math.min(tk * 1.1, cur * 3) : 0);
+      function X(t) { return L + (w - L - R) * t / maxMs; }
+      function Y(k) { return h - B - (h - B - T) * (k - 100) / (maxY - 100); }
+      g.strokeStyle = LINE; g.fillStyle = MUTED; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(L, T); g.lineTo(L, h - B); g.lineTo(w - R, h - B); g.stroke();
+      var step = maxY <= 400 ? 50 : maxY <= 1200 ? 200 : maxY <= 5000 ? 1000 : Math.pow(10, Math.floor(Math.log(maxY) / Math.LN10));
+      g.textAlign = "right";
+      for (var k = 100; k <= maxY; k += step) { g.fillText((k / 100) + "x", L - 5, Y(k) + 4); }
+      g.textAlign = "center";
+      var secStep = maxMs > 30000 ? 10000 : maxMs > 12000 ? 5000 : 1000;
+      for (var t = 0; t <= maxMs; t += secStep) g.fillText(t / 1000 + "s", X(t), h - 8);
+      if (autoIn.checked && tk <= maxY) {
+        g.setLineDash([5, 4]); g.strokeStyle = TEAL; g.beginPath(); g.moveTo(L, Y(tk)); g.lineTo(w - R, Y(tk)); g.stroke(); g.setLineDash([]);
+        g.fillStyle = TEAL; g.textAlign = "right"; g.fillText("target " + fmt(tk), w - R - 6, Y(tk) + 15);
+      }
+      g.strokeStyle = crashed ? RED : TEAL; g.lineWidth = 3; g.beginPath();
+      for (var x = 0; x <= ms; x += Math.max(16, ms / 200)) { var y = Y(Math.exp(K * x) * 100); if (x === 0) g.moveTo(X(x), y); else g.lineTo(X(x), y); }
+      g.lineTo(X(ms), Y(Math.exp(K * ms) * 100)); g.stroke();
+      if (cashK) { g.fillStyle = TEAL; g.beginPath(); g.arc(X(msFor(cashK)), Y(cashK), 5, 0, 7); g.fill(); }
+      g.textAlign = "left"; g.fillStyle = crashed ? RED : INK; g.font = "bold 26px 'Segoe UI', 'Avenir Next', sans-serif";
+      g.fillText(crashed ? "Crashed at " + fmt(crashK) : fmt(cur), L + 12, T + 28);
+    }
+
+    function drawDots() {
+      var s = setup(cDots), g = s.g, w = s.w, h = s.h, L = 44, R = 12, T = 10, B = 22;
+      var lmax = Math.log(20000);
+      function X(i) { return L + (w - L - R) * (i + 0.5) / 500; }
+      function Y(k) { return h - B - (h - B - T) * Math.log(Math.min(k, 20000) / 100) / (lmax - Math.log(100)); }
+      g.strokeStyle = LINE; g.fillStyle = MUTED; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(L, T); g.lineTo(L, h - B); g.lineTo(w - R, h - B); g.stroke();
+      g.textAlign = "right";
+      [100, 200, 500, 1000, 10000].forEach(function (k) { g.fillText((k / 100) + "x", L - 5, Y(k) + 4); g.strokeStyle = "#efe4d4"; g.beginPath(); g.moveTo(L + 1, Y(k)); g.lineTo(w - R, Y(k)); g.stroke(); });
+      g.textAlign = "center";
+      [1, 100, 200, 300, 400, 500].forEach(function (r) { g.fillText(r, X(r - 1), h - 6); });
+      var tk = targetK();
+      g.setLineDash([5, 4]); g.strokeStyle = TEAL; g.beginPath(); g.moveTo(L, Y(tk)); g.lineTo(w - R, Y(tk)); g.stroke(); g.setLineDash([]);
+      st.played.forEach(function (p, i) { g.fillStyle = p >= tk ? TEAL : RED; g.beginPath(); g.arc(X(i), Y(p), 2.2, 0, 7); g.fill(); });
+    }
+
+    function drawDist() {
+      var s = setup(cDist), g = s.g, w = s.w, h = s.h, L = 34, R = 8, T = 12, B = 34;
+      var n = st.played.length, cnt = BUCKETS.map(function () { return 0; });
+      st.played.forEach(function (p) { cnt[bucketOf(p)]++; });
+      var maxS = 0.4, bw = (w - L - R) / BUCKETS.length;
+      function Y(v) { return h - B - (h - B - T) * v / maxS; }
+      g.strokeStyle = LINE; g.fillStyle = MUTED; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(L, T); g.lineTo(L, h - B); g.lineTo(w - R, h - B); g.stroke();
+      g.textAlign = "right"; [0, 0.1, 0.2, 0.3, 0.4].forEach(function (v) { g.fillText(Math.round(v * 100) + "%", L - 4, Y(v) + 4); });
+      g.textAlign = "center";
+      for (var i = 0; i < BUCKETS.length; i++) {
+        var x = L + i * bw;
+        if (n) { g.fillStyle = TEAL; var v = Math.min(maxS, cnt[i] / n); g.fillRect(x + bw * 0.18, Y(v), bw * 0.64, h - B - Y(v)); }
+        g.strokeStyle = INK; g.lineWidth = 2; var th = bucketTheory(i);
+        g.beginPath(); g.moveTo(x + bw * 0.08, Y(th)); g.lineTo(x + bw * 0.92, Y(th)); g.stroke();
+        g.fillStyle = MUTED; g.fillText(BLABEL[i], x + bw / 2, h - 18);
+      }
+      g.textAlign = "left"; g.fillStyle = MUTED;
+      g.fillText("bars: demo rounds played (" + n + ")   black lines: formula", L + 4, h - 3);
+    }
+
+    function summary() {
+      var n = st.played.length;
+      out.innerHTML =
+        "<dt>Rounds played</dt><dd>" + n + " of 500</dd>" +
+        "<dt>Your $1 bets</dt><dd>" + st.staked + " placed, " + st.wins + " cashed out</dd>" +
+        "<dt>Your result</dt><dd class=\"" + (st.ret - st.staked < 0 ? "bad" : "ok") + "\">" + money(st.ret - st.staked) + "</dd>" +
+        "<dt>What a 1% edge predicts for those bets</dt><dd>" + money(-0.01 * st.staked) + "</dd>";
+    }
+
+    function finish(crashK, cashK) {
+      st.played.push(crashK); st.i++; st.staked++;
+      if (cashK) { st.ret += cashK / 100; st.wins++; }
+      drawDots(); drawDist(); summary();
+      bPlay.disabled = st.i >= 500; bRest.disabled = st.i >= 500; bCash.disabled = true;
+      if (st.i >= 500) status.textContent += " That was the last round. Press Start over to replay the chain.";
+    }
+
+    function play() {
+      if (anim || st.i >= 500) return;
+      var crashK = PTS[st.i], tk = autoIn.checked ? targetK() : null, endMs = msFor(crashK), t0 = performance.now();
+      anim = { crashK: crashK, cashK: null, ms: 0 };
+      bPlay.disabled = true; bRest.disabled = true; bCash.disabled = false;
+      status.textContent = "Round " + (st.i + 1) + " is climbing...";
+      function frame(now) {
+        var ms = Math.min(now - t0, endMs); anim.ms = ms;
+        if (!anim.cashK && tk && shownAt(ms) >= tk && tk <= crashK) { anim.cashK = tk; bCash.disabled = true; }
+        var done = ms >= endMs;
+        if (done && !anim.cashK && tk && tk <= crashK) anim.cashK = tk;
+        drawCurve(ms, crashK, done, anim.cashK);
+        if (!done) { anim.raf = requestAnimationFrame(frame); return; }
+        var cashK = anim.cashK; anim = null;
+        status.textContent = "Round " + (st.i + 1) + " crashed at " + fmt(crashK) + ". " +
+          (cashK ? "You cashed out at " + fmt(cashK) + " and got $" + (cashK / 100).toFixed(2) + " back." : "Your $1 was still in and is lost.");
+        finish(crashK, cashK);
+      }
+      anim.raf = requestAnimationFrame(frame);
+    }
+
+    bPlay.addEventListener("click", play);
+    bCash.addEventListener("click", function () {
+      if (!anim || anim.cashK) return;
+      var k = Math.max(100, shownAt(anim.ms));
+      if (k < anim.crashK) { anim.cashK = k; bCash.disabled = true; }
+    });
+    bRest.addEventListener("click", function () {
+      if (anim) return;
+      var tk = targetK();
+      while (st.i < 500) { var c = PTS[st.i]; var r = settle(c, tk); finish(c, r ? tk : null); }
+      status.textContent = "All 500 rounds played with auto cash-out at " + fmt(tk) + ". Change the target and press Start over to compare.";
+      drawCurve(msFor(PTS[499]), PTS[499], true, null);
+    });
+    bReset.addEventListener("click", reset);
+    targetIn.addEventListener("change", function () { if (!anim) { drawDots(); drawCurve(0, null, false); } });
+    window.addEventListener("resize", function () { if (!anim) { drawDots(); drawDist(); } });
+    reset();
+  })();
+  </script>
+</body>
+</html>

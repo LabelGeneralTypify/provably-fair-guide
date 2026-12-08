@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mines Game: Rules, Probabilities and Payout Math</title>
+  <meta name="description" content="Mines game odds are the product of safe tiles still left. That chance sets the multiplier, and cashing out later does not raise the expected return.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/mines-game/">
+  <link rel="alternate" hreflang="en" href="https://labelgeneraltypify.github.io/provably-fair-guide/mines-game/">
+  <link rel="alternate" hreflang="x-default" href="https://labelgeneraltypify.github.io/provably-fair-guide/mines-game/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Mines Game: Rules, Probabilities and Payout Math">
+  <meta property="og:description" content="Mines game odds are the product of safe tiles still left. That chance sets the multiplier, and cashing out later does not raise the expected return.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/mines-game/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/mines-game/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/mines-game/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Mines Game: Rules, Probabilities and Payout Math",
+        "description": "Mines game odds are the product of safe tiles still left. That chance sets the multiplier, and cashing out later does not raise the expected return.",
+        "datePublished": "2026-12-07",
+        "dateModified": "2026-12-07",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/mines-game/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/mines-game/",
+        "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+        "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a mines game?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A mines game is a casino bet on a grid of tiles with a fixed number of hidden mines. Each safe tile you open raises a multiplier you can cash out, and hitting a mine ends the round. Unlike in Minesweeper, a safe tile does not show how many mines are next to it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the mines game rules?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You set a stake, and the mine count is fixed before the first click. You open tiles one at a time, and after any safe tile you can cash out for your stake times the current multiplier. If you hit a mine, the round ends and you get nothing for the tiles already opened."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does a mines game online pay?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You play it in your browser, on a phone or a computer. A common version publishes a 97% return and a maximum possible win of x5044291. If the multiplier is 0.97 divided by the chance of reaching that many safe tiles, that maximum is exactly 0.97 times the number of ways to choose 12 tiles out of 25."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does opening more tiles beat the house edge?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. When the multiplier is 0.97 divided by the chance of reaching that tile, cashing out at any depth returns 0.97 per 1 staked, before on-screen rounding. Each extra click divides the multiplier by the chance that the click is safe, so the bigger payout exactly offsets the extra risk. The tile you pick does not change the odds either."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a mines casino game the same as Minesweeper?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Minesweeper is a puzzle: a safe cell shows how many mines touch it, and nothing is staked. A mines casino game gives no such clues, pays a cash-out multiplier, and takes your whole stake when you hit a mine."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <span aria-current="page">Mines game</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 7 December 2026</p>
+      <h1>Mines Game: Rules, Probabilities and Payout Math</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Mines game: a grid of dark tiles with cyan gems glowing through some of them">
+      <p class="lead">A mines game is a casino bet on a grid of tiles with a fixed number of hidden mines. You open tiles one at a time and can cash out for your stake times the current multiplier, but if you hit a mine the round ends and nothing is paid for the tiles already open.</p>
+      <p>Your chance of reaching a given number of safe tiles is a simple product of fractions, and the multiplier is built from that chance and the game's return. That is why cashing out later never raises what you get back, on average, per 1 staked.</p>
+
+      <h2>What a mines game is</h2>
+      <p>The examples here use a 25-tile board, five tiles to a side. Before the first click you choose how many of those tiles hide a mine, if the game lets you set that number, and every other tile is safe. Unlike in Minesweeper, a safe tile shows no number and pays no prize of its own: it only raises the multiplier you can take.</p>
+      <p>Depending on the version, a safe tile is drawn as a star, a gem or a diamond. The picture is decoration, not a bonus. You are always paid your stake times the multiplier for the number of safe tiles you have opened. You play alone against the game, on a phone or a computer, and you can cash out after any successful open.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>Mines game rules for one round</h2>
+      <ol class="steps">
+        <li>You set your stake before any tile opens, and it stays the same until the round ends.</li>
+        <li>The mine count is fixed before the first click; many versions let you choose it. From then on, the chance on each click depends only on that count and on how many safe tiles you have already opened.</li>
+        <li>You open one tile. A safe tile raises the amount you can take.</li>
+        <li>After a safe open you can cash out for your stake times the current multiplier. Before the first safe tile the multiplier has not moved yet, so there is nothing to collect.</li>
+        <li>Hit a mine and the round ends as a bust, with nothing paid for the tiles you already opened. The next round places the mines from scratch.</li>
+      </ol>
+      <p>The tiles that were safe last round are not due to hide a mine this time, and they are not due to stay safe either. A corner, a diagonal or last round's lucky cell has the same chance as any other hidden tile, which is why no picking pattern changes your expected return.</p>
+      <p>Many versions also offer autoplay, which repeats the tiles you picked round after round. Pre-selecting cells does not make them safer, since the mines are already placed and every hidden tile is equally likely. What autoplay changes is speed: more rounds per minute means you pay the same edge more often per hour, while the chance on each click stays exactly what the formula below gives.</p>
+
+      <h2>Your chance of staying safe</h2>
+      <p>Say the board has <em>n</em> tiles, <em>m</em> of them mines placed before the first click, and you have opened <em>k</em> safe tiles. Since every unopened tile is equally likely to hide a mine, the chance of getting that far is</p>
+      <p><code>P(k) = C(n - m, k) / C(n, k)</code></p>
+      <p>You can also write it as a product. The first tile is safe with chance <code>(n - m) / n</code>; once it is, the next one is safe with chance <code>(n - m - 1) / (n - 1)</code>, and so on for <em>k</em> clicks. In probability terms this is the hypergeometric event "zero mines in the <em>k</em> tiles you picked", the same draw that sets the chance of a keno catch, except that keno pays from a fixed prize list instead of a cash-out multiplier.</p>
+      <p>On 25 tiles with 3 mines, your first click is safe with chance 22/25, or 0.88. Five safe clicks in a row come in at 57/115, about 0.4957, just under a coin flip. The tile you point at does not appear anywhere in that fraction: only the mine count and the number of safe tiles already opened matter.</p>
+      <p>After <em>k</em> safe opens, the chance that the next tile is a mine is <code>m / (n - k)</code>. Safe tiles leave the board but the mines stay, so each click gets riskier even as the multiplier climbs. With 3 mines on 25 tiles:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Safe tiles opened</th>
+            <th>Tiles left</th>
+            <th>Chance the next tile is a mine</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>0</td><td>25</td><td>3/25 (0.12)</td></tr>
+          <tr><td>1</td><td>24</td><td>3/24 (0.125)</td></tr>
+          <tr><td>5</td><td>20</td><td>3/20 (0.15)</td></tr>
+          <tr><td>10</td><td>15</td><td>3/15 (0.20)</td></tr>
+        </tbody>
+      </table>
+      <p>Swapping the two counts does not change the odds. Opening 5 safe tiles with 3 mines has the same chance as opening 3 safe tiles with 5 mines, 57/115 on a 25-tile board either way, because <code>C(n - m, k) / C(n, k)</code> equals <code>C(n - k, m) / C(n, m)</code>. A higher mine count just squeezes the same survival chance into fewer clicks; it does not create a better one.</p>
+
+      <h2>How that chance sets the multiplier</h2>
+      <p>If a mine pays nothing, the fair multiplier after <em>k</em> safe tiles would be <code>1 / P(k)</code>, which is <code>C(n, k) / C(n - m, k)</code>. Paid only when you survive, that figure would return exactly 1 per 1 staked at every depth. So the house edge does not come from where the mines are placed. It is the factor the game multiplies in front of that fair figure.</p>
+      <p>A common version of Mines publishes a 97% return to player and a maximum possible win of x5044291. Under the rule</p>
+      <p><code>multiplier(k) = 0.97 / P(k)</code></p>
+      <p>clearing every safe tile on a 25-tile board with 12 mines pays <code>0.97 × C(25, 12)</code> times the stake. There are 5,200,300 ways to choose 12 tiles out of 25, and just as many ways to choose 13, since <code>C(25, 12) = C(25, 13)</code>. Multiply by 0.97:</p>
+      <p><code>0.97 × 5,200,300 = 5,044,291</code></p>
+      <p>That is exactly the published maximum win, and a full clear with 13 mines lands on the same figure.</p>
+      <p>With 3 mines on the same board, one safe tile pays <code>0.97 × 25/22 = 97/88</code>, about 1.1023. The chance of getting there was 22/25, and <code>22/25 × 97/88 = 97/100</code>. So if you always cash out after one tile, you average 0.97 per 1 staked: the winning rounds pay 97/88, and the other 3/25 of rounds lose the stake.</p>
+      <p>The table below applies the same rule to more boards, rounded to 4 decimal places, with the chance in parentheses. Unrounded, the multiplier times the chance comes to 0.97 in every cell.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Mines on 25 tiles</th>
+            <th>1 safe tile</th>
+            <th>3 safe tiles</th>
+            <th>5 safe tiles</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>1.0104 (0.9600)</td>
+            <td>1.1023 (0.8800)</td>
+            <td>1.2125 (0.8000)</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>1.1023 (0.8800)</td>
+            <td>1.4487 (0.6696)</td>
+            <td>1.9570 (0.4957)</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>1.2125 (0.8000)</td>
+            <td>1.9570 (0.4957)</td>
+            <td>3.3241 (0.2918)</td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td>1.6167 (0.6000)</td>
+            <td>4.9033 (0.1978)</td>
+            <td>17.1615 (0.0565)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>More mines do not improve your return. They make the multiplier climb faster, because fewer safe tiles remain, and they cut your chance of getting that far by exactly the same factor. Ten mines and one safe tile pays about 1.6167 with a 0.60 chance; one mine and five safe tiles pays about 1.2125 with a 0.80 chance. Unrounded, both return 0.97.</p>
+      <p>At the extreme, 24 mines and one safe tile pays 97/4, or 24.25, and <code>24.25 × 1/25 = 0.97</code>. You lose on the first click in 24 rounds out of 25. The rare win is big because it is rare, not because that mine count found a better return.</p>
+      <p>On-screen rounding nudges the figure slightly. If a game shows 97/88 as 1.10, cashing out after one safe tile with 3 mines returns <code>22/25 × 1.10 = 0.968</code> per 1 staked, a touch under 0.97, and rounding up can land a touch over. The published 97% is the return before that rounding.</p>
+      <p>Other versions may publish a different return. Put it in place of 0.97 and the arithmetic works the same way. A higher return means a smaller edge, but it is still an edge, and no mine count removes it. Neither does raising your stake after a bust, because the next board is a fresh placement with the same odds.</p>
+
+      <h2>Set the mine count and read the chance</h2>
+      <p>The calculator below uses the same formula. It starts at 25 tiles, 3 mines, 1 safe tile and a 97% return; if your game publishes a different return, enter it in the last field. You get the chance and the multiplier for those inputs, not a bet.</p>
+      <form class="calc" id="mines-form">
+        <label>Tiles
+          <input id="mines-tiles" type="number" min="2" max="40" step="1" value="25">
+        </label>
+        <label>Mines
+          <input id="mines-mines" type="number" min="1" max="39" step="1" value="3">
+        </label>
+        <label>Safe tiles already opened
+          <input id="mines-gems" type="number" min="1" max="39" step="1" value="1">
+        </label>
+        <label>Return, percent
+          <input id="mines-rtp" type="number" min="1" max="100" step="1" value="97">
+        </label>
+        <p class="hint">Tiles from 2 to 40. Mines must be at least 1 and leave at least one safe tile. The return field is the game's published return, not a target you can beat.</p>
+        <button type="button" id="mines-go">Update the chance</button>
+      </form>
+      <dl class="out" id="mines-out"></dl>
+      <p>Here is the same arithmetic in Python:</p>
+      <pre><code>from math import comb
+
+def chance(tiles, mines, gems):
+    return comb(tiles - mines, gems) / comb(tiles, gems)
+
+def multiplier(tiles, mines, gems, rtp=0.97):
+    return rtp * comb(tiles, gems) / comb(tiles - mines, gems)
+
+print(chance(25, 3, 1))
+print(multiplier(25, 3, 1))
+print(chance(25, 3, 1) * multiplier(25, 3, 1))
+print(97 * comb(25, 12) // 100)
+print(comb(25, 12))</code></pre>
+      <p>It prints <code>0.88</code>, <code>1.1022727272727273</code>, <code>0.97</code>, <code>5044291</code> and <code>5200300</code>. The third line is your expected return per 1 staked if you cash out after one safe tile with 3 mines on 25 tiles, and the fourth is the published maximum win.</p>
+
+      <h2>A mines game online is not Minesweeper</h2>
+      <p>Online, a mines game is the same bet played in your browser: you set a stake, the mines are already placed, and you open tiles until you cash out or hit one. Free bets, where a version offers them, face the same tile odds and the same 97% rule, so they do not push the return above 97%.</p>
+      <p>Despite the shared name, a mines casino game is not the classic puzzle. In Minesweeper a safe cell shows how many mines touch it, nothing is staked, and there is no multiplier or house return. Hitting a mine there ends a puzzle; hitting one here costs you the stake.</p>
+      <p>To get a feel for the odds without a stake, try a free mines board that updates the bust chance after every click. To recompute a real round, the game has to publish the draw from its seeds, which is what locking the server seed with a hash makes possible. A matching hash shows the mines were placed before you clicked, but it does not turn a 0.97 return into a profit. The same odds and house edge are also explained in Spanish.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Questions on a mines casino game</h2>
+      <h3>What is a mines game?</h3>
+      <p>A mines game is a casino bet on a grid of tiles with a fixed number of hidden mines. Each safe tile you open raises a multiplier you can cash out, and hitting a mine ends the round. Unlike in Minesweeper, a safe tile does not show how many mines are next to it.</p>
+      <h3>What are the mines game rules?</h3>
+      <p>You set a stake, and the mine count is fixed before the first click. You open tiles one at a time, and after any safe tile you can cash out for your stake times the current multiplier. If you hit a mine, the round ends and you get nothing for the tiles already opened.</p>
+      <h3>How does a mines game online pay?</h3>
+      <p>You play it in your browser, on a phone or a computer. A common version publishes a 97% return and a maximum possible win of x5044291. If the multiplier is 0.97 divided by the chance of reaching that many safe tiles, that maximum is exactly 0.97 times the number of ways to choose 12 tiles out of 25.</p>
+      <h3>Does opening more tiles beat the house edge?</h3>
+      <p>No. When the multiplier is 0.97 divided by the chance of reaching that tile, cashing out at any depth returns 0.97 per 1 staked, before on-screen rounding. Each extra click divides the multiplier by the chance that the click is safe, so the bigger payout exactly offsets the extra risk. The tile you pick does not change the odds either.</p>
+      <h3>Is a mines casino game the same as Minesweeper?</h3>
+      <p>No. Minesweeper is a puzzle: a safe cell shows how many mines touch it, and nothing is staked. A mines casino game gives no such clues, pays a cash-out multiplier, and takes your whole stake when you hit a mine.</p>
+
+      <h2>Why one more click does not change your expected return</h2>
+      <p>Take one safe tile with 3 mines on 25 tiles: the multiplier is 97/88, and 24 tiles are left, 21 of them safe. If the next tile is safe (chance 21/24), the multiplier becomes 97/77; if it is a mine, you get 0. So the expected multiplier if you click is</p>
+      <p><code>(21/24) × (97/77) = 97/88</code></p>
+      <p>That is exactly what you get by stopping. The new multiplier is the old one divided by the chance that the next tile is safe, so weighting it by that chance gives back the old multiplier, and the mine case adds nothing. You can certainly finish a single round ahead, but across many rounds cashed out at the same depth the return stays 0.97 per 1 staked, and the other 0.03 stays with the game, whatever mine count you pick from the table.</p>
+      <div class="note">
+        <p>Gambling involves risk. Play responsibly. A 97% return means 0.03 stays with the game on every mine count in the table.</p>
+      </div>
+      <p>You will find more checks like this one in the <a href="../index.html">provably fair guide</a>.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+      <p>This page is not directed at residents of the United States, the United Kingdom, France, the Netherlands, Slovakia, Brazil, Germany, Japan, India, Argentina, Kazakhstan, or Australia. It explains a payout model. It is not a casino paytable and it is not a CoinPlay verifier.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var tilesInput = document.getElementById("mines-tiles");
+    var minesInput = document.getElementById("mines-mines");
+    var gemsInput = document.getElementById("mines-gems");
+    var rtpInput = document.getElementById("mines-rtp");
+    var out = document.getElementById("mines-out");
+
+    function gcd(a, b) {
+      a = a < 0n ? -a : a;
+      b = b < 0n ? -b : b;
+      while (b) {
+        var t = a % b;
+        a = b;
+        b = t;
+      }
+      return a;
+    }
+
+    function comb(n, k) {
+      n = BigInt(n);
+      k = BigInt(k);
+      if (k < 0n || k > n) return 0n;
+      if (k > n - k) k = n - k;
+      var c = 1n;
+      for (var i = 1n; i <= k; i++) c = c * (n - k + i) / i;
+      return c;
+    }
+
+    function frac(num, den) {
+      if (den < 0n) { num = -num; den = -den; }
+      var g = gcd(num, den);
+      return (num / g).toString() + "/" + (den / g).toString();
+    }
+
+    function dec(num, den, places) {
+      var sign = "";
+      if (num < 0n) { sign = "-"; num = -num; }
+      if (den < 0n) { sign = sign ? "" : "-"; den = -den; }
+      var scale = 10n ** BigInt(places);
+      var q = (num * scale) / den;
+      var rem = (num * scale) % den;
+      if (rem * 2n >= den) q += 1n;
+      var s = q.toString().padStart(places + 1, "0");
+      var cut = s.length - places;
+      return sign + s.slice(0, cut) + "." + s.slice(cut);
+    }
+
+    function render() {
+      var n = parseInt(tilesInput.value, 10);
+      var m = parseInt(minesInput.value, 10);
+      var k = parseInt(gemsInput.value, 10);
+      var rtpPct = parseInt(rtpInput.value, 10);
+      if (!isFinite(n) || !isFinite(m) || !isFinite(k) || !isFinite(rtpPct) ||
+          n < 2 || n > 40 || m < 1 || m >= n || k < 1 || k > n - m ||
+          rtpPct < 1 || rtpPct > 100) {
+        out.innerHTML = "<dt>Check the inputs</dt><dd>Tiles run from 2 to 40, mines from 1 up to one less than the tiles, and safe tiles only up to the tiles that are not mines. Return is a whole number from 1 to 100.</dd>";
+        return;
+      }
+      var safeComb = comb(n - m, k);
+      var anyComb = comb(n, k);
+      var num = BigInt(rtpPct) * anyComb;
+      var den = 100n * safeComb;
+      var nextNum = BigInt(m);
+      var nextDen = BigInt(n - k);
+      var html = "";
+      html += "<dt>Chance of this many safe tiles</dt><dd>" + frac(safeComb, anyComb) + " (" + dec(safeComb, anyComb, 8) + ")</dd>";
+      html += "<dt>Multiplier at this return</dt><dd>" + frac(num, den) + " (" + dec(num, den, 8) + ")</dd>";
+      html += "<dt>Expected return if you cash out here</dt><dd>" + dec(BigInt(rtpPct), 100n, 2) + " per 1 staked, before the shown multiplier is rounded</dd>";
+      if (k === n - m) {
+        html += "<dt>Next tile</dt><dd>Every remaining tile is a mine.</dd>";
+      } else {
+        html += "<dt>Chance the next tile is a mine</dt><dd>" + frac(nextNum, nextDen) + " (" + dec(nextNum, nextDen, 8) + ")</dd>";
+      }
+      out.innerHTML = html;
+    }
+
+    document.getElementById("mines-form").addEventListener("input", render);
+    document.getElementById("mines-go").addEventListener("click", render);
+    render();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plinko: How the Game Works and the Math Behind It</title>
+  <meta name="description" content="Plinko drops a ball through pegs into a slot. A fair left or right at each row makes the slot binomial, and the multipliers set the expected return.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/plinko/">
+  <link rel="alternate" hreflang="en" href="https://labelgeneraltypify.github.io/provably-fair-guide/plinko/">
+  <link rel="alternate" hreflang="es" href="https://labelgeneraltypify.github.io/provably-fair-guide/es/plinko/">
+  <link rel="alternate" hreflang="x-default" href="https://labelgeneraltypify.github.io/provably-fair-guide/plinko/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Plinko: How the Game Works and the Math Behind It">
+  <meta property="og:description" content="Plinko drops a ball through pegs into a slot. A fair left or right at each row makes the slot binomial, and the multipliers set the expected return.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/plinko/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/plinko/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/plinko/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Plinko: How the Game Works and the Math Behind It",
+        "description": "Plinko drops a ball through pegs into a slot. A fair left or right at each row makes the slot binomial, and the multipliers set the expected return.",
+        "datePublished": "2026-12-07",
+        "dateModified": "2026-12-07",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/plinko/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/plinko/",
+        "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+        "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Plinko path and expected-return board",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": true,
+        "description": "Counts binomial paths for 8 to 16 rows and the expected multiplier of a list you type. A demo drop uses the browser random source and does not place a wager."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is plinko?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Plinko is a game where a ball or chip falls through rows of pegs into a slot at the bottom. In most online versions you choose 8 to 16 rows, the ball goes left or right at each one, and the slot it lands in is the number of right bounces. The board on The Price Is Right is a physical chip drop worth up to $10,000 a chip, and it does not use this formula."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How to play plinko?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Set a stake, choose 8 to 16 rows and pick a low, medium or high risk level, then drop the ball. Risk changes the multipliers, not the number of paths to each slot. Your payout is the stake times the multiplier where the ball lands, and anything under 1x returns less than you bet. A faster drop or extra balls do not change the odds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the odds the ball hits the edge?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On a fair board, one particular edge is 1 path out of 2 to the power of the row count. That is 1 in 256 (0.390625%) on 8 rows and 1 in 65,536 (0.0015258789%) on 16 rows, and the chance of hitting either edge is twice that. For comparison, the centre slot of an 8-row board is 70 of 256 paths, or 27.34375%."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a higher risk level raise the expected return?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not by itself. A higher risk level replaces the multipliers but adds no paths to the edges. Some games keep one return for every risk level, others set a different return for each strip, so the full multiplier list is what counts. The teaching board on this page holds the expected multiplier at 0.99 by filling the middle slots, which is an example rather than a real paytable."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you aim the ball or bet your way to a profit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Where the ball starts plays no part in the direction rule, each row gets its own random number, and the chance of each slot does not depend on your stake, the drop speed or the previous result. If the expected multiplier is 0.99, you get back 0.99 per 1 staked on average however you bet. More drops only bring your results closer to that average; they do not remove the 0.01 gap."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <span aria-current="page">Plinko</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 7 December 2026</p>
+      <h1>Plinko: How the Game Works and the Math Behind It</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Plinko: a glowing ball hits a peg in a cyan and violet peg board">
+      <p class="lead">Plinko is a casino game where a ball drops through rows of pegs, bounces left or right at each one, and lands in a slot along the bottom that multiplies your stake. To play, you set a stake, choose the number of rows and a risk level, then drop the ball: your payout is the stake times the multiplier of the slot it lands in.</p>
+      <h2>What is plinko</h2>
+      <p>Where the ball lands depends only on how many times it went right, not on the order. Right then left ends in the same slot as left then right, so a board with n rows has n + 1 slots, from zero rights on the far left to n rights on the far right. When every row is a fair 50/50 bounce, the chance of each slot follows the binomial distribution. In most online versions you choose between 8 and 16 rows, which gives 9 to 17 slots, plus a low, medium or high risk level. Risk only changes the multipliers printed in the slots; it does not change how many paths lead to each one.</p>
+      <p>The plinko board on <a href="https://priceisright.com/game-page/?id=plinko">The Price Is Right</a> is a different game. Contestants earn chips by matching digits in the prices of small prizes, then release each chip from the top of a real board into a slot worth up to $10,000. That is a physical drop, not a random number turned into left or right.</p>
+      <p>Mathematicians know the same picture as the <a href="https://mathworld.wolfram.com/GaltonBoard.html">Galton board</a>, also called a quincunx or bean machine, after Francis Galton. In the ideal model each row is an independent coin flip with the same chance of going right, so the slot follows a binomial distribution, and as you add rows that distribution, once centred and scaled, gets closer and closer to the normal bell curve. A real board also depends on how bouncy the ball is, how big the pegs are and where the ball leaves the funnel. An online plinko path ignores all of that: it simply turns random numbers into directions.</p>
+      <p>Provably fair versions usually turn one random float per row into a direction with <code>floor(float * 2)</code>, where index 0 is left and index 1 is right. A float from 0 up to 0.5 sends the ball left, and a float from 0.5 up to (but not including) 1 sends it right, so as long as the float is uniform on [0, 1), both directions are equally likely. The same kind of draw sits behind other provably fair games such as dice, limbo, mines and hi-lo.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>How to play plinko</h2>
+      <p>The basic steps are the same on almost every board that uses the name, even if some offer other row counts or other multiplier strips. The odds further down assume one fair left-or-right bounce at each row you play.</p>
+      <ol class="steps">
+        <li>Set your stake. Your payout is the stake times the multiplier of the slot the ball lands in, so any multiplier under 1x pays back less than you bet.</li>
+        <li>Choose the number of rows, usually anywhere from 8 to 16. Each row is one left-or-right bounce, so there is always one more slot than there are rows.</li>
+        <li>Pick a risk level: low, medium or high. This swaps the set of multipliers on the board; on a fair board it does not change how many paths reach each slot.</li>
+        <li>Drop the ball. It takes one direction at each row, and the slot it ends in is simply the number of times it went right.</li>
+      </ol>
+      <p>Most games also let you speed up the drop, send several balls at once or skip the animation. Balls may look like they bump into each other on screen, but each one still gets its own random number per row, and nothing in the rule links one ball to another. With an instant drop you are paid for the slot without seeing the bounce, which shows that the animation is only a picture of a result already drawn. Once you fix the row count, the chance of each slot stays the same from one drop to the next.</p>
+      <p>After a round you can verify the path with the server seed, client seed and nonce. A match proves the directions followed the formula. It does not tell you what the multipliers pay on average, and it says nothing about whether a withdrawal will be paid.</p>
+      <p>If you play from Canada, whether plinko is legal in your province is a separate question from the math here. To watch these path counts play out over many drops without risking any money, try our <a href="../plinko-game/">free plinko game simulator</a>. The board at the bottom of this page drops one demo ball at a time, so you can see the formula at work.</p>
+
+      <h2>Slot odds from the path count</h2>
+      <p>Call the chance of going right p; on a fair row p = 1/2. After n rows, the chance of exactly k right bounces is C(n, k) / 2<sup>n</sup>, where C(n, k) is the number of paths with k rights and 2<sup>n</sup> is the total number of paths.</p>
+      <p>With one row there are 2 paths, left or right. With two rows there are 4: left-left, right-right, and two mixed paths that both finish in the middle, so the chances are 1/4, 1/2 and 1/4. Each new row's path counts are the sum of the two counts above, which is exactly Pascal's triangle. The middle always collects the most paths, while each edge has only one: all left or all right.</p>
+      <p>An 8-row board has 256 paths spread over 9 slots, with counts of 1, 8, 28, 56, 70, 56, 28, 8 and 1:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Rights</th>
+            <th>Paths</th>
+            <th>Chance</th>
+            <th>Percent</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>0</td><td>1</td><td>1/256</td><td>0.390625%</td></tr>
+          <tr><td>1</td><td>8</td><td>8/256</td><td>3.125%</td></tr>
+          <tr><td>2</td><td>28</td><td>28/256</td><td>10.9375%</td></tr>
+          <tr><td>3</td><td>56</td><td>56/256</td><td>21.875%</td></tr>
+          <tr><td>4</td><td>70</td><td>70/256</td><td>27.34375%</td></tr>
+          <tr><td>5</td><td>56</td><td>56/256</td><td>21.875%</td></tr>
+          <tr><td>6</td><td>28</td><td>28/256</td><td>10.9375%</td></tr>
+          <tr><td>7</td><td>8</td><td>8/256</td><td>3.125%</td></tr>
+          <tr><td>8</td><td>1</td><td>1/256</td><td>0.390625%</td></tr>
+        </tbody>
+      </table>
+      <p>Here is how the edges and the middle compare across the common row counts:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Rows (paths)</th>
+            <th>One edge</th>
+            <th>Both edges</th>
+            <th>Middle slot</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>8 (256)</td><td>1 of 256, 0.390625%</td><td>2 of 256, 0.78125%</td><td>4 rights: 70 paths, 27.34375%</td></tr>
+          <tr><td>12 (4,096)</td><td>1 of 4,096</td><td>2 of 4,096</td><td>6 rights: 924 paths, 22.55859375%</td></tr>
+          <tr><td>16 (65,536)</td><td>1 of 65,536, 0.0015258789%</td><td>2 of 65,536, 0.0030517578%</td><td>8 rights: 12,870 paths, 19.63806152%</td></tr>
+        </tbody>
+      </table>
+      <p>The heap is always tallest in the middle, and the more rows you add, the rarer the edges get. The normal curve is the shape these counts approach as the rows grow, but on a real board it is the exact counts that set the odds.</p>
+      <p>Switching to a higher risk level swaps the multipliers but adds no paths to the edges, and sending more balls does not change the odds of any single one. The edge chances above are fair-model probabilities, not a tally from one session.</p>
+
+      <h2>Expected return: a worked example</h2>
+      <p>The expected multiplier is the sum, over all slots, of each slot's chance times its multiplier. With a stake of 1 it is your expected return, and the house edge is 1 minus that return, so a return of 0.99 means a house edge of 0.01, or 1%.</p>
+      <p>The 0.99 below is a round teaching target, not a figure copied from a paytable, and real games can set their return elsewhere. Either way, an expected 0.99 per 1 staked is a loss for you on average. To find the true house edge of a board you need its full strip of multipliers, because the top and bottom values alone leave out the middle slots where most balls land. Our table of plinko house edge by rows and risk does that sum for every slot.</p>
+      <p>Take a teaching board with 8 rows. Both edges pay 5x, a round number picked for the example, and the other 254 paths all pay the same multiplier M. For the board to return 0.99 on average:</p>
+      <pre><code>(2 × 5 + 254 × M) / 256 = 0.99
+M = (0.99 × 256 − 10) / 254
+M = 243.44 / 254 = 0.9584251969</code></pre>
+      <p>The two edges account for just 2 of 256 paths, or 0.78125% of drops. The other 99.21875% have to pay 243.44 / 254, about 0.9584251969, to keep the average at 0.99. That is why a big edge payout barely moves the average when almost every ball misses it. If all 256 paths paid 5x, the expected multiplier would be 5, nowhere near a 1% house edge.</p>
+      <p>On 16 rows the effect is even stronger, because each edge is one path in 65,536. Put a teaching multiplier of 1000x on one edge and it adds only 1000 / 65,536 = 0.0152587890625 to the expected multiplier. It would take 65,536x on that single path to add a full 1 to the average. The other 65,535 paths still have to carry the rest of the 0.99, which one top prize cannot do on its own.</p>
+      <p>The size of your bet never enters the path formula. A stake of 2 on this teaching board expects 1.98 back, the same 1% gap. Each drop is independent of the last, so raising your bet after a miss does not improve the slot chances.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Plinko questions and answers</h2>
+      <h3>What is plinko?</h3>
+      <p>Plinko is a game where a ball or chip falls through rows of pegs into a slot at the bottom. In most online versions you choose 8 to 16 rows, the ball goes left or right at each one, and the slot it lands in is the number of right bounces. The board on The Price Is Right is a physical chip drop worth up to $10,000 a chip, and it does not use this formula.</p>
+      <h3>How to play plinko?</h3>
+      <p>Set a stake, choose 8 to 16 rows and pick a low, medium or high risk level, then drop the ball. Risk changes the multipliers, not the number of paths to each slot. Your payout is the stake times the multiplier where the ball lands, and anything under 1x returns less than you bet. A faster drop or extra balls do not change the odds.</p>
+      <h3>What are the odds the ball hits the edge?</h3>
+      <p>On a fair board, one particular edge is 1 path out of 2 to the power of the row count. That is 1 in 256 (0.390625%) on 8 rows and 1 in 65,536 (0.0015258789%) on 16 rows, and the chance of hitting either edge is twice that. For comparison, the centre slot of an 8-row board is 70 of 256 paths, or 27.34375%.</p>
+      <h3>Does a higher risk level raise the expected return?</h3>
+      <p>Not by itself. A higher risk level replaces the multipliers but adds no paths to the edges. Some games keep one return for every risk level, others set a different return for each strip, so the full multiplier list is what counts. The teaching board on this page holds the expected multiplier at 0.99 by filling the middle slots, which is an example rather than a real paytable.</p>
+      <h3>Can you aim the ball or bet your way to a profit?</h3>
+      <p>No. Where the ball starts plays no part in the direction rule, each row gets its own random number, and the chance of each slot does not depend on your stake, the drop speed or the previous result. If the expected multiplier is 0.99, you get back 0.99 per 1 staked on average however you bet. More drops only bring your results closer to that average; they do not remove the 0.01 gap.</p>
+
+      <h2>Type a strip and drop one ball</h2>
+      <p>The chart shows the binomial path count for whatever row count you choose. Every multiplier box starts at 0.99, so the board opens with an expected multiplier of 0.99 before you change anything. That flat strip is only a teaching setup, not a real paytable, and the 5x-edge example above is not preloaded, so type your own multipliers to see how the average moves. For more games and checks like this one, see the rest of our <a href="../index.html">provably fair guide</a>.</p>
+      <form class="calc" id="plinko-form">
+        <label>Rows
+          <input id="plinko-rows" type="number" min="8" max="16" step="1" value="8">
+        </label>
+        <p class="hint">8 to 16. Each row is one left-or-right bounce, so there is one more slot than rows. If the row count no longer matches your list, the list resets to 0.99.</p>
+        <label>Multipliers, left to right
+          <input id="plinko-mults" type="text" value="0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99" spellcheck="false">
+        </label>
+        <p class="hint">For 8 rows, enter nine numbers from slot 0 to slot 8, separated by spaces or commas. The result is the expected multiplier per 1 staked; nothing is wagered.</p>
+        <button type="button" id="plinko-update">Update the board</button>
+        <button type="button" id="plinko-drop">Drop one demo ball</button>
+      </form>
+      <figure class="scheme" id="plinko-chart"></figure>
+      <p class="hint" id="plinko-caption"></p>
+      <dl class="out" id="plinko-out"></dl>
+      <p>The demo ball draws each bounce from <code>crypto.getRandomValues</code> in your browser. It is a free random draw, not a server seed and not a wager, and a single drop never changes the expected return shown above. If you prefer code, here is the same calculation without the chart:</p>
+      <pre><code>from math import comb
+
+def expected(mults):
+    n = len(mults) - 1
+    total = 2 ** n
+    return sum(comb(n, k) * m for k, m in enumerate(mults)) / total
+
+print(expected([0.99] * 9))
+print(expected([5, 0.9584251969, 0.9584251969, 0.9584251969, 0.9584251969, 0.9584251969, 0.9584251969, 0.9584251969, 5]))
+print(1000 / 65536)</code></pre>
+      <p>The first line prints 0.99. The second prints 0.9900000000492188, a hair above 0.99 only because 0.9584251969 is rounded; with the exact M of 243.44 / 254 the same function prints 0.99. The third prints 0.0152587890625, the share of the average that comes from one 16-row path paying a teaching multiplier of 1000x.</p>
+      <div class="note">
+        <p>Gambling involves risk. Play responsibly. An expected multiplier of 0.99 means you lose on average, and no row count on this chart changes that.</p>
+      </div>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+      <p>This page is not directed at residents of the United States, the United Kingdom, France, the Netherlands, Slovakia, Brazil, Germany, Japan, India, Argentina, Kazakhstan, or Australia. It explains a path model. It is not a casino paytable and it is not a CoinPlay verifier.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var rowsInput = document.getElementById("plinko-rows");
+    var multInput = document.getElementById("plinko-mults");
+    var chart = document.getElementById("plinko-chart");
+    var caption = document.getElementById("plinko-caption");
+    var out = document.getElementById("plinko-out");
+    var lastHighlight = -1;
+
+    function comb(n, k) {
+      if (k < 0 || k > n) return 0;
+      if (k > n - k) k = n - k;
+      var c = 1;
+      for (var i = 0; i < k; i++) c = (c * (n - i)) / (i + 1);
+      return Math.round(c);
+    }
+
+    function rowCount() {
+      var n = parseInt(rowsInput.value, 10);
+      if (!isFinite(n) || n < 8 || n > 16) return null;
+      return n;
+    }
+
+    function parseMults(n) {
+      var parts = multInput.value.trim().split(/[\s,]+/).filter(Boolean);
+      if (parts.length !== n + 1) return null;
+      var vals = [];
+      for (var i = 0; i < parts.length; i++) {
+        var v = Number(parts[i]);
+        if (!isFinite(v)) return null;
+        vals.push(v);
+      }
+      return vals;
+    }
+
+    function fillFlat(n) {
+      var list = [];
+      for (var i = 0; i < n + 1; i++) list.push("0.99");
+      multInput.value = list.join(" ");
+    }
+
+    function countsFor(n) {
+      var counts = [];
+      var maxC = 1;
+      for (var k = 0; k <= n; k++) {
+        var c = comb(n, k);
+        counts.push(c);
+        if (c > maxC) maxC = c;
+      }
+      return { counts: counts, maxC: maxC, total: Math.pow(2, n) };
+    }
+
+    function draw() {
+      var n = rowCount();
+      if (n === null) {
+        out.innerHTML = "<dt>Rows</dt><dd class=\"bad\">Use an integer from 8 to 16.</dd>";
+        return;
+      }
+      var pack = countsFor(n);
+      var mults = parseMults(n);
+      var resetNote = "";
+      if (!mults) {
+        fillFlat(n);
+        mults = parseMults(n);
+        resetNote = "Multiplier list reset to 0.99 on every slot.";
+      }
+      var w = 640;
+      var h = 220;
+      var pad = 16;
+      var gap = 3;
+      var bw = (w - pad * 2 - gap * n) / (n + 1);
+      var bars = "";
+      for (var k = 0; k <= n; k++) {
+        var bh = (pack.counts[k] / pack.maxC) * 150;
+        var x = pad + k * (bw + gap);
+        var y = 168 - bh;
+        var fill = (k === lastHighlight) ? "#9a3412" : "#0f5c56";
+        bars += "<rect x=\"" + x.toFixed(2) + "\" y=\"" + y.toFixed(2) + "\" width=\"" + Math.max(bw, 1).toFixed(2) + "\" height=\"" + bh.toFixed(2) + "\" fill=\"" + fill + "\"></rect>";
+      }
+      chart.innerHTML = "<svg viewBox=\"0 0 " + w + " " + h + "\" role=\"img\" aria-label=\"Path counts by slot for " + n + " rows\"><rect width=\"" + w + "\" height=\"" + h + "\" fill=\"#fffaf3\"></rect>" + bars + "</svg>";
+      var sum = 0;
+      for (var s = 0; s <= n; s++) sum += pack.counts[s] * mults[s];
+      var ev = sum / pack.total;
+      var midLo = Math.floor(n / 2);
+      var midHi = Math.ceil(n / 2);
+      var midText = (midLo === midHi)
+        ? (midLo + " rights, " + pack.counts[midLo] + " of " + pack.total)
+        : (midLo + " and " + midHi + " rights, " + pack.counts[midLo] + " paths each");
+      caption.textContent = n + " rows, " + pack.total + " paths, " + (n + 1) + " slots. Bar height shows the number of paths, not the results of a session." + (resetNote ? " " + resetNote : "");
+      out.innerHTML =
+        "<dt>One edge</dt><dd>1 of " + pack.total + "</dd>" +
+        "<dt>Both edges</dt><dd>2 of " + pack.total + "</dd>" +
+        "<dt>Middle slot</dt><dd>" + midText + "</dd>" +
+        "<dt>Expected multiplier</dt><dd class=\"ok\">" + ev.toFixed(10) + " per 1 staked</dd>" +
+        "<dt>1 minus that return</dt><dd>" + (1 - ev).toFixed(10) + "</dd>" +
+        (resetNote ? "<dt>Note</dt><dd>" + resetNote + "</dd>" : "");
+    }
+
+    function drop() {
+      var n = rowCount();
+      if (n === null) {
+        draw();
+        return;
+      }
+      var buf = new Uint32Array(n);
+      crypto.getRandomValues(buf);
+      var rights = 0;
+      var path = [];
+      for (var i = 0; i < n; i++) {
+        if ((buf[i] & 1) === 1) {
+          rights += 1;
+          path.push("R");
+        } else {
+          path.push("L");
+        }
+      }
+      lastHighlight = rights;
+      draw();
+      var mults = parseMults(n);
+      var landed = (mults && isFinite(mults[rights])) ? mults[rights] : "not set";
+      out.innerHTML += "<dt>Demo path</dt><dd>" + path.join(" ") + "</dd>" +
+        "<dt>Slot (rights)</dt><dd>" + rights + " of " + n + ", multiplier " + landed + "</dd>" +
+        "<dt>What the drop changes</dt><dd class=\"bad\">It does not change the expected multiplier. This is a free browser draw, not a bet.</dd>";
+    }
+
+    document.getElementById("plinko-update").addEventListener("click", function () {
+      lastHighlight = -1;
+      draw();
+    });
+    document.getElementById("plinko-drop").addEventListener("click", drop);
+    rowsInput.addEventListener("change", function () {
+      lastHighlight = -1;
+      draw();
+    });
+    draw();
+  })();
+  </script>
+</body>
+</html>

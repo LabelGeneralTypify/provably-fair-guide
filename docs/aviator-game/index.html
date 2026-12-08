@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aviator Game: How It Works, Odds and House Edge</title>
+  <meta name="description" content="The Aviator game is Spribe's multiplayer crash game. See the rules, how three players' seeds set a round, how fast the plane climbs and what 97% RTP costs.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/aviator-game/">
+  <link rel="alternate" hreflang="en" href="https://labelgeneraltypify.github.io/provably-fair-guide/aviator-game/">
+  <link rel="alternate" hreflang="es" href="https://labelgeneraltypify.github.io/provably-fair-guide/es/aviator/">
+  <link rel="alternate" hreflang="x-default" href="https://labelgeneraltypify.github.io/provably-fair-guide/aviator-game/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Aviator Game: How It Works, Odds and House Edge">
+  <meta property="og:description" content="The Aviator game is Spribe's multiplayer crash game. See the rules, how three players' seeds set a round, how fast the plane climbs and what 97% RTP costs.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/aviator-game/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/aviator-game/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/aviator-game/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Aviator Game: How It Works, Odds and House Edge",
+        "description": "The Aviator game is Spribe's multiplayer crash game. See the rules, how three players' seeds set a round, how fast the plane climbs and what 97% RTP costs.",
+        "datePublished": "2026-12-08",
+        "dateModified": "2026-12-08",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/aviator-game/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/aviator-game/",
+        "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+        "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the Aviator game?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Aviator is a multiplayer crash game made by Spribe. Everyone in a room bets on the same flight, the multiplier climbs from 1x, and a bet pays only if it is cashed out before the plane flies away. Spribe's game card lists a 97% return to player."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the Aviator game work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Before takeoff the operator holds a secret server seed and shows its SHA-256 hash. When the round starts, the game merges that seed with the client seeds of the first three players who bet, hashes the result with SHA-512, and turns the hash into the fly-away multiplier. After the round you can open the check window and see every seed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does auto cash-out pay if the plane crashes at my target?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Spribe's rules count it as a loss. If the round ends at 1.25x, the multiplier only reached 1.24x, so an auto cash-out set at 1.25x is lost. A target pays only when the flight goes past it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the house edge in Aviator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At the 97% RTP on Spribe's card, the edge is 3% of every amount staked. Cashing out at 1.5x, 2x or 10x changes how often you win and how much, but each target returns about 97 cents per dollar over many rounds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you predict the next Aviator round?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The result comes from a server seed that stays secret until the round ends and from seeds typed or generated by other players. Past multipliers in the history bar say nothing about the next flight, and apps that claim to read it ahead cannot see those seeds."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <span aria-current="page">Aviator game</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 8 December 2026</p>
+      <h1>Aviator Game: How It Works, Odds and House Edge</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Aviator game: a glass plane at the tip of a rising trail of light">
+      <p class="lead">The Aviator game is a multiplayer crash game from Spribe. You bet before takeoff, a multiplier climbs from 1x as the plane rises, and you win your stake times that multiplier only if you cash out before the plane flies away. Spribe lists a 97% return to player, so over many rounds you get back about 97 cents of every dollar staked, whatever cash-out point you choose.</p>
+      <p>Below you'll find the rules as the game itself states them, how three players' seeds decide where each flight ends, how quickly the multiplier climbs, and what the 3% edge does to a real session.</p>
+
+      <h2>What the Aviator crash game is</h2>
+      <p>Spribe built Aviator as a social game. Everyone in a room watches the same plane, sees each other's bets in a live panel and can talk in a chat on the side. Spribe's game card files it under crash games, gives a 97% RTP and an unlimited maximum win, and says it runs on desktop, tablet and mobile with free bets and the Rain feature.</p>
+      <p>The plane is the only thing that makes it look different from other crash titles. Underneath, a hidden number is fixed before the round, the animation climbs toward it, and your only decision is when to leave. Many crash games fix their results with a long chain of hashes made in advance, and our page on the crash game algorithm explains that general design. Aviator does it differently, by mixing the operator's seed with seeds from the players in each round, as described further down.</p>
+      <p>Players are spread across several rooms. The rules say you're placed in one at random when a session starts, you can switch in the game menu, and each room produces its own results from its own server seed and player seeds. Two friends in different rooms are watching different flights.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>Aviator game rules, step by step</h2>
+      <p>The in-game rules sum the game up as bet before takeoff, watch the plane climb and cash out before it disappears. In more detail, a round goes like this.</p>
+      <ol class="steps">
+        <li>Choose a stake with the + and − buttons, a preset or by typing it, and press Bet while the game is waiting for the next round. Until the round starts you can still press Cancel.</li>
+        <li>If you want a second bet on the same flight, press the plus icon in the top right corner of the first bet panel. Each panel has its own stake and its own cash-out.</li>
+        <li>When the plane takes off, the multiplier starts at 1x and keeps growing. Press Cash Out at any moment and you win your stake times the multiplier on screen.</li>
+        <li>If the plane flies away first, the bet is lost.</li>
+        <li>On the Auto tab, Auto Bet places the same stake every round, and Auto Cash Out takes the win the moment the multiplier reaches the number you entered. Auto play can stop after a set number of rounds, when your balance drops or grows by a chosen amount, or after a single big win.</li>
+      </ol>
+      <p>One rule catches a lot of new players. The multiplier shown when the plane leaves is the crash point, and the flight never paid at that value. The rules give the example of a round that ends at 1.25x. The multiplier reached 1.24x and stopped there, so an auto cash-out set at exactly 1.25x loses. A target only pays if the flight goes past it.</p>
+      <p>The Limits button in the game menu shows the minimum and maximum bet and the maximum win for one bet that the site has set. Spribe's card calls the maximum win unlimited, yet the rules also say a bet is cashed out automatically once the win reaches that limit, so the cap that matters to you is the one in your own Limits window.</p>
+      <p>Connection problems are handled by version. In one version of the rules an active bet is cashed out at the current multiplier if your internet drops. In another, the bet is lost unless it was already cashed out or hit the maximum win. Read the Other section of the rules in the game you're playing. A hardware or software fault on the game's side voids the affected bets and refunds them.</p>
+
+      <h2>How the Aviator game works behind the plane</h2>
+      <p>Spribe says the fly-away multiplier isn't produced on its servers alone. Each round has four inputs, a server seed from the game operator and a client seed from each of the first three players who place a bet in that round.</p>
+      <ol class="steps">
+        <li>The operator generates a server seed of 16 random symbols. Its SHA-256 hash is public before the round, under Provably Fair Settings as "Next server seed SHA256".</li>
+        <li>Your client seed is generated on your side. It can be random for every game or one you type yourself, and you can change it in the same settings window while no bet is active.</li>
+        <li>When the round starts, the game merges the server seed with the client seeds of the first three bettors.</li>
+        <li>The merged symbols go through SHA-512, and the 512-bit hash is turned into the multiplier where the plane will fly away.</li>
+        <li>After the round, the green icon next to it in the history, My Bets or Top opens a window with the server seed, the three players' seeds, the combined SHA-512 hash, its hex and decimal forms, and the result.</li>
+      </ol>
+      <p>Because the server seed hash was published first, the operator can't swap the seed after seeing the bets. Because three players' seeds go into the mix, the operator can't know the final hash in advance. Both hash functions are public standards from NIST's <a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final">Secure Hash Standard, FIPS 180-4</a>, so any SHA-512 tool gives the same hash from the same seeds. If you want your own seed to count, you have to be among the first three to bet in that round. The exact step from the hex digits to a multiplier is worked through on our Aviator game algorithm page, with code you can run.</p>
+      <p>A passing check only tells you that the round you watched came from the seeds shown. It doesn't tell you the next result, and it doesn't change the 97% return. The general idea of committing to a hidden seed is explained on how provably fair works.</p>
+
+      <h2>How fast the multiplier climbs</h2>
+      <p>Spribe's rules give the speed of the climb as a formula, with ms being the milliseconds since takeoff:</p>
+      <p>multiplier = ⌊100 × e<sup>0.000083 × ms</sup>⌋ / 100</p>
+      <p>The growth is exponential, so every doubling takes the same time, about 8.4 seconds. Solving the formula for a few common targets gives this:</p>
+      <table>
+        <caption>Time from takeoff until the multiplier first shows each value</caption>
+        <thead>
+          <tr><th>Multiplier</th><th>Milliseconds</th><th>About</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1.50x</td><td>4,886</td><td>4.9 s</td></tr>
+          <tr><td>2.00x</td><td>8,352</td><td>8.4 s</td></tr>
+          <tr><td>5.00x</td><td>19,391</td><td>19.4 s</td></tr>
+          <tr><td>10.00x</td><td>27,742</td><td>27.7 s</td></tr>
+          <tr><td>100.00x</td><td>55,484</td><td>55.5 s</td></tr>
+          <tr><td>1,000.00x</td><td>83,226</td><td>1 min 23 s</td></tr>
+        </tbody>
+      </table>
+      <p>In practice this means a 10x cash-out needs the plane to stay up for almost half a minute, while a 2x cash-out needs a little over 8 seconds. The animation is only a clock, though. The point where the flight ends was set from the seeds before takeoff, and watching longer doesn't change it.</p>
+
+      <h2>The Aviator game explained by the numbers</h2>
+      <p>RTP is what the game pays back on average over a very large number of bets. At 97%, the house edge is 3%. The card shows 97%, and the rules panel inside the game prints the theoretical RTP of the version you're playing, so check that line before you play.</p>
+      <p>Spribe doesn't print a chance for each multiplier, but the RTP fixes it if every cash-out target returns the same 97%. A bet at target t pays t when the flight goes past t and nothing otherwise, so the chance of getting past t has to be 0.97 / t.</p>
+      <table>
+        <caption>Chance to pass a cash-out target at 97% RTP</caption>
+        <thead>
+          <tr><th>Cash-out target</th><th>Chance the flight goes past it</th><th>Return per $1</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1.5x</td><td>64.67%</td><td>$0.97</td></tr>
+          <tr><td>2x</td><td>48.50%</td><td>$0.97</td></tr>
+          <tr><td>3x</td><td>32.33%</td><td>$0.97</td></tr>
+          <tr><td>5x</td><td>19.40%</td><td>$0.97</td></tr>
+          <tr><td>10x</td><td>9.70%</td><td>$0.97</td></tr>
+          <tr><td>100x</td><td>0.97%</td><td>$0.97</td></tr>
+        </tbody>
+      </table>
+      <p>Low targets win often and pay little, high targets rarely win and pay a lot, and every row lands on the same 97 cents. A second bet panel doesn't change that either, since each panel is a separate bet with the same edge. The full table, with more targets checked against a simulation, is on our page of Aviator game odds.</p>
+      <p>What the edge feels like depends on how long you play. Take $1 bets with auto cash-out at 2x. Each round you either gain $1 (48.5%) or lose $1 (51.5%), and the binomial distribution gives this picture:</p>
+      <table>
+        <caption>$1 per round, auto cash-out at 2x</caption>
+        <thead>
+          <tr><th>Rounds</th><th>Expected result</th><th>Typical swing (1 standard deviation)</th><th>Chance to finish ahead</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>100</td><td>−$3</td><td>±$10</td><td>34.4%</td></tr>
+          <tr><td>1,000</td><td>−$30</td><td>±$32</td><td>16.3%</td></tr>
+          <tr><td>10,000</td><td>−$300</td><td>±$100</td><td>0.13%</td></tr>
+        </tbody>
+      </table>
+      <p>In a short session the swing is bigger than the edge, which is why winning nights happen and why they prove nothing. Over thousands of rounds the edge takes over. Doubling after a loss, switching targets or waiting for a "cold" run doesn't touch the 3%, and our page on Aviator strategy runs the popular systems through a simulation to show it.</p>
+
+      <h2>Check a cash-out target</h2>
+      <p>Type a target above 1x. The box uses the speed formula from the rules and the 97% RTP, and it doesn't place a bet.</p>
+      <form class="calc" id="aviator-form">
+        <label>Cash-out target (x)
+          <input id="aviator-t" type="text" inputmode="decimal" value="2" spellcheck="false">
+        </label>
+        <p class="hint">Any number above 1 and up to 1,000,000. A comma is read as a decimal point.</p>
+        <button type="button" id="aviator-calc">Show the numbers</button>
+      </form>
+      <dl class="out" id="aviator-out"></dl>
+      <p>The same arithmetic in Python 3, if you'd rather run it yourself:</p>
+      <pre><code>import math
+
+K = 0.000083
+RTP = 0.97
+
+def shown(ms):
+    return math.floor(100 * math.exp(K * ms)) / 100
+
+def ms_to_reach(target):
+    ms = math.ceil(math.log(target) / K)
+    while shown(ms) &lt; target:
+        ms += 1
+    while ms &gt; 0 and shown(ms - 1) &gt;= target:
+        ms -= 1
+    return ms
+
+for t in (1.5, 2, 10):
+    p = RTP / t
+    print(t, ms_to_reach(t), f"{p:.4f}", f"{t * p:.2f}")</code></pre>
+      <p>It prints the target, the milliseconds until it shows, the chance to pass it and the return per unit staked:</p>
+      <pre><code>1.5 4886 0.6467 0.97
+2 8352 0.4850 0.97
+10 27742 0.0970 0.97</code></pre>
+
+      <h2>Playing the Aviator game online</h2>
+      <p>The Aviator game online looks the same on a computer, tablet or phone. On a phone the live bets move under the bet panel and the chat opens from an icon in the top right corner. Big wins are posted in the chat automatically, which makes them feel common. They're a small, selected slice of all the bets in the room.</p>
+      <p>Free bets come from the site or from the Rain feature, where the site or other players drop free bets into the chat and players grab them by pressing Claim. Spribe says winnings from free bets go to your real-money balance. You can check the ones you have in the game menu under Free Bets.</p>
+      <p>To learn the controls without money, try our free Aviator-style demo, which shows the multiplier spread and the result of a whole session. Whatever site you play on, set a budget and a time limit before the first round, since the game's speed and the chat feed make it easy to keep going.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Aviator game questions</h2>
+      <h3>What is the Aviator game?</h3>
+      <p>Aviator is a multiplayer crash game made by Spribe. Everyone in a room bets on the same flight, the multiplier climbs from 1x, and a bet pays only if it is cashed out before the plane flies away. Spribe's game card lists a 97% return to player.</p>
+      <h3>How does the Aviator game work?</h3>
+      <p>Before takeoff the operator holds a secret server seed and shows its SHA-256 hash. When the round starts, the game merges that seed with the client seeds of the first three players who bet, hashes the result with SHA-512, and turns the hash into the fly-away multiplier. After the round you can open the check window and see every seed.</p>
+      <h3>Does auto cash-out pay if the plane crashes at my target?</h3>
+      <p>No. Spribe's rules count it as a loss. If the round ends at 1.25x, the multiplier only reached 1.24x, so an auto cash-out set at 1.25x is lost. A target pays only when the flight goes past it.</p>
+      <h3>What is the house edge in Aviator?</h3>
+      <p>At the 97% RTP on Spribe's card, the edge is 3% of every amount staked. Cashing out at 1.5x, 2x or 10x changes how often you win and how much, but each target returns about 97 cents per dollar over many rounds.</p>
+      <h3>Can you predict the next Aviator round?</h3>
+      <p>No. The result comes from a server seed that stays secret until the round ends and from seeds typed or generated by other players. Past multipliers in the history bar say nothing about the next flight, and apps that claim to read it ahead cannot see those seeds.</p>
+      <p>More guides to crash games, dice, plinko and keno are on the <a href="../index.html">Provably Fair Guide</a> home page.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+      <p>This page is not directed at residents of the United States, the United Kingdom, France, the Netherlands, Slovakia, Brazil, Germany, Japan, India, Argentina, Kazakhstan, or Australia.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var K = 0.000083, RTP = 0.97;
+    var input = document.getElementById("aviator-t");
+    var out = document.getElementById("aviator-out");
+
+    function shown(ms) { return Math.floor(100 * Math.exp(K * ms)) / 100; }
+
+    function msToReach(t) {
+      var ms = Math.ceil(Math.log(t) / K);
+      while (shown(ms) < t) ms += 1;
+      while (ms > 0 && shown(ms - 1) >= t) ms -= 1;
+      return ms;
+    }
+
+    function readTarget() {
+      var t = Number(input.value.trim().replace(",", "."));
+      if (!isFinite(t) || t <= 1 || t > 1000000) return null;
+      return t;
+    }
+
+    function seconds(ms) {
+      var s = ms / 1000;
+      if (s < 60) return s.toFixed(1) + " s";
+      var r = Math.round(s);
+      return Math.floor(r / 60) + " min " + (r % 60) + " s";
+    }
+
+    function paint() {
+      var t = readTarget();
+      if (t === null) {
+        out.innerHTML = "<dt>Target</dt><dd class=\"bad\">Enter a number above 1 and up to 1,000,000.</dd>";
+        return;
+      }
+      var ms = msToReach(t);
+      var p = RTP / t;
+      out.innerHTML =
+        "<dt>Target</dt><dd>" + t + "x</dd>" +
+        "<dt>Time from takeoff until it shows</dt><dd>" + ms.toLocaleString("en-CA") + " ms (" + seconds(ms) + ")</dd>" +
+        "<dt>Chance the flight goes past it</dt><dd>" + (p * 100).toFixed(4) + "%, about 1 round in " + (1 / p).toFixed(2) + "</dd>" +
+        "<dt>Return per $1 over many rounds</dt><dd>$0.97</dd>" +
+        "<dt>House edge</dt><dd class=\"bad\">3%, the same at every target</dd>";
+    }
+
+    document.getElementById("aviator-calc").addEventListener("click", paint);
+    input.addEventListener("change", paint);
+    paint();
+  })();
+  </script>
+</body>
+</html>

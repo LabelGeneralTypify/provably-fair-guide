@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plinko: cómo funciona el juego y sus matemáticas</title>
+  <meta name="description" content="Plinko suelta una bola entre clavijas hasta una casilla. Si cada rebote es justo, la casilla es binomial y los multiplicadores fijan el retorno esperado.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/es/plinko/">
+  <link rel="alternate" hreflang="es" href="https://labelgeneraltypify.github.io/provably-fair-guide/es/plinko/">
+  <link rel="alternate" hreflang="en" href="https://labelgeneraltypify.github.io/provably-fair-guide/plinko/">
+  <link rel="alternate" hreflang="x-default" href="https://labelgeneraltypify.github.io/provably-fair-guide/plinko/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Plinko: cómo funciona el juego y sus matemáticas">
+  <meta property="og:description" content="Plinko suelta una bola entre clavijas hasta una casilla. Si cada rebote es justo, la casilla es binomial y los multiplicadores fijan el retorno esperado.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/es/plinko/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/es/plinko/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/es/plinko/cover.webp">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../assets/promo.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Plinko: cómo funciona el juego y sus matemáticas",
+        "description": "Plinko suelta una bola entre clavijas hasta una casilla. Si cada rebote es justo, la casilla es binomial y los multiplicadores fijan el retorno esperado.",
+        "datePublished": "2026-12-07",
+        "dateModified": "2026-12-07",
+        "inLanguage": "es-MX",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/es/plinko/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/es/plinko/",
+        "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+        "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Tablero de caminos y retorno de Plinko",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": true,
+        "description": "Cuenta los caminos binomiales de 8 a 16 filas y el multiplicador esperado de una lista que escribes. La bola de demostración sale del azar del navegador y no es una apuesta."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Qué es plinko?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Plinko es un juego en el que una bola baja rebotando entre filas de clavijas y cae en una casilla con un multiplicador. En la versión justa cada fila es un rebote al azar a la izquierda o a la derecha, y la casilla final depende de cuántas veces fue la bola a la derecha. El plinko de The Price Is Right es otra cosa: un concurso de televisión con un tablero físico, donde cada ficha vale hasta 10,000 dólares."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué es plinko gambling?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Es plinko jugado con dinero: la casilla donde cae la bola multiplica tu apuesta. La probabilidad de cada casilla sale de contar caminos, y el retorno esperado es la suma de cada probabilidad por su multiplicador. Si ese retorno es 0.99, te regresan 0.99 por cada 1 apostado en promedio, y cambiar el tamaño de la apuesta no cambia las probabilidades."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué tan probable es el extremo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Muy poco. En el modelo justo cada extremo es 1 camino de 2 elevado al número de filas: con 8 filas, 1 de 256 (0.390625%); con 16 filas, 1 de 65,536 (0.00152587890625%). Los dos extremos juntos tienen el doble de probabilidad. En cambio, la casilla central de 8 filas reúne 70 de 256 caminos, el 27.34375%."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Un riesgo más alto sube el retorno?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No por sí solo. Subir el riesgo cambia la lista de multiplicadores, pero no agrega caminos hacia los extremos. El retorno sigue siendo la suma de probabilidad por multiplicador, así que para conocerlo necesitas la lista completa, no solo el premio máximo. En nuestro tablero todas las casillas empiezan en 0.99 como ejemplo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Se puede dirigir la bola para ganar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. En el modelo justo cada fila se sortea por separado, el punto de salida no influye y la tirada anterior no cambia la siguiente. Soltar más bolas solo acerca la proporción de cada casilla a su probabilidad. Si el retorno de la lista es 0.99, pierdes en promedio 0.01 por cada 1 apostado, apuestes lo que apuestes."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Jugar implica riesgo. Juega con medida.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../index.html">En español</a>
+        <span aria-current="page">Plinko</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Actualizado el 7 de diciembre de 2026</p>
+      <h1>Plinko: cómo funciona el juego y sus matemáticas</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Plinko: una bola brillante baja por una pirámide de clavijas">
+      <p class="lead">Plinko es un juego de apuestas en el que una bola cae entre filas de clavijas, rebota a la izquierda o a la derecha en cada una y termina en una casilla que multiplica lo que apostaste. Si cada rebote es justo e independiente, al centro llegan muchísimos caminos y a cada extremo solo uno, así que el premio grande del borde casi no mueve lo que recuperas en promedio.</p>
+
+      <h2>Qué es plinko</h2>
+      <p>A la casilla final no le importa el orden de los rebotes: derecha y luego izquierda te deja en el mismo lugar que izquierda y luego derecha. Con n filas hay n + 1 casillas, desde la de cero rebotes a la derecha, en el extremo izquierdo, hasta la de n, en el extremo derecho. Si en cada fila la bola tiene la misma probabilidad de ir a cada lado, la casilla sigue una distribución binomial.</p>
+      <p>Esa figura, con clavijas escalonadas y una casilla por resultado, es el <a href="https://mathworld.wolfram.com/GaltonBoard.html">tablero de Galton</a>, también llamado quincunx, que lleva el nombre de Francis Galton. En el modelo ideal cada choque es independiente y el resultado es binomial. Un tablero de madera de verdad se aparta un poco de ese ideal, porque el reparto depende de la elasticidad de la bola, del radio de las clavijas y del punto por donde sale del embudo. El plinko en línea con modelo justo no simula ningún choque: sortea un lado para cada fila, y la animación, si la hay, solo dibuja un resultado que ya está decidido.</p>
+      <p>El plinko del programa <a href="https://priceisright.com/game/plinko/">The Price Is Right</a> es otro juego con el mismo nombre. Ahí el concursante gana fichas adivinando dígitos del precio de premios pequeños y las suelta una por una desde lo alto de un tablero físico, donde cada ficha puede valer hasta 10,000 dólares. Es un concurso de televisión; todo lo que sigue se refiere al plinko de apuestas.</p>
+      <p>Mientras más bolas sueltes, más se acerca la fracción que cae en cada casilla a su probabilidad: es la ley débil de los grandes números. Y con más filas, una vez centrada y escalada, la binomial se parece cada vez más a una distribución normal, la famosa campana. Aun así, las probabilidades de una partida concreta son los conteos exactos de caminos, no la curva.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>Plinko gambling: cuánto te regresa cada apuesta</h2>
+      <p>En el plinko de apuestas, la casilla donde cae la bola multiplica lo que apostaste. Si apuestas 1, el retorno esperado es la suma de la probabilidad de cada casilla por su multiplicador, y la ventaja de la casa es 1 menos ese retorno. Con un retorno de 0.99 la ventaja es de 0.01: por cada 1 que apuestas te regresan 0.99 en promedio, y esa diferencia es lo que pierdes. El 0.99 de los ejemplos es una cifra redonda para explicar la cuenta. Cada juego fija su propio retorno, y puede tener uno distinto en cada lista de multiplicadores.</p>
+      <p>Por eso el multiplicador máximo no te dice cuál es la ventaja. Casi todas las bolas caen lejos del borde, así que el multiplicador del centro pesa mucho más que el del extremo, y para hacer la cuenta necesitas la lista completa.</p>
+      <p>Veamos un ejemplo con 8 filas. Supón que los dos extremos pagan 5 (un número elegido solo para la cuenta) y que los otros 254 caminos pagan el mismo multiplicador M. Para que el retorno sea 0.99:</p>
+      <pre><code>(2 × 5 + 254 × M) / 256 = 0.99
+M = (0.99 × 256 − 10) / 254
+M = 243.44 / 254 = 0.9584251968503937</code></pre>
+      <p>Los extremos son 2 de 256 caminos, apenas el 0.78125% de las caídas, así que el otro 99.21875% tiene que pagar 243.44/254 para sostener el 0.99. El premio del borde casi no mueve el promedio porque casi ninguna bola llega ahí. Si los 256 caminos pagaran 5, el retorno sería 5 y la casa no tendría ninguna ventaja.</p>
+      <p>Con 16 filas, un extremo es un solo camino de 65,536. Si ese camino paga 1000 (otra cifra elegida para la cuenta), aporta 1000/65,536 = 0.0152587890625 al retorno esperado. Haría falta un multiplicador de 65,536 en ese mismo camino para sumar 1 entero al promedio, y los otros 65,535 caminos siguen cargando todo lo demás. Un premio tope, por grande que sea, no reemplaza esa carga.</p>
+      <p>El tamaño de la apuesta no entra en la cuenta de caminos. Si apuestas 2 en el ejemplo, esperas recibir 1.98: la misma brecha de 0.01 por cada 1 apostado. La tirada anterior tampoco cambia la siguiente, así que subir la apuesta después de perder no mejora la casilla. Jugar más rondas solo acerca las frecuencias a las probabilidades; la brecha sigue ahí.</p>
+      <p>Antes de jugar con dinero, revisa las señales de un plinko confiable. Y si vas a depositar, vale la pena revisar el sitio primero: la licencia, la prueba de cada ronda y los retiros. Que un resultado coincida con la fórmula publicada no te dice cuánto paga la lista en promedio ni si tu retiro va a llegar.</p>
+
+      <h2>Cuántos caminos llegan a cada casilla</h2>
+      <p>Numera las casillas de 0 a n según cuántas veces fue la bola a la derecha. Un camino hasta la casilla k es cualquier secuencia con k derechas y n − k izquierdas. El orden no cambia la casilla, pero cada orden cuenta como un camino distinto. Por eso el centro, al que se llega con muchas combinaciones, pesa más que el extremo, al que solo se llega de una manera: todo a la izquierda o todo a la derecha.</p>
+      <p>Los conteos se arman fila por fila. Para llegar a k derechas en n filas, el último rebote fue a la derecha (y antes había k − 1 derechas) o a la izquierda (y antes ya había k), así que los caminos nuevos son la suma de esos dos. Con 1 fila los conteos son 1 y 1; con 2 filas, 1, 2 y 1; con 3 filas, 1, 3, 3 y 1. Es la misma regla que llena el triángulo de Pascal: cada fila sale de la anterior, sin necesidad de una tabla aparte.</p>
+      <p>En el modelo simétrico la bola va a la derecha con probabilidad 1/2 y a la izquierda también con 1/2. Entonces cada camino de n pasos tiene probabilidad 1/2<sup>n</sup>, hay 2<sup>n</sup> caminos en total, y la probabilidad de la casilla k es el número de caminos que llegan a k dividido entre 2<sup>n</sup>.</p>
+      <p>El paso a paso de una partida, con ejemplos por nivel de riesgo, está en nuestra guía de cómo se juega una ronda de plinko. Para entender la cuenta basta con el modelo: fijas la apuesta y el número de filas, eliges una lista de multiplicadores, y la casilla es el número de derechas. Un multiplicador menor que 1 te regresa menos de lo que apostaste. Cada bola lleva sus propios números: aunque la animación las muestre juntas, una no empuja a la otra, y saltarte la animación no cambia la casilla que ya salió.</p>
+
+      <h2>Plinko de 8, 12 y 16 filas</h2>
+      <p>Con 8 filas hay 256 caminos y 9 casillas. La tabla muestra cuántos caminos llegan a cada una, de izquierda a derecha.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Derechas</th>
+            <th>Caminos</th>
+            <th>Probabilidad</th>
+            <th>Porcentaje</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>0</td><td>1</td><td>1/256</td><td>0.390625%</td></tr>
+          <tr><td>1</td><td>8</td><td>8/256</td><td>3.125%</td></tr>
+          <tr><td>2</td><td>28</td><td>28/256</td><td>10.9375%</td></tr>
+          <tr><td>3</td><td>56</td><td>56/256</td><td>21.875%</td></tr>
+          <tr><td>4</td><td>70</td><td>70/256</td><td>27.34375%</td></tr>
+          <tr><td>5</td><td>56</td><td>56/256</td><td>21.875%</td></tr>
+          <tr><td>6</td><td>28</td><td>28/256</td><td>10.9375%</td></tr>
+          <tr><td>7</td><td>8</td><td>8/256</td><td>3.125%</td></tr>
+          <tr><td>8</td><td>1</td><td>1/256</td><td>0.390625%</td></tr>
+        </tbody>
+      </table>
+      <p>El centro, con 4 derechas, se lleva 70 de los 256 caminos: 27.34375%. Cada extremo se lleva 1 de 256, o 0.390625%, y los dos juntos suman 2 de 256, el 0.78125%. Casi todas las bolas caen lejos del premio grande del borde.</p>
+      <p>Un tablero más alto no manda más caminos hacia el borde: los reparte entre más casillas y deja cada extremo todavía más aislado. Compara estas tres alturas, de 1 en 256 a 1 en 65,536.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Filas (caminos)</th>
+            <th>Un extremo</th>
+            <th>Los dos extremos</th>
+            <th>Casilla central</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>8 (256)</td><td>1 de 256, 0.390625%</td><td>2 de 256, 0.78125%</td><td>4 derechas: 70 caminos, 27.34375%</td></tr>
+          <tr><td>12 (4,096)</td><td>1 de 4,096, 0.0244140625%</td><td>2 de 4,096, 0.048828125%</td><td>6 derechas: 924 caminos, 22.55859375%</td></tr>
+          <tr><td>16 (65,536)</td><td>1 de 65,536, 0.00152587890625%</td><td>2 de 65,536, 0.0030517578125%</td><td>8 derechas: 12,870 caminos, 19.6380615234375%</td></tr>
+        </tbody>
+      </table>
+      <p>La casilla central sigue siendo la más probable, pero su parte del total baja de 27.34375% con 8 filas a 19.6380615234375% con 16, mientras el extremo pasa de 1 en 256 a 1 en 65,536. Son las cifras del modelo justo, no el recuento de una sesión corta: una racha de bordes en veinte bolas no cambia el 2<sup>n</sup>.</p>
+
+      <h2>Riesgo bajo, medio o alto</h2>
+      <p>En la mayoría de las versiones eliges entre riesgo bajo, medio o alto. Ese nombre solo cambia la lista de multiplicadores: no agrega caminos al extremo ni al centro. Tampoco más filas suben el retorno por sí solas, porque cambian cuántos caminos llegan a cada casilla, y el retorno sale de multiplicar esos caminos por la lista que tengas puesta.</p>
+      <p>Lo que sí cambia es cómo se siente la sesión. Cuando el premio grande está en el borde y el centro paga menos, tu saldo sube y baja más: muchas bolas dejan un resultado pequeño y parecido, y de vez en cuando una llega al borde. El retorno esperado sigue siendo la misma suma, así que dos listas pueden compartir el 0.99 y sentirse muy distintas. La lista plana paga 0.99 en cada casilla. La del ejemplo, con 5 en los extremos y 243.44/254 en las demás, también regresa 0.99, pero casi todas las bolas cobran menos de 1 y solo 2 de 256 caminos cobran 5.</p>
+      <p>Sin la lista completa no puedes saber cuál regresa más. Si quieres soltar muchas bolas y ver cómo el recuento se acerca a estos caminos, prueba nuestro simulador de plinko sin apuesta.</p>
+
+      <h2>Prueba tu propia lista de multiplicadores</h2>
+      <p>La gráfica cuenta caminos, no resultados de una sesión. Todas las casillas empiezan en 0.99, así que el tablero arranca con retorno 0.99 antes de que toques nada. El ejemplo con 5 en los extremos no viene cargado: escríbelo tú para ver cómo se mueve el promedio. Puedes elegir de 8 a 16 filas y comparar el extremo de 1/256 con el de 1/65,536. Las cuentas de otros juegos están en nuestra <a href="../index.html">guía en español de juegos con resultado comprobable</a>.</p>
+      <form class="calc" id="plinko-form">
+        <label>Filas
+          <input id="plinko-rows" type="number" min="8" max="16" step="1" value="8">
+        </label>
+        <p class="hint">De 8 a 16. Cada fila es un rebote, así que siempre hay una casilla más que filas. Si cambias las filas y la lista ya no cuadra, todas las casillas vuelven a 0.99.</p>
+        <label>Multiplicadores, de izquierda a derecha
+          <input id="plinko-mults" type="text" value="0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99" spellcheck="false">
+        </label>
+        <p class="hint">Con 8 filas escribe nueve números, de la casilla 0 a la 8, separados por espacios o comas y con punto decimal. El resultado es el multiplicador esperado por cada 1 apostado. Aquí no se apuesta nada.</p>
+        <button type="button" id="plinko-update">Actualizar el tablero</button>
+        <button type="button" id="plinko-drop">Soltar una bola de prueba</button>
+      </form>
+      <figure class="scheme" id="plinko-chart"></figure>
+      <p class="hint" id="plinko-caption"></p>
+      <dl class="out" id="plinko-out"></dl>
+      <p>La bola de prueba sortea cada rebote con <code>crypto.getRandomValues</code> en tu navegador. Es un sorteo local, sin semilla de servidor y sin apuesta, y una sola bola no cambia el retorno esperado. Si prefieres la cuenta sin gráfica, cabe en unas cuantas líneas de Python:</p>
+      <pre><code>from math import comb
+
+def esperado(mults):
+    n = len(mults) - 1
+    total = 2 ** n
+    return sum(comb(n, k) * m for k, m in enumerate(mults)) / total
+
+borde = 243.44 / 254
+print(esperado([0.99] * 9))
+print(esperado([5] + [borde] * 7 + [5]))
+print(1000 / 65536)</code></pre>
+      <p>La primera línea imprime 0.99. La segunda también, porque las casillas de en medio usan la fracción 243.44/254 del ejemplo. La tercera imprime 0.0152587890625: lo que aporta al promedio un solo camino de 16 filas con un multiplicador de 1000.</p>
+      <div class="note">
+        <p>Jugar implica riesgo. Juega con medida. Un multiplicador esperado menor que 1 es una pérdida en promedio, y ninguna fila de esta gráfica la borra.</p>
+      </div>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Preguntas sobre plinko</h2>
+      <h3>¿Qué es plinko?</h3>
+      <p>Plinko es un juego en el que una bola baja rebotando entre filas de clavijas y cae en una casilla con un multiplicador. En la versión justa cada fila es un rebote al azar a la izquierda o a la derecha, y la casilla final depende de cuántas veces fue la bola a la derecha. El plinko de The Price Is Right es otra cosa: un concurso de televisión con un tablero físico, donde cada ficha vale hasta 10,000 dólares.</p>
+      <h3>¿Qué es plinko gambling?</h3>
+      <p>Es plinko jugado con dinero: la casilla donde cae la bola multiplica tu apuesta. La probabilidad de cada casilla sale de contar caminos, y el retorno esperado es la suma de cada probabilidad por su multiplicador. Si ese retorno es 0.99, te regresan 0.99 por cada 1 apostado en promedio, y cambiar el tamaño de la apuesta no cambia las probabilidades.</p>
+      <h3>¿Qué tan probable es el extremo?</h3>
+      <p>Muy poco. En el modelo justo cada extremo es 1 camino de 2 elevado al número de filas: con 8 filas, 1 de 256 (0.390625%); con 16 filas, 1 de 65,536 (0.00152587890625%). Los dos extremos juntos tienen el doble de probabilidad. En cambio, la casilla central de 8 filas reúne 70 de 256 caminos, el 27.34375%.</p>
+      <h3>¿Un riesgo más alto sube el retorno?</h3>
+      <p>No por sí solo. Subir el riesgo cambia la lista de multiplicadores, pero no agrega caminos hacia los extremos. El retorno sigue siendo la suma de probabilidad por multiplicador, así que para conocerlo necesitas la lista completa, no solo el premio máximo. En nuestro tablero todas las casillas empiezan en 0.99 como ejemplo.</p>
+      <h3>¿Se puede dirigir la bola para ganar?</h3>
+      <p>No. En el modelo justo cada fila se sortea por separado, el punto de salida no influye y la tirada anterior no cambia la siguiente. Soltar más bolas solo acerca la proporción de cada casilla a su probabilidad. Si el retorno de la lista es 0.99, pierdes en promedio 0.01 por cada 1 apostado, apuestes lo que apuestes.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Jugar implica riesgo. Juega con medida. Si el juego te está haciendo daño, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> ofrece orientación y apoyo. 18+.</p>
+      <p>No va dirigida a residentes de Estados Unidos, el Reino Unido, Francia, los Países Bajos, Eslovaquia, Brasil, Alemania, Japón, India, Argentina, Kazajistán ni Australia.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var rowsInput = document.getElementById("plinko-rows");
+    var multInput = document.getElementById("plinko-mults");
+    var chart = document.getElementById("plinko-chart");
+    var caption = document.getElementById("plinko-caption");
+    var out = document.getElementById("plinko-out");
+    var lastHighlight = -1;
+
+    function comb(n, k) {
+      if (k < 0 || k > n) return 0;
+      if (k > n - k) k = n - k;
+      var c = 1;
+      for (var i = 0; i < k; i++) c = (c * (n - i)) / (i + 1);
+      return Math.round(c);
+    }
+
+    function rowCount() {
+      var n = parseInt(rowsInput.value, 10);
+      if (!isFinite(n) || n < 8 || n > 16) return null;
+      return n;
+    }
+
+    function parseMults(n) {
+      var parts = multInput.value.trim().split(/[\s,]+/).filter(Boolean);
+      if (parts.length !== n + 1) return null;
+      var vals = [];
+      for (var i = 0; i < parts.length; i++) {
+        var v = Number(parts[i]);
+        if (!isFinite(v)) return null;
+        vals.push(v);
+      }
+      return vals;
+    }
+
+    function fillFlat(n) {
+      var list = [];
+      for (var i = 0; i < n + 1; i++) list.push("0.99");
+      multInput.value = list.join(" ");
+    }
+
+    function countsFor(n) {
+      var counts = [];
+      var maxC = 1;
+      for (var k = 0; k <= n; k++) {
+        var c = comb(n, k);
+        counts.push(c);
+        if (c > maxC) maxC = c;
+      }
+      return { counts: counts, maxC: maxC, total: Math.pow(2, n) };
+    }
+
+    function draw() {
+      var n = rowCount();
+      if (n === null) {
+        out.innerHTML = "<dt>Filas</dt><dd class=\"bad\">Escribe un número entero de 8 a 16.</dd>";
+        return;
+      }
+      var pack = countsFor(n);
+      var mults = parseMults(n);
+      var resetNote = "";
+      if (!mults) {
+        fillFlat(n);
+        mults = parseMults(n);
+        resetNote = "La lista volvió a 0.99 en cada casilla.";
+      }
+      var w = 640;
+      var h = 220;
+      var pad = 16;
+      var gap = 3;
+      var bw = (w - pad * 2 - gap * n) / (n + 1);
+      var bars = "";
+      for (var k = 0; k <= n; k++) {
+        var bh = (pack.counts[k] / pack.maxC) * 150;
+        var x = pad + k * (bw + gap);
+        var y = 168 - bh;
+        var fill = (k === lastHighlight) ? "#9a3412" : "#0f5c56";
+        bars += "<rect x=\"" + x.toFixed(2) + "\" y=\"" + y.toFixed(2) + "\" width=\"" + Math.max(bw, 1).toFixed(2) + "\" height=\"" + bh.toFixed(2) + "\" fill=\"" + fill + "\"></rect>";
+      }
+      chart.innerHTML = "<svg viewBox=\"0 0 " + w + " " + h + "\" role=\"img\" aria-label=\"Caminos por casilla para " + n + " filas\"><rect width=\"" + w + "\" height=\"" + h + "\" fill=\"#fffaf3\"></rect>" + bars + "</svg>";
+      var sum = 0;
+      for (var s = 0; s <= n; s++) sum += pack.counts[s] * mults[s];
+      var ev = sum / pack.total;
+      var midLo = Math.floor(n / 2);
+      var midHi = Math.ceil(n / 2);
+      var midText = (midLo === midHi)
+        ? (midLo + " derechas, " + pack.counts[midLo] + " de " + pack.total)
+        : (midLo + " y " + midHi + " derechas, " + pack.counts[midLo] + " caminos cada una");
+      caption.textContent = n + " filas, " + pack.total + " caminos, " + (n + 1) + " casillas. La altura de cada barra es el número de caminos, no el resultado de una sesión." + (resetNote ? " " + resetNote : "");
+      out.innerHTML =
+        "<dt>Un extremo</dt><dd>1 de " + pack.total + "</dd>" +
+        "<dt>Los dos extremos</dt><dd>2 de " + pack.total + "</dd>" +
+        "<dt>Casilla central</dt><dd>" + midText + "</dd>" +
+        "<dt>Multiplicador esperado</dt><dd class=\"ok\">" + ev.toFixed(10) + " por 1 apostado</dd>" +
+        "<dt>Ventaja de la casa (1 menos el retorno)</dt><dd>" + (1 - ev).toFixed(10) + "</dd>" +
+        (resetNote ? "<dt>Nota</dt><dd>" + resetNote + "</dd>" : "");
+    }
+
+    function drop() {
+      var n = rowCount();
+      if (n === null) {
+        draw();
+        return;
+      }
+      var buf = new Uint32Array(n);
+      crypto.getRandomValues(buf);
+      var rights = 0;
+      var path = [];
+      for (var i = 0; i < n; i++) {
+        if ((buf[i] & 1) === 1) {
+          rights += 1;
+          path.push("D");
+        } else {
+          path.push("I");
+        }
+      }
+      lastHighlight = rights;
+      draw();
+      var mults = parseMults(n);
+      var landed = (mults && isFinite(mults[rights])) ? mults[rights] : "sin definir";
+      out.innerHTML += "<dt>Camino de prueba</dt><dd>" + path.join(" ") + "</dd>" +
+        "<dt>Casilla (derechas)</dt><dd>" + rights + " de " + n + ", multiplicador " + landed + "</dd>" +
+        "<dt>¿Cambia algo esta bola?</dt><dd class=\"bad\">No cambia el multiplicador esperado. Es un sorteo de tu navegador, no una apuesta.</dd>";
+    }
+
+    document.getElementById("plinko-update").addEventListener("click", function () {
+      lastHighlight = -1;
+      draw();
+    });
+    document.getElementById("plinko-drop").addEventListener("click", drop);
+    rowsInput.addEventListener("change", function () {
+      lastHighlight = -1;
+      draw();
+    });
+    draw();
+  })();
+  </script>
+</body>
+</html>

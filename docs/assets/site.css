@@ -1,0 +1,255 @@
+:root {
+  --ink: #1c1915;
+  --paper: #f3ecdf;
+  --panel: #fffaf3;
+  --line: #d9cbb6;
+  --accent: #9a3412;
+  --teal: #0f5c56;
+  --muted: #5e564c;
+  --code-bg: #1c1915;
+  --code-fg: #f3ecdf;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Palatino, "Palatino Linotype", "Iowan Old Style", Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+a { color: var(--teal); }
+
+a:hover { color: var(--accent); }
+
+.topline {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: "Segoe UI", "Avenir Next", "Trebuchet MS", sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.topline a { color: var(--paper); }
+
+.wrap {
+  width: min(44rem, calc(100% - 2.5rem));
+  margin: 0 auto;
+}
+
+.topline .wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+}
+
+header.site {
+  padding: 1.4rem 0 0.2rem;
+  font-family: "Segoe UI", "Avenir Next", "Trebuchet MS", sans-serif;
+  font-size: 0.95rem;
+}
+
+header.site nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.35rem;
+}
+
+.banner {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--line);
+  margin: 1rem 0 1.4rem;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 5vw, 3.1rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.6rem;
+}
+
+h2 {
+  font-size: 1.45rem;
+  line-height: 1.25;
+  margin: 2.4rem 0 0.7rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+h3 { font-size: 1.12rem; margin: 1.4rem 0 0.3rem; }
+
+.lead { font-size: 1.25rem; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  background: var(--panel);
+}
+
+th, td {
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  padding: 0.6rem 0.55rem;
+}
+
+th {
+  font-family: "Segoe UI", "Avenir Next", "Trebuchet MS", sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+pre, code {
+  font-family: "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+code {
+  font-size: 0.86em;
+  background: #efe4d4;
+  padding: 0.05em 0.28em;
+}
+
+pre {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  padding: 1rem 1.05rem;
+  overflow: auto;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+pre code { background: transparent; padding: 0; color: inherit; }
+
+.scheme {
+  width: 100%;
+  height: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+figcaption {
+  font-family: "Segoe UI", "Avenir Next", "Trebuchet MS", sans-serif;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 0.4rem;
+}
+
+.note {
+  background: #f6e6dc;
+  border-left: 4px solid var(--accent);
+  padding: 0.75rem 1rem;
+  margin: 1.2rem 0;
+}
+
+ol.steps { padding-left: 1.2rem; }
+
+ol.steps li { margin: 0.45rem 0; }
+
+footer.colophon {
+  margin-top: 2.8rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.updated {
+  font-family: "Segoe UI", "Avenir Next", "Trebuchet MS", sans-serif;
+  font-size: 0.85rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+form.calc {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 0.4rem 1.05rem 1.15rem;
+  margin: 1rem 0 1.2rem;
+}
+
+form.calc label {
+  display: block;
+  font-family: "Segoe UI", "Avenir Next", "Trebuchet MS", sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin: 0.85rem 0 0.3rem;
+}
+
+form.calc input {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  font: 0.92rem/1.4 "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 0.45rem 0.55rem;
+}
+
+form.calc .hint {
+  font-family: Palatino, "Palatino Linotype", Georgia, serif;
+  font-size: 0.95rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--muted);
+  margin: 0.35rem 0 0;
+}
+
+form.calc button {
+  margin-top: 1rem;
+  background: var(--teal);
+  color: #fffaf3;
+  border: 0;
+  font-family: "Segoe UI", "Avenir Next", "Trebuchet MS", sans-serif;
+  font-size: 0.95rem;
+  padding: 0.55rem 0.9rem;
+  cursor: pointer;
+}
+
+form.calc button:hover { background: var(--accent); }
+
+dl.out {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  padding: 1rem 1.05rem;
+  margin: 0 0 1.4rem;
+  font-family: "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+dl.out dt {
+  color: #e7c2a8;
+  margin-top: 0.7rem;
+}
+
+dl.out dt:first-child { margin-top: 0; }
+
+dl.out dd { margin: 0.15rem 0 0; }
+
+dl.out .ok { color: #b7e0c2; }
+
+dl.out .bad { color: #f0b4a2; }
+
+.promo-slot { margin: 2rem 0; }
+.promo-slot img { display: block; width: 100%; height: auto; max-width: 100%; }
+.promo-slot small { display: block; margin-top: .4rem; color: var(--muted); font-size: .8rem; }
+figure { margin: 1.5rem 0; max-width: 100%; }
+figure svg { max-width: 100%; height: auto; }
+table { display: block; max-width: 100%; overflow-x: auto; }
+p code, li code, td code { overflow-wrap: anywhere; }

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://labelgeneraltypify.github.io/provably-fair-guide/sitemap.xml
