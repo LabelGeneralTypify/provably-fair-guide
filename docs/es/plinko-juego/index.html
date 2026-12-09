@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plinko juego online: simulador con probabilidades reales</title>
+  <meta name="description" content="Plinko juego online gratis: suelta bolas de 8 a 16 filas con riesgo bajo, medio o alto y mira la ventaja de la casa de cada tira y tu sesión.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/es/plinko-juego/">
+  <link rel="alternate" hreflang="es" href="https://labelgeneraltypify.github.io/provably-fair-guide/es/plinko-juego/">
+  <link rel="alternate" hreflang="es-MX" href="https://labelgeneraltypify.github.io/provably-fair-guide/es/plinko-juego/">
+  <link rel="alternate" hreflang="en" href="https://labelgeneraltypify.github.io/provably-fair-guide/plinko-game/">
+  <link rel="alternate" hreflang="x-default" href="https://labelgeneraltypify.github.io/provably-fair-guide/plinko-game/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Plinko juego online: simulador con probabilidades reales">
+  <meta property="og:description" content="Plinko juego online gratis: suelta bolas de 8 a 16 filas con riesgo bajo, medio o alto y mira la ventaja de la casa de cada tira y tu sesión.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/es/plinko-juego/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/es/plinko-juego/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/es/plinko-juego/cover.webp">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../assets/promo.js" defer></script>
+  <style>
+    form.calc .rowbtns { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    form.calc .rowbtns button { margin-top: 0.4rem; }
+    form.calc .rowbtns button.on { outline: 2px solid var(--accent); }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Plinko juego online: simulador con probabilidades reales",
+      "description": "Plinko juego online gratis: suelta bolas de 8 a 16 filas con riesgo bajo, medio o alto y mira la ventaja de la casa de cada tira y tu sesión.",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "inLanguage": "es-MX",
+      "image": "https://labelgeneraltypify.github.io/provably-fair-guide/es/plinko-juego/cover.webp",
+      "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/es/plinko-juego/",
+      "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+      "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Simulador de plinko sin apuesta",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "es-MX",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "MXN" },
+      "description": "Suelta bolas justas de 8 a 16 filas en el navegador, compara la sesión con la probabilidad de cada casilla y calcula la ventaja de la casa de la tira de multiplicadores. No es una apuesta."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "¿Dónde jugar plinko online sin apostar?", "acceptedAnswer": {"@type": "Answer", "text": "Aquí mismo. El simulador de esta página corre en tu navegador. Eliges de 8 a 16 filas y riesgo bajo, medio o alto, sueltas una bola o miles, y ves dónde caen y cuál es la ventaja de la casa de cada tira. No hay depósito, registro ni saldo, y la sesión se borra al cerrar la pestaña."}},
+        {"@type": "Question", "name": "¿Qué son los plinko games?", "acceptedAnswer": {"@type": "Answer", "text": "Son las distintas versiones del juego que hacen los proveedores. Cambian el tema, el número de filas y la tabla de multiplicadores, pero la mecánica es la misma, una bola que rebota hasta una casilla. Como cada uno fija su propia tabla, el retorno no es igual en todos. Si copias la tabla de un juego en el simulador, ves su ventaja de la casa."}},
+        {"@type": "Question", "name": "¿Plinko slots es lo mismo que una tragamonedas?", "acceptedAnswer": {"@type": "Answer", "text": "No. Muchos casinos en línea ponen plinko junto a las tragamonedas, y de ahí el nombre plinko slots, pero no tiene rodillos ni líneas de pago. El resultado es una sola casilla y su probabilidad sale de contar los caminos que llegan a ella."}},
+        {"@type": "Question", "name": "¿Hay un truco para ganar en plinko?", "acceptedAnswer": {"@type": "Answer", "text": "No. Cada fila se sortea por separado y la bola no recuerda la tirada anterior, así que subir la apuesta después de perder o soltar en otro momento no cambia el retorno de la tira que elegiste. En las 27 tiras de esta página pierdes en promedio cerca de 1 unidad por cada 100 apostadas."}},
+        {"@type": "Question", "name": "¿Puedo jugar plinko en el celular?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El simulador funciona en el navegador del celular igual que en la computadora, sin descargar nada ni crear una cuenta. Ningún botón apuesta dinero."}}
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Jugar implica riesgo. Juega con medida.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../index.html">En español</a>
+        <a href="../plinko/">Plinko y sus matemáticas</a>
+        <span aria-current="page">Simulador</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Actualizado el 8 de diciembre de 2026</p>
+      <h1>Plinko juego online: simulador con probabilidades reales</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Plinko juego: bolas de colores bajan por un tablero de clavijas iluminado">
+      <p class="lead">En el plinko juego sueltas una bola desde lo alto de un tablero de clavijas, y en cada fila rebota a la izquierda o a la derecha hasta caer en una casilla que multiplica lo que apostaste. Aquí lo juegas gratis y sin apostar. Eliges de 8 a 16 filas y riesgo bajo, medio o alto, sueltas una bola o miles, y el tablero te dice dónde cayeron, cuánto te habría regresado la sesión y qué ventaja tiene la casa con esa tira de multiplicadores.</p>
+      <p>La cuenta de fondo cabe en una frase. Cada casilla sale tantas veces como caminos llegan a ella, y el retorno esperado es la suma de esa probabilidad por el multiplicador de la casilla. Si quieres el detalle de los caminos y del triángulo de Pascal, está en nuestra <a href="../plinko/">guía de cómo funciona plinko y sus matemáticas</a>. En esta página cada bola vale 1 unidad ficticia y la sesión se borra al cerrar la pestaña.</p>
+
+      <h2>Juega plinko online en el simulador</h2>
+      <p>Escribe el número de filas y toca Bajo, Medio o Alto para cargar la tira de multiplicadores. Soltar 1 te enseña una sola bola. Soltar 100, Soltar 1,000 y Soltar 5,000 hacen lo mismo que el modo automático de la mayoría de las versiones en línea, solo que sin descontar nada de un saldo. Reiniciar borra la sesión y deja la tira puesta. Funciona igual en la computadora que en el celular, sin descargas ni registro.</p>
+      <form class="calc" id="tablero">
+        <label>Filas
+          <input id="filas" type="number" min="8" max="16" step="1" value="16">
+        </label>
+        <p class="hint">De 8 a 16. Siempre hay una casilla más que filas. Al cambiar las filas se carga otra vez el riesgo elegido, o el bajo si habías escrito tu propia lista.</p>
+        <label>Riesgo</label>
+        <div class="rowbtns">
+          <button type="button" id="r-bajo">Bajo</button>
+          <button type="button" id="r-medio">Medio</button>
+          <button type="button" id="r-alto">Alto</button>
+        </div>
+        <label>Multiplicadores, de izquierda a derecha
+          <input id="mults" type="text" spellcheck="false" value="">
+        </label>
+        <p class="hint">Puedes borrar la tira y escribir la de otro juego, un número por casilla, separados por espacios y con punto decimal. Todas las cifras de abajo se calculan con lo que haya en este cuadro.</p>
+        <div class="rowbtns">
+          <button type="button" id="b1">Soltar 1</button>
+          <button type="button" id="b100">Soltar 100</button>
+          <button type="button" id="b1000">Soltar 1,000</button>
+          <button type="button" id="b5000">Soltar 5,000</button>
+          <button type="button" id="reiniciar">Reiniciar</button>
+        </div>
+      </form>
+      <figure class="scheme" id="grafica"></figure>
+      <p class="hint" id="pie"></p>
+      <dl class="out" id="salida"></dl>
+      <p>Las barras muestran qué parte de tus bolas cayó en cada casilla, y la raya negra, la parte que le toca a la larga: los caminos que llegan a esa casilla divididos entre 2 elevado al número de filas, como en un <a href="https://mathworld.wolfram.com/GaltonBoard.html">tablero de Galton</a> ideal. La última bola que soltaste sola se pinta en rojo. Cada rebote sale de un bit de <code>crypto.getRandomValues</code> de tu navegador, así que el sorteo es justo, pero no hay semilla de servidor que revisar. En un juego con dinero, la ronda se comprueba con el hash, la semilla del servidor, la semilla del cliente y el nonce.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>Qué te dice cada número del tablero</h2>
+      <p>Arriba van las cifras fijas de la tira, que no cambian por más bolas que sueltes. El multiplicador esperado es lo que te regresa en promedio cada 1 apostado. La ventaja de la casa es 1 menos ese número, escrita como porcentaje. Con 0.99 de retorno, la casa se queda con alrededor de 1% de todo lo que juegas. La desviación estándar mide qué tanto se aleja una bola suelta de ese promedio, y la última línea fija es la probabilidad de que una bola pague al menos 1, o sea, que no pierdas en esa tirada.</p>
+      <p>Abajo van las cifras de tu sesión. El resultado neto suma lo que pagó cada bola y le resta lo que habrías apostado, 1 por bola. La media de la sesión es el multiplicador promedio de tus bolas y brinca de una sesión a otra, mientras el esperado se queda quieto. El error estándar es la desviación estándar dividida entre la raíz del número de bolas, y te da una idea de qué tanto se suele separar la media de la sesión del esperado. Con 16 filas y riesgo alto, tras 1,000 bolas, sale 1.9422 entre la raíz de 1,000, o 0.0614. Una sesión puede quedar más lejos que eso, para arriba o para abajo, y la siguiente bola no se entera.</p>
+
+      <h2>Ventaja de la casa por filas y nivel de riesgo</h2>
+      <p>Las tres tiras del simulador están hechas para aprender, no copiadas de ningún casino. Para la casilla k de n filas tomamos t = |k − n/2| / (n/2) y el multiplicador crudo 0.85 + 1.4·t<sup>1.6</sup> en riesgo bajo, 0.35 + 8·t<sup>2.4</sup> en medio y 0.12 + 40·t<sup>3.2</sup> en alto. Luego escalamos cada tira para que su promedio ponderado por caminos sea 0.99 y redondeamos cada casilla a 4 decimales. El tablero paga los números redondeados, por eso la ventaja no es exactamente 1% en todas.</p>
+      <table>
+        <thead>
+          <tr><th>Filas</th><th>Bajo</th><th>Medio</th><th>Alto</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>8</td><td>0.9975%</td><td>1.0002%</td><td>1.0024%</td></tr>
+          <tr><td>9</td><td>0.9982%</td><td>0.9967%</td><td>0.9987%</td></tr>
+          <tr><td>10</td><td>1.0000%</td><td>0.9981%</td><td>1.0013%</td></tr>
+          <tr><td>11</td><td>0.9994%</td><td>0.9998%</td><td>1.0007%</td></tr>
+          <tr><td>12</td><td>1.0015%</td><td>1.0011%</td><td>1.0001%</td></tr>
+          <tr><td>13</td><td>1.0014%</td><td>0.9993%</td><td>0.9992%</td></tr>
+          <tr><td>14</td><td>1.0017%</td><td>1.0004%</td><td>0.9972%</td></tr>
+          <tr><td>15</td><td>0.9996%</td><td>0.9984%</td><td>1.0028%</td></tr>
+          <tr><td>16</td><td>0.9991%</td><td>1.0023%</td><td>1.0018%</td></tr>
+        </tbody>
+      </table>
+      <p>Las 27 tiras quedan entre 0.9967% y 1.0028%. Lo que sí cambia con el riesgo es el reparto. Con 16 filas el borde paga 2.2628 en bajo, 12.0384 en medio y 41.7728 en alto, y el centro, por donde pasa casi una de cada cinco bolas, paga 0.8548, 0.5046 y 0.1249. La desviación estándar de una bola sube de 0.1514 en bajo a 1.9422 en alto. Más riesgo quiere decir sesiones más disparejas, no más retorno.</p>
+
+      <h2>Cuántas bolas te regresan al menos lo apostado</h2>
+      <p>Esta cifra se presta a confusión, porque una tira con más casillas que pagan 1 o más no es por eso mejor. Con 9 filas y riesgo bajo, 260 de los 512 caminos pagan al menos 1, más de la mitad de las bolas, y aun así la ventaja de la casa es 0.9982%. De esos 260 caminos, 168 pagan apenas 1.0146, y los 252 caminos de las dos casillas del centro pagan 0.8289.</p>
+      <table>
+        <thead>
+          <tr><th>Filas</th><th>Bajo</th><th>Medio</th><th>Alto</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>8</td><td>74 de 256 (28.91%)</td><td>74 de 256 (28.91%)</td><td>74 de 256 (28.91%)</td></tr>
+          <tr><td>12</td><td>1,588 de 4,096 (38.77%)</td><td>1,588 de 4,096 (38.77%)</td><td>598 de 4,096 (14.60%)</td></tr>
+          <tr><td>16</td><td>29,786 de 65,536 (45.45%)</td><td>13,770 de 65,536 (21.01%)</td><td>13,770 de 65,536 (21.01%)</td></tr>
+        </tbody>
+      </table>
+      <p>Con 8 filas las tres tiras empatan porque en todas pagan 1 o más las mismas seis casillas, tres de cada lado. Con 12 filas el riesgo alto deja solo 598 caminos de 4,096 en casillas que no pierden. Si quieres revisar estas cifras o la ventaja de cualquier tira, el cálculo cabe en unas líneas de Python:</p>
+      <pre><code>import random
+from math import comb
+
+def tira(n, riesgo):
+    crudo = []
+    for k in range(n + 1):
+        t = abs(k - n / 2) / (n / 2)
+        if riesgo == "bajo":
+            crudo.append(0.85 + 1.4 * t ** 1.6)
+        elif riesgo == "medio":
+            crudo.append(0.35 + 8 * t ** 2.4)
+        else:
+            crudo.append(0.12 + 40 * t ** 3.2)
+    caminos = [comb(n, k) for k in range(n + 1)]
+    media = sum(c * m for c, m in zip(caminos, crudo)) / 2 ** n
+    return [round(m * 0.99 / media, 4) for m in crudo], caminos
+
+def sesiones_arriba(n, riesgo, bolas, sesiones=100_000):
+    mults, caminos = tira(n, riesgo)
+    arriba = 0
+    for _ in range(sesiones):
+        if sum(random.choices(mults, weights=caminos, k=bolas)) &gt;= bolas:
+            arriba += 1
+    return arriba / sesiones
+
+mults, caminos = tira(9, "bajo")
+esperado = sum(c * m for c, m in zip(caminos, mults)) / 2 ** 9
+no_pierden = sum(c for c, m in zip(caminos, mults) if m &gt;= 1)
+print(f"{1 - esperado:.4%} {no_pierden}/{2 ** 9}")
+print(f"{sesiones_arriba(16, 'alto', 100):.1%}")</code></pre>
+      <p>La primera línea imprime 0.9982% 260/512. La segunda simula 100,000 sesiones de 100 bolas con 16 filas y riesgo alto, y da un número cercano a 44.5%, que cambia un poco en cada corrida porque es un sorteo.</p>
+
+      <h2>Cómo termina una sesión de 100 o 1,000 bolas</h2>
+      <p>Con el mismo método simulamos al menos 100,000 sesiones para cada cifra de la tabla, con 16 filas, apostando 1 por bola. En promedio todas pierden casi lo mismo, cerca de 1 unidad cada 100 bolas y de 10 cada 1,000, pero la forma de perder cambia mucho con el riesgo:</p>
+      <table>
+        <thead>
+          <tr><th>Riesgo</th><th>Sesiones de 100 bolas que terminan arriba</th><th>Sesiones de 1,000 bolas que terminan arriba</th><th>1 de cada 20 sesiones de 1,000 bolas pierde al menos</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Bajo</td><td>cerca de 25%</td><td>cerca de 2%</td><td>unas 18 unidades</td></tr>
+          <tr><td>Medio</td><td>cerca de 43%</td><td>cerca de 34%</td><td>unas 51 unidades</td></tr>
+          <tr><td>Alto</td><td>entre 44% y 45%</td><td>cerca de 42%</td><td>unas 108 unidades</td></tr>
+        </tbody>
+      </table>
+      <p>En riesgo bajo casi nunca cierras 1,000 bolas arriba, pero tampoco te hundes. En riesgo alto cerca de cuatro de cada diez sesiones largas acaban en ganancia gracias a unas cuantas bolas en el borde, y las que pierden pierden mucho más. Las dos cosas se compensan, y por eso el promedio queda en las mismas 10 unidades de pérdida. Ningún botón para subir la apuesta después de perder cambia eso, porque la bola no recuerda la tirada anterior y ninguna combinación de montos convierte un retorno menor que 1 en ganancia esperada.</p>
+      <p>Si prefieres jugar con un saldo de créditos ficticios y ver cuánto dura una racha mala, prueba la demo de plinko gratis con créditos.</p>
+
+      <h2>Plinko games y plinko slots: lo que cambia de un juego a otro</h2>
+      <p>Muchos buscan el juego en inglés, como plinko online game o play plinko online, y encuentran decenas de plinko games distintos. Varios proveedores tienen su propia versión, con su tema, su número de filas y su tabla de pagos. En los catálogos de casino en línea, plinko suele aparecer en la sección de juegos instantáneos o junto a las tragamonedas, por eso se le dice plinko slots, aunque no tiene rodillos y el resultado es una casilla, no una combinación de símbolos.</p>
+      <p>En la mayoría de las versiones eliges entre 8 y 16 filas y tres niveles de riesgo, igual que en este simulador. Los multiplicadores y el retorno, en cambio, los fija cada juego, y pueden ser distintos en cada combinación de filas y riesgo. Para saber cuánto paga en promedio un título concreto, copia su tira de multiplicadores en el cuadro de arriba y el tablero calcula la ventaja de la casa con los mismos caminos. Las reglas paso a paso de una ronda están en nuestra guía de cómo se juega plinko.</p>
+      <p>Que el resultado de una ronda coincida con su fórmula no te dice cuánto paga la tira en promedio ni si un retiro va a llegar. Antes de depositar, revisa las señales de un plinko confiable y cómo revisar el casino antes de jugar plinko, desde la licencia hasta la prueba de cada ronda y los retiros.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Preguntas sobre el plinko juego</h2>
+      <h3>¿Dónde jugar plinko online sin apostar?</h3>
+      <p>Aquí mismo. El simulador de esta página corre en tu navegador. Eliges de 8 a 16 filas y riesgo bajo, medio o alto, sueltas una bola o miles, y ves dónde caen y cuál es la ventaja de la casa de cada tira. No hay depósito, registro ni saldo, y la sesión se borra al cerrar la pestaña.</p>
+      <h3>¿Qué son los plinko games?</h3>
+      <p>Son las distintas versiones del juego que hacen los proveedores. Cambian el tema, el número de filas y la tabla de multiplicadores, pero la mecánica es la misma, una bola que rebota hasta una casilla. Como cada uno fija su propia tabla, el retorno no es igual en todos. Si copias la tabla de un juego en el simulador, ves su ventaja de la casa.</p>
+      <h3>¿Plinko slots es lo mismo que una tragamonedas?</h3>
+      <p>No. Muchos casinos en línea ponen plinko junto a las tragamonedas, y de ahí el nombre plinko slots, pero no tiene rodillos ni líneas de pago. El resultado es una sola casilla y su probabilidad sale de contar los caminos que llegan a ella.</p>
+      <h3>¿Hay un truco para ganar en plinko?</h3>
+      <p>No. Cada fila se sortea por separado y la bola no recuerda la tirada anterior, así que subir la apuesta después de perder o soltar en otro momento no cambia el retorno de la tira que elegiste. En las 27 tiras de esta página pierdes en promedio cerca de 1 unidad por cada 100 apostadas.</p>
+      <h3>¿Puedo jugar plinko en el celular?</h3>
+      <p>Sí. El simulador funciona en el navegador del celular igual que en la computadora, sin descargar nada ni crear una cuenta. Ningún botón apuesta dinero.</p>
+
+      <div class="note">
+        <p>Jugar implica riesgo. Juega con medida. Las 27 tiras del simulador regresan menos de 1 por cada 1 apostado, así que una sesión que termina arriba es una muestra con suerte, no una forma de ganar dinero.</p>
+      </div>
+      <p>Más páginas sobre juegos con resultado comprobable en la <a href="../index.html">guía en español</a>.</p>
+    </article>
+    <footer class="colophon">
+      <p>Jugar implica riesgo. Juega con medida. Si el juego te está haciendo daño, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> ofrece orientación y apoyo. 18+.</p>
+      <p>No va dirigida a residentes de Estados Unidos, el Reino Unido, Francia, los Países Bajos, Eslovaquia, Brasil, Alemania, Japón, India, Argentina, Kazajistán ni Australia. Las tiras de multiplicadores son ejemplos para aprender, no la tabla de pagos de un casino.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var PRESET = {
+  low: {
+    8: [2.0552,1.5835,1.1983,0.9156,0.7764,0.9156,1.1983,1.5835,2.0552],
+    9: [2.0916,1.6607,1.2983,1.0146,0.8289,0.8289,1.0146,1.2983,1.6607,2.0916],
+    10: [2.1302,1.7322,1.3901,1.1107,0.9057,0.8047,0.9057,1.1107,1.3901,1.7322,2.1302],
+    11: [2.1570,1.7884,1.4661,1.1950,0.9827,0.8438,0.8438,0.9827,1.1950,1.4661,1.7884,2.1570],
+    12: [2.1857,1.8416,1.5365,1.2743,1.0602,0.9030,0.8257,0.9030,1.0602,1.2743,1.5365,1.8416,2.1857],
+    13: [2.2063,1.8843,1.5957,1.3433,1.1311,0.9649,0.8561,0.8561,0.9649,1.1311,1.3433,1.5957,1.8843,2.2063],
+    14: [2.2285,1.9254,1.6513,1.4083,1.1993,1.0287,0.9035,0.8419,0.9035,1.0287,1.1993,1.4083,1.6513,1.9254,2.2285],
+    15: [2.2450,1.9591,1.6985,1.4650,1.2607,1.0890,0.9545,0.8664,0.8664,0.9545,1.0890,1.2607,1.4650,1.6985,1.9591,2.2450],
+    16: [2.2628,1.9920,1.7434,1.5186,1.3193,1.1480,1.0081,0.9054,0.8548,0.9054,1.0081,1.1480,1.3193,1.5186,1.7434,1.9920,2.2628],
+  },
+  medium: {
+    8: [7.3783,3.8534,1.6486,0.5630,0.3093,0.5630,1.6486,3.8534,7.3783],
+    9: [8.1225,4.5979,2.2391,0.8977,0.3804,0.3804,0.8977,2.2391,4.5979,8.1225],
+    10: [8.7911,5.2987,2.8403,1.3026,0.5455,0.3685,0.5455,1.3026,2.8403,5.2987,8.7911],
+    11: [9.4378,5.9818,3.4517,1.7585,0.7956,0.4242,0.4242,0.7956,1.7585,3.4517,5.9818,9.4378],
+    12: [10.0221,6.6191,4.0487,2.2393,1.1076,0.5503,0.4201,0.5503,1.1076,2.2393,4.0487,6.6191,10.0221],
+    13: [10.5851,7.2354,4.6395,2.7392,1.4674,0.7441,0.4652,0.4652,0.7441,1.4674,2.7392,4.6395,7.2354,10.5851],
+    14: [11.0967,7.8090,5.2063,3.2404,1.8565,0.9909,0.5648,0.4651,0.5648,0.9909,1.8565,3.2404,5.2063,7.8090,11.0967],
+    15: [11.5889,8.3615,5.7601,3.7442,2.2684,1.2807,0.7191,0.5025,0.5025,0.7191,1.2807,2.2684,3.7442,5.7601,8.3615,11.5889],
+    16: [12.0384,8.8758,6.2871,4.2378,2.6898,1.6002,0.9186,0.5830,0.5046,0.5830,0.9186,1.6002,2.6898,4.2378,6.2871,8.8758,12.0384],
+  },
+  high: {
+    8: [15.3496,6.1412,1.7112,0.2271,0.0459,0.2271,1.7112,6.1412,15.3496],
+    9: [18.2983,8.2177,2.8360,0.5971,0.0709,0.0709,0.5971,2.8360,8.2177,18.2983],
+    10: [21.3433,10.4834,4.2138,1.1977,0.1872,0.0638,0.1872,1.1977,4.2138,10.4834,21.3433],
+    11: [24.5481,12.9511,5.8354,2.0366,0.4563,0.0848,0.0848,0.4563,2.0366,5.8354,12.9511,24.5481],
+    12: [27.8227,15.5613,7.6621,3.1018,0.9079,0.1730,0.0832,0.1730,0.9079,3.1018,7.6621,15.5613,27.8227],
+    13: [31.2212,18.3318,9.6897,4.3872,1.5563,0.3787,0.1019,0.1019,0.3787,1.5563,4.3872,9.6897,18.3318,31.2212],
+    14: [34.6665,21.2084,11.8797,5.8699,2.4003,0.7312,0.1720,0.1037,0.1720,0.7312,2.4003,5.8699,11.8797,21.2084,34.6665],
+    15: [38.2060,24.2110,14.2330,7.5430,3.4382,1.2468,0.3351,0.1208,0.1208,0.3351,1.2468,3.4382,7.5430,14.2330,24.2110,38.2060],
+    16: [41.7728,27.2905,16.7127,9.3806,4.6570,1.9300,0.6181,0.1786,0.1249,0.1786,0.6181,1.9300,4.6570,9.3806,16.7127,27.2905,41.7728],
+  },
+};
+
+    var NOMBRE = { low: "bajo", medium: "medio", high: "alto" };
+    var filasInput = document.getElementById("filas");
+    var multInput = document.getElementById("mults");
+    var grafica = document.getElementById("grafica");
+    var pie = document.getElementById("pie");
+    var salida = document.getElementById("salida");
+    var modo = "low";
+    var hits = [];
+    var bolas = 0;
+    var suma = 0;
+    var arriba = 0;
+    var ultima = -1;
+
+    function fmt(x, d) {
+      return x.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+    }
+
+    function comb(n, k) {
+      if (k < 0 || k > n) return 0;
+      if (k > n - k) k = n - k;
+      var c = 1;
+      for (var i = 0; i < k; i++) c = (c * (n - i)) / (i + 1);
+      return Math.round(c);
+    }
+
+    function filas() {
+      var n = parseInt(filasInput.value, 10);
+      if (!isFinite(n) || n < 8 || n > 16) return null;
+      return n;
+    }
+
+    function leerMults(n) {
+      var partes = multInput.value.trim().split(/[\s,]+/).filter(Boolean);
+      if (partes.length !== n + 1) return null;
+      var vals = [];
+      for (var i = 0; i < partes.length; i++) {
+        var v = Number(partes[i]);
+        if (!isFinite(v) || v < 0) return null;
+        vals.push(v);
+      }
+      return vals;
+    }
+
+    function cargar() {
+      var n = filas();
+      if (n === null || !PRESET[modo]) return;
+      var lista = PRESET[modo][n];
+      var txt = [];
+      for (var i = 0; i < lista.length; i++) txt.push(Number(lista[i]).toFixed(4));
+      multInput.value = txt.join(" ");
+    }
+
+    function marcar() {
+      ["low", "medium", "high"].forEach(function (m) {
+        var b = document.getElementById({ low: "r-bajo", medium: "r-medio", high: "r-alto" }[m]);
+        if (m === modo) b.classList.add("on"); else b.classList.remove("on");
+      });
+    }
+
+    function estadisticas(n, m) {
+      var caminos = [];
+      var total = Math.pow(2, n);
+      var s = 0;
+      var noPierden = 0;
+      for (var k = 0; k <= n; k++) {
+        var c = comb(n, k);
+        caminos.push(c);
+        s += c * m[k];
+        if (m[k] >= 1) noPierden += c;
+      }
+      var ev = s / total;
+      var v = 0;
+      for (var j = 0; j <= n; j++) v += caminos[j] * (m[j] - ev) * (m[j] - ev);
+      return { caminos: caminos, total: total, ev: ev, sd: Math.sqrt(v / total), noPierden: noPierden };
+    }
+
+    function reiniciar() {
+      var n = filas();
+      hits = [];
+      for (var i = 0; i < (n === null ? 0 : n + 1); i++) hits.push(0);
+      bolas = 0;
+      suma = 0;
+      arriba = 0;
+      ultima = -1;
+    }
+
+    function dibujar() {
+      var n = filas();
+      if (n === null) {
+        grafica.innerHTML = "";
+        pie.textContent = "";
+        salida.innerHTML = "<dt>Filas</dt><dd class=\"bad\">Escribe un número entero de 8 a 16.</dd>";
+        return;
+      }
+      if (hits.length !== n + 1) reiniciar();
+      var m = leerMults(n);
+      if (!m) {
+        grafica.innerHTML = "";
+        pie.textContent = "";
+        salida.innerHTML = "<dt>Multiplicadores</dt><dd class=\"bad\">Faltan o sobran números: con " + n + " filas van " + (n + 1) + ", uno por casilla, sin negativos.</dd>";
+        return;
+      }
+      var st = estadisticas(n, m);
+      var maxP = 0;
+      var parte = [];
+      for (var k = 0; k <= n; k++) {
+        var sp = bolas ? hits[k] / bolas : 0;
+        parte.push(sp);
+        maxP = Math.max(maxP, sp, st.caminos[k] / st.total);
+      }
+      var w = 680, h = 230, pad = 16, gap = 4;
+      var bw = (w - pad * 2 - gap * n) / (n + 1);
+      var svg = "";
+      for (var s = 0; s <= n; s++) {
+        var bh = (parte[s] / maxP) * 160;
+        var th = (st.caminos[s] / st.total / maxP) * 160;
+        var x = pad + s * (bw + gap);
+        svg += "<rect x=\"" + x.toFixed(2) + "\" y=\"" + (190 - bh).toFixed(2) + "\" width=\"" + bw.toFixed(2) + "\" height=\"" + bh.toFixed(2) + "\" fill=\"" + (s === ultima ? "#9a3412" : "#0f5c56") + "\"></rect>";
+        svg += "<rect x=\"" + x.toFixed(2) + "\" y=\"" + (189 - th).toFixed(2) + "\" width=\"" + bw.toFixed(2) + "\" height=\"2\" fill=\"#1c1915\"></rect>";
+        if (n <= 12) svg += "<text x=\"" + (x + bw / 2).toFixed(2) + "\" y=\"212\" font-size=\"11\" text-anchor=\"middle\" fill=\"#5e564c\">" + m[s] + "</text>";
+      }
+      grafica.innerHTML = "<svg viewBox=\"0 0 " + w + " " + h + "\" role=\"img\" aria-label=\"Reparto de la sesión contra la probabilidad de cada casilla con " + n + " filas\"><rect width=\"" + w + "\" height=\"" + h + "\" fill=\"#fffaf3\"></rect>" + svg + "</svg>";
+      pie.textContent = n + " filas, " + (modo === "custom" ? "tu propia lista" : "riesgo " + NOMBRE[modo]) + ". Barras: dónde cayeron tus bolas. Raya negra: la parte que le toca a cada casilla a la larga." + (n <= 12 ? " Debajo, el multiplicador de cada casilla." : "");
+      var fijo =
+        "<dt>Multiplicador esperado</dt><dd class=\"ok\">" + st.ev.toFixed(8) + " por cada 1 apostado</dd>" +
+        "<dt>Ventaja de la casa</dt><dd>" + ((1 - st.ev) * 100).toFixed(4) + "%</dd>" +
+        "<dt>Desviación estándar de una bola</dt><dd>" + st.sd.toFixed(4) + "</dd>" +
+        "<dt>Bolas que pagan al menos 1</dt><dd>" + fmt(st.noPierden, 0) + " de " + fmt(st.total, 0) + " caminos (" + (st.noPierden / st.total * 100).toFixed(2) + "%)</dd>";
+      var ses;
+      if (bolas) {
+        var media = suma / bolas;
+        ses =
+          "<dt>Bolas soltadas</dt><dd>" + fmt(bolas, 0) + ", de ellas " + fmt(arriba, 0) + " pagaron al menos 1</dd>" +
+          "<dt>Resultado neto</dt><dd>" + (suma - bolas >= 0 ? "+" : "") + fmt(suma - bolas, 4) + " unidades</dd>" +
+          "<dt>Media de la sesión</dt><dd>" + media.toFixed(6) + "</dd>" +
+          "<dt>Error estándar</dt><dd>" + (st.sd / Math.sqrt(bolas)).toFixed(4) + "</dd>";
+      } else {
+        ses = "<dt>Sesión</dt><dd>Todavía no sueltas ninguna bola.</dd>";
+      }
+      salida.innerHTML = fijo + ses;
+    }
+
+    function soltar(cuantas) {
+      var n = filas();
+      var m = n === null ? null : leerMults(n);
+      if (!m) { dibujar(); return; }
+      if (hits.length !== n + 1) reiniciar();
+      var faltan = cuantas;
+      while (faltan > 0) {
+        var lote = Math.min(faltan, 500);
+        var buf = new Uint32Array(lote * n);
+        crypto.getRandomValues(buf);
+        for (var b = 0; b < lote; b++) {
+          var der = 0;
+          for (var i = 0; i < n; i++) der += buf[b * n + i] & 1;
+          hits[der] += 1;
+          suma += m[der];
+          if (m[der] >= 1) arriba += 1;
+          ultima = der;
+        }
+        faltan -= lote;
+        bolas += lote;
+      }
+      if (cuantas !== 1) ultima = -1;
+      dibujar();
+    }
+
+    function elegir(m) { modo = m; cargar(); marcar(); reiniciar(); dibujar(); }
+    document.getElementById("r-bajo").addEventListener("click", function () { elegir("low"); });
+    document.getElementById("r-medio").addEventListener("click", function () { elegir("medium"); });
+    document.getElementById("r-alto").addEventListener("click", function () { elegir("high"); });
+    document.getElementById("b1").addEventListener("click", function () { soltar(1); });
+    document.getElementById("b100").addEventListener("click", function () { soltar(100); });
+    document.getElementById("b1000").addEventListener("click", function () { soltar(1000); });
+    document.getElementById("b5000").addEventListener("click", function () { soltar(5000); });
+    document.getElementById("reiniciar").addEventListener("click", function () { reiniciar(); dibujar(); });
+    filasInput.addEventListener("change", function () {
+      if (modo === "custom") { modo = "low"; }
+      cargar(); marcar(); reiniciar(); dibujar();
+    });
+    multInput.addEventListener("input", function () { modo = "custom"; marcar(); reiniciar(); dibujar(); });
+    cargar();
+    marcar();
+    reiniciar();
+    dibujar();
+  })();
+  </script>
+</body>
+</html>

@@ -95,6 +95,7 @@
     <div class="wrap">
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
+        <a href="../keno/">Keno</a>
         <span aria-current="page">Mines game</span>
       </nav>
     </div>
@@ -127,7 +128,7 @@
       <h2>Your chance of staying safe</h2>
       <p>Say the board has <em>n</em> tiles, <em>m</em> of them mines placed before the first click, and you have opened <em>k</em> safe tiles. Since every unopened tile is equally likely to hide a mine, the chance of getting that far is</p>
       <p><code>P(k) = C(n - m, k) / C(n, k)</code></p>
-      <p>You can also write it as a product. The first tile is safe with chance <code>(n - m) / n</code>; once it is, the next one is safe with chance <code>(n - m - 1) / (n - 1)</code>, and so on for <em>k</em> clicks. In probability terms this is the hypergeometric event "zero mines in the <em>k</em> tiles you picked", the same draw that sets the chance of a keno catch, except that keno pays from a fixed prize list instead of a cash-out multiplier.</p>
+      <p>You can also write it as a product. The first tile is safe with chance <code>(n - m) / n</code>; once it is, the next one is safe with chance <code>(n - m - 1) / (n - 1)</code>, and so on for <em>k</em> clicks. In probability terms this is the hypergeometric event "zero mines in the <em>k</em> tiles you picked", the same draw that sets <a href="../keno/">the chance of a keno catch</a>, except that keno pays from a fixed prize list instead of a cash-out multiplier.</p>
       <p>On 25 tiles with 3 mines, your first click is safe with chance 22/25, or 0.88. Five safe clicks in a row come in at 57/115, about 0.4957, just under a coin flip. The tile you point at does not appear anywhere in that fraction: only the mine count and the number of safe tiles already opened matter.</p>
       <p>After <em>k</em> safe opens, the chance that the next tile is a mine is <code>m / (n - k)</code>. Safe tiles leave the board but the mines stay, so each click gets riskier even as the multiplier climbs. With 3 mines on 25 tiles:</p>
       <table>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keno Game: Rules, Real Odds and House Edge</title>
+  <meta name="description" content="A keno game is a numbers draw: mark spots, 20 of 80 numbers come out, and catches pay. See the real odds and house edge for 1 to 10 spots.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/keno/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Keno Game: Rules, Real Odds and House Edge">
+  <meta property="og:description" content="A keno game is a numbers draw: mark spots, 20 of 80 numbers come out, and catches pay. See the real odds and house edge for 1 to 10 spots.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/keno/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/keno/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/keno/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Keno Game: Rules, Real Odds and House Edge",
+        "description": "A keno game is a numbers draw: mark spots, 20 of 80 numbers come out, and catches pay. See the real odds and house edge for 1 to 10 spots.",
+        "datePublished": "2026-12-07",
+        "dateModified": "2026-12-07",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/keno/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/keno/",
+        "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+        "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a keno game?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It's a numbers draw. You mark spots, the game draws a fixed set of numbers, and you're paid according to how many of your spots were caught. In most versions the board runs from 1 to 80, you play 1 to 10 spots, and 20 numbers are drawn. Some games allow up to 12 spots, and some daily draws use a smaller board."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the odds of catching every spot?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "With 20 of 80 numbers drawn and every combination equally likely, catching 1 of 1 is exactly 1 in 4, catching 4 of 4 is 1 in 326.4355, and catching 10 of 10 is 1 in 8,911,711.1765. Partial catches follow the same hypergeometric formula and pay smaller prizes where the paytable lists them."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the house edge on this keno paytable?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "House edge is 1 minus the expected prize per $1. On our worked example the expected prize runs from $0.7135 on 10 spots to $0.7718 on 8 spots, so the house edge falls between 22.82% and 28.65%. Every spot count returns less than $1, and a different paytable gives a different edge."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which spot count loses less?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On our worked example the 8-spot returns the most, $0.7718 per $1, and the 10-spot the least, $0.7135. Even the 8-spot leaves 22.82 cents of every dollar with the game, so choosing it trims your loss without giving you an edge."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do your own numbers or a bigger bet change the edge?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every set of numbers of the same size has the same catch probabilities, and a quick pick has the same catch chances as numbers you marked yourself. Hot and cold numbers are just a record of past draws: a number that missed last time isn't due, and each new draw is a fresh trial with the same negative expectation. Raising your bet after a loss doesn't change the catch probabilities either."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <span aria-current="page">Keno</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 7 December 2026</p>
+      <h1>Keno Game: Rules, Real Odds and House Edge</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Keno: rows of glowing cyan and violet balls on a grid in a snowy forest">
+      <p class="lead">A keno game is a numbers draw: you mark a few numbers on a board, the game draws a fixed set, and you're paid according to how many of your picks come up. On the usual board of 80 numbers with 20 drawn, our $1 example pays back between $0.7135 and $0.7718 on average depending on how many numbers you play, so every ticket returns less than it costs.</p>
+      <p>Below you'll find how a round works, the exact chance of each catch, and how a prize list turns into a house edge. Which numbers you pick makes no difference to any of these figures, only how many.</p>
+
+      <h2>How one round works</h2>
+      <p>In most versions you pick between 1 and 10 numbers on a board of 1 to 80, and the game draws 20. Some games let you go up to 12. In keno, "spots" simply means how many numbers you play, so a 4-spot ticket is one with four numbers marked.</p>
+      <ol class="steps">
+        <li>Decide how many spots to play.</li>
+        <li>Mark that many different numbers, or take a quick pick, which is simply a random set of the same size.</li>
+        <li>Pay for the ticket. The prizes further down are for a $1 entry.</li>
+        <li>Watch the draw of 20 numbers. The order they come out in doesn't matter.</li>
+        <li>Count how many of your numbers were drawn. That's your catch, and it decides which prize row applies.</li>
+      </ol>
+      <p>Each catch count has its own prize: catching 3 on a 4-spot pays one amount, catching all 4 pays another. You only ever collect one of them, since a single draw gives your ticket one catch count. If that count isn't on the paytable, the ticket pays nothing.</p>
+      <p>Some daily draws use a smaller board than 1 to 80, so their odds differ from the ones below, and we work out the return for that shorter daily board separately. The pace varies too: some games draw a fresh set of 20 every few minutes, while others close sales and draw at set times of day. For a step-by-step walk through filling in a slip and reading the prizes, see our <a href="../how-to-play-keno/">guide to playing keno</a>.</p>
+
+      <h2>Chance of each catch</h2>
+      <p>If every combination of 20 numbers out of 80 is equally likely, the chance of catching exactly h of your s spots is a matter of counting. Take the number of ways to choose those h hits from your spots, multiply by the number of ways to fill the other 20 − h drawn numbers from the 80 − s numbers you left unmarked, and divide by the number of possible draws:</p>
+      <p>P(h catches on s spots) = C(s, h) × C(80 − s, 20 − h) / C(80, 20).</p>
+      <p>That bottom figure, C(80, 20), is 3,535,316,142,212,174,320: every way a draw can come out, not a tally of games already played. Past results never enter the formula, so they can't tell you anything about the next draw.</p>
+      <p>If you want every marked spot caught, the first term becomes 1 and the formula shrinks to a simple product:</p>
+      <p>P(catch all s) = (20 / 80) × (19 / 79) × … × ((20 − s + 1) / (80 − s + 1)).</p>
+      <p>For a 4-spot that's (20 × 19 × 18 × 17) / (80 × 79 × 78 × 77) = 116,280 / 37,957,920 = 1 / 326.4355005, so about 3 draws in 1,000 catch all four. Partial catches use the same formula, and you can look up every catch count for 1 to 10 spots in our full set of keno odds.</p>
+      <table>
+        <caption>Chance of catching every marked spot on a uniform 20-of-80 draw</caption>
+        <thead>
+          <tr>
+            <th>Spots</th>
+            <th>Probability</th>
+            <th>1 in</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>0.2500000000</td>
+            <td>4</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>0.0030633923</td>
+            <td>326.4355</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>0.0000043457</td>
+            <td>230,114.6078</td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td>0.0000001122</td>
+            <td>8,911,711.1765</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Any single number is drawn 20 times out of 80, or 1 in 4, and that's all there is to a 1-spot ticket. Every extra spot multiplies in another, smaller fraction, so the chance of a perfect ticket drops fast: about 1 in 230,115 for 8 spots and about 1 in 8.9 million for 10.</p>
+      <p>On a provably fair game, a published hash of one result doesn't replace this count. Unless you also know how the seed is turned into 20 numbers, the hash can't show that every combination was equally likely, and even a hash that checks out does nothing to close the gap between the expected prize and $1.</p>
+
+      <h2>Prizes in a worked example</h2>
+      <p>The prizes below are a teaching example for a $1 entry on a 20-of-80 draw, meant to show how a prize list becomes an expected return. They aren't a published paytable, and real games pay different amounts. Catch counts that aren't listed pay $0. Some paytables also pay for catching none of a long ticket, but that's a decision about prizes, not a rule of the draw.</p>
+      <table>
+        <caption>Worked example: prize on a $1 entry, by spots and catches</caption>
+        <thead>
+          <tr>
+            <th>Spots</th>
+            <th>Catches</th>
+            <th>Prize</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>1</td><td>$3</td></tr>
+          <tr><td>2</td><td>2</td><td>$12</td></tr>
+          <tr><td>3</td><td>2</td><td>$3</td></tr>
+          <tr><td>3</td><td>3</td><td>$25</td></tr>
+          <tr><td>4</td><td>3</td><td>$4</td></tr>
+          <tr><td>4</td><td>4</td><td>$180</td></tr>
+          <tr><td>5</td><td>3</td><td>$3</td></tr>
+          <tr><td>5</td><td>4</td><td>$15</td></tr>
+          <tr><td>5</td><td>5</td><td>$500</td></tr>
+          <tr><td>6</td><td>3</td><td>$1</td></tr>
+          <tr><td>6</td><td>4</td><td>$5</td></tr>
+          <tr><td>6</td><td>5</td><td>$40</td></tr>
+          <tr><td>6</td><td>6</td><td>$2,500</td></tr>
+          <tr><td>7</td><td>4</td><td>$2</td></tr>
+          <tr><td>7</td><td>5</td><td>$12</td></tr>
+          <tr><td>7</td><td>6</td><td>$80</td></tr>
+          <tr><td>7</td><td>7</td><td>$20,000</td></tr>
+          <tr><td>8</td><td>5</td><td>$5</td></tr>
+          <tr><td>8</td><td>6</td><td>$40</td></tr>
+          <tr><td>8</td><td>7</td><td>$400</td></tr>
+          <tr><td>8</td><td>8</td><td>$120,000</td></tr>
+          <tr><td>9</td><td>5</td><td>$4</td></tr>
+          <tr><td>9</td><td>6</td><td>$15</td></tr>
+          <tr><td>9</td><td>7</td><td>$80</td></tr>
+          <tr><td>9</td><td>8</td><td>$800</td></tr>
+          <tr><td>9</td><td>9</td><td>$600,000</td></tr>
+          <tr><td>10</td><td>5</td><td>$2</td></tr>
+          <tr><td>10</td><td>6</td><td>$10</td></tr>
+          <tr><td>10</td><td>7</td><td>$50</td></tr>
+          <tr><td>10</td><td>8</td><td>$400</td></tr>
+          <tr><td>10</td><td>9</td><td>$4,000</td></tr>
+          <tr><td>10</td><td>10</td><td>$3,000,000</td></tr>
+        </tbody>
+      </table>
+      <p>The same draw is often sold at other prices, but paying more doesn't change the catch probabilities. Some games also offer a side bet whose prize is boosted by a drawn multiplier. That bet has its own expected value, and the house-edge table below covers only the plain $1 example.</p>
+
+      <h2>Expected return, spot by spot</h2>
+      <p>Start with the 4-spot. Catching all 4 pays $180, and multiplied by its probability of 0.0030633923 that row is worth $0.55141. Catching 3 pays $4 with probability 0.0432478913, which is worth $0.17299. Together that's $0.72440 back for every $1, so the house keeps $0.27560 on a 4-spot. The two rows are separate outcomes and never pay together: a ticket that catches 4 doesn't also collect for 3.</p>
+      <p>In the table, house edge is 1 minus the expected prize. The expected prize is rounded to four decimals and the percentage is taken from that rounded figure, so the 4-spot's unrounded $0.7244021801 shows as 0.7244 and 27.56%.</p>
+      <table>
+        <caption>Expected prize per $1 on the worked example</caption>
+        <thead>
+          <tr>
+            <th>Spots</th>
+            <th>Expected prize per $1</th>
+            <th>House edge</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>0.7500</td><td>25.00%</td></tr>
+          <tr><td>2</td><td>0.7215</td><td>27.85%</td></tr>
+          <tr><td>3</td><td>0.7631</td><td>23.69%</td></tr>
+          <tr><td>4</td><td>0.7244</td><td>27.56%</td></tr>
+          <tr><td>5</td><td>0.7557</td><td>24.43%</td></tr>
+          <tr><td>6</td><td>0.7188</td><td>28.12%</td></tr>
+          <tr><td>7</td><td>0.7547</td><td>24.53%</td></tr>
+          <tr><td>8</td><td>0.7718</td><td>22.82%</td></tr>
+          <tr><td>9</td><td>0.7242</td><td>27.58%</td></tr>
+          <tr><td>10</td><td>0.7135</td><td>28.65%</td></tr>
+        </tbody>
+      </table>
+      <p>On this example the 8-spot pays back the most, $0.7718 per $1, and the 10-spot the least, $0.7135. No row reaches $1, so switching spot counts only moves you around inside that range and never makes the expectation positive. Video keno often keeps the 20-of-80 draw but pays its own prizes, so to find its return you need to run its paytable through a calculator for keno odds.</p>
+
+      <h2>Your numbers, streaks and bet size</h2>
+      <p>Two 4-spot tickets with different numbers have exactly the same chance of every catch count, because the formula never looks at which numbers you chose. A bigger bet doesn't change the next draw either; it just applies the same percentage loss to a larger stake.</p>
+      <h3>What is a keno game?</h3>
+      <p>It's a numbers draw. You mark spots, the game draws a fixed set of numbers, and you're paid according to how many of your spots were caught. In most versions the board runs from 1 to 80, you play 1 to 10 spots, and 20 numbers are drawn. Some games allow up to 12 spots, and some daily draws use a smaller board.</p>
+      <h3>What are the odds of catching every spot?</h3>
+      <p>With 20 of 80 numbers drawn and every combination equally likely, catching 1 of 1 is exactly 1 in 4, catching 4 of 4 is 1 in 326.4355, and catching 10 of 10 is 1 in 8,911,711.1765. Partial catches follow the same hypergeometric formula and pay smaller prizes where the paytable lists them.</p>
+      <h3>What is the house edge on this keno paytable?</h3>
+      <p>House edge is 1 minus the expected prize per $1. On our worked example the expected prize runs from $0.7135 on 10 spots to $0.7718 on 8 spots, so the house edge falls between 22.82% and 28.65%. Every spot count returns less than $1, and a different paytable gives a different edge.</p>
+      <h3>Which spot count loses less?</h3>
+      <p>On our worked example the 8-spot returns the most, $0.7718 per $1, and the 10-spot the least, $0.7135. Even the 8-spot leaves 22.82 cents of every dollar with the game, so choosing it trims your loss without giving you an edge.</p>
+      <h3>Do your own numbers or a bigger bet change the edge?</h3>
+      <p>No. Every set of numbers of the same size has the same catch probabilities, and a quick pick has the <a href="../keno-smart-pick/">same catch chances as numbers you marked yourself</a>. Hot and cold numbers are just a record of past draws: a number that missed last time isn't due, and each new draw is a fresh trial with the same negative expectation. Raising your bet after a loss doesn't change the catch probabilities either.</p>
+
+      <h2>Add the prizes yourself</h2>
+      <p>If you'd like to check the table yourself, this Python 3 script runs the same sum for the $1 example:</p>
+      <pre><code>from math import comb
+
+def p_hit(spots, hits, pool=80, draw=20):
+    other = draw - hits
+    if hits < 0 or hits > spots or other < 0 or other > pool - spots:
+        return 0.0
+    return comb(spots, hits) * comb(pool - spots, other) / comb(pool, draw)
+
+pays = {
+    1: {1: 3},
+    2: {2: 12},
+    3: {2: 3, 3: 25},
+    4: {3: 4, 4: 180},
+    5: {3: 3, 4: 15, 5: 500},
+    6: {3: 1, 4: 5, 5: 40, 6: 2500},
+    7: {4: 2, 5: 12, 6: 80, 7: 20000},
+    8: {5: 5, 6: 40, 7: 400, 8: 120000},
+    9: {5: 4, 6: 15, 7: 80, 8: 800, 9: 600000},
+    10: {5: 2, 6: 10, 7: 50, 8: 400, 9: 4000, 10: 3000000},
+}
+
+for spots, row in pays.items():
+    expected = sum(p_hit(spots, hits) * prize for hits, prize in row.items())
+    print(spots, round(expected, 4), round(1 - expected, 4))</code></pre>
+      <p>It prints:</p>
+      <pre><code>1 0.75 0.25
+2 0.7215 0.2785
+3 0.7631 0.2369
+4 0.7244 0.2756
+5 0.7557 0.2443
+6 0.7188 0.2812
+7 0.7547 0.2453
+8 0.7718 0.2282
+9 0.7242 0.2758
+10 0.7135 0.2865</code></pre>
+      <p>Python's <code>print</code> drops trailing zeros, which is why the 1-spot line reads 0.75 and 0.25 rather than the table's 0.7500 and 25.00%. Every row stays under 1, and even the best one, the 8-spot, leaves 22.82 cents of each dollar with the game. Which numbers you mark and how much you bet don't enter the sum at all. For the same kind of math on other games, head back to the <a href="../index.html">Provably Fair Guide</a> home page.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+</body>
+</html>

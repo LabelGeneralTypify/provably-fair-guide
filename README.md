@@ -54,6 +54,12 @@ digest 2f63ac508949dc1d1711750e9cf7f03d7536461216fa291ed33ecd3c612dc409
 
 Provably fair does not prove a house edge of zero, a banner RTP figure, a licence, or that a withdrawal will be paid. If the pay table is priced for the house, the player’s expected value is negative. No staking pattern in this repository changes that.
 
+## Keno
+
+Keno marks spots on a fixed pool, draws 20 numbers, and pays by how many of those spots were caught. On an 80-number board the catch count follows the hypergeometric distribution. Catching all 10 spots is 1 in 8,911,711.1765. The house edge is the paytable, not the numbers marked.
+
+[Keno: rules, real odds and house edge](docs/keno/index.html) works through the catch odds and a $1 teaching paytable: the expected return is between $0.7135 and $0.7718 per $1 depending on the spot count, so no row reaches $1. The script on the page reprints the table.
+
 ## Plinko
 
 Plinko, in the fair model, is one left-or-right step per row. The slot is the number of right steps, so its chance is binomial. On 8 rows the center is 70 of 256 paths and one edge is 1 of 256. On 16 rows one edge is 1 of 65,536.
@@ -72,11 +78,27 @@ An [aviator game](docs/aviator-game/index.html) guide: Spribe's multiplayer cras
 
 [Aviator en español](docs/es/aviator/index.html) is the same plane game in Spanish.
 
+## How to play keno
+
+[How to play keno](docs/how-to-play-keno/index.html) walks through a keno ticket step by step: spots, bet, draws, multipliers and how to read a paytable. On a sample paytable a $1 ticket returns between $0.50 and $0.65 depending on the spot count, and a small planner shows the prizes and expected loss for your own ticket. [Free keno](docs/free-keno/index.html) is a no-money board with the odds of every catch and session statistics.
+
+## Keno smart pick
+
+A [keno smart pick](docs/keno-smart-pick/index.html) built from hot or overdue numbers has the same odds as a quick pick or your own fixed set. The page shows the math and a browser simulator for 70- and 80-number boards.
+
 ## Mines game
 
 A mines game opens tiles on a grid and pays a multiplier if you cash out before a mine. With 3 mines on 25 tiles, the first safe tile has chance 22/25. At a 97% return the multiplier is 97/88, and cashing out later does not raise that return. Spribe's Mines card lists max win x5044291, which is 0.97 times C(25, 12).
 
 [Mines game: rules, probabilities and payout math](docs/mines-game/index.html).
+
+Mines game free is a no-money demo where each hidden tile shows the chance of a mine and the multiplier if it is safe.
+
+## SHA256
+
+SHA256 is the search name for the SHA-256 hash in [FIPS 180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The function pads a message into 512-bit blocks and mixes each block for 64 rounds. The demo seed `pf-server-seed-demo` hashes to `db7c72760fd40ed6d97eb1b178f16111bebc06904d510b665b0b050d89f9ce1e`, the same digest Python hashlib prints. The page shows the padding, round 0, and a slider for the other rounds.
+
+[How the SHA256 hash function works](docs/sha256/index.html)
 
 ## Crash game
 
@@ -89,13 +111,21 @@ A [crash game](docs/crash-game/index.html) is a bet on a multiplier that climbs 
 ## Pages
 
 - [Crash game](docs/crash-game/index.html)
+- [Plane crash game](docs/plane-crash-game/index.html)
+- [Keno](docs/keno/index.html)
+- [Keno smart pick](docs/keno-smart-pick/index.html)
+- [How to play keno](docs/how-to-play-keno/index.html)
+- [Free keno](docs/free-keno/index.html)
 - [Plinko](docs/plinko/index.html)
 - [Plinko free](docs/plinko-free/index.html)
 - [Plinko game](docs/plinko-game/index.html)
 - [Plinko en español](docs/es/plinko/index.html)
 - [Aviator en español](docs/es/aviator/index.html)
+- [Plinko juego online: simulador con probabilidades reales](docs/es/plinko-juego/index.html)
 - [Aviator game](docs/aviator-game/index.html)
 - [Mines game](docs/mines-game/index.html)
+- [HMAC: hash-based message authentication code](docs/hmac/index.html)
+- [SHA256](docs/sha256/index.html)
 
 ## Questions people ask
 

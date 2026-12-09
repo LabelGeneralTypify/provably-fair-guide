@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SHA256 Explained: How the Hash Works, Step by Step</title>
+  <meta name="description" content="SHA256 turns any message into a 256-bit digest of 64 hex characters. See the padding, all 64 rounds and a server-seed hash, with Python code.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/sha256/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="SHA256 Explained: How the Hash Works, Step by Step">
+  <meta property="og:description" content="SHA256 turns any message into a 256-bit digest of 64 hex characters. See the padding, all 64 rounds and a server-seed hash, with Python code.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/sha256/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/sha256/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/sha256/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "SHA256 Explained: How the Hash Works, Step by Step",
+        "description": "SHA256 turns any message into a 256-bit digest of 64 hex characters. See the padding, all 64 rounds and a server-seed hash, with Python code.",
+        "datePublished": "2026-12-07",
+        "dateModified": "2026-12-07",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/sha256/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/sha256/",
+        "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+        "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a SHA256 hash?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SHA256, or SHA-256, is the hash function defined in FIPS 180-4. It turns any message shorter than 2^64 bits into a 256-bit digest, written as 64 hexadecimal characters, and the same message always gives the same digest."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does SHA256 work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The message is padded to a multiple of 512 bits and split into blocks. Each block's sixteen words are expanded to 64, then eight working variables go through 64 rounds and are added back onto the hash state. After the last block, those eight words are the digest."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is an example of a SHA256 hash?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The 19-byte string pf-server-seed-demo hashes to db7c72760fd40ed6d97eb1b178f16111bebc06904d510b665b0b050d89f9ce1e. Two standard check values: the empty message gives e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, and abc gives ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is SHA256 encryption?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. SHA-256 uses no key and runs only one way, from the message to the digest. Encryption is reversible: with the right key you get the original message back. That's the core difference between hashing and encryption."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you reverse a SHA256 hash?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. FIPS 180-4 calls SHA-256 a one-way hash function, so there's no practical way to work the message back out of the digest. All you can do is guess candidate strings and hash them forward until one matches, and that search is what people really mean by decrypting a SHA256 hash."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <span aria-current="page">SHA256</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 7 December 2026</p>
+      <h1>How the SHA256 hash function works</h1>
+      <p class="lead">SHA256, written SHA-256 in the standard, is a hash function: it takes any message shorter than 2^64 bits and turns it into a 256-bit digest, which you usually see as 64 hexadecimal characters. Feed it the same bytes and you always get the same digest.</p>
+      <p>The algorithm is defined in NIST's FIPS 180-4, and one property makes it useful for provably fair games: change even one bit of a server seed and the digest changes. That's why a casino can publish the digest before your bet and reveal the seed only after the round.</p>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="SHA-256: a beam of light passes through glass cubes in a snowy forest">
+
+      <h2>A SHA256 example, from an empty message to a server seed</h2>
+      <p>Our worked example is the 19-byte ASCII string <code>pf-server-seed-demo</code>. It's a demo string made up for this page, not a live seed from any game. Its SHA-256 digest is:</p>
+      <pre><code>db7c72760fd40ed6d97eb1b178f16111bebc06904d510b665b0b050d89f9ce1e</code></pre>
+      <p>To test your own tools, the table adds two standard check values: the empty message and the three bytes <code>abc</code>, whose padding is worked through in section 5.1.1 of <a href="https://doi.org/10.6028/NIST.FIPS.180-4">FIPS 180-4</a>. Python's <code>hashlib.sha256</code> prints the same three digests.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Message</th>
+            <th>Bytes</th>
+            <th>SHA-256 digest</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>empty</td>
+            <td>0</td>
+            <td><code>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code></td>
+          </tr>
+          <tr>
+            <td><code>abc</code></td>
+            <td>3</td>
+            <td><code>ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad</code></td>
+          </tr>
+          <tr>
+            <td><code>pf-server-seed-demo</code></td>
+            <td>19</td>
+            <td><code>db7c72760fd40ed6d97eb1b178f16111bebc06904d510b665b0b050d89f9ce1e</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>SHA-256 hashes bytes, not the characters you see on screen. The demo seed is 19 ASCII bytes, and for these characters ASCII and UTF-8 give exactly the same bytes. If your checker encodes the text as UTF-16 or keeps a trailing newline, it's hashing a different message, and the digest won't match. Letter case, on the other hand, doesn't matter: FIPS 180-4 writes hex in lowercase, but the same 256 bits shown with capital A-F are the same value.</p>
+      <p>Now flip just the last bit of the seed. The final byte changes from <code>o</code> (0x6f) to <code>n</code> (0x6e), the message becomes <code>pf-server-seed-demn</code>, and its digest is <code>935e964a14392acc9d246cb618e5e415ae79fa22a31b569fbc41ff7d2c5ad16a</code>. The two digests differ in 120 of their 256 bits. FIPS 180-4 says any change to a message will, with a very high probability, give a different digest, and this pair shows what that looks like in practice.</p>
+      <div class="note">
+        <p>A matching digest proves the seed wasn't swapped, but it doesn't change the price of a bet. If the pay table carries a house edge, your expected return stays below your stake.</p>
+      </div>
+
+      <h2>The fixed sizes inside the SHA256 hash function</h2>
+      <p>SHA-256 works with fixed sizes: messages shorter than 2^64 bits, 512-bit blocks, 32-bit words and a 256-bit digest (Figure 1 of the standard). Its siblings in the family differ in exactly these numbers. SHA-224 (section 6.3) runs the same computation from a different starting value and keeps only the left-most 224 bits. SHA-512 (section 6.4) is wider: messages under 2^128 bits, 1024-bit blocks, 64-bit words and 80 rounds. A checker that mixes these up won't agree with a SHA-256 seed hash, however carefully you compare the hex.</p>
+      <p>256 bits is 32 bytes, which is why a SHA256 digest is always 64 hex characters long. If you see a shorter string on screen, it's a truncated display, not a different hash function.</p>
+      <p>Before the first block is processed, the hash starts from eight fixed words called H(0), set in section 5.3.3. They are the first 32 bits of the fractional parts of the square roots of the first eight prime numbers:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Word</th>
+            <th>Hex</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>H0</td><td><code>6a09e667</code></td></tr>
+          <tr><td>H1</td><td><code>bb67ae85</code></td></tr>
+          <tr><td>H2</td><td><code>3c6ef372</code></td></tr>
+          <tr><td>H3</td><td><code>a54ff53a</code></td></tr>
+          <tr><td>H4</td><td><code>510e527f</code></td></tr>
+          <tr><td>H5</td><td><code>9b05688c</code></td></tr>
+          <tr><td>H6</td><td><code>1f83d9ab</code></td></tr>
+          <tr><td>H7</td><td><code>5be0cd19</code></td></tr>
+        </tbody>
+      </table>
+      <p>FIPS 180-4 describes the whole family as iterative, one-way hash functions. The digest is a condensed form of the message, so a change to the message shows up in it, and the standard names digital signatures, message authentication codes and random bit generation as typical uses.</p>
+      <p>The work happens in two stages. Preprocessing pads the message, cuts it into blocks and sets H(0). The hash computation then builds a message schedule and runs the rounds. For SHA-256 the whole walk looks like this:</p>
+      <ol class="steps">
+        <li>Pad the message until its length is a multiple of 512 bits.</li>
+        <li>Split it into 512-bit blocks of sixteen 32-bit words each.</li>
+        <li>Load the eight working variables from H(0) for the first block, and from the previous block's result after that.</li>
+        <li>Expand the sixteen words to 64 and run 64 rounds.</li>
+        <li>Add the working variables back onto the hash value. After the last block, those eight words are your digest.</li>
+      </ol>
+      <p>The <a href="https://www.cyber.gc.ca/en/guidance/cryptographic-algorithms-unclassified-protected-protected-b-information-itsp40111">Canadian Centre for Cyber Security</a> recommends SHA-256, as specified in FIPS 180-4, for digital signatures, keyed-hash message authentication codes, key derivation and random bit generators. Its guidance ITSP.40.111 (version 5, in effect since 29 May 2026) covers UNCLASSIFIED, PROTECTED A and PROTECTED B information and says SHA-224 should be phased out by the end of 2030. It's written for government systems rather than games, but it shows SHA-256 is still a recommended choice.</p>
+
+      <h2>How the hashing algorithm pads a message and builds 64 words</h2>
+      <p>Padding works like this (section 5.1.1): append a single 1 bit, then the smallest number of zero bits k that brings the length to 448 modulo 512, then the original length as a 64-bit integer. The result is a whole number of 512-bit blocks, and section 5.2.1 reads each block as sixteen 32-bit words. Words are big-endian (section 3.1), so the most significant bit sits on the left.</p>
+      <p>The standard works this through for <code>abc</code>: 24 message bits, a 1 bit, 423 zero bits and the length 24. Our demo seed is 152 bits long, so k is 295, since 152 + 1 + 295 = 448, and everything fits in one block. In hex, that block is:</p>
+      <pre><code>70662d7365727665722d736565642d64656d6f800000000000000000000000000000000000000000000000000000000000000000000000000000000000000098</code></pre>
+      <p>The first word, W0, is <code>70662d73</code>, which is simply ASCII for <code>pf-s</code>. W4 is <code>656d6f80</code>: the last three letters <code>emo</code> plus the 0x80 byte that carries the padding 1 bit. W15 is <code>00000098</code>, and 0x98 is 152, the bit length. Every word between W4 and W15 is zero.</p>
+      <figure>
+        <svg class="scheme" viewBox="0 0 960 168" role="img" aria-labelledby="pad-title pad-desc">
+          <title id="pad-title">SHA-256 padding of a short message into one 512-bit block</title>
+          <desc id="pad-desc">The message bytes, then a 1 bit, then zero bits, then a 64-bit length, filling one 512-bit block.</desc>
+          <rect x="16" y="36" width="150" height="96" fill="#e6dfd2" stroke="#1c1915" stroke-width="2"></rect>
+          <rect x="174" y="36" width="70" height="96" fill="#f4e7da" stroke="#9a3412" stroke-width="2"></rect>
+          <rect x="252" y="36" width="470" height="96" fill="#fffaf3" stroke="#1c1915" stroke-width="2"></rect>
+          <rect x="730" y="36" width="210" height="96" fill="#e3f0ec" stroke="#0f5c56" stroke-width="2"></rect>
+          <g font-family="Georgia, Palatino, serif" font-size="18" fill="#1c1915">
+            <text x="36" y="92">message</text>
+            <text x="198" y="92">1 bit</text>
+            <text x="430" y="92">zero bits</text>
+            <text x="778" y="92">64-bit length</text>
+          </g>
+        </svg>
+        <figcaption>The demo seed in one block: 152 bits of message, a 1 bit, 295 zero bits and the length 152. A longer seed spills over into more blocks of the same shape.</figcaption>
+      </figure>
+      <p>A 55-byte message still fits in one block: its 440 bits, plus the 1 bit, plus 7 zero bits, land exactly on 448, and the 64-bit length fills the rest. At 56 bytes there's no room left for the length, so k jumps to 511 and the padded message takes two blocks. Each extra block starts from the eight-word hash the previous one left behind.</p>
+      <p>Next, section 6.2.2 stretches the sixteen words W0 to W15 out to W63. For t from 16 to 63:</p>
+      <pre><code>W[t] = σ1(W[t-2]) + W[t-7] + σ0(W[t-15]) + W[t-16]   (mod 2^32)</code></pre>
+      <p>Here σ0(x) XORs a rotate-right by 7, a rotate-right by 18 and a shift-right by 3, while σ1(x) XORs a rotate-right by 17, a rotate-right by 19 and a shift-right by 10; section 4.1.2 defines both. On the demo block, W16 comes out as <code>cc6420ef</code> and W63 as <code>00c50565</code>. These words are produced by the formula, so you won't find them among the bytes of the seed.</p>
+
+      <h2>What happens in each of the 64 rounds</h2>
+      <p>Each block works with eight variables, a through h, loaded from the current hash value. On the first block, a starts as H0 (<code>6a09e667</code>) and h as H7 (<code>5be0cd19</code>). Round t mixes in a constant K[t] from section 4.2.2 and the schedule word W[t]. The 64 constants are the first 32 bits of the fractional parts of the cube roots of the first 64 primes, from K0 = <code>428a2f98</code> to K63 = <code>c67178f2</code>.</p>
+      <p>One round looks like this, with every addition taken modulo 2^32 (section 6.2.2):</p>
+      <pre><code>T1 = h + Σ1(e) + Ch(e, f, g) + K[t] + W[t]
+T2 = Σ0(a) + Maj(a, b, c)
+h, g, f = g, f, e
+e = d + T1
+d, c, b = c, b, a
+a = T1 + T2</code></pre>
+      <p>Ch(x, y, z) is a bitwise choice: where x is 1 it takes the bit from y, and where x is 0 it takes the bit from z. Maj(x, y, z) takes whichever bit value wins the majority among x, y and z. Σ0(x) XORs rotations by 2, 13 and 22, and Σ1(x) XORs rotations by 6, 11 and 25. All four are 32-bit functions from section 4.1.2, and the Python listing at the end uses exactly these.</p>
+      <p>After round 0 on the demo seed, the working variables look like this:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>a</th>
+            <th>b</th>
+            <th>c</th>
+            <th>d</th>
+            <th>e</th>
+            <th>f</th>
+            <th>g</th>
+            <th>h</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>6c6eb5c0</code></td>
+            <td><code>6a09e667</code></td>
+            <td><code>bb67ae85</code></td>
+            <td><code>3c6ef372</code></td>
+            <td><code>092e1015</code></td>
+            <td><code>510e527f</code></td>
+            <td><code>9b05688c</code></td>
+            <td><code>1f83d9ab</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Notice that b now holds the old a. Each round slides the variables along one place and computes fresh values for a and e, with the new a equal to T1 + T2. These eight words aren't the digest yet: after round 63 they're added, word by word, to the hash value the block started from. For this one-block message that sum is <code>db7c72760fd40ed6d97eb1b178f16111bebc06904d510b665b0b050d89f9ce1e</code>, the digest from the table above.</p>
+      <p>Move the slider to step through all 64 rounds. It hashes the demo seed right in your browser and shows the working variables after each round. The digest line shows the finished block, so it stays the same while you move the slider.</p>
+      <form class="calc" id="round-form">
+        <label for="round">Round of the demo block
+          <input id="round" type="range" min="0" max="63" value="0">
+        </label>
+        <p class="hint" id="round-label">After round 0 of 64. W and K are the two words mixed in on this round.</p>
+      </form>
+      <dl class="out" id="round-out"></dl>
+
+      <h2>Where SHA256 fits in a provably fair check</h2>
+      <p>In a provably fair game, the casino commits to a server seed by publishing its SHA-256 digest before you bet. Once the seed is revealed, you hash those bytes yourself and compare all 64 characters. Because the function is one-way, seeing the digest early doesn't give the seed away, but it does let you catch a seed that was swapped after the hash went out.</p>
+      <p>The digest doesn't decide your payout, though. A round can match its hash perfectly and still be priced with a house edge, so the expected return stays under your stake, and changing your bet size doesn't remove that edge. To check a revealed server seed properly, you also need the client seed and the nonce. Results that depend on both a secret and public data use HMAC-SHA256, a keyed hash built on SHA-256, and turning that keyed digest into a dice roll or a multiplier takes a further formula that isn't part of FIPS 180-4.</p>
+
+      <h2>Hash SHA256: quick answers</h2>
+      <h3>What is a SHA256 hash?</h3>
+      <p>SHA256, or SHA-256, is the hash function defined in FIPS 180-4. It turns any message shorter than 2^64 bits into a 256-bit digest, written as 64 hexadecimal characters, and the same message always gives the same digest.</p>
+      <h3>How does SHA256 work?</h3>
+      <p>The message is padded to a multiple of 512 bits and split into blocks. Each block's sixteen words are expanded to 64, then eight working variables go through 64 rounds and are added back onto the hash state. After the last block, those eight words are the digest.</p>
+      <h3>What is an example of a SHA256 hash?</h3>
+      <p>The 19-byte string <code>pf-server-seed-demo</code> hashes to <code>db7c72760fd40ed6d97eb1b178f16111bebc06904d510b665b0b050d89f9ce1e</code>. Two standard check values: the empty message gives <code>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code>, and <code>abc</code> gives <code>ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad</code>.</p>
+      <h3>Is SHA256 encryption?</h3>
+      <p>No. SHA-256 uses no key and runs only one way, from the message to the digest. Encryption is reversible: with the right key you get the original message back. That's the core difference between hashing and encryption.</p>
+      <h3>Can you reverse a SHA256 hash?</h3>
+      <p>No. FIPS 180-4 calls SHA-256 a one-way hash function, so there's no practical way to work the message back out of the digest. All you can do is guess candidate strings and hash them forward until one matches, and that search is what people really mean by decrypting a SHA256 hash.</p>
+
+      <h2>The same rounds, in Python</h2>
+      <p>The listing below follows section 6.2 step by step and imports nothing. At the end it checks itself against the empty message, <code>abc</code> and the demo seed.</p>
+      <pre><code>MASK = 0xFFFFFFFF
+
+def rotr(x, n):
+    return ((x >> n) | (x << (32 - n))) & MASK
+
+K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+]
+
+def sha256(message):
+    bit_len = len(message) * 8
+    if bit_len >= 2 ** 64:
+        raise ValueError("message length must be under 2^64 bits")
+    padded = bytearray(message)
+    padded.append(0x80)
+    while (len(padded) * 8) % 512 != 448:
+        padded.append(0)
+    padded += bit_len.to_bytes(8, "big")
+    h = [
+        0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+        0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
+    ]
+    for off in range(0, len(padded), 64):
+        block = padded[off:off + 64]
+        w = [int.from_bytes(block[i:i + 4], "big") for i in range(0, 64, 4)]
+        for t in range(16, 64):
+            s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >> 3)
+            s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >> 10)
+            w.append((s1 + w[t - 7] + s0 + w[t - 16]) & MASK)
+        a, b, c, d, e, f, g, hh = h
+        for t in range(64):
+            S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)
+            ch = (e & f) ^ ((e ^ MASK) & g)
+            T1 = (hh + S1 + ch + K[t] + w[t]) & MASK
+            S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)
+            maj = (a & b) ^ (a & c) ^ (b & c)
+            T2 = (S0 + maj) & MASK
+            hh, g, f, e, d, c, b, a = g, f, e, (d + T1) & MASK, c, b, a, (T1 + T2) & MASK
+        h = [(x + y) & MASK for x, y in zip((a, b, c, d, e, f, g, hh), h)]
+    return "".join(f"{x:08x}" for x in h)
+
+expect = {
+    b"": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    b"abc": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+    b"pf-server-seed-demo": "db7c72760fd40ed6d97eb1b178f16111bebc06904d510b665b0b050d89f9ce1e",
+}
+for msg, digest in expect.items():
+    got = sha256(msg)
+    print(msg.decode() or "empty", got)
+    if got != digest:
+        raise SystemExit("digest mismatch")</code></pre>
+      <p>Save it as a file and run it with Python 3. You should see:</p>
+      <pre><code>empty e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+abc ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+pf-server-seed-demo db7c72760fd40ed6d97eb1b178f16111bebc06904d510b665b0b050d89f9ce1e</code></pre>
+    </article>
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+      <p>This site is not directed at residents of the United States, the United Kingdom, France, the Netherlands, Slovakia, Brazil, Germany, Japan, India, Argentina, Kazakhstan, or Australia.</p>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      var K = [
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+        0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+        0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+        0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+        0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+      ];
+      function rotr(x, n) {
+        return ((x >>> n) | (x << (32 - n))) >>> 0;
+      }
+      function sha256State(bytes) {
+        var bitLen = bytes.length * 8;
+        var padded = bytes.slice();
+        padded.push(0x80);
+        while ((padded.length * 8) % 512 !== 448) padded.push(0);
+        var hi = Math.floor(bitLen / 0x100000000);
+        var lo = bitLen >>> 0;
+        padded.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255);
+        padded.push((lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+        var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+        var rounds = [];
+        var off;
+        for (off = 0; off < padded.length; off += 64) {
+          var W = [];
+          var i;
+          for (i = 0; i < 16; i++) {
+            var j = off + i * 4;
+            W.push((((padded[j] << 24) | (padded[j + 1] << 16) | (padded[j + 2] << 8) | padded[j + 3]) >>> 0));
+          }
+          var t;
+          for (t = 16; t < 64; t++) {
+            var s0 = (rotr(W[t - 15], 7) ^ rotr(W[t - 15], 18) ^ (W[t - 15] >>> 3)) >>> 0;
+            var s1 = (rotr(W[t - 2], 17) ^ rotr(W[t - 2], 19) ^ (W[t - 2] >>> 10)) >>> 0;
+            W.push((s1 + W[t - 7] + s0 + W[t - 16]) >>> 0);
+          }
+          var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+          var start = H.slice();
+          for (t = 0; t < 64; t++) {
+            var S1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) >>> 0;
+            var ch = ((e & f) ^ ((~e) & g)) >>> 0;
+            var T1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+            var S0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) >>> 0;
+            var maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+            var T2 = (S0 + maj) >>> 0;
+            h = g;
+            g = f;
+            f = e;
+            e = (d + T1) >>> 0;
+            d = c;
+            c = b;
+            b = a;
+            a = (T1 + T2) >>> 0;
+            rounds.push({ t: t, w: W[t], k: K[t], a: a, b: b, c: c, d: d, e: e, f: f, g: g, h: h });
+          }
+          H = [a, b, c, d, e, f, g, h].map(function (x, idx) { return (x + start[idx]) >>> 0; });
+        }
+        return {
+          rounds: rounds,
+          digest: H.map(function (x) { return x.toString(16).padStart(8, "0"); }).join("")
+        };
+      }
+      function hex8(n) { return n.toString(16).padStart(8, "0"); }
+      var seed = [];
+      var text = "pf-server-seed-demo";
+      var p;
+      for (p = 0; p < text.length; p++) seed.push(text.charCodeAt(p));
+      var state = sha256State(seed);
+      var known = "db7c72760fd40ed6d97eb1b178f16111bebc06904d510b665b0b050d89f9ce1e";
+      var out = document.getElementById("round-out");
+      var label = document.getElementById("round-label");
+      var slider = document.getElementById("round");
+      function paint() {
+        var t = Number(slider.value);
+        var r = state.rounds[t];
+        label.textContent = "After round " + t + " of 64. W and K are the two words mixed in on this round.";
+        var match = state.digest === known;
+        out.innerHTML =
+          "<dt>W[" + t + "]</dt><dd>" + hex8(r.w) + "</dd>" +
+          "<dt>K[" + t + "]</dt><dd>" + hex8(r.k) + "</dd>" +
+          "<dt>a b c d</dt><dd>" + hex8(r.a) + " " + hex8(r.b) + " " + hex8(r.c) + " " + hex8(r.d) + "</dd>" +
+          "<dt>e f g h</dt><dd>" + hex8(r.e) + " " + hex8(r.f) + " " + hex8(r.g) + " " + hex8(r.h) + "</dd>" +
+          "<dt>digest after the block</dt><dd class=\"" + (match ? "ok" : "bad") + "\">" + state.digest + "</dd>";
+      }
+      slider.addEventListener("input", paint);
+      paint();
+    }());
+  </script>
+</body>
+</html>

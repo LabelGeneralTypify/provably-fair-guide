@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keno Smart Pick vs Your Own Numbers: The Math</title>
+  <meta name="description" content="A keno smart pick built from hot or overdue numbers has the same odds as a quick pick or your own numbers. See the proof and test it in a simulator.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/keno-smart-pick/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Keno Smart Pick vs Your Own Numbers: The Math">
+  <meta property="og:description" content="A keno smart pick built from hot or overdue numbers has the same odds as a quick pick or your own numbers. See the proof and test it in a simulator.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/keno-smart-pick/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/keno-smart-pick/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/keno-smart-pick/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Keno Smart Pick vs Your Own Numbers: The Math",
+        "description": "A keno smart pick built from hot or overdue numbers has the same odds as a quick pick or your own numbers. See the proof and test it in a simulator.",
+        "datePublished": "2026-12-08",
+        "dateModified": "2026-12-08",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/keno-smart-pick/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/keno-smart-pick/",
+        "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+        "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a keno smart pick?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It's a set of keno numbers suggested for you from the record of recent draws, usually a mix of the most frequent (hot) and the longest-missing (overdue) numbers. In Canada the name mostly comes from lottery-statistics websites that post smart picks for Ontario's Daily Keno. The lottery itself offers Quick Pick, where the terminal chooses your numbers at random."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a smart pick better than a quick pick in keno?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every set of the same size has the same chance of every catch, so a smart pick, a quick pick and numbers you chose yourself are equal. In a simulation of 300,000 Ontario-style draws, 4-spot tickets built from hot numbers, overdue numbers, a fixed set and quick picks all averaged about 1.14 catches, which is what the formula predicts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do hot numbers come up more often in keno?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not in a fair random draw. In a 100-draw window on a 1 to 70 board, each number is expected 28.57 times, and pure chance alone makes the most frequent number show up about 40 times and the least frequent about 18. That gap is what hot and cold lists measure, and it says nothing about the next draw."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a smart pick improve my odds of winning keno?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Your chance of catching all 4 on a 4-spot Ontario Daily Keno ticket is 1 in 189.25 whatever four numbers you play. What does change your result is how many spots you play, the paytable and how much you stake, and the expected return stays below what you pay on every ticket."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <span aria-current="page">Keno smart pick</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 8 December 2026</p>
+      <h1>Keno Smart Pick vs Your Own Numbers: The Math</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Keno smart pick: a glass draw drum full of glowing balls by a lake at dusk">
+      <p class="lead">A keno smart pick is a set of numbers suggested from past draws, usually the "hot" numbers that came up most and the "overdue" ones that haven't come up for a while. It has exactly the same chance of winning as a random quick pick or numbers you choose yourself. In a fair draw every set of the same size is equally likely to be caught, so the only things that move your result are how many spots you play, the paytable and your stake.</p>
+      <p>Below is the proof in one formula, followed by a simulator that pits a smart pick against a quick pick over thousands of draws right in your browser.</p>
+
+      <h2>Smart pick, quick pick and Ontario's Daily Keno</h2>
+      <p>If you searched for a keno smart pick in Canada, most of what you'll find is about Ontario's Daily Keno. Lottery-statistics websites take the recent results of the midday and evening draws, rank the numbers by how often they appeared and how long they've been missing, and publish a few "smart pick" sets built from those lists. These sets aren't a lottery product. They're a third-party reading of old results.</p>
+      <p>What the lottery itself sells is Quick Pick. Under OLG's <a href="https://www.olg.ca/en/lottery/game-conditions/daily-keno.html" rel="noopener">Daily Keno game conditions</a>, the corporation draws 20 numbers at random from 1 to 70, twice a day at about 2:00 p.m. and 10:30 p.m. Eastern, and you play a pick category of 2 to 10 numbers. Quick Pick, where the terminal picks your numbers at random, is listed among the ways to play. So a quick pick is random by design, and a smart pick is a choice somebody made using the past. The draw treats both the same way.</p>
+      <p>Most other keno games, including the fast ones that draw every few minutes, use a board of 1 to 80 instead. The argument on this page works for any board size, and the simulator below lets you switch between 70 and 80. For the rules of the 80-number game and the house edge on a sample paytable, see our <a href="../keno/">keno rules and odds explainer</a>.</p>
+
+      <h2>Why every set of numbers has the same odds</h2>
+      <p>A random draw of 20 numbers from 70 means every possible group of 20 is equally likely. Swap the labels on any two numbers, say 16 and 29, and the list of possible draws looks exactly the same, just relabelled. That symmetry is the whole proof. If no draw is favoured, no number is favoured, and no set of 4 numbers can be caught more often than another set of 4.</p>
+      <p>The chance of catching exactly h of your s spots on a 70-number board is</p>
+      <p>P(h of s) = C(s, h) × C(70 − s, 20 − h) / C(70, 20).</p>
+      <p>The formula contains only the board size, the 20 drawn, how many spots you play and how many you catch. Which numbers you picked, how they did last week and who chose them never appear. For a 4-spot ticket the chance of catching all four is C(20, 4) / C(70, 4) = 4,845 / 916,895, or 1 in 189.25, for 7-14-21-28, for the four hottest numbers of the month and for any quick pick.</p>
+      <p>Each ticket is one of a very large number of equally good options. The table shows how many different tickets exist on Ontario's board, and how many of your numbers you can expect to be drawn on average, which is simply your spots × 20 / 70.</p>
+      <table>
+        <caption>Possible tickets and average catches on a 20-of-70 draw</caption>
+        <thead>
+          <tr>
+            <th>Spots</th>
+            <th>Different tickets you could play</th>
+            <th>Average catches per draw</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>2</td><td>2,415</td><td>0.5714</td></tr>
+          <tr><td>4</td><td>916,895</td><td>1.1429</td></tr>
+          <tr><td>6</td><td>131,115,985</td><td>1.7143</td></tr>
+          <tr><td>8</td><td>9,440,350,920</td><td>2.2857</td></tr>
+          <tr><td>10</td><td>396,704,524,216</td><td>2.8571</td></tr>
+        </tbody>
+      </table>
+      <p>A smart pick narrows those hundreds of thousands, or billions, of tickets down to one, but it doesn't pick a better one, because there isn't a better one to find. To see the full chance of every catch count for each spot size, use our keno odds calculator.</p>
+
+      <h2>What hot and overdue numbers really show</h2>
+      <p>On a 1 to 70 board each number has a 20 in 70 chance, about 28.6%, of being drawn in any game. Over 100 draws you'd expect each number to appear 28.57 times, with a standard deviation of about 4.52. So even in a perfectly fair game the counts spread out, and some numbers will always look hot while others look cold.</p>
+      <p>To see how far they spread by chance alone, we simulated 20,000 separate windows of 100 fair draws and sorted the 70 counts in each one.</p>
+      <table>
+        <caption>Number counts in 100 fair draws of 20 from 70, averaged over 20,000 windows</caption>
+        <thead>
+          <tr>
+            <th>Position in the list</th>
+            <th>Average times drawn</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Expected for every number</td><td>28.57</td></tr>
+          <tr><td>Hottest number</td><td>39.67</td></tr>
+          <tr><td>10th hottest</td><td>33.57</td></tr>
+          <tr><td>Coldest number</td><td>18.19</td></tr>
+        </tbody>
+      </table>
+      <p>A "top 10 hot numbers" list of a fair game will typically start around 40 appearances and still be running at about 34 by the tenth entry, while the coldest number sits near 18. That's what randomness looks like over 100 draws, and the next draw is a fresh one with no memory of it. Overdue lists work the same way. Each draw misses 50 of the 70 numbers, so a number that has been absent for a dozen games is common, and its chance in the next game is still 20 in 70.</p>
+      <p>The same reasoning applies to frequency charts for any keno game, including the 80-number versions. A real fault in a draw machine or a broken random number generator would show up as a lasting bias over many thousands of draws. A list of 100 recent results is far too short to spot one.</p>
+
+      <h2>Smart pick against quick pick: run the test yourself</h2>
+      <p>The simulator plays four 4-spot strategies, or whatever spot size you choose, against the same random draws. Before every draw it rebuilds the hot list from the previous 100 draws, a common window on smart pick sites, and checks how each ticket did.</p>
+      <ul>
+        <li><strong>Hot</strong> plays the most frequent numbers of the last 100 draws.</li>
+        <li><strong>Overdue</strong> plays the numbers that have gone longest without being drawn.</li>
+        <li><strong>Own numbers</strong> plays the same fixed set every time, multiples of 7.</li>
+        <li><strong>Quick pick</strong> plays a fresh random set each draw.</li>
+      </ul>
+      <form id="sim" class="calc">
+        <label>Board size
+          <input name="board" type="number" value="70" min="70" max="80" step="10" inputmode="numeric">
+        </label>
+        <p class="hint">70 for Ontario's Daily Keno, 80 for most other keno games. 20 numbers are drawn either way.</p>
+        <label>Spots on each ticket
+          <input name="spots" type="number" value="4" min="2" max="10" step="1" inputmode="numeric">
+        </label>
+        <label>Number of draws
+          <input name="draws" type="number" value="50000" min="1000" max="200000" step="1000" inputmode="numeric">
+        </label>
+        <p class="hint">1,000 to 200,000. Large runs can take a few seconds. Draws use your browser's crypto random number generator.</p>
+        <button type="submit">Run the draws</button>
+      </form>
+      <div id="out" aria-live="polite">
+        <p class="hint">Press the button to run the simulation.</p>
+      </div>
+      <p>Run it a few times and the leader keeps changing. With a long run all four lines settle on the same average catches as the formula, and the count of perfect tickets lands near the expected figure for every strategy. Small runs drift around that figure, which is exactly the noise a hot list picks up.</p>
+      <p>We ran the same test in Python on 300,000 draws of 20 from 70 with 4-spot tickets. The formula predicts 1.1429 catches per draw and a perfect 4 of 4 once in 189.25 draws, so about 1,585 times.</p>
+      <table>
+        <caption>300,000 simulated Ontario-style draws, 4-spot tickets</caption>
+        <thead>
+          <tr>
+            <th>Strategy</th>
+            <th>Average catches</th>
+            <th>Caught all 4</th>
+            <th>Once every</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Hot numbers</td><td>1.1453</td><td>1,623</td><td>184.8 draws</td></tr>
+          <tr><td>Overdue numbers</td><td>1.1429</td><td>1,573</td><td>190.7 draws</td></tr>
+          <tr><td>Own numbers (7, 14, 21, 28)</td><td>1.1427</td><td>1,587</td><td>189.0 draws</td></tr>
+          <tr><td>Quick pick</td><td>1.1421</td><td>1,542</td><td>194.6 draws</td></tr>
+        </tbody>
+      </table>
+      <p>The spread between 1,542 and 1,623 perfect tickets is ordinary sampling noise. With an expected 1,585 hits, a standard deviation of about 40 is normal, and no line is more than 1.1 standard deviations from the prediction. Run it again with another seed and a different strategy comes out on top.</p>
+      <pre><code>import random
+
+rng = random.Random(2026)
+BOARD, DRAWN, SPOTS, WINDOW = 70, 20, 4, 100
+counts = [0] * (BOARD + 1)
+last_seen = [0] * (BOARD + 1)
+recent = []
+stats = {name: [0, 0] for name in ("hot", "overdue", "own", "quick")}
+
+for i in range(300_000 + WINDOW):
+    draw = set(rng.sample(range(1, BOARD + 1), DRAWN))
+    if i &gt;= WINDOW:
+        nums = range(1, BOARD + 1)
+        picks = {
+            "hot": sorted(nums, key=lambda x: (-counts[x], x))[:SPOTS],
+            "overdue": sorted(nums, key=lambda x: (last_seen[x], x))[:SPOTS],
+            "own": [7, 14, 21, 28],
+            "quick": rng.sample(range(1, BOARD + 1), SPOTS),
+        }
+        for name, pick in picks.items():
+            caught = len(draw.intersection(pick))
+            stats[name][0] += caught
+            stats[name][1] += caught == SPOTS
+    recent.append(draw)
+    for x in draw:
+        counts[x] += 1
+        last_seen[x] = i + 1
+    if len(recent) &gt; WINDOW:
+        for x in recent.pop(0):
+            counts[x] -= 1
+
+for name, (caught, perfect) in stats.items():
+    print(name, round(caught / 300_000, 4), perfect)</code></pre>
+
+      <h2>When the numbers you pick do matter a little</h2>
+      <p>There's one rare case where your choice makes a difference, and it isn't about winning more often. Daily Keno pays fixed prizes, but OLG's conditions cap the total paid per draw in each prize category at $4,000,000 and split it in proportion if winning claims go over that. The top prize for 10 of 10 is $250,000 on a $1 ticket, so it would take more than sixteen $1 winners in the same draw to go over the cap.</p>
+      <p>Smart pick sets are published for anyone to copy, and many people also play birthdays, patterns on the slip or the same "lucky" numbers. If a widely shared set ever came in, its winners would be more likely to hit that cap and share. A quick pick avoids that small risk. It's an edge case, and it never changes your chance of catching.</p>
+
+      <h2>What actually changes your result</h2>
+      <p>Since the choice of numbers is neutral, the decisions worth your attention are the ones the formula does contain. The number of spots decides which prize rows you can reach and how often. The paytable decides how much of each dollar comes back, and on Ontario's paytable a 4-spot ticket returns about $0.53 for every $1, since its only prize is $100 for catching all four. Our page on what the Daily Keno paytable returns works through every pick category. Your stake and how often you play decide how much that built-in loss adds up to over a month.</p>
+      <p>If you're new to the game, our <a href="../how-to-play-keno/">step-by-step guide to playing keno</a> walks through the slip, the draw and the prize list. And if keno has stopped feeling like entertainment, the support link at the bottom of this page is a good place to start. For more of the math behind casino and lottery games, head back to the <a href="../index.html">Provably Fair Guide</a> home page.</p>
+
+      <h2>Keno smart pick questions</h2>
+      <h3>What is a keno smart pick?</h3>
+      <p>It's a set of keno numbers suggested for you from the record of recent draws, usually a mix of the most frequent (hot) and the longest-missing (overdue) numbers. In Canada the name mostly comes from lottery-statistics websites that post smart picks for Ontario's Daily Keno. The lottery itself offers Quick Pick, where the terminal chooses your numbers at random.</p>
+      <h3>Is a smart pick better than a quick pick in keno?</h3>
+      <p>No. Every set of the same size has the same chance of every catch, so a smart pick, a quick pick and numbers you chose yourself are equal. In a simulation of 300,000 Ontario-style draws, 4-spot tickets built from hot numbers, overdue numbers, a fixed set and quick picks all averaged about 1.14 catches, which is what the formula predicts.</p>
+      <h3>Do hot numbers come up more often in keno?</h3>
+      <p>Not in a fair random draw. In a 100-draw window on a 1 to 70 board, each number is expected 28.57 times, and pure chance alone makes the most frequent number show up about 40 times and the least frequent about 18. That gap is what hot and cold lists measure, and it says nothing about the next draw.</p>
+      <h3>Can a smart pick improve my odds of winning keno?</h3>
+      <p>No. Your chance of catching all 4 on a 4-spot Ontario Daily Keno ticket is 1 in 189.25 whatever four numbers you play. What does change your result is how many spots you play, the paytable and how much you stake, and the expected return stays below what you pay on every ticket.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    function comb(n, k) {
+      if (k < 0 || k > n) return 0;
+      var r = 1;
+      for (var i = 1; i <= k; i++) r = r * (n - k + i) / i;
+      return r;
+    }
+
+    function cryptoRandom() {
+      var buf = new Uint32Array(4096), pos = buf.length;
+      return function () {
+        if (pos >= buf.length) { crypto.getRandomValues(buf); pos = 0; }
+        return buf[pos++] / 4294967296;
+      };
+    }
+
+    function simulateKeno(board, spots, draws, rand) {
+      var drawn = 20, windowSize = 100;
+      var count = new Array(board + 1).fill(0);
+      var last = new Array(board + 1).fill(0);
+      var history = [];
+      var fixed = [];
+      for (var f = 1; f <= spots; f++) fixed.push(f * 7 > board ? f : f * 7);
+      var names = ['hot', 'overdue', 'fixed', 'quick'];
+      var res = {};
+      names.forEach(function (n) { res[n] = { catches: 0, all: 0 }; });
+      var pool = [];
+      for (var i = 1; i <= board; i++) pool.push(i);
+      var nums = pool.slice();
+      function sample(k) {
+        for (var j = 0; j < k; j++) {
+          var r = j + Math.floor(rand() * (board - j));
+          var t = pool[j]; pool[j] = pool[r]; pool[r] = t;
+        }
+        return pool.slice(0, k);
+      }
+      for (var d = 0; d < draws + windowSize; d++) {
+        var draw = sample(drawn);
+        if (d >= windowSize) {
+          var hit = new Uint8Array(board + 1);
+          draw.forEach(function (x) { hit[x] = 1; });
+          var byHot = nums.slice().sort(function (a, b) { return count[b] - count[a] || a - b; });
+          var byOverdue = nums.slice().sort(function (a, b) { return last[a] - last[b] || a - b; });
+          var picks = { hot: byHot.slice(0, spots), overdue: byOverdue.slice(0, spots), fixed: fixed, quick: sample(spots) };
+          names.forEach(function (n) {
+            var h = 0;
+            picks[n].forEach(function (x) { h += hit[x]; });
+            res[n].catches += h;
+            if (h === spots) res[n].all++;
+          });
+        }
+        history.push(draw);
+        draw.forEach(function (x) { count[x]++; last[x] = d + 1; });
+        if (history.length > windowSize) history.shift().forEach(function (x) { count[x]--; });
+      }
+      return {
+        expectedCatches: spots * drawn / board,
+        pAll: comb(drawn, spots) / comb(board, spots),
+        results: names.map(function (n) { return { name: n, avgCatches: res[n].catches / draws, all: res[n].all }; })
+      };
+    }
+
+    var labels = { hot: 'Hot numbers', overdue: 'Overdue numbers', fixed: 'Own numbers', quick: 'Quick pick' };
+    var form = document.getElementById('sim');
+    var out = document.getElementById('out');
+
+    function clamp(v, lo, hi, def) {
+      v = parseInt(v, 10);
+      if (isNaN(v)) return def;
+      return Math.min(hi, Math.max(lo, v));
+    }
+
+    function fmt(x, digits) {
+      return x.toLocaleString('en-CA', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var board = clamp(form.board.value, 70, 80, 70) >= 75 ? 80 : 70;
+      var spots = clamp(form.spots.value, 2, 10, 4);
+      var draws = clamp(form.draws.value, 1000, 200000, 50000);
+      form.board.value = board; form.spots.value = spots; form.draws.value = draws;
+      out.innerHTML = '<p class="hint">Running ' + fmt(draws, 0) + ' draws…</p>';
+      setTimeout(function () {
+        var r = simulateKeno(board, spots, draws, cryptoRandom());
+        var expAll = r.pAll * draws;
+        var rows = r.results.map(function (x) {
+          return '<tr><td>' + labels[x.name] + '</td><td>' + fmt(x.avgCatches, 4) + '</td><td>' + fmt(x.all, 0) + '</td></tr>';
+        }).join('');
+        out.innerHTML = '<table><caption>' + fmt(draws, 0) + ' draws of 20 from ' + board + ', ' + spots + '-spot tickets</caption>' +
+          '<thead><tr><th>Strategy</th><th>Average catches</th><th>Caught all ' + spots + '</th></tr></thead><tbody>' + rows +
+          '<tr><td>Formula</td><td>' + fmt(r.expectedCatches, 4) + '</td><td>' + fmt(expAll, 1) + ' expected</td></tr></tbody></table>' +
+          '<p class="hint">Chance of catching all ' + spots + ' on any ticket: 1 in ' + fmt(1 / r.pAll, 2) + '.</p>';
+      }, 30);
+    });
+  })();
+  </script>
+</body>
+</html>
