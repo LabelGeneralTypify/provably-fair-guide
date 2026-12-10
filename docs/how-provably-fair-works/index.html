@@ -99,6 +99,7 @@
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
         <span aria-current="page">How provably fair works</span>
+        <a href="../crash-game-algorithm/">Crash game algorithm</a>
       </nav>
     </div>
   </header>
@@ -231,7 +232,7 @@ for nonce, reported in history.items():
       </dl>
 
       <h2>The provably fair system around the six steps</h2>
-      <p>What the steps describe is a commit-and-reveal scheme, and that scheme is the provably fair system in every version you'll meet. The details vary from game to game. Some use HMAC-SHA512 and read more bytes per digest, others put the nonce first or leave out the cursor. Multiplayer crash games often work differently again, taking every round from a chain of hashes published in advance, because one result has to serve all players at once. Our page on the crash game algorithm walks through that chain.</p>
+      <p>What the steps describe is a commit-and-reveal scheme, and that scheme is the provably fair system in every version you'll meet. The details vary from game to game. Some use HMAC-SHA512 and read more bytes per digest, others put the nonce first or leave out the cursor. Multiplayer crash games often work differently again, taking every round from a chain of hashes published in advance, because one result has to serve all players at once. Our page on the <a href="../crash-game-algorithm/">crash game algorithm</a> walks through that chain.</p>
       <p>Because there's no single standard, a check is only as good as the formula you check against. When a game doesn't publish its formula, its bets can't be verified, whatever its fairness page says.</p>
 
       <h2>Provably fair technology next to a certified RNG</h2>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dice Odds Calculator: Any Number of Dice, Any Target</title>
+  <meta name="description" content="Dice odds calculator for any number of dice and sides: the exact chance of a sum, at least or at most a target, plus win chance and payout in crypto dice.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/dice-odds-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dice Odds Calculator: Any Number of Dice, Any Target">
+  <meta property="og:description" content="Dice odds calculator for any number of dice and sides: the exact chance of a sum, at least or at most a target, plus win chance and payout in crypto dice.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/dice-odds-calculator/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/dice-odds-calculator/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/dice-odds-calculator/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    form.calc select {
+      display: block;
+      width: 100%;
+      margin-top: 0.3rem;
+      font: 0.92rem/1.4 "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 0.45rem 0.55rem;
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Dice odds calculator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any modern web browser",
+        "browserRequirements": "JavaScript with BigInt support",
+        "url": "https://labelgeneraltypify.github.io/provably-fair-guide/dice-odds-calculator/",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/dice-odds-calculator/cover.webp",
+        "description": "Exact odds for the sum of 1 to 100 dice with 2 to 100 sides each: exactly, at least or at most a target, counted with whole numbers. A second tool turns a roll-under target and house edge in crypto dice into win chance, payout multiplier and expected loss.",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CAD" },
+        "inLanguage": "en-CA",
+        "datePublished": "2026-12-10",
+        "dateModified": "2026-12-10",
+        "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+        "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What are the odds of rolling a 7 with two dice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Exactly 1 in 6. Two six-sided dice can land 36 ways, and six of them add up to 7: 1+6, 2+5, 3+4, 4+3, 5+2 and 6+1. No other total has as many combinations, which is why 7 is the most common roll."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many outcomes are there when you roll dice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Multiply the number of sides by itself once per die. Two six-sided dice give 6 × 6 = 36 outcomes, three give 216, and five give 7,776. A single d20 has 20, and ten d20s have 10,240,000,000,000."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the odds of rolling at least one 6?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Work out the chance of no 6 at all and take it away from 1. With four dice that's 1 − (5/6)^4 = 51.77%, so four dice are the first count where a 6 shows up more often than not. With six dice the chance is 66.51%, not 100%."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is the multiplier in crypto dice calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Divide what the game pays back by your win chance. With a 1% house edge the payback is 99%, so a 50% chance pays 0.99 / 0.50 = 1.98x and a 10% chance pays 9.9x. Win chance times multiplier always comes back to 0.99, whatever target you choose."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a betting system beat dice odds?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Each roll is independent, so a run of losses doesn't make a win due, and changing the target or the bet size only trades how often you win for how much you win. Every bet still returns 1 minus the house edge on average, so the expected result over many rolls is a loss."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../crash-game-algorithm/">Crash game algorithm</a>
+        <span aria-current="page">Dice odds calculator</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 10 December 2026</p>
+      <h1>Dice Odds Calculator: Any Number of Dice, Any Target</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Dice odds calculator: cyan and violet dice above a bell-shaped curve of bars on a dark background">
+      <p class="lead">This dice odds calculator gives you the exact chance of rolling a given total with any number of dice, from one d6 to a hundred d100, and also the chance of landing at least or at most that total. Two six-sided dice, for example, make a 7 exactly 1 time in 6, and three dice make a 10 exactly 1 time in 8.</p>
+      <p>A second calculator further down handles crypto dice, where you pick a roll-under target and the game sets the payout. It shows your win chance, the multiplier and how much the house edge takes from you over a run of bets.</p>
+
+      <h2>Sum of the dice: exact odds</h2>
+      <p>Enter how many dice you roll, how many sides each one has, and the total you're after. The calculator counts every combination with whole numbers, so even sixty dice come out as an exact count rather than an estimate.</p>
+      <form id="sumcalc" class="calc">
+        <label>Number of dice
+          <input name="dice" type="number" min="1" max="100" step="1" value="3" inputmode="numeric">
+        </label>
+        <label>Sides on each die
+          <input name="sides" type="number" min="2" max="100" step="1" value="6" inputmode="numeric">
+        </label>
+        <p class="hint">6 for ordinary dice, 4, 8, 10, 12 or 20 for tabletop dice. Every die gets the same number of sides.</p>
+        <label>Target total
+          <input name="target" type="number" step="1" value="10" inputmode="numeric">
+        </label>
+        <label>Count a win when the total is
+          <select name="mode">
+            <option value="eq" selected>Exactly the target</option>
+            <option value="ge">The target or higher</option>
+            <option value="le">The target or lower</option>
+          </select>
+        </label>
+        <button type="submit">Calculate odds</button>
+      </form>
+      <dl class="out" id="sumout" aria-live="polite">
+        <dt>Waiting</dt>
+        <dd>Working out 3 six-sided dice totalling exactly 10.</dd>
+      </dl>
+      <noscript><p>The calculator needs JavaScript. Without it, the Python script near the end of the page gives the same counts.</p></noscript>
+      <p>"1 in N" is the average number of rolls per hit. Odds against, as bookmakers write them, are the misses set against the hits, so a 1-in-6 chance is 5 to 1 against. The most likely total and the average are shown as well, since that's usually the first thing you want to know about a new combination of dice.</p>
+
+      <h2>How the count works</h2>
+      <p>With n dice of s sides there are s<sup>n</sup> equally likely outcomes, and the odds of a total are simply the number of outcomes that add up to it divided by s<sup>n</sup>. Two d6s give 36 outcomes, three give 216, four give 1,296. The hard part is counting the ways to reach each total once the dice pile up.</p>
+      <p>The calculator builds the count one die at a time. Start with a single die, where every face has one way. Adding a die means each new total collects the ways of the old totals that sit 1 to s below it. Repeat until all the dice are in, and you have the number of ways for every total at once. That's the same answer as the closed formula for dice sums that J. V. Uspensky published in 1937, which you can see written out on <a href="https://mathworld.wolfram.com/Dice.html">Wolfram MathWorld's page on dice</a>:</p>
+      <p>P(total = p) = 1 / s<sup>n</sup> × Σ<sub>k=0…⌊(p−n)/s⌋</sub> (−1)<sup>k</sup> × C(n, k) × C(p − s·k − 1, n − 1).</p>
+      <p>For "at least" and "at most" the calculator adds up the ways for every qualifying total before dividing. Nothing is rounded until the final percentage, which is why the fraction it prints is exact.</p>
+
+      <h2>Two dice: all 36 outcomes</h2>
+      <p>Two six-sided dice are where most people meet probability, at the craps table or in board games. Each total has a fixed number of combinations, rising by one from 2 up to 7 and falling by one again down to 12.</p>
+      <table>
+        <caption>Two six-sided dice: ways and chance of each total</caption>
+        <thead>
+          <tr>
+            <th>Total</th>
+            <th>Ways out of 36</th>
+            <th>Chance</th>
+            <th>1 in</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>2 or 12</td><td>1</td><td>2.78%</td><td>36</td></tr>
+          <tr><td>3 or 11</td><td>2</td><td>5.56%</td><td>18</td></tr>
+          <tr><td>4 or 10</td><td>3</td><td>8.33%</td><td>12</td></tr>
+          <tr><td>5 or 9</td><td>4</td><td>11.11%</td><td>9</td></tr>
+          <tr><td>6 or 8</td><td>5</td><td>13.89%</td><td>7.2</td></tr>
+          <tr><td>7</td><td>6</td><td>16.67%</td><td>6</td></tr>
+        </tbody>
+      </table>
+      <p>The ways in each row count for each total on its own, so a 6 alone is 5 ways out of 36, and a 6 or an 8 together is 10. The same counting gives you "more than" answers too: a total above 9 means 10, 11 or 12, which is 3 + 2 + 1 = 6 ways, exactly 1 in 6. Craps bets are priced on these counts, and our overview of dice games played for money walks through the games built on them.</p>
+
+      <h2>Three dice and beyond: the bell curve</h2>
+      <p>With every extra die the middle totals gain combinations much faster than the edges, and the distribution takes on a bell shape. Three d6s have two equally likely peaks, 10 and 11, at 27 ways out of 216 each, so either one comes up exactly 12.5% of the time. A total of 15 or more needs 20 of the 216 combinations, or 9.26%. Four d6s peak at 14 with 146 ways out of 1,296, about 11.27%.</p>
+      <p>Two quick checks help when you read the results. The average total is n × (s + 1) / 2, so 10.5 for three d6s and 105 for ten d20s, and the most likely total always sits at or right next to that average. The extremes are rare: all five dice showing 6 is 1 way in 7,776, and a hundred dice make that kind of corner practically impossible.</p>
+      <p>Larger handfuls are where an exact count pays off. Ten d20s total exactly 105 in 220,633,615,280 of their 10,240,000,000,000 outcomes, a chance of 2.1546%, or about 1 in 46.41. A normal-curve approximation drifts away from the true figure near the edges, while the count stays exact all the way out.</p>
+
+      <h2>At least one six: rolling the same face</h2>
+      <p>A different question comes up just as often: what's the chance a particular face shows on at least one die? Here it's easier to count the misses. Each die avoids a 6 with probability 5/6, so n dice avoid it with (5/6)<sup>n</sup>, and at least one 6 is 1 minus that.</p>
+      <table>
+        <caption>Chance of at least one 6 on n six-sided dice</caption>
+        <thead>
+          <tr>
+            <th>Dice</th>
+            <th>No 6 at all</th>
+            <th>At least one 6</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>83.33%</td><td>16.67%</td></tr>
+          <tr><td>2</td><td>69.44%</td><td>30.56%</td></tr>
+          <tr><td>4</td><td>48.23%</td><td>51.77%</td></tr>
+          <tr><td>6</td><td>33.49%</td><td>66.51%</td></tr>
+          <tr><td>10</td><td>16.15%</td><td>83.85%</td></tr>
+        </tbody>
+      </table>
+      <p>Six dice don't guarantee a 6, though many people expect them to. Four dice are the first count where you'll see one more often than not. Swap 5/6 for (s − 1)/s and the same line works for any die, so the chance of at least one 20 on three d20s is 1 − (19/20)<sup>3</sup>, about 14.26%.</p>
+
+      <h2>Crypto dice: roll-under odds and payouts</h2>
+      <p>Crypto dice drops the physical dice altogether. A typical game rolls a number from 0.00 to 99.99, you choose a target, and you win if the roll comes in under it. Some versions let you roll over a target instead, which mirrors the same math. In provably fair dice the roll comes from a server seed, a client seed and a nonce, and our guide to provably fair dice explains how a roll is derived from them.</p>
+      <p>Since there are 10,000 possible rolls, a target of 50 wins on 5,000 of them, exactly a 50% chance. The game then sets the multiplier so that win chance × multiplier equals 1 minus the house edge. Enter your own target and the edge stated in the game's rules:</p>
+      <form id="dicecalc" class="calc">
+        <label>Roll under
+          <input name="target" type="number" min="0.01" max="98" step="0.01" value="50" inputmode="decimal">
+        </label>
+        <p class="hint">A target from 0.01 to 98. The roll must come in below it to win.</p>
+        <label>House edge, %
+          <input name="edge" type="number" min="0" max="10" step="0.01" value="1" inputmode="decimal">
+        </label>
+        <label>Amount per bet
+          <input name="stake" type="number" min="0" step="0.01" value="1" inputmode="decimal">
+        </label>
+        <label>Number of bets
+          <input name="bets" type="number" min="1" max="1000000" step="1" value="100" inputmode="numeric">
+        </label>
+        <button type="submit">Calculate payout</button>
+      </form>
+      <dl class="out" id="diceout" aria-live="polite">
+        <dt>Waiting</dt>
+        <dd>Working out a roll under 50 with a 1% house edge.</dd>
+      </dl>
+      <p>The table below runs a few common targets through the same formula with a 1% edge. The multiplier moves a lot, but the expected return on each bet stays at 0.99 of your stake.</p>
+      <table>
+        <caption>Roll-under targets with a 1% house edge</caption>
+        <thead>
+          <tr>
+            <th>Roll under</th>
+            <th>Win chance</th>
+            <th>Multiplier</th>
+            <th>Expected return per 1</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>10</td><td>10%</td><td>9.9x</td><td>0.99</td></tr>
+          <tr><td>25</td><td>25%</td><td>3.96x</td><td>0.99</td></tr>
+          <tr><td>49.5</td><td>49.5%</td><td>2x</td><td>0.99</td></tr>
+          <tr><td>50</td><td>50%</td><td>1.98x</td><td>0.99</td></tr>
+          <tr><td>90</td><td>90%</td><td>1.1x</td><td>0.99</td></tr>
+          <tr><td>98</td><td>98%</td><td>1.0102x</td><td>0.99</td></tr>
+        </tbody>
+      </table>
+      <p>To reverse the calculation, when you only see the multiplier, divide 0.99 by it: a 2x payout means a 49.5% chance, a 3x payout means 33%. With a different edge, replace 0.99 with 1 minus that edge. Low targets don't give you better value. They pay less often and in bigger amounts, and our dice gambling simulator lets you play a few hundred bets to see how uneven those runs feel.</p>
+
+      <h2>Why no target changes the edge</h2>
+      <p>Every roll is independent of the last one, so ten misses in a row don't make the next roll any more likely to come in under your target. That rules out the usual systems. Doubling after a loss, switching targets after a streak or betting more on a "hot" number all leave the chance of each roll exactly where it was, and each bet still returns 1 minus the edge on average. Over 100 bets of 1 at a 1% edge you should expect to be down about 1, and the more bets you place, the closer your average loss per bet tends to settle at 1% of the amount.</p>
+      <p>Physical dice games work the same way. In craps most bets pay less than the true odds from the two-dice table, and no mix of bets takes the expectation above zero. If you want a wider look at how dice betting works and what each game returns, start with our article on dice gambling.</p>
+
+      <h2>Dice odds questions</h2>
+      <h3>What are the odds of rolling a 7 with two dice?</h3>
+      <p>Exactly 1 in 6. Two six-sided dice can land 36 ways, and six of them add up to 7: 1+6, 2+5, 3+4, 4+3, 5+2 and 6+1. No other total has as many combinations, which is why 7 is the most common roll.</p>
+      <h3>How many outcomes are there when you roll dice?</h3>
+      <p>Multiply the number of sides by itself once per die. Two six-sided dice give 6 × 6 = 36 outcomes, three give 216, and five give 7,776. A single d20 has 20, and ten d20s have 10,240,000,000,000.</p>
+      <h3>What are the odds of rolling at least one 6?</h3>
+      <p>Work out the chance of no 6 at all and take it away from 1. With four dice that's 1 − (5/6)^4 = 51.77%, so four dice are the first count where a 6 shows up more often than not. With six dice the chance is 66.51%, not 100%.</p>
+      <h3>How is the multiplier in crypto dice calculated?</h3>
+      <p>Divide what the game pays back by your win chance. With a 1% house edge the payback is 99%, so a 50% chance pays 0.99 / 0.50 = 1.98x and a 10% chance pays 9.9x. Win chance times multiplier always comes back to 0.99, whatever target you choose.</p>
+      <h3>Can a betting system beat dice odds?</h3>
+      <p>No. Each roll is independent, so a run of losses doesn't make a win due, and changing the target or the bet size only trades how often you win for how much you win. Every bet still returns 1 minus the house edge on average, so the expected result over many rolls is a loss.</p>
+
+      <h2>Check the numbers in Python</h2>
+      <p>This Python 3 script uses Uspensky's formula, a different route from the calculator's step-by-step count, so you can check one against the other:</p>
+      <pre><code>from math import comb
+
+def ways(n, s, total):
+    """Number of ways n dice with s sides add up to total."""
+    return sum((-1) ** k * comb(n, k) * comb(total - s * k - 1, n - 1)
+               for k in range((total - n) // s + 1))
+
+for n, s, total in [(2, 6, 7), (3, 6, 10), (4, 6, 14), (10, 20, 105)]:
+    w, outcomes = ways(n, s, total), s ** n
+    print(n, s, total, w, outcomes, round(100 * w / outcomes, 4))
+
+for target in (10, 25, 49.5, 50, 90, 98):
+    print(target, round(0.99 / (target / 100), 4))</code></pre>
+      <p>It prints:</p>
+      <pre><code>2 6 7 6 36 16.6667
+3 6 10 27 216 12.5
+4 6 14 146 1296 11.2654
+10 20 105 220633615280 10240000000000 2.1546
+10 9.9
+25 3.96
+49.5 2.0
+50 1.98
+90 1.1
+98 1.0102</code></pre>
+      <p>The counts match the calculator, and every multiplier times its win chance comes back to 0.99. For more tools and explainers on how games turn seeds into results, head back to the <a href="../index.html">Provably Fair Guide</a> home page.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      /* core: pure functions, tested in Node */
+      function sumWays(n, s) {
+        var ways = [1n];
+        for (var d = 0; d < n; d++) {
+          var prev = ways, len = prev.length + s - 1, next = new Array(len), run = 0n;
+          for (var k = 0; k < len; k++) {
+            if (k < prev.length) run += prev[k];
+            if (k - s >= 0) run -= prev[k - s];
+            next[k] = run;
+          }
+          ways = next;
+        }
+        return ways; /* index i holds the ways to total n + i */
+      }
+
+      function ratio(a, b) {
+        if (a === 0n) return 0;
+        var e = 0, cut = b.toString().length - 17;
+        if (cut > 0) { b = b / (10n ** BigInt(cut)); e += cut; }
+        cut = a.toString().length - 17;
+        if (cut > 0) { a = a / (10n ** BigInt(cut)); e -= cut; }
+        return Number(a) / Number(b) / Math.pow(10, e);
+      }
+
+      function gcd(a, b) { while (b) { var t = a % b; a = b; b = t; } return a; }
+
+      function diceOdds(n, s, target, mode) {
+        var w = sumWays(n, s), total = BigInt(s) ** BigInt(n), hit = 0n, best = 0n, peaks = [];
+        for (var i = 0; i < w.length; i++) {
+          var sum = n + i;
+          if ((mode === "eq" && sum === target) || (mode === "ge" && sum >= target) || (mode === "le" && sum <= target)) hit += w[i];
+          if (w[i] > best) { best = w[i]; peaks = [sum]; } else if (w[i] === best) peaks.push(sum);
+        }
+        return { ways: hit, total: total, p: ratio(hit, total), peaks: peaks, peakP: ratio(best, total), mean: n * (s + 1) / 2 };
+      }
+
+      function rollUnder(target, edge) {
+        var chance = target / 100;
+        var mult = (1 - edge / 100) / chance;
+        return { chance: chance, mult: mult, rtp: chance * mult };
+      }
+
+      if (typeof module !== "undefined") { module.exports = { sumWays: sumWays, ratio: ratio, diceOdds: diceOdds, rollUnder: rollUnder }; return; }
+
+      /* page */
+      function fmtBig(x) { return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+      function pct(p) {
+        if (p === 0) return "0%";
+        if (p * 100 >= 0.01) return (p * 100).toFixed(4).replace(/\.?0+$/, "") + "%";
+        return (p * 100).toExponential(4) + "%";
+      }
+      function oneIn(p) {
+        if (p === 0) return "never";
+        var x = 1 / p;
+        return x < 1e9 ? x.toLocaleString("en-CA", { maximumFractionDigits: 4 }) : x.toExponential(4);
+      }
+      function row(out, dt, dd, cls) {
+        var t = document.createElement("dt"); t.textContent = dt;
+        var d = document.createElement("dd"); d.textContent = dd; if (cls) d.className = cls;
+        out.appendChild(t); out.appendChild(d);
+      }
+      function num(form, name) { return Number(form.elements[name].value); }
+
+      var sumForm = document.getElementById("sumcalc"), sumOut = document.getElementById("sumout");
+      function runSum(ev) {
+        if (ev) ev.preventDefault();
+        var n = num(sumForm, "dice"), s = num(sumForm, "sides"), t = num(sumForm, "target"), mode = sumForm.elements.mode.value;
+        sumOut.innerHTML = "";
+        if (!Number.isInteger(n) || n < 1 || n > 100) { row(sumOut, "Check the input", "Number of dice must be a whole number from 1 to 100.", "bad"); return; }
+        if (!Number.isInteger(s) || s < 2 || s > 100) { row(sumOut, "Check the input", "Sides must be a whole number from 2 to 100.", "bad"); return; }
+        if (!Number.isInteger(t)) { row(sumOut, "Check the input", "The target total must be a whole number.", "bad"); return; }
+        var r = diceOdds(n, s, t, mode);
+        var label = { eq: "exactly ", ge: "at least ", le: "at most " }[mode];
+        row(sumOut, "Chance of a total " + label + t, pct(r.p), "ok");
+        row(sumOut, "1 in", oneIn(r.p));
+        if (r.p > 0 && r.p < 1) row(sumOut, "Odds against", oneIn(r.p / (1 - r.p)) + " to 1");
+        row(sumOut, "Winning combinations", fmtBig(r.ways));
+        row(sumOut, "All outcomes (" + s + "^" + n + ")", fmtBig(r.total));
+        if (r.ways > 0n && r.total.toString().length <= 40) {
+          var g = gcd(r.ways, r.total);
+          row(sumOut, "Exact fraction", fmtBig(r.ways / g) + " / " + fmtBig(r.total / g));
+        }
+        row(sumOut, "Possible totals", n + " to " + (n * s));
+        row(sumOut, "Most likely total", r.peaks.join(" and ") + " (" + pct(r.peakP) + (r.peaks.length > 1 ? " each)" : ")"));
+        row(sumOut, "Average total", String(r.mean));
+      }
+      sumForm.addEventListener("submit", runSum);
+      runSum();
+
+      var diceForm = document.getElementById("dicecalc"), diceOut = document.getElementById("diceout");
+      function runDice(ev) {
+        if (ev) ev.preventDefault();
+        var t = num(diceForm, "target"), e = num(diceForm, "edge"), st = num(diceForm, "stake"), b = num(diceForm, "bets");
+        diceOut.innerHTML = "";
+        if (!(t >= 0.01 && t <= 98)) { row(diceOut, "Check the input", "Use a roll-under target from 0.01 to 98.", "bad"); return; }
+        if (!(e >= 0 && e <= 10)) { row(diceOut, "Check the input", "Use a house edge from 0 to 10%.", "bad"); return; }
+        if (!(st >= 0) || !Number.isInteger(b) || b < 1) { row(diceOut, "Check the input", "The amount can't be negative, and bets must be a whole number of at least 1.", "bad"); return; }
+        var r = rollUnder(t, e);
+        row(diceOut, "Win chance", pct(r.chance), "ok");
+        row(diceOut, "Payout multiplier", r.mult.toFixed(4).replace(/\.?0+$/, "") + "x");
+        row(diceOut, "Paid on a win, stake included", (st * r.mult).toFixed(4));
+        row(diceOut, "Expected return per bet", (st * r.rtp).toFixed(4) + " of " + st);
+        row(diceOut, "Expected loss over " + b + " bets", (st * b * e / 100).toFixed(2), "bad");
+        row(diceOut, "Chance of 10 losses in a row", pct(Math.pow(1 - r.chance, 10)));
+      }
+      diceForm.addEventListener("submit", runDice);
+      runDice();
+    })();
+  </script>
+</body>
+</html>

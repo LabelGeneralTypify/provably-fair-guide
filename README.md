@@ -12,6 +12,18 @@ The full scheme, a worked HMAC-SHA256 round in Python and a browser demo of comm
 
 Save the published SHA-256 commitment. Set your own client seed if the site allows it. Note the nonce for the bet. After the server seed is rotated and revealed, hash it yourself and rerun the operator’s formula. SHA-256 is specified in [FIPS 180-4](https://csrc.nist.gov/pubs/fips/180-4/upd1/final). The keyed hash used in the demo is HMAC, from [RFC 2104](https://www.rfc-editor.org/rfc/rfc2104). There is no single standard layout for every casino. If the site has not published its formula, you cannot verify its bets.
 
+## Crash game algorithm
+
+How does a crash game work? The crash point is fixed before the round from a hash, usually one link in a SHA-256 chain whose end is published before any bets. A [crash game algorithm](docs/crash-game-algorithm/index.html) takes 52 bits of that hash as X and sets the multiplier to max(1, floor(99 / (1 − X)) / 100), so every cash-out target returns at most 0.99 per 1 staked. The page includes a demo chain, Python code and an in-browser round checker.
+
+From this folder:
+
+```bash
+python3 examples/crash_multiplier.py
+```
+
+The script builds a three-link demo chain and checks the 0.99 bound for every cash-out from 1.01x to 1000x. It is not a betting system.
+
 ## Server seed, client seed, and nonce
 
 | Input | Role |
@@ -100,6 +112,10 @@ A [keno smart pick](docs/keno-smart-pick/index.html) built from hot or overdue n
 
 [Keno odds](docs/keno-odds/index.html) lists every catch for 1 to 10 spots on a 20-of-80 draw as a percentage, a 1-in figure and an exact fraction, from 1 in 4 on a single spot to 1 in 8,911,711 for 10 of 10. The table is also a CC0 CSV ([keno-odds.csv](docs/keno-odds/keno-odds.csv)) with the Python script that builds it.
 
+## Dice odds calculator
+
+[Dice odds calculator](docs/dice-odds-calculator/index.html): exact odds for any number of dice and any target, plus win chance, multiplier and expected return for roll-under crypto dice.
+
 ## Best crypto casino
 
 [Best crypto casino: how to choose](docs/best-crypto-casino/index.html) is a weighted checklist and scorecard instead of a ranking: three pass/fail conditions, six weighted criteria and a worked example.
@@ -134,6 +150,7 @@ A [crash game](docs/crash-game/index.html) is a bet on a multiplier that climbs 
 
 - [How provably fair works](docs/how-provably-fair-works/index.html)
 - [Crash game](docs/crash-game/index.html)
+- [Crash game algorithm](docs/crash-game-algorithm/index.html)
 - [Plane crash game](docs/plane-crash-game/index.html)
 - [Crypto casino](docs/crypto-casino/index.html)
 - [Best crypto casino: how to choose, a checklist](docs/best-crypto-casino/index.html)
@@ -142,6 +159,7 @@ A [crash game](docs/crash-game/index.html) is a bet on a multiplier that climbs 
 - [Crypto gambling sites: a 10-minute verification method](docs/crypto-gambling-sites/index.html)
 - [Keno](docs/keno/index.html)
 - [Keno odds](docs/keno-odds/index.html)
+- [Dice odds calculator](docs/dice-odds-calculator/index.html)
 - [Keno smart pick](docs/keno-smart-pick/index.html)
 - [How to play keno](docs/how-to-play-keno/index.html)
 - [Free keno](docs/free-keno/index.html)

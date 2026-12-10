@@ -108,6 +108,7 @@
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
         <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../crash-game-algorithm/">Crash game algorithm</a>
         <a href="../aviator-game/">Aviator game</a>
         <span aria-current="page">Crash game</span>
       </nav>
@@ -144,7 +145,7 @@
       <p>One rule varies between games and is worth checking in the rules panel. In some, an auto cash-out set exactly at the crash point pays. In others the multiplier must pass your target, so a round that crashes at 2.00x loses a bet set at 2.00x. Aviator works the second way.</p>
 
       <h2>Play 500 demo rounds</h2>
-      <p>The chart below replays 500 rounds from a demo hash chain we generated, with $1 practice bets and no real money. Each crash point comes from the usual 1%-edge formula, which turns 52 bits of a round's hash into a multiplier so that the chance of reaching any value m is 0.99 / m. The crash game algorithm page works through that formula step by step and has a checker. Paste round 1's hash, <code>8019c7e0baf752d46609593c621aaad48974fa86b714c9d44d9e1e0c2fbe4f24</code>, together with the chain's published end, <code>b1fbc44cd5034f8721d243efda6f32ef3ef9d956d2c91633c31e6d465dce868a</code>, and it returns the same 1.98x.</p>
+      <p>The chart below replays 500 rounds from a demo hash chain we generated, with $1 practice bets and no real money. Each crash point comes from the usual 1%-edge formula, which turns 52 bits of a round's hash into a multiplier so that the chance of reaching any value m is 0.99 / m. The <a href="../crash-game-algorithm/">crash game algorithm</a> page works through that formula step by step and has a checker. Paste round 1's hash, <code>8019c7e0baf752d46609593c621aaad48974fa86b714c9d44d9e1e0c2fbe4f24</code>, together with the chain's published end, <code>b1fbc44cd5034f8721d243efda6f32ef3ef9d956d2c91633c31e6d465dce868a</code>, and it returns the same 1.98x.</p>
       <p>Set a target, press Play next round and watch the curve. You can cash out by hand while it climbs, or switch auto cash-out off and see how it feels to hold. In this demo a target equal to the crash point pays, and the climb is sped up so a 2x takes 2.5 seconds.</p>
 
       <div class="crash-lab" id="lab">

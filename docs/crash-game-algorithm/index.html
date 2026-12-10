@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Does a Crash Game Work? The Algorithm and the Math</title>
+  <meta name="description" content="How does a crash game work? The crash point is set from a hash before you bet. See the formula, the odds of each multiplier and a round checker.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/crash-game-algorithm/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How Does a Crash Game Work? The Algorithm and the Math">
+  <meta property="og:description" content="How does a crash game work? The crash point is set from a hash before you bet. See the formula, the odds of each multiplier and a round checker.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/crash-game-algorithm/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/crash-game-algorithm/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/crash-game-algorithm/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How Does a Crash Game Work? The Algorithm and the Math",
+        "description": "How does a crash game work? The crash point is set from a hash before you bet. See the formula, the odds of each multiplier and a round checker.",
+        "datePublished": "2026-12-08",
+        "dateModified": "2026-12-10",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/crash-game-algorithm/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/crash-game-algorithm/",
+        "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+        "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does a crash game work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You place a bet, a multiplier climbs from 1.00x, and you're paid your stake times the multiplier if you cash out before it stops. Where it stops was worked out before the round from a hash, so the climbing number is only an animation heading toward a result that already exists."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is the crash point calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In the common design the game takes the first 13 hex digits of the round's hash as a number r, divides it by 2^52 to get X between 0 and 1, and computes 99 / (1 − X). The result is rounded down to hundredths, and anything below 1.01x shows as 1.00x. The 99 is where a 1% house edge comes from."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How often does a crash game crash at 1.00x?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On the 1% formula, 1.98% of rounds end at 1.00x, roughly 1 in 50. With a 3% edge the share rises to 3.96%. Every bet in such a round loses, and those rounds are part of how the edge is collected."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can the next crash point be predicted?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The next round's hash is still secret, and finding it from the hashes already revealed would mean reversing SHA-256. Past crash points are a record of finished rounds, and an app that claims to forecast the next one has no access to the hash that decides it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does any cash-out target beat the house edge?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. With a 1% edge the chance of reaching a target m is 0.99 / m, so a bet at any target returns 99 cents per dollar on average, and slightly less if the crash has to go past your target for the bet to pay. Changing targets or doubling after a loss changes the swings, not the average."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../crash-game/">Crash game</a>
+        <a href="../aviator-game/">Aviator game</a>
+        <span aria-current="page">Crash game algorithm</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 10 December 2026</p>
+      <h1>How Does a Crash Game Work? The Algorithm and the Math</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="How a crash game works: cyan and violet multiplier curves rising over a chain of linked hash blocks">
+      <p class="lead">A crash game works by fixing each round's result before anyone bets. A multiplier climbs from 1.00x on screen, you're paid your stake times the multiplier if you cash out in time, and the point where it stops was already computed from a cryptographic hash.</p>
+      <p>The algorithm behind that number is short. A chain of SHA-256 hashes locks in every round in advance, a formula turns 52 bits of a round's hash into a crash point, and a constant inside that formula keeps about 1% of everything staked for the house. Below we follow one demo round through each step, count how often each multiplier comes up, and give you a checker that recomputes a round in your browser.</p>
+
+      <h2>One round, from the bet to the crash</h2>
+      <p>Between rounds there's a betting window of a few seconds. You pick a stake and can set an auto cash-out, a target such as 2.00x at which the game closes your bet for you. Then the curve starts at 1.00x and speeds up the longer it runs. Cash out at 1.50x on a $10 bet and you get $15 back. If the round ends before you leave, the $10 is gone.</p>
+      <p>What you see is a clock running toward a number that exists already. The game doesn't decide anything during the climb, and nothing players do while it runs moves the stopping point, not how many of them cash out and not how much is on the table. In provably fair versions the game reveals the round's hash once it's over, so you can redo the arithmetic below and land on the same multiplier. If you want the rules, the buttons and the feel of the game before the maths, start with our <a href="../crash-game/">plain-language guide to crash gambling</a>.</p>
+
+      <h2>The crash point is fixed before you bet</h2>
+      <p>A crash operator faces an odd problem. Results have to be settled before the round, or the game could react to the bets, but they can't be shown in advance, or everyone would know when to leave. The classic answer is a hash chain built with SHA-256, the function specified in NIST's <a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final">Secure Hash Standard, FIPS 180-4</a>.</p>
+      <ol class="steps">
+        <li>The operator picks a random secret and hashes it, then hashes that hash, and keeps going for as many rounds as the chain should last. Each link is SHA-256 of the 32 raw bytes of the one before.</li>
+        <li>The last link, sometimes called the terminating hash, is published before round 1.</li>
+        <li>Rounds use the chain backwards. Round 1 plays the link just below the published one, round 2 the link below that, and so on toward the secret.</li>
+        <li>After each round its hash is revealed. Hash it once and you get the previous round's hash; keep hashing and you arrive at the published end.</li>
+      </ol>
+      <p>SHA-256 is easy to run forwards and, as far as anyone knows, impossible to run backwards. So the published end commits the operator to every round without giving any of them away, and a revealed hash tells you about earlier rounds, never later ones. Our <a href="../sha256/">step-by-step walk through SHA-256</a> shows why the function can't be reversed.</p>
+      <p>Here's the start of a 500-round demo chain we built from the secret <code>crash-game-demo</code>. It's the same chain behind the 500 practice rounds on our crash game page, and no money was ever bet on it.</p>
+      <table>
+        <caption>Demo chain, in the order rounds use it</caption>
+        <thead>
+          <tr><th>Link</th><th>Hash</th><th>Crash point</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Published end</td><td><code>b1fbc44cd5034f8721d243efda6f32ef3ef9d956d2c91633c31e6d465dce868a</code></td><td>none</td></tr>
+          <tr><td>Round 1</td><td><code>8019c7e0baf752d46609593c621aaad48974fa86b714c9d44d9e1e0c2fbe4f24</code></td><td>1.98x</td></tr>
+          <tr><td>Round 2</td><td><code>4e49f2ebb66f870fb8a408e08dce78873dc6e2a84681995f34945a74e272d96c</code></td><td>1.42x</td></tr>
+          <tr><td>Round 3</td><td><code>033dbb9ea1bdf575fb671cec8373baaddccfa3fd4202c213de0606936506f2b7</code></td><td>1.00x</td></tr>
+        </tbody>
+      </table>
+      <p>SHA-256 of round 3's bytes gives round 2's hash, round 2 gives round 1, and round 1 gives the published end. Knowing rounds 1 and 2 tells you nothing about round 3 until it's revealed.</p>
+      <p>Some games add one more ingredient, a public salt. Without one, an operator could generate millions of chains and publish whichever suited it. So the salt is chosen only after the chain's end is public, for example the hash of a blockchain block that hadn't been mined yet. Each round then runs through HMAC-SHA256, the keyed hash defined in <a href="https://www.rfc-editor.org/rfc/rfc2104.html">RFC 2104</a>, with the round hash as the key and the salt as the message, and the formula reads the HMAC output instead of the raw hash. Our page on <a href="../hmac-sha256/">HMAC-SHA256 and its test vectors</a> shows what that keyed pass does.</p>
+      <p>Not every crash game keeps a chain. Single-player versions often work like dice, mixing a server seed, your client seed and a bet counter, which our guide on <a href="../how-provably-fair-works/">how provably fair checks work</a> covers. Aviator from Spribe goes another way and combines the operator's seed with the client seeds of the first three players to bet, so no list of rounds exists in advance; its rules and 97% return are on our <a href="../aviator-game/">Aviator game page</a>.</p>
+
+      <h2>From a hash to a multiplier, step by step</h2>
+      <p>Once a round has its hash, a fixed formula turns it into a crash point. Games tweak the details, and this version with a 1% edge is a common one. Here it is on round 1 of the demo.</p>
+      <ol class="steps">
+        <li>Take the first 13 hex digits of the hash, <code>8019c7e0baf75</code>. Thirteen hex digits are 52 bits, and as an integer this is r = 2,253,571,454,906,229.</li>
+        <li>Divide by 2<sup>52</sup> = 4,503,599,627,370,496. That gives X = 0.500393, a number between 0 and 1.</li>
+        <li>Compute 99 / (1 − X) = 99 / 0.499607 = 198.156.</li>
+        <li>Round down to a whole number, 198, and divide by 100. The crash point is 1.98x. Anything that rounds down to less than 101 is shown as 1.00x.</li>
+      </ol>
+      <p>A careful implementation does steps 2 to 4 in whole numbers, as floor(99 × 2<sup>52</sup> / (2<sup>52</sup> − r)) hundredths, so a browser and a server can't disagree over a rounding error. Round 2 runs the same way to 1.42x. Round 3 has a small r, so its raw value comes out at 100.27, which rounds down to 1.00x, and every bet in it lost on the spot.</p>
+      <p>Why 1 / (1 − X)? If X is spread evenly between 0 and 1, then 1 / (1 − X) is at least m exactly when X is at least 1 − 1/m, and that happens with probability 1/m. A fair game built this way would pass 2x half the time and 100x once in a hundred rounds. Putting 99 instead of 100 on top shrinks every one of those chances by 1%, and that 1% is the house edge.</p>
+
+      <h2>How often each multiplier comes up</h2>
+      <p>Because r can take only 2<sup>52</sup> values, the odds can be counted exactly instead of simulated. The table gives the share of all those values whose crash point reaches each target on the 1% formula.</p>
+      <table>
+        <caption>Share of rounds reaching a multiplier, 1% edge</caption>
+        <thead>
+          <tr><th>Multiplier</th><th>Rounds that reach it</th><th>About 1 in</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1.01x</td><td>98.0198%</td><td>1.02</td></tr>
+          <tr><td>1.50x</td><td>66.0000%</td><td>1.52</td></tr>
+          <tr><td>2.00x</td><td>49.5000%</td><td>2.02</td></tr>
+          <tr><td>3.00x</td><td>33.0000%</td><td>3.03</td></tr>
+          <tr><td>10.00x</td><td>9.9000%</td><td>10.1</td></tr>
+          <tr><td>100.00x</td><td>0.9900%</td><td>101</td></tr>
+          <tr><td>1,000.00x</td><td>0.0990%</td><td>1,010</td></tr>
+        </tbody>
+      </table>
+      <p>Half of all rounds stop below 1.98x and half reach it, so the typical round is short even though the record multipliers in a game's history look huge. The 1.98% of rounds that never reach 1.01x end at 1.00x as soon as they start, about 1 round in 50. If a game uses 97 in place of 99 for a 3% edge, every share shrinks in proportion, 48.5% of rounds reach 2x, and the instant crashes double to 3.96%.</p>
+      <p>The streaks people notice in the history bar come straight out of these shares. Five rounds in a row below 2x happen about 3.3% of the time, since 0.505 multiplied by itself five times is 0.0328, and none of them makes the next round any more likely to go high, because each round has its own hash. The 500 demo rounds on our crash game page show what a real stretch looks like against this table.</p>
+
+      <h2>Where the house edge sits in the formula</h2>
+      <p>In money terms, a bet with auto cash-out at m pays m times the stake with probability 0.99 / m, and the product is 0.99 for every m. At 1.50x you win 66% of rounds and collect $1.50; at 10x you win 9.9% and collect $10. Both come back to 99 cents per dollar, so 100 rounds of $10 at any target cost you $10 on average.</p>
+      <p>One rule shifts this a little, and it's worth finding in the rules panel. In some games an auto cash-out set exactly at the crash point pays, which gives the 99 cents above. In others the curve has to pass your target, and then the return dips slightly lower, most at low targets.</p>
+      <table>
+        <caption>Return per $1 staked, 1% edge</caption>
+        <thead>
+          <tr><th>Target</th><th>If a tie pays</th><th>If the crash must be higher</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1.01x</td><td>$0.9900</td><td>$0.9803</td></tr>
+          <tr><td>2.00x</td><td>$0.9900</td><td>$0.9851</td></tr>
+          <tr><td>10.00x</td><td>$0.9900</td><td>$0.9890</td></tr>
+          <tr><td>100.00x</td><td>$0.9900</td><td>$0.9899</td></tr>
+        </tbody>
+      </table>
+      <p>We checked every target in hundredths from 1.01x to 1,000.00x, and none returns more than $0.99 per $1. The edge lives in the formula, not in how you play.</p>
+      <p>That's also why cashing out by hand doesn't escape it. While the curve climbs you only learn that it hasn't crashed yet, so any rule you follow amounts to a target picked in advance or a mix of several, and each of them returns the same 99 cents. Martingale, two bets with different targets or sitting out cold streaks only rearrange wins and losses. If you'd like to see the swings without risking money, a free crash game demo is the place to try targets out.</p>
+
+      <h2>Crash in crypto gambling</h2>
+      <p>Crash is one of the standard games of crypto gambling, and the pieces fit. Rounds last seconds and settle in coins, and the fairness check uses SHA-256, the same hash function Bitcoin uses for its blocks, so a future block makes a natural public salt that nobody can know in advance and anyone can look up afterwards. If you're comparing crypto crash games, check that the game's own documentation gives the published chain end, says where the salt comes from and spells out the formula. A verify button that only says "fair" without letting you redo the sum proves little. Our page on checking a crypto crash game round by round goes through what a real check involves, and our <a href="../crypto-gambling/">guide to crypto gambling</a> covers deposits, payouts and risks beyond this one game.</p>
+
+      <h2>Check a crash round yourself</h2>
+      <p>Paste a revealed round hash below. The checker reads the first 13 hex digits and applies the formula above with the edge you choose. If you add the published chain end, it hashes the round's bytes again and again until it reaches that end, and tells you which round number the hash belongs to. If the game uses a salt, enter it and the checker runs HMAC-SHA256 first. Everything happens in your browser, and nothing is sent anywhere.</p>
+      <form id="crash-form" class="calc" onsubmit="return false">
+        <label for="crash-hash">Round hash (64 hex characters)</label>
+        <input id="crash-hash" type="text" spellcheck="false" autocomplete="off" value="8019c7e0baf752d46609593c621aaad48974fa86b714c9d44d9e1e0c2fbe4f24">
+        <label for="crash-end">Published chain end (optional)</label>
+        <input id="crash-end" type="text" spellcheck="false" autocomplete="off" value="b1fbc44cd5034f8721d243efda6f32ef3ef9d956d2c91633c31e6d465dce868a">
+        <p class="hint">The checker follows the chain for up to 100,000 rounds.</p>
+        <label for="crash-salt">Salt (optional)</label>
+        <input id="crash-salt" type="text" spellcheck="false" autocomplete="off" value="">
+        <p class="hint">Leave empty for a game that reads the round hash directly.</p>
+        <label for="crash-edge">House edge in the formula</label>
+        <select id="crash-edge" style="display:block;margin-top:0.3rem;padding:0.4rem 0.5rem;font-size:0.92rem">
+          <option value="100" selected>1% (99 in the formula)</option>
+          <option value="200">2% (98)</option>
+          <option value="300">3% (97)</option>
+          <option value="400">4% (96)</option>
+          <option value="500">5% (95)</option>
+        </select>
+        <button id="crash-go" type="button">Check the round</button>
+      </form>
+      <dl class="out" id="crash-out" aria-live="polite"></dl>
+      <p>With the demo values already in the boxes, the checker finds round 1 and 1.98x. To try a salted round, take the example from our open-source <a href="https://github.com/LabelGeneralTypify/crash-game">crash game on GitHub</a>. Its round 5 hash <code>1e8c304d7043b19856eed70b03b8d5ed00512c2298f25d935c049193e5825e18</code>, with the chain end <code>3b9df4f2e6792ae82c49132312f7f99dfa458f8121e583483b18570a97324cd8</code> and the salt <code>readme-demo-salt</code>, gives r = 2,240,640,066,082,965 and 1.97x. Leave the salt out and the same hash gives a different number, which is the whole point of a salt.</p>
+      <p>A real game can differ in small ways. It may hash the hex text of a link instead of its raw bytes, swap the HMAC key and message, or use another constant than 99, and any of those changes the result. So a mismatch here isn't proof of cheating. Use the layout the game documents, and for seed-and-nonce games try our provably fair calculator instead.</p>
+      <p>The same steps in Python 3, with whole-number arithmetic so rounding can't flip a result:</p>
+      <pre><code>import hashlib, hmac
+
+TWO_52 = 2 ** 52
+
+def sha256_link(h):
+    """One step toward the published end: SHA-256 of the raw 32 bytes."""
+    return hashlib.sha256(bytes.fromhex(h)).hexdigest()
+
+def build_chain(secret, rounds):
+    h = hashlib.sha256(secret.encode()).hexdigest()
+    chain = [h]
+    for _ in range(rounds):
+        h = sha256_link(h)
+        chain.append(h)
+    return chain  # chain[-1] is published, rounds play chain[-2], chain[-3], ...
+
+def crash_point(round_hash, salt=None, edge_bp=100):
+    """Crash point in hundredths of a multiplier."""
+    d = round_hash
+    if salt is not None:
+        d = hmac.new(bytes.fromhex(round_hash), salt.encode(), hashlib.sha256).hexdigest()
+    r = int(d[:13], 16)
+    return max(100, (10000 - edge_bp) * TWO_52 // (100 * (TWO_52 - r)))
+
+def round_number(round_hash, chain_end, limit=100_000):
+    h = round_hash
+    for n in range(1, limit + 1):
+        h = sha256_link(h)
+        if h == chain_end:
+            return n
+    return None
+
+chain = build_chain("crash-game-demo", 500)
+print("published", chain[-1][:16])
+for n in (1, 2, 3):
+    h = chain[-1 - n]
+    print(n, round_number(h, chain[-1]), h[:16], crash_point(h) / 100)
+
+salted = "1e8c304d7043b19856eed70b03b8d5ed00512c2298f25d935c049193e5825e18"
+end = "3b9df4f2e6792ae82c49132312f7f99dfa458f8121e583483b18570a97324cd8"
+print("salted", round_number(salted, end), crash_point(salted, "readme-demo-salt") / 100)</code></pre>
+      <p>It prints:</p>
+      <pre><code>published b1fbc44cd5034f87
+1 1 8019c7e0baf752d4 1.98
+2 2 4e49f2ebb66f870f 1.42
+3 3 033dbb9ea1bdf575 1.0
+salted 5 1.97</code></pre>
+      <p>A crash point that recomputes correctly proves that this hash and this formula give this number, and that the hash belongs to the chain published before play. It doesn't reveal the next round, and it leaves the 1% edge exactly where it was. For the same idea applied to dice, limbo, mines and plinko, our <a href="https://github.com/LabelGeneralTypify/provably-fair-algorithm">provably fair algorithm reference</a> writes each formula down with test vectors.</p>
+
+      <h2>Questions about the crash game algorithm</h2>
+      <h3>How does a crash game work?</h3>
+      <p>You place a bet, a multiplier climbs from 1.00x, and you're paid your stake times the multiplier if you cash out before it stops. Where it stops was worked out before the round from a hash, so the climbing number is only an animation heading toward a result that already exists.</p>
+      <h3>How is the crash point calculated?</h3>
+      <p>In the common design the game takes the first 13 hex digits of the round's hash as a number r, divides it by 2^52 to get X between 0 and 1, and computes 99 / (1 − X). The result is rounded down to hundredths, and anything below 1.01x shows as 1.00x. The 99 is where a 1% house edge comes from.</p>
+      <h3>How often does a crash game crash at 1.00x?</h3>
+      <p>On the 1% formula, 1.98% of rounds end at 1.00x, roughly 1 in 50. With a 3% edge the share rises to 3.96%. Every bet in such a round loses, and those rounds are part of how the edge is collected.</p>
+      <h3>Can the next crash point be predicted?</h3>
+      <p>No. The next round's hash is still secret, and finding it from the hashes already revealed would mean reversing SHA-256. Past crash points are a record of finished rounds, and an app that claims to forecast the next one has no access to the hash that decides it.</p>
+      <h3>Does any cash-out target beat the house edge?</h3>
+      <p>No. With a 1% edge the chance of reaching a target m is 0.99 / m, so a bet at any target returns 99 cents per dollar on average, and slightly less if the crash has to go past your target for the bet to pay. Changing targets or doubling after a loss changes the swings, not the average.</p>
+      <p>More explainers on hashes, seeds and the games built on them are on the <a href="../">Provably Fair Guide home page</a>.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+      <p>This page is not directed at residents of the United States, the United Kingdom, France, the Netherlands, Slovakia, Brazil, Germany, Japan, India, Argentina, Kazakhstan, or Australia.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var TWO_52 = 4503599627370496n;
+    var MAX_STEPS = 100000;
+    var $ = function (id) { return document.getElementById(id); };
+    var out = $("crash-out");
+    var enc = new TextEncoder();
+
+    function clean(v) { return v.trim().toLowerCase(); }
+    function isHash(v) { return /^[0-9a-f]{64}$/.test(v); }
+    function bytesOf(hex) {
+      var b = new Uint8Array(hex.length / 2);
+      for (var i = 0; i < b.length; i++) b[i] = parseInt(hex.substr(i * 2, 2), 16);
+      return b;
+    }
+    function hexOf(buf) {
+      var a = new Uint8Array(buf), s = "";
+      for (var i = 0; i < a.length; i++) s += (a[i] < 16 ? "0" : "") + a[i].toString(16);
+      return s;
+    }
+    function crashFromDigest(digest, edgeBp) {
+      var r = BigInt("0x" + digest.slice(0, 13));
+      var k = (BigInt(10000 - edgeBp) * TWO_52) / (100n * (TWO_52 - r));
+      return { r: r, k: k < 100n ? 100n : k };
+    }
+    function shown(k) {
+      var cents = String(k % 100n);
+      if (cents.length < 2) cents = "0" + cents;
+      return (k / 100n).toLocaleString("en-CA") + "." + cents + "x";
+    }
+    async function hmacHex(keyHex, msg) {
+      var key = await crypto.subtle.importKey("raw", bytesOf(keyHex), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+      return hexOf(await crypto.subtle.sign("HMAC", key, enc.encode(msg)));
+    }
+    async function findRound(h, end) {
+      var cur = bytesOf(h);
+      for (var n = 1; n <= MAX_STEPS; n++) {
+        cur = new Uint8Array(await crypto.subtle.digest("SHA-256", cur));
+        if (hexOf(cur) === end) return n;
+      }
+      return 0;
+    }
+    function add(term, text, cls) {
+      var dt = document.createElement("dt"), dd = document.createElement("dd");
+      dt.textContent = term; dd.textContent = text;
+      if (cls) dd.className = cls;
+      out.appendChild(dt); out.appendChild(dd);
+    }
+    async function run() {
+      out.textContent = "";
+      var h = clean($("crash-hash").value), end = clean($("crash-end").value);
+      var salt = $("crash-salt").value.trim(), edge = parseInt($("crash-edge").value, 10);
+      if (!isHash(h)) { add("Round hash", "Enter exactly 64 hex characters (0-9, a-f).", "bad"); return; }
+      if (!(window.crypto && crypto.subtle)) { add("Browser", "This browser can't run SHA-256 here, so the round can't be checked.", "bad"); return; }
+      var digest = salt ? await hmacHex(h, salt) : h;
+      if (salt) add("HMAC-SHA256 with the salt", digest);
+      var res = crashFromDigest(digest, edge);
+      var x = Number(res.r) / 4503599627370496;
+      add("First 13 hex digits", digest.slice(0, 13) + " = r " + res.r.toLocaleString("en-CA"));
+      add("X = r / 2^52", x.toFixed(6));
+      add("Crash point at a " + edge / 100 + "% edge", shown(res.k), "ok");
+      if (!end) return;
+      if (!isHash(end)) { add("Chain end", "The published end must also be 64 hex characters.", "bad"); return; }
+      add("Chain", "Hashing toward the published end...");
+      var n = await findRound(h, end);
+      out.lastChild.textContent = n
+        ? "Reaches the published end after " + n.toLocaleString("en-CA") + (n === 1 ? " step, so this is round 1." : " steps, so this is round " + n.toLocaleString("en-CA") + ".")
+        : "Not reached within " + MAX_STEPS.toLocaleString("en-CA") + " steps. Check that the hash and the chain end come from the same game.";
+      out.lastChild.className = n ? "ok" : "bad";
+    }
+    $("crash-go").addEventListener("click", run);
+    run();
+  })();
+  </script>
+</body>
+</html>
