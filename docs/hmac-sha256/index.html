@@ -120,7 +120,7 @@
     <article>
       <p class="updated">Updated 8 December 2026</p>
       <h1>HMAC SHA256: Sign, Verify and Test It</h1>
-      <img class="banner" src="cover.webp" width="1200" height="675" alt="HMAC SHA256: a secret key and a message combined into a 32-byte signature">
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="HMAC SHA256: a glass cube with a glowing key in the lock under the northern lights">
       <p class="lead">HMAC SHA256 is the HMAC construction run on the SHA-256 hash. You give it a secret key and a message, and it returns a 32-byte tag, usually written as 64 hex characters. Anyone holding the same key can recompute the tag, so it serves as the signature on API requests, webhooks and HS256 tokens, and as the step that turns seeds into results in provably fair games.</p>
       <p>The double hashing with ipad and opad is taken apart step by step in our <a href="../hmac/">explainer on how HMAC is built</a>, and the hash underneath in the <a href="../sha256/">walk-through of SHA-256</a>. Below you'll see how a signature is made and checked, then get a checker that runs in your browser, the official RFC 4231 test vectors, and the same answer from JavaScript, Python and OpenSSL.</p>
 

@@ -137,7 +137,7 @@
     <article>
       <p class="updated">Updated 8 December 2026</p>
       <h1>SHA256 Checksum: How to Verify a File or a Seed List</h1>
-      <img class="banner" src="cover.webp" width="1200" height="675" alt="SHA256 checksum: two copies of a file produce the same 64-character fingerprint">
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="SHA256 checksum: a light beam through a glass prism leaving a glowing fingerprint">
       <p class="lead">A SHA256 checksum is the SHA-256 hash of a file, written as 64 hexadecimal characters, that the publisher posts next to a download. To verify it, you hash your own copy and compare the result with the published value: if all 64 characters agree, you have exactly the same bytes, and if even one differs, you don't.</p>
       <p>On Windows that takes <code>Get-FileHash</code>, on macOS <code>shasum -a 256</code>, and on Linux <code>sha256sum</code>. You can also drop the file into the checker below, which hashes it inside your browser. The same check works on a text file of seed hashes that a provably fair game publishes in advance, and the last part of this guide shows how to verify every revealed seed on such a list in one go.</p>
       <p>How the hash itself works, round by round, is covered in our <a href="../sha256/">step-by-step SHA-256 explainer</a>, but you need none of that to check a download.</p>

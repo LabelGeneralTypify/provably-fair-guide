@@ -103,7 +103,7 @@
     <article>
       <p class="updated">Updated 10 December 2026</p>
       <h1>How Does a Crash Game Work? The Algorithm and the Math</h1>
-      <img class="banner" src="cover.webp" width="1200" height="675" alt="How a crash game works: cyan and violet multiplier curves rising over a chain of linked hash blocks">
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Crash game algorithm: a glowing paper plane climbing on a curve over a night forest">
       <p class="lead">A crash game works by fixing each round's result before anyone bets. A multiplier climbs from 1.00x on screen, you're paid your stake times the multiplier if you cash out in time, and the point where it stops was already computed from a cryptographic hash.</p>
       <p>The algorithm behind that number is short. A chain of SHA-256 hashes locks in every round in advance, a formula turns 52 bits of a round's hash into a crash point, and a constant inside that formula keeps about 1% of everything staked for the house. Below we follow one demo round through each step, count how often each multiplier comes up, and give you a checker that recomputes a round in your browser.</p>
 
