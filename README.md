@@ -72,6 +72,12 @@ In most provably fair versions each pin is a fair left or right and you pick 8 t
 
 A [plinko game](docs/plinko-game/index.html) you run in the browser, with no stake. Rows run from 8 to 16. Low, medium, and high load multiplier strips built on the page so the path-weighted mean sits near 0.99 after rounding to 4 decimals. The session counts slots against the binomial paths. The strips are not a casino paytable.
 
+## Crypto casino
+
+A crypto casino takes a cryptocurrency deposit and pays a withdrawal as a new blockchain transaction. The balance you bet from is an account credit, not coins still in your wallet. On a model even-money bet that wins with probability 99/200, expected profit is -1/100 per 1 staked. A matching fairness hash does not move that figure.
+
+[Crypto casino: how it works, risks and real math](docs/crypto-casino/index.html).
+
 ## Aviator
 
 An [aviator game](docs/aviator-game/index.html) guide: Spribe's multiplayer crash game, its rules (including the 1.25x / 1.24x auto cash-out rule), how a server seed and the first three players' seeds are merged into a SHA-512 result, how fast the multiplier climbs, and what a 97% RTP means for a session.
@@ -85,6 +91,10 @@ An [aviator game](docs/aviator-game/index.html) guide: Spribe's multiplayer cras
 ## Keno smart pick
 
 A [keno smart pick](docs/keno-smart-pick/index.html) built from hot or overdue numbers has the same odds as a quick pick or your own fixed set. The page shows the math and a browser simulator for 70- and 80-number boards.
+
+## Best crypto casino
+
+[Best crypto casino: how to choose](docs/best-crypto-casino/index.html) is a weighted checklist and scorecard instead of a ranking: three pass/fail conditions, six weighted criteria and a worked example.
 
 ## Mines game
 
@@ -112,6 +122,11 @@ A [crash game](docs/crash-game/index.html) is a bet on a multiplier that climbs 
 
 - [Crash game](docs/crash-game/index.html)
 - [Plane crash game](docs/plane-crash-game/index.html)
+- [Crypto casino](docs/crypto-casino/index.html)
+- [Best crypto casino: how to choose, a checklist](docs/best-crypto-casino/index.html)
+- [Best crypto casino Reddit advice, fact-checked](docs/best-crypto-casino-reddit/index.html)
+- [Crypto gambling: how it differs from regular casinos](docs/crypto-gambling/index.html)
+- [Crypto gambling sites: a 10-minute verification method](docs/crypto-gambling-sites/index.html)
 - [Keno](docs/keno/index.html)
 - [Keno smart pick](docs/keno-smart-pick/index.html)
 - [How to play keno](docs/how-to-play-keno/index.html)
@@ -122,6 +137,8 @@ A [crash game](docs/crash-game/index.html) is a bet on a multiplier that climbs 
 - [Plinko en español](docs/es/plinko/index.html)
 - [Aviator en español](docs/es/aviator/index.html)
 - [Plinko juego online: simulador con probabilidades reales](docs/es/plinko-juego/index.html)
+- [Coin flip online: lanza una moneda justa y verificable](docs/es/coin-flip-online/index.html)
+- [Plinko casino: cómo revisar el sitio antes de jugar](docs/es/plinko-casino/index.html)
 - [Aviator game](docs/aviator-game/index.html)
 - [Mines game](docs/mines-game/index.html)
 - [HMAC: hash-based message authentication code](docs/hmac/index.html)

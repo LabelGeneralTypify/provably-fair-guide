@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coin flip online: lanza una moneda justa y verificable</title>
+  <meta name="description" content="Coin flip online gratis: echa un volado de águila o sol con azar criptográfico del navegador o en modo verificable con semilla, hash SHA-256 y HMAC.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/es/coin-flip-online/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Coin flip online: lanza una moneda justa y verificable">
+  <meta property="og:description" content="Coin flip online gratis: echa un volado de águila o sol con azar criptográfico del navegador o en modo verificable con semilla, hash SHA-256 y HMAC.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/es/coin-flip-online/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/es/coin-flip-online/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/es/coin-flip-online/cover.webp">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    .moneda { display: flex; align-items: center; gap: 1.2rem; margin: 1rem 0 0.4rem; }
+    .moneda .disco { width: 6.5rem; height: 6.5rem; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      background: var(--panel); border: 4px double var(--teal); font-family: "Segoe UI", "Avenir Next", "Trebuchet MS", sans-serif;
+      font-weight: 700; font-size: 1.15rem; color: var(--teal); text-align: center; line-height: 1.1; }
+    .moneda .disco.sol { border-color: var(--accent); color: var(--accent); }
+    .moneda .disco.gira { animation: gira 0.45s ease-in-out; }
+    @keyframes gira { 0% { transform: rotateY(0); } 100% { transform: rotateY(720deg); } }
+    @media (prefers-reduced-motion: reduce) { .moneda .disco.gira { animation: none; } }
+    .rowbtns { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .rowbtns button { margin-top: 0.4rem; }
+    .historial { font-family: "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 0.95rem; word-break: break-all; }
+    .semilla { font-family: "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 0.85rem; word-break: break-all; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Coin flip online: lanza una moneda justa y verificable",
+      "description": "Coin flip online gratis: echa un volado de águila o sol con azar criptográfico del navegador o en modo verificable con semilla, hash SHA-256 y HMAC.",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "inLanguage": "es-MX",
+      "image": "https://labelgeneraltypify.github.io/provably-fair-guide/es/coin-flip-online/cover.webp",
+      "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/es/coin-flip-online/",
+      "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+      "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Volado online de águila o sol",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "es-MX",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "MXN" },
+      "description": "Lanza una moneda en el navegador con crypto.getRandomValues, o en modo verificable con semilla del servidor publicada como hash SHA-256, semilla del cliente y nonce, y comprueba cada tirada con HMAC-SHA256. No es una apuesta."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "¿El coin flip online es 50/50?", "acceptedAnswer": {"@type": "Answer", "text": "En esta página, sí. Cada tirada rápida toma el último bit de un byte aleatorio del navegador, y como 256 es par, la mitad de los valores da águila y la otra mitad sol. En el modo verificable el resultado depende del primer carácter del HMAC, y también ahí 8 de los 16 valores posibles dan águila."}},
+        {"@type": "Question", "name": "¿Cómo sé que el volado no está arreglado?", "acceptedAnswer": {"@type": "Answer", "text": "Usa el modo verificable. Antes de lanzar ves el hash SHA-256 de la semilla del servidor, escribes tu propia semilla y cada tirada lleva un nonce. Al revelar la semilla puedes recalcular el hash y el HMAC aquí o en Python. Si el hash o el resultado no coinciden con lo que viste, no confíes en esa tirada."}},
+        {"@type": "Question", "name": "¿Puedo lanzar varias monedas a la vez?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Los botones de 10, 100 y 1,000 lanzan esa cantidad de monedas seguidas y suman el marcador, la racha actual y la racha más larga. Cada moneda es independiente de las demás."}},
+        {"@type": "Question", "name": "¿Por qué me sale lo mismo muchas veces seguidas?", "acceptedAnswer": {"@type": "Answer", "text": "Porque las rachas son normales. En 20 volados hay 46% de probabilidad de ver al menos 5 resultados iguales seguidos, y en 100 volados la probabilidad de una racha de 7 o más es de 54%. La moneda no recuerda la tirada anterior, así que después de una racha la siguiente sigue siendo 50/50."}},
+        {"@type": "Question", "name": "¿Funciona en el celular?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Las dos monedas corren en el navegador del celular igual que en la computadora, sin descargar nada ni crear una cuenta. Nada de lo que lanzas se envía a un servidor."}}
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Jugar implica riesgo. Juega con medida.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../">En español</a>
+        <a href="../plinko-juego/">Simulador de plinko</a>
+        <span aria-current="page">Volado online</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Actualizado el 8 de diciembre de 2026</p>
+      <h1>Coin flip online: lanza una moneda justa y verificable</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Coin flip online: una moneda de neón gira bajo papel picado de colores">
+      <p class="lead">Este coin flip online lanza una moneda de águila o sol en tu navegador con un generador aleatorio criptográfico, así que águila y sol tienen exactamente la misma probabilidad. Si además quieres comprobar que nadie cambió el resultado, usa el volado verificable, donde ves el hash de la semilla antes de lanzar y recalculas cada tirada después.</p>
+      <p>Las dos monedas son gratis, no piden registro y funcionan igual en el celular. Abajo de cada una explicamos de dónde sale el resultado, qué tan seguido aparecen las rachas y cuánto se acerca el marcador al 50% según cuántas veces lances.</p>
+
+      <h2>Echa un volado: águila o sol</h2>
+      <p>En México al volado se le canta águila o sol. El águila es el Escudo Nacional que va en el anverso de las monedas, y del otro lado, en la de 1 peso, el <a href="https://www.banxico.org.mx/billetes-y-monedas/moneda-1-peso-familia-c-circu.html">Banco de México</a> describe una estilización del resplandor de la Piedra del Sol. Si en tu casa se dice cara o cruz, es lo mismo. Sirve para decidir quién saca en la cascarita o a quién le tocan los trastes, y también para practicar probabilidad en clase. Toca un botón y la moneda cae.</p>
+      <form class="calc" id="rapido">
+        <div class="moneda">
+          <div class="disco" id="disco" aria-live="polite">¿?</div>
+          <p class="hint" id="ultimo">Todavía no lanzas la moneda.</p>
+        </div>
+        <div class="rowbtns">
+          <button type="button" id="l1">Lanzar 1</button>
+          <button type="button" id="l10">Lanzar 10</button>
+          <button type="button" id="l100">Lanzar 100</button>
+          <button type="button" id="l1000">Lanzar 1,000</button>
+          <button type="button" id="lreset">Borrar marcador</button>
+        </div>
+      </form>
+      <dl class="out" id="marcador"></dl>
+      <p class="hint">Últimos 30 resultados, el más reciente a la derecha (A = águila, S = sol):</p>
+      <p class="historial" id="hist">—</p>
+      <p>Cada moneda sale de <code>crypto.getRandomValues</code>, el generador aleatorio criptográfico del navegador, y no de <code>Math.random</code>, que no está pensado para usos donde importa que nadie pueda predecir el siguiente número. Tomamos un byte, un número del 0 al 255, y nos quedamos con su último bit. Si es 0 sale águila y si es 1, sol. Como 256 es par, hay 128 bytes para cada lado y no queda ningún sesgo que corregir. Lanzar 10 o 1,000 es lo mismo que tocar Lanzar 1 esas veces, y el marcador se borra al cerrar la pestaña.</p>
+
+      <h2>Volado verificable con semilla, hash y nonce</h2>
+      <p>Con la moneda de arriba tienes que creerle al navegador. Esta otra funciona como los juegos de resultado comprobable, o provably fair. Primero se fija una semilla secreta del servidor y se te muestra solo su hash SHA-256. Luego escribes tu semilla, lanzas las veces que quieras y, al final, la semilla secreta se revela para que compruebes que es la misma del hash y que cada resultado sale de ella. Aquí la semilla del servidor la genera tu propio navegador, así que sirve para ver el método completo, no para confiar en un tercero.</p>
+      <form class="calc" id="verificable">
+        <label>Hash SHA-256 de la semilla del servidor (cópialo antes de lanzar)
+          <input id="hashPub" type="text" readonly spellcheck="false">
+        </label>
+        <label>Tu semilla del cliente (cámbiala por la que tú quieras)
+          <input id="cliente" type="text" spellcheck="false" autocomplete="off">
+        </label>
+        <p class="hint">Siguiente nonce: <strong id="nonceTxt">0</strong>. Cada tirada usa el mensaje <code>semilla-del-cliente:nonce</code>.</p>
+        <div class="moneda">
+          <div class="disco" id="disco2" aria-live="polite">¿?</div>
+          <p class="hint" id="ultimo2">Todavía no lanzas la moneda verificable.</p>
+        </div>
+        <div class="rowbtns">
+          <button type="button" id="v1">Lanzar con semilla</button>
+          <button type="button" id="vrev">Revelar semilla y empezar otra</button>
+        </div>
+      </form>
+      <table>
+        <thead><tr><th>Nonce</th><th>Semilla del cliente</th><th>Primeros 8 del HMAC</th><th>Resultado</th></tr></thead>
+        <tbody id="tirosV"><tr><td colspan="4">Sin tiradas todavía.</td></tr></tbody>
+      </table>
+      <p class="semilla" id="revelada"></p>
+
+      <h3>Comprueba una tirada</h3>
+      <p>Después de revelar, la semilla y el resto de los datos se copian solos en este formulario. También puedes pegar los de otra sesión o los del ejemplo de más abajo.</p>
+      <form class="calc" id="comprobar">
+        <label>Semilla del servidor revelada
+          <input id="cServ" type="text" spellcheck="false" autocomplete="off" value="demo-server-seed-not-a-real-bet">
+        </label>
+        <label>Hash que copiaste antes (opcional)
+          <input id="cHash" type="text" spellcheck="false" autocomplete="off" value="ad3b6f0fda1e98839a34ec206baacc2c671adbd4bb3f4696143b6e3f52638789">
+        </label>
+        <label>Semilla del cliente
+          <input id="cCli" type="text" spellcheck="false" autocomplete="off" value="demo-client-seed">
+        </label>
+        <label>Nonce
+          <input id="cNonce" type="number" min="0" step="1" value="0">
+        </label>
+        <button type="submit">Comprobar</button>
+      </form>
+      <dl class="out" id="cOut"></dl>
+
+      <h2>De dónde sale águila o sol en el modo verificable</h2>
+      <p>La cuenta es la misma que usa el resto de esta guía. Se calcula un HMAC-SHA256 con la semilla del servidor como clave y el texto <code>semilla-del-cliente:nonce</code> como mensaje. El resultado son 64 caracteres hexadecimales. Los primeros 8 se leen como un número y se dividen entre 2<sup>32</sup>, lo que da una fracción entre 0 y 1. Si es menor que 0.5 sale águila, y si no, sol. En la práctica basta con ver el primer carácter. Del 0 al 7 es águila y del 8 a la f es sol, 8 valores de 16 para cada lado.</p>
+      <p>Con la semilla del servidor <code>demo-server-seed-not-a-real-bet</code> y la del cliente <code>demo-client-seed</code>, el hash publicado sería <code>ad3b6f0f…52638789</code> y las primeras cinco tiradas quedan así:</p>
+      <table>
+        <thead><tr><th>Nonce</th><th>Primeros 8 del HMAC</th><th>Fracción</th><th>Resultado</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td><code>2f63ac50</code></td><td>0.18511</td><td>Águila</td></tr>
+          <tr><td>1</td><td><code>9baf7e8a</code></td><td>0.60815</td><td>Sol</td></tr>
+          <tr><td>2</td><td><code>8062910f</code></td><td>0.50150</td><td>Sol</td></tr>
+          <tr><td>3</td><td><code>17a3c20d</code></td><td>0.09234</td><td>Águila</td></tr>
+          <tr><td>4</td><td><code>a087b777</code></td><td>0.62707</td><td>Sol</td></tr>
+        </tbody>
+      </table>
+      <p>El nonce 2 cayó apenas del lado del sol, con 0x8062910f contra el límite de 0x80000000. Así se ve que el corte en 0.5 es exacto y no deja casos dudosos. Si prefieres no pegar semillas en ninguna página, estas líneas de Python hacen lo mismo con la biblioteca estándar:</p>
+      <pre><code>import hashlib, hmac
+
+servidor = "demo-server-seed-not-a-real-bet"
+cliente = "demo-client-seed"
+
+print(hashlib.sha256(servidor.encode()).hexdigest())
+for nonce in range(5):
+    mensaje = f"{cliente}:{nonce}".encode()
+    hmac_hex = hmac.new(servidor.encode(), mensaje, hashlib.sha256).hexdigest()
+    x = int(hmac_hex[:8], 16) / 2**32
+    print(nonce, hmac_hex[:8], f"{x:.5f}", "águila" if x &lt; 0.5 else "sol")</code></pre>
+      <p>La primera línea imprime el hash completo y las siguientes, las cinco filas de la tabla. Lo que protege al jugador es el orden. El hash queda fijo antes de que exista tu semilla, así que quien generó la semilla del servidor no pudo escoger una que le convenga para tu texto. Cada juego con dinero tiene su propia fórmula para pasar del HMAC al resultado, y comprobar una ronda de otro juego, como el avión, es el tema de nuestra guía para verificar una ronda de Aviator con SHA-512. El detalle del esquema en general está en la guía de cómo funciona provably fair, en inglés.</p>
+
+      <h2>Cinco águilas seguidas también es azar</h2>
+      <p>Ver el mismo lado cinco o seis veces seguidas hace dudar de cualquier generador, pero con una moneda justa eso pasa todo el tiempo. Contamos todas las secuencias posibles y esta es la probabilidad de que aparezca al menos una racha de cierto largo, de águilas o de soles:</p>
+      <table>
+        <thead><tr><th>Racha de al menos</th><th>En 10 volados</th><th>En 20 volados</th><th>En 100 volados</th></tr></thead>
+        <tbody>
+          <tr><td>4 iguales</td><td>46.5%</td><td>76.8%</td><td>99.97%</td></tr>
+          <tr><td>5 iguales</td><td>21.7%</td><td>45.8%</td><td>97.2%</td></tr>
+          <tr><td>6 iguales</td><td>9.4%</td><td>23.7%</td><td>80.7%</td></tr>
+          <tr><td>8 iguales</td><td>1.6%</td><td>5.4%</td><td>31.5%</td></tr>
+        </tbody>
+      </table>
+      <p>En 100 volados casi seguro verás cinco iguales seguidos y lo más probable es que veas siete o más (54.2%). Si lanzas 100 en la moneda de arriba, la línea de racha más larga te lo enseña. Lo que no existe es la moneda que se debe un sol. Después de seis águilas, la séptima tirada sigue siendo 50/50, porque ningún byte nuevo sabe qué salió antes.</p>
+
+      <h2>Qué tan cerca del 50% queda el marcador</h2>
+      <p>El porcentaje se acerca a 50% cuanto más lanzas, pero no de golpe. Con 10 volados, lo más común es quedar fuera del 5 a 5. Estas son las probabilidades exactas, sacadas de la distribución binomial:</p>
+      <table>
+        <thead><tr><th>Volados</th><th>Águilas dentro de</th><th>Probabilidad</th><th>Mitad exacta</th></tr></thead>
+        <tbody>
+          <tr><td>10</td><td>de 4 a 6</td><td>65.6%</td><td>24.6%</td></tr>
+          <tr><td>100</td><td>de 40 a 60</td><td>96.5%</td><td>8.0%</td></tr>
+          <tr><td>1,000</td><td>de 470 a 530</td><td>94.6%</td><td>2.5%</td></tr>
+          <tr><td>10,000</td><td>de 4,900 a 5,100</td><td>95.6%</td><td>0.8%</td></tr>
+        </tbody>
+      </table>
+      <p>Mientras el rango en porcentaje se cierra, de 40-60% con 100 volados a 49-51% con 10,000, el número exacto de 50/50 se vuelve cada vez más raro. Esa es la ley de los grandes números vista desde los dos lados. Si después de 1,000 lanzamientos tu marcador está entre 470 y 530 águilas, todo va como debe.</p>
+      <pre><code>from math import comb
+
+def dentro(n, a, b):
+    return sum(comb(n, k) for k in range(a, b + 1)) / 2**n
+
+print(f"{dentro(100, 40, 60):.3f}")       # 0.965
+print(f"{comb(1000, 500) / 2**1000:.4f}") # 0.0252</code></pre>
+
+      <h2>La moneda de tu bolsillo no es exactamente 50/50</h2>
+      <p>Un volado físico tiene un pequeño sesgo que depende del lado con el que empieza. En un estudio publicado en 2023, 50 investigadores registraron 350,757 lanzamientos y encontraron que caen del mismo lado con el que empezaron arriba 50.8% de las veces, con un intervalo de 50.6% a 50.9%, como habían predicho Diaconis, Holmes y Montgomery en 2007 (<a href="https://arxiv.org/abs/2310.04153">Bartoš y otros, «Fair coins tend to land on the same side they started»</a>). Si quien lanza ve el lado de arriba antes de echarla, en teoría puede sacar una ventaja mínima. La moneda virtual no tiene ese problema, porque nadie la sostiene antes de lanzarla.</p>
+
+      <h2>Cuando un volado paga dinero</h2>
+      <p>Si un juego de volado con dinero usa este esquema de semillas, la verificación te dice que la tirada salió de ellas, pero no cambia el pago. Si aciertas con probabilidad 0.5 y el juego te paga 1.98 veces tu apuesta, el retorno esperado es 0.5 × 1.98 = 0.99, o sea, la casa se queda con 1% de lo que juegas. Con un pago de 1.96 la ventaja sube a 2%. Doblar la apuesta después de perder no lo arregla, porque cada volado sigue pagando 0.99 por cada 1 apostado. Además, en 100 volados hay 55% de probabilidad de perder seis seguidos, y después de apostar 1, 2, 4, 8, 16 y 32 ya perdiste 63 y la séptima apuesta tiene que ser de 64. Con el pago de 1.98, si por fin aciertas, cobras 126.72 contra 127 apostados en total y terminas 0.28 abajo. Antes de depositar en un sitio así, revisa qué mirar en un casino cripto y cómo funciona un casino blockchain.</p>
+
+      <h2>Preguntas sobre el coin flip online</h2>
+      <h3>¿El coin flip online es 50/50?</h3>
+      <p>En esta página, sí. Cada tirada rápida toma el último bit de un byte aleatorio del navegador, y como 256 es par, la mitad de los valores da águila y la otra mitad sol. En el modo verificable el resultado depende del primer carácter del HMAC, y también ahí 8 de los 16 valores posibles dan águila.</p>
+      <h3>¿Cómo sé que el volado no está arreglado?</h3>
+      <p>Usa el modo verificable. Antes de lanzar ves el hash SHA-256 de la semilla del servidor, escribes tu propia semilla y cada tirada lleva un nonce. Al revelar la semilla puedes recalcular el hash y el HMAC aquí o en Python. Si el hash o el resultado no coinciden con lo que viste, no confíes en esa tirada.</p>
+      <h3>¿Puedo lanzar varias monedas a la vez?</h3>
+      <p>Sí. Los botones de 10, 100 y 1,000 lanzan esa cantidad de monedas seguidas y suman el marcador, la racha actual y la racha más larga. Cada moneda es independiente de las demás.</p>
+      <h3>¿Por qué me sale lo mismo muchas veces seguidas?</h3>
+      <p>Porque las rachas son normales. En 20 volados hay 46% de probabilidad de ver al menos 5 resultados iguales seguidos, y en 100 volados la probabilidad de una racha de 7 o más es de 54%. La moneda no recuerda la tirada anterior, así que después de una racha la siguiente sigue siendo 50/50.</p>
+      <h3>¿Funciona en el celular?</h3>
+      <p>Sí. Las dos monedas corren en el navegador del celular igual que en la computadora, sin descargar nada ni crear una cuenta. Nada de lo que lanzas se envía a un servidor.</p>
+
+      <div class="note">
+        <p>Jugar implica riesgo. Juega con medida. Una moneda justa con un pago menor que el doble de la apuesta deja al jugador abajo en promedio, y ninguna racha o sistema de apuestas cambia esa cuenta.</p>
+      </div>
+      <p>Más simuladores y guías sobre juegos con resultado comprobable en la <a href="../">guía en español</a>.</p>
+    </article>
+    <footer class="colophon">
+      <p>Jugar implica riesgo. Juega con medida. Si el juego te está haciendo daño, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> ofrece orientación y apoyo. 18+.</p>
+      <p>No va dirigida a residentes de Estados Unidos, el Reino Unido, Francia, los Países Bajos, Eslovaquia, Brasil, Alemania, Japón, India, Argentina, Kazajistán ni Australia. Ninguna de las dos monedas acepta apuestas.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    /* núcleo: funciones puras, probadas en Node */
+    var enc = new TextEncoder();
+    var LIMITE = 2147483648; /* 2^31: la mitad de 2^32 */
+
+    function lado(bit) { return bit === 0 ? "A" : "S"; }
+
+    function voladosDeBytes(bytes) {
+      var r = [];
+      for (var i = 0; i < bytes.length; i++) r.push(lado(bytes[i] & 1));
+      return r;
+    }
+
+    function toHex(buf) {
+      var b = new Uint8Array(buf), s = "";
+      for (var i = 0; i < b.length; i++) s += b[i].toString(16).padStart(2, "0");
+      return s;
+    }
+
+    function sha256Hex(texto) {
+      return crypto.subtle.digest("SHA-256", enc.encode(texto)).then(toHex);
+    }
+
+    function hmacHex(clave, mensaje) {
+      return crypto.subtle.importKey("raw", enc.encode(clave), { name: "HMAC", hash: "SHA-256" }, false, ["sign"])
+        .then(function (k) { return crypto.subtle.sign("HMAC", k, enc.encode(mensaje)); })
+        .then(toHex);
+    }
+
+    function resultadoDeHmac(hex) {
+      var n = parseInt(hex.slice(0, 8), 16);
+      return { primeros: hex.slice(0, 8), fraccion: n / 4294967296, lado: n < LIMITE ? "A" : "S" };
+    }
+
+    function tiradaVerificable(servidor, cliente, nonce) {
+      return hmacHex(servidor, cliente + ":" + nonce).then(function (h) {
+        var r = resultadoDeHmac(h);
+        r.hmac = h;
+        return r;
+      });
+    }
+
+    function semillaAleatoria(bytes) {
+      var b = new Uint8Array(bytes);
+      crypto.getRandomValues(b);
+      return toHex(b);
+    }
+
+    function rachas(lista) {
+      var actual = 0, mayor = 0;
+      for (var i = 0; i < lista.length; i++) {
+        actual = i > 0 && lista[i] === lista[i - 1] ? actual + 1 : 1;
+        if (actual > mayor) mayor = actual;
+      }
+      return { actual: actual, mayor: mayor };
+    }
+    /* fin del núcleo */
+
+    if (typeof document === "undefined") {
+      module.exports = { voladosDeBytes: voladosDeBytes, sha256Hex: sha256Hex, hmacHex: hmacHex,
+        resultadoDeHmac: resultadoDeHmac, tiradaVerificable: tiradaVerificable, rachas: rachas, semillaAleatoria: semillaAleatoria };
+      return;
+    }
+
+    var NOMBRE = { A: "Águila", S: "Sol" };
+    function fmt(x) { return x.toLocaleString("en-US"); }
+
+    function pintar(disco, l) {
+      disco.textContent = NOMBRE[l];
+      disco.className = "disco" + (l === "S" ? " sol" : "");
+      void disco.offsetWidth;
+      disco.className += " gira";
+    }
+
+    function linea(dl, t, v, cls) {
+      var dt = document.createElement("dt"), dd = document.createElement("dd");
+      dt.textContent = t; dd.textContent = v;
+      if (cls) dd.className = cls;
+      dl.appendChild(dt); dl.appendChild(dd);
+    }
+
+    /* moneda rápida */
+    var aguilas = 0, soles = 0, actual = 0, mayor = 0, previo = "", ultimos = [];
+    var disco = document.getElementById("disco");
+    var marcador = document.getElementById("marcador");
+
+    function mostrarMarcador() {
+      marcador.replaceChildren();
+      var total = aguilas + soles;
+      if (!total) { linea(marcador, "Marcador", "Todavía no hay volados."); document.getElementById("hist").textContent = "—"; return; }
+      linea(marcador, "Volados", fmt(total));
+      linea(marcador, "Águila", fmt(aguilas) + " (" + (aguilas / total * 100).toFixed(1) + "%)");
+      linea(marcador, "Sol", fmt(soles) + " (" + (soles / total * 100).toFixed(1) + "%)");
+      linea(marcador, "Racha actual", actual + " de " + NOMBRE[previo].toLowerCase());
+      linea(marcador, "Racha más larga", String(mayor));
+      document.getElementById("hist").textContent = ultimos.join(" ");
+    }
+
+    function lanzar(n) {
+      var bytes = new Uint8Array(n);
+      crypto.getRandomValues(bytes);
+      var res = voladosDeBytes(bytes);
+      for (var i = 0; i < res.length; i++) {
+        var l = res[i];
+        if (l === "A") aguilas++; else soles++;
+        actual = l === previo ? actual + 1 : 1;
+        previo = l;
+        if (actual > mayor) mayor = actual;
+        ultimos.push(l);
+      }
+      if (ultimos.length > 30) ultimos = ultimos.slice(-30);
+      pintar(disco, previo);
+      document.getElementById("ultimo").textContent = n === 1 ? "Salió " + NOMBRE[previo].toLowerCase() + "." :
+        "Lanzaste " + fmt(n) + " monedas. La última salió " + NOMBRE[previo].toLowerCase() + ".";
+      mostrarMarcador();
+    }
+
+    document.getElementById("l1").addEventListener("click", function () { lanzar(1); });
+    document.getElementById("l10").addEventListener("click", function () { lanzar(10); });
+    document.getElementById("l100").addEventListener("click", function () { lanzar(100); });
+    document.getElementById("l1000").addEventListener("click", function () { lanzar(1000); });
+    document.getElementById("lreset").addEventListener("click", function () {
+      aguilas = soles = actual = mayor = 0; previo = ""; ultimos = [];
+      disco.textContent = "¿?"; disco.className = "disco";
+      document.getElementById("ultimo").textContent = "Todavía no lanzas la moneda.";
+      mostrarMarcador();
+    });
+    mostrarMarcador();
+
+    /* moneda verificable */
+    var cOut = document.getElementById("cOut");
+    var hayCrypto = !!(window.crypto && crypto.subtle);
+    var servidor = "", hashActual = "", nonce = 0, tiros = [];
+    var hashPub = document.getElementById("hashPub");
+    var cliente = document.getElementById("cliente");
+    var tabla = document.getElementById("tirosV");
+
+    function nuevoPar() {
+      servidor = semillaAleatoria(32);
+      nonce = 0;
+      tiros = [];
+      document.getElementById("nonceTxt").textContent = "0";
+      return sha256Hex(servidor).then(function (h) { hashActual = h; hashPub.value = h; });
+    }
+
+    function pintarTabla() {
+      tabla.replaceChildren();
+      if (!tiros.length) {
+        var tr0 = document.createElement("tr"), td0 = document.createElement("td");
+        td0.colSpan = 4; td0.textContent = "Sin tiradas todavía."; tr0.appendChild(td0); tabla.appendChild(tr0); return;
+      }
+      tiros.forEach(function (t) {
+        var tr = document.createElement("tr");
+        [String(t.nonce), t.cliente, t.primeros, NOMBRE[t.lado]].forEach(function (v) {
+          var td = document.createElement("td"); td.textContent = v; tr.appendChild(td);
+        });
+        tabla.appendChild(tr);
+      });
+    }
+
+    if (!hayCrypto) {
+      document.getElementById("ultimo2").textContent = "Este navegador no permite calcular hashes aquí. Abre la página con HTTPS o usa el código de Python de abajo.";
+    } else {
+      cliente.value = semillaAleatoria(8);
+      nuevoPar();
+    }
+
+    document.getElementById("v1").addEventListener("click", function () {
+      if (!hayCrypto || !servidor) return;
+      var c = cliente.value;
+      if (c === "") { document.getElementById("ultimo2").textContent = "Escribe una semilla del cliente."; return; }
+      var n = nonce++;
+      document.getElementById("nonceTxt").textContent = String(nonce);
+      tiradaVerificable(servidor, c, n).then(function (r) {
+        tiros.push({ nonce: n, cliente: c, primeros: r.primeros, lado: r.lado });
+        tiros.sort(function (a, b) { return a.nonce - b.nonce; });
+        pintar(document.getElementById("disco2"), r.lado);
+        document.getElementById("ultimo2").textContent = "Nonce " + n + ": " + r.primeros + " → " + r.fraccion.toFixed(5) + ", " + NOMBRE[r.lado].toLowerCase() + ".";
+        pintarTabla();
+      });
+    });
+
+    document.getElementById("vrev").addEventListener("click", function () {
+      if (!hayCrypto || !servidor) return;
+      var viejo = servidor, viejoHash = hashActual, ultimoTiro = tiros.length ? tiros[tiros.length - 1] : null;
+      document.getElementById("revelada").textContent = "Semilla revelada: " + viejo + ". Su hash era " + viejoHash + ". La tabla muestra las tiradas de esa semilla hasta que vuelvas a lanzar. Arriba ya hay una semilla nueva, con el nonce en 0.";
+      document.getElementById("cServ").value = viejo;
+      document.getElementById("cHash").value = viejoHash;
+      document.getElementById("cCli").value = ultimoTiro ? ultimoTiro.cliente : cliente.value;
+      document.getElementById("cNonce").value = ultimoTiro ? ultimoTiro.nonce : 0;
+      nuevoPar().then(function () { comprobar(); });
+    });
+
+    function comprobar(ev) {
+      if (ev) ev.preventDefault();
+      cOut.replaceChildren();
+      if (!hayCrypto) { linea(cOut, "Sin cálculo", "Este navegador no permite calcular hashes aquí. Usa el código de Python.", "bad"); return; }
+      var s = document.getElementById("cServ").value;
+      var h = document.getElementById("cHash").value.replace(/\s+/g, "").toLowerCase();
+      var c = document.getElementById("cCli").value;
+      var n = document.getElementById("cNonce").value.trim();
+      if (s === "") { linea(cOut, "Sin cálculo", "Pega la semilla del servidor revelada.", "bad"); return; }
+      if (!/^\d+$/.test(n)) { linea(cOut, "Sin cálculo", "El nonce es un número entero, solo dígitos.", "bad"); return; }
+      Promise.all([sha256Hex(s), tiradaVerificable(s, c, n)]).then(function (r) {
+        var hs = r[0], t = r[1];
+        cOut.replaceChildren();
+        if (!h) linea(cOut, "Hash", "No pegaste hash, así que no hay nada que comparar.");
+        else if (h === hs) linea(cOut, "Hash", "Coincide. Es la semilla que se publicó antes de lanzar.", "ok");
+        else linea(cOut, "Hash", "No coincide. Esta no es la semilla del hash que copiaste.", "bad");
+        linea(cOut, "SHA-256 de la semilla", hs);
+        linea(cOut, "Mensaje", c + ":" + n);
+        linea(cOut, "HMAC-SHA256", t.hmac);
+        linea(cOut, "Primeros 8 como fracción", t.primeros + " → " + t.fraccion.toFixed(10));
+        linea(cOut, "Resultado", NOMBRE[t.lado], "ok");
+      });
+    }
+    document.getElementById("comprobar").addEventListener("submit", comprobar);
+    comprobar();
+  })();
+  </script>
+</body>
+</html>

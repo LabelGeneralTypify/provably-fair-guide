@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crypto Casino: How It Works, Risks and Real Math</title>
+  <meta name="description" content="A crypto casino takes coin deposits and pays withdrawals on-chain. Follow the cashier, the games, and a worked house-edge sum before you play.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/crypto-casino/">
+  <link rel="alternate" hreflang="en" href="https://labelgeneraltypify.github.io/provably-fair-guide/crypto-casino/">
+  <link rel="alternate" hreflang="x-default" href="https://labelgeneraltypify.github.io/provably-fair-guide/crypto-casino/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Crypto Casino: How It Works, Risks and Real Math">
+  <meta property="og:description" content="A crypto casino takes coin deposits and pays withdrawals on-chain. Follow the cashier, the games, and a worked house-edge sum before you play.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/crypto-casino/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/crypto-casino/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/crypto-casino/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Crypto Casino: How It Works, Risks and Real Math",
+        "description": "A crypto casino takes coin deposits and pays withdrawals on-chain. Follow the cashier, the games, and a worked house-edge sum before you play.",
+        "datePublished": "2026-12-07",
+        "dateModified": "2026-12-07",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/crypto-casino/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/crypto-casino/",
+        "author": {
+          "@type": "Organization",
+          "name": "Provably Fair Guide"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Provably Fair Guide"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a crypto casino?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A crypto casino is an online casino where you deposit and withdraw in cryptocurrency, with each payment sent as a blockchain transaction. You send coins to an address the site shows you, the site credits your account balance, and your bets are settled against that balance. The coins stay with the operator until a withdrawal is confirmed in a wallet you control."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do crypto casino games online get a result?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Slots, table games and live games are drawn by their suppliers, and you can recompute a round from a seed only if the game publishes its inputs and formula. Some in-house games show you a hash of a server seed before you bet, then mix in your client seed and a nonce. In the common layout the commitment uses SHA-256 and the mixing uses HMAC-SHA256, though each casino's formula may differ. A matching hash confirms the inputs weren't changed after your bet. It doesn't set the house edge."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does crypto casino gambling pay the player on average?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. On this guide's model, a bet that wins 1 with probability 99/200 and loses 1 otherwise has an expected profit of -1/100, so 0.99 comes back for every 1 you stake. A session of 100 such bets still has an expected profit of -1. Its standard deviation is the square root of 99.99, just under 10, so a single session can finish ahead without changing the average."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if a crypto casino deposit goes to the wrong address?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A confirmed Bitcoin transaction can't be reversed. Only whoever received the coins can send them back. Your wallet will usually reject a malformed Bitcoin address, but it can't catch a valid address on the wrong network or a missing memo the cashier asked for, and either mistake means the payment isn't the deposit the cashier is waiting for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does a withdrawal from a crypto casino reach your wallet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You enter your address, the coin, the network and the amount. The operator can delay or refuse the request under its own terms before it sends anything. Once it broadcasts the transaction, the transfer still needs confirmations. For Bitcoin, Bitcoin.org gives six confirmations as the minimum for a high-value transfer, and new blocks arrive about every 10 minutes on average with no fixed wait. For any other coin, follow the confirmation rule the cashier gives for that coin."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <span aria-current="page">Crypto casino</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 7 December 2026</p>
+      <h1>Crypto Casino: How It Works, Risks and Real Math</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Crypto casino: a neon roulette wheel glows on a dark floor in a snowy forest">
+      <p class="lead">A crypto casino is an online casino where you deposit and withdraw in cryptocurrency, with each payment sent as a blockchain transaction. The games inside still carry a house edge, and paying in a coin does not turn that edge in your favour.</p>
+      <p>You don't bet straight from your own wallet. You send coins to an address the site shows you, the site credits your account balance, and every bet comes off that balance. When you cash out, the site sends a new transaction to an address you choose. Gambling involves risk. Play responsibly.</p>
+
+      <h2>A crypto casino guide to the cashier</h2>
+      <p>The cashier is where a slip costs real money, so it pays to go through it in order. You pick the coin and the network, send the payment to the address on screen, wait for the site to credit your balance, and only then place a bet. The bets themselves never touch the blockchain: they are entries in the operator's own books. The chain only sees your deposit and, later, your withdrawal, if the site sends one.</p>
+      <p>Your wallet has to send exactly the coin the cashier asked for, on the network it named, to the address on screen. Before you sign, compare that address with the one in your wallet character by character. If the cashier also shows a memo, a destination tag or a payment ID, treat it as part of the address. Leave it out, or switch networks, and you have made a different payment from the one the cashier is waiting for.</p>
+      <p>A slip here is usually final, because <a href="https://bitcoin.org/en/you-need-to-know">a Bitcoin transaction cannot be reversed</a>. No central authority can cancel it, and only the person who received the coins can send them back. Bitcoin.org suggests accepting zero confirmations only from someone you trust, and gives six confirmations as the minimum for a high-value transfer. New Bitcoin blocks arrive about every 10 minutes on average, but any single block can come sooner or later, and a fee below what the network is currently prioritizing can stretch the wait for the first confirmation. Your wallet will usually refuse a malformed Bitcoin address, but it can't tell you that a perfectly valid one belongs to someone else. Until the site's own confirmation rule is met, the balance isn't there to bet with.</p>
+      <p>Once the deposit is credited, the coins are no longer in a wallet you control. The figure in the cashier is a balance on the operator's books, not coins you can spend. Getting them back depends on the operator's security and on its decision to send a withdrawal, which is what Bitcoin.org calls counterparty risk. A bet settled entirely by a smart contract you can read on-chain is a different kind of product.</p>
+      <p>Check which unit your balance is shown in. If it is still the coin you sent, its value in your own currency moves with the coin price while the money sits there. If the cashier converted your deposit into a site currency, the balance no longer follows the coin, and the conversion used the site's own rate. The network fee for sending coins is a separate cost from the house edge covered below, and you pay it whether your bets win or lose.</p>
+      <p>Bitcoin transactions are public and permanent. An address carries no name until something else links it to you, so a coin is not an anonymous account. Depositing from a wallet already tied to your name, or cashing out to one, connects your play to you. If a site promises play without an identity check, read that promise against its withdrawal rules, because the coin itself doesn't decide whether you'll be asked for ID.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>Crypto casino games online</h2>
+      <p>Crypto casino games online fall into two groups depending on who generates the result, and what you can check depends on the group.</p>
+      <p>Slots, roulette and live tables usually come from outside game suppliers, and the supplier's system draws each round. You can't recompute those results from a server seed unless the game itself publishes its inputs and formula, and a fairness badge in the site footer doesn't change that. If you want the return-to-player (RTP) figure for such a game, look for it on the supplier's own page and note when it was published.</p>
+      <p>In-house games such as dice, crash, mines and plinko often offer a commit-and-reveal check instead. Before you bet, the site shows you a hash of a secret server seed. Your client seed and a nonce, which changes with every bet, are mixed into the result, so each round gets a fresh outcome. Once the server seed is revealed, you hash it yourself and recompute the round. In the common layout the commitment uses SHA-256 and the mixing uses HMAC-SHA256. A matching hash proves the inputs weren't swapped after you bet. It says nothing about the house edge built into the pay table, and nothing about whether a withdrawal will be paid.</p>
+      <p>To try this on a real round, follow our walkthrough of the hash commitment, and expect each casino's exact formula to differ from the generic HMAC-SHA256 version shown there.</p>
+
+      <h2>Crypto casino gambling still has a house edge</h2>
+      <p>Crypto casino gambling is priced like any other casino gambling. Crypto casino play starts when you stake part of your credited balance and the game settles against it. The coin you deposited plays no part in the round.</p>
+      <p>Here is a simple model, not a pay table from any real cashier. You stake 1. With probability 99/200 you win and get 2 back, a profit of +1. With probability 101/200 you lose the stake, a profit of -1. Expected profit is 99/200 minus 101/200, which is -1/100, so on average 0.99 comes back for every 1 you stake. The house edge on this model is 1%.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Quantity</th>
+            <th>Value on a stake of 1</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Profit if the bet wins</td>
+            <td>+1</td>
+          </tr>
+          <tr>
+            <td>Profit if the bet loses</td>
+            <td>-1</td>
+          </tr>
+          <tr>
+            <td>Probability of the win</td>
+            <td>99/200</td>
+          </tr>
+          <tr>
+            <td>Probability of the loss</td>
+            <td>101/200</td>
+          </tr>
+          <tr>
+            <td>Expected profit</td>
+            <td>-1/100</td>
+          </tr>
+          <tr>
+            <td>Expected amount returned</td>
+            <td>99/100</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Over 100 independent bets of 1, the expected profit is -1. The square of each bet's profit is always 1 and the square of its mean is 1/10000, so one bet has variance 9999/10000 and the 100-bet total has variance 99.99. Its standard deviation, the square root of 99.99, is just under 10. That is why a session can end several units ahead. It doesn't move the expected profit off -1, and the next session is drawn from the same distribution.</p>
+      <p>Doubling the stake doubles the expected loss. On this model a stake of 20 has an expected profit of -20/100, or -0.2, and you expect 19.8 back. The percentage stays the same. Raising your stake after a loss only scales the same negative expectation, and no betting system changes that sign.</p>
+      <p>Bonuses work the same way. A bonus is extra credit with a turnover requirement attached, and every bet you place to meet it still has an expected profit of -1 per 100 staked on this model. The requirement changes how much you stake, not the sign of the result.</p>
+      <p>The sum is short enough to check yourself. On any computer with Python 3, run:</p>
+      <pre><code>from fractions import Fraction
+
+p = Fraction(99, 200)
+ev = p * 1 + (1 - p) * (-1)
+var = 1 - ev ** 2
+print(ev)
+print(1 + ev)
+print(var)
+print(100 * ev)
+print(100 * var)</code></pre>
+      <p>It prints:</p>
+      <pre><code>-1/100
+99/100
+9999/10000
+-1
+9999/100</code></pre>
+      <p>These are exact fractions for this model only. A real pay table can sit closer to 1 or much further from it, so add it up yourself rather than trusting a percentage on a banner.</p>
+
+      <h2>Withdrawals, the coin price, and the terms</h2>
+      <p>A withdrawal starts as a form: you enter your address, the coin, the network and the amount. The site can hold or refuse that request under its own rules, and a hold like that has nothing to do with block times. Before you deposit, read the terms for any wagering requirement on deposits, any withdrawal maximum and any identity check. These differ from site to site, so go by the numbers in the terms in front of you.</p>
+      <p>An approved withdrawal still isn't money in your wallet. The operator has to broadcast a transaction to your address, and that transfer needs confirmations just as your deposit did. A "sent" label in the cashier tells you what the site says it did, not that the coins are already yours to spend.</p>
+      <p>The coin's price keeps moving while your balance sits with the operator and while you wait for blocks. Bitcoin.org warns that the price can rise or fall over a short time with no schedule, and advises against keeping money in bitcoin that you can't afford to lose. So a withdrawal of the same number of coins can be worth less, or more, in your own currency than the deposit was, even if your session broke exactly even. That swing is separate from the -1/100 house edge, and it only applies while your balance is held in the coin. A balance in site units waits for a later conversion, at whatever rate applies then.</p>
+      <p>Keep on the account only what you have already decided you can afford to lose. A small withdrawal that actually arrives tells you more than a bigger deposit added to a balance you have never cashed out.</p>
+      <p>A fairness badge is not a licence, and a company registration number is not permission to offer gambling. Our 12-point legitimacy check shows how to match the licence to the company and the domain on the regulator's own register, and if you're in Canada, check the legal status in your province as well. To compare sites, <a href="../best-crypto-casino/">score them on a weighted checklist</a> rather than trusting a leaderboard.</p>
+      <p>This guide is not directed at residents of the United States, the United Kingdom, France, the Netherlands, Slovakia, Brazil, Germany, Japan, India, Argentina, Kazakhstan, or Australia. If a site already blocks your country, take that as the answer and don't look for a way around it.</p>
+      <p>On this model you lose 1 per 100 staked on average, and a short winning run doesn't change that. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Questions about a crypto casino</h2>
+      <h3>What is a crypto casino?</h3>
+      <p>A crypto casino is an online casino where you deposit and withdraw in cryptocurrency, with each payment sent as a blockchain transaction. You send coins to an address the site shows you, the site credits your account balance, and your bets are settled against that balance. The coins stay with the operator until a withdrawal is confirmed in a wallet you control.</p>
+      <h3>How do crypto casino games online get a result?</h3>
+      <p>Slots, table games and live games are drawn by their suppliers, and you can recompute a round from a seed only if the game publishes its inputs and formula. Some in-house games show you a hash of a server seed before you bet, then mix in your client seed and a nonce. In the common layout the commitment uses SHA-256 and the mixing uses HMAC-SHA256, though each casino's formula may differ. A matching hash confirms the inputs weren't changed after your bet. It doesn't set the house edge.</p>
+      <h3>Does crypto casino gambling pay the player on average?</h3>
+      <p>No. On this guide's model, a bet that wins 1 with probability 99/200 and loses 1 otherwise has an expected profit of -1/100, so 0.99 comes back for every 1 you stake. A session of 100 such bets still has an expected profit of -1. Its standard deviation is the square root of 99.99, just under 10, so a single session can finish ahead without changing the average.</p>
+      <h3>What if a crypto casino deposit goes to the wrong address?</h3>
+      <p>A confirmed Bitcoin transaction can't be reversed. Only whoever received the coins can send them back. Your wallet will usually reject a malformed Bitcoin address, but it can't catch a valid address on the wrong network or a missing memo the cashier asked for, and either mistake means the payment isn't the deposit the cashier is waiting for.</p>
+      <h3>How does a withdrawal from a crypto casino reach your wallet?</h3>
+      <p>You enter your address, the coin, the network and the amount. The operator can delay or refuse the request under its own terms before it sends anything. Once it broadcasts the transaction, the transfer still needs confirmations. For Bitcoin, Bitcoin.org gives six confirmations as the minimum for a high-value transfer, and new blocks arrive about every 10 minutes on average with no fixed wait. For any other coin, follow the confirmation rule the cashier gives for that coin.</p>
+    </article>
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+      <p>This guide is not directed at residents of the United States, the United Kingdom, France, the Netherlands, Slovakia, Brazil, Germany, Japan, India, Argentina, Kazakhstan, or Australia.</p>
+    </footer>
+  </main>
+</body>
+</html>
