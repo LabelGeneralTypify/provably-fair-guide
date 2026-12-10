@@ -93,6 +93,7 @@
     <div class="wrap">
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
         <a href="../mines-game/">Mines game</a>
         <span aria-current="page">Mines gambling game</span>
       </nav>
@@ -147,7 +148,7 @@
 
       <h2>What provably fair proves in Mines</h2>
       <p>Provably fair is about the board, not the price. Before you play, the casino picks a secret server seed and shows you its SHA-256 hash. You set a client seed, or accept a random one, and each round raises a counter, the nonce, by one. The mine positions come from an HMAC-SHA256 of those values, the keyed hash defined in <a href="https://www.rfc-editor.org/rfc/rfc2104.html">RFC 2104</a>. When you rotate to a new seed pair, the old server seed is usually revealed. Hash it, and if the result matches the hash you saw earlier, the casino couldn't have swapped seeds during your rounds.</p>
-      <p>Your own client seed matters here. The casino commits to its seed before it knows yours, so it can't pick a server seed that happens to put mines under the tiles you like. If you never change the client seed, the check still works, but setting your own removes any doubt about who chose what. The general scheme, with a diagram, is in our guide on how a hashed server seed locks the result in advance.</p>
+      <p>Your own client seed matters here. The casino commits to its seed before it knows yours, so it can't pick a server seed that happens to put mines under the tiles you like. If you never change the client seed, the check still works, but setting your own removes any doubt about who chose what. The general scheme, with a diagram, is in our guide on <a href="../how-provably-fair-works/">how a hashed server seed locks the result in advance</a>.</p>
       <p>What it doesn't prove is just as important. A matching hash says nothing about whether the multipliers are generous, whether the return in the info panel is true, or whether the site will process your withdrawal. That's why the multiplier check above comes first.</p>
 
       <h2>Rebuild a mines board from its seeds</h2>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plinko Gambling: House Edge by Rows and Risk Level</title>
+  <meta name="description" content="Plinko gambling math: the house edge of BGaming's Plinko for all 27 row and risk settings, from 0.84% to 1.09%, worked out slot by slot, with a checker.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/plinko-gambling/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Plinko Gambling: House Edge by Rows and Risk Level">
+  <meta property="og:description" content="Plinko gambling math: the house edge of BGaming's Plinko for all 27 row and risk settings, from 0.84% to 1.09%, worked out slot by slot, with a checker.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/plinko-gambling/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/plinko-gambling/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/plinko-gambling/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Plinko Gambling: House Edge by Rows and Risk Level",
+        "description": "Plinko gambling math: the house edge of BGaming's Plinko for all 27 row and risk settings, from 0.84% to 1.09%, worked out slot by slot, with a checker.",
+        "datePublished": "2026-12-10",
+        "dateModified": "2026-12-10",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/plinko-gambling/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/plinko-gambling/",
+        "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+        "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+      },
+      {
+        "@type": "Dataset",
+        "name": "Plinko house edge by rows and risk level",
+        "description": "Return to player, house edge, chance of a win and standard deviation of one drop for BGaming's Plinko on 8 to 16 rows at low, normal and high risk, computed from the game's paytable with binomial slot odds.",
+        "url": "https://labelgeneraltypify.github.io/provably-fair-guide/plinko-gambling/",
+        "isBasedOn": "https://bgaming.com/games/plinko",
+        "variableMeasured": ["return to player", "house edge", "chance a drop pays more than the stake", "standard deviation of one drop"],
+        "creator": { "@type": "Organization", "name": "Provably Fair Guide" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the plinko house edge?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on the paytable. On BGaming's Plinko the 27 settings return between 98.91% and 99.16% of what you bet, so the house edge runs from about 0.84% to 1.09%. You work it out by multiplying each slot's multiplier by its chance, adding the results and subtracting the total from 1."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is plinko a gambling game?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, when you stake money on it. You bet, the ball falls into a slot at random, and you get your bet back times that slot's multiplier. Many drops pay back less than the bet, and the average payout is below your stake, so the game is built to keep a share of everything wagered."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does high risk have a better house edge than low risk?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not in any way you could use. On BGaming's Plinko the high strips return 98.98% to 99.16% and the low strips 98.98% to 99.00%, so even the best high setting is less than 0.2 of a percentage point ahead. What high risk really changes is the swing: on 16 rows one drop's standard deviation is 6.57 on high against 0.33 on low."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you beat the plinko house edge?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every row count and risk level returns less than you stake on average, each drop is independent, and the size of your bet doesn't change any slot's chance. Raising your bet after losses only raises the amount the house edge works on."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is crypto plinko gambling any different?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The math is the same. A crypto plinko game pays from the same kind of multiplier strip, so its house edge comes from that strip and not from the coin. Provably fair seeds let you check that a drop wasn't changed after your bet, but they don't lower the edge, and the coin's own price can move while you play."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../plinko/">Plinko</a>
+        <a href="../plinko-game/">Plinko game</a>
+        <a href="../plinko-simulator/">Plinko simulator</a>
+        <span aria-current="page">Plinko house edge</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 10 December 2026</p>
+      <h1>Plinko Gambling: House Edge by Rows and Risk Level</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Plinko gambling house edge: a ball path through a cyan peg pyramid above violet and cyan payout bars">
+      <p class="lead">In plinko gambling the house edge sits in the multiplier strip, and on BGaming's Plinko it ranges from 0.84% to 1.09% depending on the rows and risk you choose. Put another way, every one of its 27 settings pays back between 98.91% and 99.16% of the money you bet over the long run, so none of them lets you come out ahead on average.</p>
+      <p>The tables below show the house edge for each of the 27 settings, the chance that a single drop pays more than you staked, and how wildly results swing on each risk level. Every figure comes from the game's paytable and the binomial odds of the board, and you can recheck any of them with the checker and the short script further down.</p>
+
+      <h2>How plinko works as a gambling game</h2>
+      <p>You choose a bet, the number of rows of pegs and a risk level, then drop the ball. It goes left or right at every row and lands in one of the slots along the bottom, and your payout is the bet times the multiplier printed on that slot. A 0.2x slot returns 20 cents of a $1 bet, a 1000x slot returns $1,000.</p>
+      <p>BGaming, a game studio that supplies casinos, released its Plinko in January 2019. On its <a href="https://bgaming.com/games/plinko">Plinko game page</a> the studio lists 8 to 16 lines, three risk levels (low, normal and high), a top multiplier of x1000 and an RTP of 99%. The game's rules screen gives the return as a range, 98.91% to 99.16%, depending on the settings you play. We use this game for the tables because its full paytable is loaded in the free demo, which lets us check every slot rather than quote a single headline number.</p>
+      <p>The odds of each slot are the same on any fair board. With n rows there are 2<sup>n</sup> equally likely paths, and the number of paths that end in slot k is C(n, k), so the middle slots catch most balls and each edge gets exactly one path. If you want the full walk through Pascal's triangle, our <a href="../plinko/">guide to how the plinko board works</a> covers it step by step. On this page the slot odds are taken as given and the focus is on what the multipliers do with them.</p>
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>Plinko house edge for every row and risk level</h2>
+      <p>The house edge of a setting is 1 minus its expected multiplier, where the expected multiplier is the sum over all slots of C(n, k) / 2<sup>n</sup> times that slot's multiplier. Here it is for each of the 27 settings, rounded to two decimals:</p>
+      <table>
+        <caption>Plinko house edge by rows and risk level (BGaming Plinko paytable)</caption>
+        <thead>
+          <tr><th>Rows</th><th>Low</th><th>Normal</th><th>High</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>8</td><td>1.02%</td><td>1.09%</td><td>0.94%</td></tr>
+          <tr><td>9</td><td>1.02%</td><td>0.86%</td><td>0.94%</td></tr>
+          <tr><td>10</td><td>1.00%</td><td>1.09%</td><td>0.94%</td></tr>
+          <tr><td>11</td><td>1.00%</td><td>0.98%</td><td>0.84%</td></tr>
+          <tr><td>12</td><td>1.02%</td><td>1.01%</td><td>0.88%</td></tr>
+          <tr><td>13</td><td>1.00%</td><td>1.01%</td><td>0.91%</td></tr>
+          <tr><td>14</td><td>1.00%</td><td>1.01%</td><td>1.02%</td></tr>
+          <tr><td>15</td><td>1.00%</td><td>1.00%</td><td>0.97%</td></tr>
+          <tr><td>16</td><td>1.00%</td><td>1.01%</td><td>1.02%</td></tr>
+        </tbody>
+      </table>
+      <p>The lowest edge is 11 rows on high, at 0.84%, and the highest is a tie between 8 and 10 rows on normal, at 1.09%. That spread works out to about 25 cents per $100 bet. On a $1 bet repeated 1,000 times, the expected loss is $8.40 on the best setting and $10.94 on the worst, so the choice barely matters next to how much you put through the game.</p>
+      <p>The same numbers as return to player, with four decimals, show where the game's 98.91% to 99.16% range comes from. The bottom of the range is 8 and 10 rows on normal, the top is 11 rows on high:</p>
+      <table>
+        <caption>Return to player by rows and risk level</caption>
+        <thead>
+          <tr><th>Rows</th><th>Low</th><th>Normal</th><th>High</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>8</td><td>98.9844%</td><td>98.9063%</td><td>99.0625%</td></tr>
+          <tr><td>9</td><td>98.9844%</td><td>99.1406%</td><td>99.0625%</td></tr>
+          <tr><td>10</td><td>99.0039%</td><td>98.9063%</td><td>99.0625%</td></tr>
+          <tr><td>11</td><td>99.0039%</td><td>99.0234%</td><td>99.1602%</td></tr>
+          <tr><td>12</td><td>98.9795%</td><td>98.9893%</td><td>99.1162%</td></tr>
+          <tr><td>13</td><td>98.9990%</td><td>98.9941%</td><td>99.0869%</td></tr>
+          <tr><td>14</td><td>99.0002%</td><td>98.9941%</td><td>98.9783%</td></tr>
+          <tr><td>15</td><td>99.0009%</td><td>98.9984%</td><td>99.0265%</td></tr>
+          <tr><td>16</td><td>98.9987%</td><td>98.9883%</td><td>98.9764%</td></tr>
+        </tbody>
+      </table>
+      <p>These figures belong to one paytable. Another plinko game can print other multipliers on the same board, and its edge then has to be worked out from its own strip, which is what the checker below is for.</p>
+
+      <h2>Where the money goes on 16 rows, high risk</h2>
+      <p>The 16-row high strip is the one with the 1000x slots, and it's the clearest example of how a plinko paytable is built. From the edge inwards it pays 1000x, 130x, 26x, 9x, 4x, 2x and then 0.2x on the five middle slots. Each slot appears on both sides, so the table counts both of them together:</p>
+      <table>
+        <caption>16 rows, high risk: what each slot adds to the return per $1 bet</caption>
+        <thead>
+          <tr><th>Multiplier</th><th>Paths of 65,536</th><th>Share of drops</th><th>Adds to return</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1000x</td><td>2</td><td>0.0031%</td><td>$0.0305</td></tr>
+          <tr><td>130x</td><td>32</td><td>0.0488%</td><td>$0.0635</td></tr>
+          <tr><td>26x</td><td>240</td><td>0.3662%</td><td>$0.0952</td></tr>
+          <tr><td>9x</td><td>1,120</td><td>1.7090%</td><td>$0.1538</td></tr>
+          <tr><td>4x</td><td>3,640</td><td>5.5542%</td><td>$0.2222</td></tr>
+          <tr><td>2x</td><td>8,736</td><td>13.3301%</td><td>$0.2666</td></tr>
+          <tr><td>0.2x</td><td>51,766</td><td>78.9886%</td><td>$0.1580</td></tr>
+        </tbody>
+      </table>
+      <p>Added up, the column comes to $0.9898 per $1, which is the 98.98% in the return table, and the house keeps the other 1.02%. The famous 1000x slots supply barely 3 cents of that, because only 2 paths in 65,536 lead there. The modest 2x and 4x slots do far more of the work. Meanwhile almost 79% of drops land on 0.2x and lose 80% of the bet.</p>
+      <p>That is the basic trade of a high-risk strip. Most of the return is pushed out towards slots you rarely reach, and the middle, where the ball usually lands, pays very little. A session on this setting is mostly drops that lose 80% of the bet, broken up by occasional hits, and the size of those hits is what keeps the average near 99%.</p>
+
+      <h2>Risk level changes the swings, not the edge</h2>
+      <p>Going from low to high risk doesn't buy you a better return. On 16 rows the three levels sit at 1.00%, 1.01% and 1.02% in the edge table. What changes is how often a drop pays more than you staked and how far one result can stray from the average:</p>
+      <table>
+        <caption>Chance that one drop pays more than the stake</caption>
+        <thead>
+          <tr><th>Rows</th><th>Low</th><th>Normal</th><th>High</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>8</td><td>28.91%</td><td>28.91%</td><td>28.91%</td></tr>
+          <tr><td>9</td><td>17.97%</td><td>17.97%</td><td>17.97%</td></tr>
+          <tr><td>10</td><td>34.38%</td><td>34.38%</td><td>10.94%</td></tr>
+          <tr><td>11</td><td>22.66%</td><td>22.66%</td><td>22.66%</td></tr>
+          <tr><td>12</td><td>38.77%</td><td>38.77%</td><td>14.60%</td></tr>
+          <tr><td>13</td><td>26.68%</td><td>26.68%</td><td>9.23%</td></tr>
+          <tr><td>14</td><td>42.40%</td><td>17.96%</td><td>17.96%</td></tr>
+          <tr><td>15</td><td>30.18%</td><td>30.18%</td><td>11.85%</td></tr>
+          <tr><td>16</td><td>45.45%</td><td>21.01%</td><td>21.01%</td></tr>
+        </tbody>
+      </table>
+      <p>On many settings the win chance is identical across risk levels, because the same outer slots pay above 1x and only their size differs. Where a higher level does cut the win chance, as on 13 rows high where just 9.23% of drops pay more than the stake, it's because a pair of slots that pay more than 1x on the lower level pay 1x or less on the higher one. Some strips also have slots that pay exactly 1x and simply hand your bet back, which the table doesn't count as a win.</p>
+      <p>The standard deviation of one drop, measured in bets, shows the swing directly:</p>
+      <table>
+        <caption>Standard deviation of one drop, in multiples of the bet</caption>
+        <thead>
+          <tr><th>Rows</th><th>Low</th><th>Normal</th><th>High</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>8</td><td>0.56</td><td>1.24</td><td>2.67</td></tr>
+          <tr><td>10</td><td>0.53</td><td>1.21</td><td>3.64</td></tr>
+          <tr><td>12</td><td>0.39</td><td>1.29</td><td>4.38</td></tr>
+          <tr><td>14</td><td>0.32</td><td>1.36</td><td>5.58</td></tr>
+          <tr><td>16</td><td>0.33</td><td>1.47</td><td>6.57</td></tr>
+        </tbody>
+      </table>
+      <p>On 16 rows a high-risk drop swings about 20 times as much as a low-risk one, while the expected loss per $1 is almost the same. With that much noise a short session tells you very little: on the 16-row high strip it takes about 1.6 million drops before the 1.02% edge reliably shows through the noise, against roughly 4,400 on the 16-row low strip. Our <a href="../plinko-simulator/">plinko simulator with a million drops</a> shows the same effect on its own teaching strips. If you'd like to feel the swing on a board first, the <a href="../plinko-game/">free plinko game with low, medium and high strips</a> lets you drop thousands of balls without a bet.</p>
+
+      <h2>Check the house edge of any plinko paytable</h2>
+      <p>Pick a row count and a risk level to load that BGaming strip, or type the multipliers from the paytable of the game you're looking at, from the left slot to the right. The checker adds up each slot's chance times its multiplier and shows the return, the house edge, the chance of a win and the expected loss on 1,000 bets of $1.</p>
+      <form class="calc" id="he-form">
+        <label>Rows
+          <select id="he-rows">
+            <option>8</option><option>9</option><option>10</option><option>11</option><option>12</option>
+            <option>13</option><option>14</option><option>15</option><option selected>16</option>
+          </select>
+        </label>
+        <label>Risk
+          <select id="he-risk">
+            <option value="low">Low</option>
+            <option value="normal">Normal</option>
+            <option value="high" selected>High</option>
+          </select>
+        </label>
+        <button type="button" id="he-load">Load this strip</button>
+        <label>Multipliers, left to right
+          <input id="he-mults" type="text" spellcheck="false" value="">
+        </label>
+        <p class="hint">One number per slot, separated by spaces or commas. A board with n rows has n + 1 slots, so 16 rows need 17 numbers. Edit any value and press Check to score your own strip.</p>
+        <button type="button" id="he-check">Check</button>
+      </form>
+      <dl class="out" id="he-out"></dl>
+      <p>The checker assumes a fair board, where every row is a 50/50 bounce, and the slot chances listed in BGaming's paytable match that model exactly. If a paytable lists the chance of each slot, those chances should match C(n, k) / 2<sup>n</sup>: on 16 rows, 1 in 65,536 for each edge and 12,870 in 65,536 for the centre.</p>
+      <p>The same sum in Python 3, for readers who prefer code:</p>
+      <pre><code>from fractions import Fraction
+from math import comb
+
+def house_edge(mults):
+    n = len(mults) - 1
+    ev = sum(Fraction(comb(n, k)) * Fraction(str(m)) for k, m in enumerate(mults)) / 2 ** n
+    return 1 - ev
+
+high16 = [1000, 130, 26, 9, 4, 2, 0.2, 0.2, 0.2, 0.2, 0.2, 2, 4, 9, 26, 130, 1000]
+edge = house_edge(high16)
+print(edge, float(edge))</code></pre>
+      <p>It prints <code>1677/163840 0.010235595703125</code>, a house edge of 1.0236% on the 16-row high strip. Working with fractions keeps the result exact, which is how the tables above were built. Swap in any other strip to score it. If you want slot counts from a long run to set beside it, the open-source <a href="https://github.com/LabelGeneralTypify/plinko-simulator">plinko simulator in Python</a> drops millions of balls and writes the count for every slot to a CSV.</p>
+
+      <h2>Plinko crypto gambling</h2>
+      <p>A crypto plinko game is the same game with the bet placed in a coin. The house edge still comes entirely from the multiplier strip, so a strip that returns 99% in dollars returns 99% in bitcoin too. Paying in crypto doesn't lower the edge or improve the odds of any slot.</p>
+      <p>What crypto plinko usually adds is a provably fair check. BGaming says its Plinko lets you verify each round with server and client seeds. In a typical setup the casino publishes a hash of its server seed before you play, mixes it with your client seed and a counter for each drop, and reveals the seed afterwards so you can rebuild the path, as explained in our guide to <a href="../how-provably-fair-works/">how provably fair seeds and nonces work</a>. A matching check proves the drop wasn't changed after your bet. It tells you nothing about the paytable, so the edge in the tables above stays exactly where it is.</p>
+      <p>A coin's price can also move between your deposit and your withdrawal, and that swing has nothing to do with the game. If you're comparing plinko with dice, limbo, mines or keno, our table of the house edge of popular crypto gambling games sets them side by side. For players in Canada, whether you can legally play at all depends on your province, which our page on plinko in Canada goes through.</p>
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Plinko house edge: questions and answers</h2>
+      <h3>What is the plinko house edge?</h3>
+      <p>It depends on the paytable. On BGaming's Plinko the 27 settings return between 98.91% and 99.16% of what you bet, so the house edge runs from about 0.84% to 1.09%. You work it out by multiplying each slot's multiplier by its chance, adding the results and subtracting the total from 1.</p>
+      <h3>Is plinko a gambling game?</h3>
+      <p>Yes, when you stake money on it. You bet, the ball falls into a slot at random, and you get your bet back times that slot's multiplier. Many drops pay back less than the bet, and the average payout is below your stake, so the game is built to keep a share of everything wagered.</p>
+      <h3>Does high risk have a better house edge than low risk?</h3>
+      <p>Not in any way you could use. On BGaming's Plinko the high strips return 98.98% to 99.16% and the low strips 98.98% to 99.00%, so even the best high setting is less than 0.2 of a percentage point ahead. What high risk really changes is the swing: on 16 rows one drop's standard deviation is 6.57 on high against 0.33 on low.</p>
+      <h3>Can you beat the plinko house edge?</h3>
+      <p>No. Every row count and risk level returns less than you stake on average, each drop is independent, and the size of your bet doesn't change any slot's chance. Raising your bet after losses only raises the amount the house edge works on.</p>
+      <h3>Is crypto plinko gambling any different?</h3>
+      <p>The math is the same. A crypto plinko game pays from the same kind of multiplier strip, so its house edge comes from that strip and not from the coin. Provably fair seeds let you check that a drop wasn't changed after your bet, but they don't lower the edge, and the coin's own price can move while you play.</p>
+      <p>More plinko math and checks for other provably fair games are on the <a href="../index.html">Provably Fair Guide</a> home page.</p>
+      <div class="note">
+        <p>Gambling involves risk. Play responsibly. Every setting in these tables returns less than 1 per unit bet, so a winning session is a lucky sample, not a method.</p>
+      </div>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+      <p>This page is not directed at residents of the United States, the United Kingdom, France, the Netherlands, Slovakia, Brazil, Germany, Japan, India, Argentina, Kazakhstan, or Australia. It explains the math of a published paytable. It is not a casino offer and it is not a CoinPlay verifier.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var PAY = {
+      8: { low: [5.6, 2.1, 1.1, 1, 0.5], normal: [13, 3, 1.3, 0.7, 0.4], high: [29, 4, 1.5, 0.3, 0.2] },
+      9: { low: [5.6, 2, 1.6, 1, 0.7], normal: [18, 4, 1.7, 0.9, 0.5], high: [43, 7, 2, 0.6, 0.2] },
+      10: { low: [8.9, 3, 1.4, 1.1, 1, 0.5], normal: [22, 5, 2, 1.4, 0.6, 0.4], high: [76, 10, 3, 0.9, 0.3, 0.2] },
+      11: { low: [8.4, 3, 1.9, 1.3, 1, 0.7], normal: [24, 6, 3, 1.8, 0.7, 0.5], high: [120, 14, 5.2, 1.4, 0.4, 0.2] },
+      12: { low: [10, 3, 1.6, 1.4, 1.1, 1, 0.5], normal: [33, 11, 4, 2, 1.1, 0.6, 0.3], high: [170, 24, 8.1, 2, 0.7, 0.2, 0.2] },
+      13: { low: [8.1, 4, 3, 1.9, 1.2, 0.9, 0.7], normal: [43, 13, 6, 3, 1.3, 0.7, 0.4], high: [260, 37, 11, 4, 1, 0.2, 0.2] },
+      14: { low: [7.1, 4, 1.9, 1.4, 1.3, 1.1, 1, 0.5], normal: [58, 15, 7, 4, 1.9, 1, 0.5, 0.2], high: [420, 56, 18, 5, 1.9, 0.3, 0.2, 0.2] },
+      15: { low: [15, 8, 3, 2, 1.5, 1.1, 1, 0.7], normal: [88, 18, 11, 5, 3, 1.3, 0.5, 0.3], high: [620, 83, 27, 8, 3, 0.5, 0.2, 0.2] },
+      16: { low: [16, 9, 2, 1.4, 1.4, 1.2, 1.1, 1, 0.5], normal: [110, 41, 10, 5, 3, 1.5, 1, 0.5, 0.3], high: [1000, 130, 26, 9, 4, 2, 0.2, 0.2, 0.2] }
+    };
+    var rowsSel = document.getElementById("he-rows");
+    var riskSel = document.getElementById("he-risk");
+    var box = document.getElementById("he-mults");
+    var out = document.getElementById("he-out");
+    function fullStrip(n, half) {
+      var tail = half.slice().reverse();
+      if (n % 2 === 0) tail = tail.slice(1);
+      return half.concat(tail);
+    }
+    function comb(n, k) {
+      if (k < 0 || k > n) return 0;
+      if (k > n - k) k = n - k;
+      var c = 1;
+      for (var i = 0; i < k; i++) c = c * (n - i) / (i + 1);
+      return Math.round(c);
+    }
+    function stats(m) {
+      var n = m.length - 1, total = Math.pow(2, n), ev = 0, win = 0, back = 0, i, p;
+      for (i = 0; i <= n; i++) {
+        p = comb(n, i) / total;
+        ev += p * m[i];
+        if (m[i] > 1) win += p;
+        if (m[i] >= 1) back += p;
+      }
+      var v = 0;
+      for (i = 0; i <= n; i++) v += comb(n, i) / total * (m[i] - ev) * (m[i] - ev);
+      return { n: n, ev: ev, win: win, back: back, sd: Math.sqrt(v) };
+    }
+    function load() {
+      var n = parseInt(rowsSel.value, 10);
+      box.value = fullStrip(n, PAY[n][riskSel.value]).join(" ");
+      check();
+    }
+    function check() {
+      var parts = box.value.trim().split(/[\s,]+/).filter(Boolean);
+      var m = [], i;
+      for (i = 0; i < parts.length; i++) {
+        var x = Number(parts[i]);
+        if (!isFinite(x) || x < 0) {
+          out.innerHTML = "<dt>Input</dt><dd class=\"bad\">\"" + parts[i].replace(/[<>&"]/g, "") + "\" is not a multiplier. Use numbers such as 0.2 or 1000.</dd>";
+          return;
+        }
+        m.push(x);
+      }
+      if (m.length < 9 || m.length > 17) {
+        out.innerHTML = "<dt>Input</dt><dd class=\"bad\">Enter 9 to 17 multipliers, one per slot (8 to 16 rows). You entered " + m.length + ".</dd>";
+        return;
+      }
+      var s = stats(m);
+      var cls = s.ev < 1 ? "bad" : "ok";
+      out.innerHTML =
+        "<dt>Board</dt><dd>" + s.n + " rows, " + (s.n + 1) + " slots, " + Math.pow(2, s.n).toLocaleString("en-CA") + " paths</dd>" +
+        "<dt>Return to player</dt><dd>" + (s.ev * 100).toFixed(4) + "%</dd>" +
+        "<dt>House edge</dt><dd class=\"" + cls + "\">" + ((1 - s.ev) * 100).toFixed(4) + "%</dd>" +
+        "<dt>Drop pays more than the stake</dt><dd>" + (s.win * 100).toFixed(2) + "% of drops</dd>" +
+        "<dt>Drop returns at least the stake</dt><dd>" + (s.back * 100).toFixed(2) + "% of drops</dd>" +
+        "<dt>Standard deviation of one drop</dt><dd>" + s.sd.toFixed(2) + " bets</dd>" +
+        "<dt>Expected result of 1,000 bets of $1</dt><dd class=\"" + cls + "\">" + (s.ev >= 1 ? "+" : "−") + "$" + Math.abs((s.ev - 1) * 1000).toFixed(2) + "</dd>";
+    }
+    document.getElementById("he-load").addEventListener("click", load);
+    document.getElementById("he-check").addEventListener("click", check);
+    rowsSel.addEventListener("change", load);
+    riskSel.addEventListener("change", load);
+    load();
+  })();
+  </script>
+</body>
+</html>

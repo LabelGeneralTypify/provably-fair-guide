@@ -85,6 +85,7 @@
         <a href="../">En español</a>
         <a href="../plinko-juego/">Simulador de plinko</a>
         <span aria-current="page">Volado online</span>
+        <a href="../../how-provably-fair-works/">Verificación de la ronda</a>
       </nav>
     </div>
   </header>
@@ -185,7 +186,7 @@ for nonce in range(5):
     hmac_hex = hmac.new(servidor.encode(), mensaje, hashlib.sha256).hexdigest()
     x = int(hmac_hex[:8], 16) / 2**32
     print(nonce, hmac_hex[:8], f"{x:.5f}", "águila" if x &lt; 0.5 else "sol")</code></pre>
-      <p>La primera línea imprime el hash completo y las siguientes, las cinco filas de la tabla. Lo que protege al jugador es el orden. El hash queda fijo antes de que exista tu semilla, así que quien generó la semilla del servidor no pudo escoger una que le convenga para tu texto. Cada juego con dinero tiene su propia fórmula para pasar del HMAC al resultado, y comprobar una ronda de otro juego, como el avión, es el tema de nuestra guía para verificar una ronda de Aviator con SHA-512. El detalle del esquema en general está en la guía de cómo funciona provably fair, en inglés.</p>
+      <p>La primera línea imprime el hash completo y las siguientes, las cinco filas de la tabla. Lo que protege al jugador es el orden. El hash queda fijo antes de que exista tu semilla, así que quien generó la semilla del servidor no pudo escoger una que le convenga para tu texto. Cada juego con dinero tiene su propia fórmula para pasar del HMAC al resultado, y comprobar una ronda de otro juego, como el avión, es el tema de nuestra guía para verificar una ronda de Aviator con SHA-512. El detalle del esquema en general está en la guía de <a href="../../how-provably-fair-works/">cómo funciona provably fair</a>, en inglés.</p>
 
       <h2>Cinco águilas seguidas también es azar</h2>
       <p>Ver el mismo lado cinco o seis veces seguidas hace dudar de cualquier generador, pero con una moneda justa eso pasa todo el tiempo. Contamos todas las secuencias posibles y esta es la probabilidad de que aparezca al menos una racha de cierto largo, de águilas o de soles:</p>

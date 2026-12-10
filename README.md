@@ -6,7 +6,7 @@ A matching hash shows that those inputs were not swapped afterwards. It does not
 
 ![Provably fair](assets/banner.webp)
 
-The full scheme, a worked HMAC-SHA256 round in Python and a browser demo of commit, bet and reveal are on the page How provably fair works.
+The full scheme, a worked HMAC-SHA256 round in Python and a browser demo of commit, bet and reveal are on the page [How provably fair works](docs/how-provably-fair-works/index.html).
 
 ## How provably fair works
 
@@ -72,6 +72,10 @@ In most provably fair versions each pin is a fair left or right and you pick 8 t
 
 A [plinko game](docs/plinko-game/index.html) you run in the browser, with no stake. Rows run from 8 to 16. Low, medium, and high load multiplier strips built on the page so the path-weighted mean sits near 0.99 after rounding to 4 decimals. The session counts slots against the binomial paths. The strips are not a casino paytable.
 
+## Plinko gambling
+
+[Plinko gambling: house edge by rows and risk level](docs/plinko-gambling/index.html) works out the return of BGaming's Plinko paytable for 8 to 16 rows at low, normal and high risk: 98.91% to 99.16%, a house edge of 0.84% to 1.09%.
+
 ## Crypto casino
 
 A crypto casino takes a cryptocurrency deposit and pays a withdrawal as a new blockchain transaction. The balance you bet from is an account credit, not coins still in your wallet. On a model even-money bet that wins with probability 99/200, expected profit is -1/100 per 1 staked. A matching fairness hash does not move that figure.
@@ -128,6 +132,7 @@ A [crash game](docs/crash-game/index.html) is a bet on a multiplier that climbs 
 
 ## Pages
 
+- [How provably fair works](docs/how-provably-fair-works/index.html)
 - [Crash game](docs/crash-game/index.html)
 - [Plane crash game](docs/plane-crash-game/index.html)
 - [Crypto casino](docs/crypto-casino/index.html)

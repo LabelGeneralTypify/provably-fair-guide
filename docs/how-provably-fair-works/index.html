@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Provably Fair Works: Check a Bet in 6 Steps</title>
+  <meta name="description" content="Provably fair lets you check a casino bet yourself. Follow six steps on a real example: save the hash, set a client seed, reveal it and recompute the roll.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/how-provably-fair-works/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How Provably Fair Works: Check a Bet in 6 Steps">
+  <meta property="og:description" content="Provably fair lets you check a casino bet yourself. Follow six steps on a real example: save the hash, set a client seed, reveal it and recompute the roll.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/how-provably-fair-works/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/how-provably-fair-works/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/how-provably-fair-works/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How Provably Fair Works: Check a Bet in 6 Steps",
+      "description": "Provably fair lets you check a casino bet yourself. Follow six steps on a real example: save the hash, set a client seed, reveal it and recompute the roll.",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-10",
+      "inLanguage": "en-CA",
+      "image": "https://labelgeneraltypify.github.io/provably-fair-guide/how-provably-fair-works/cover.webp",
+      "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/how-provably-fair-works/",
+      "author": {
+        "@type": "Organization",
+        "name": "Provably Fair Guide"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Provably Fair Guide"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does provably fair mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It means you can recompute a bet yourself instead of trusting the result. The site shows the SHA-256 hash of a secret server seed before you play, your client seed and a nonce go into each result, and after the seed is revealed you check both the hash and the outcome."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does provably fair work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It takes six steps. Save the hashed server seed, set your own client seed, bet and note each nonce, rotate the seed pair so the old server seed is revealed, hash that seed and compare it with your copy, then recompute every bet with the formula the game publishes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a provably fair casino still cheat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The scheme stops it from changing a result after the hash is shown, but only for bets you can check. If the site chose your client seed, never reveals a seed, or your history skips nonces, those bets fall outside the check. A matching round also says nothing about payouts or licensing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why doesn't my recomputed result match the site?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually the formula differs, not the seed. Check the order of fields in the message, whether nonces start at 0 or 1, whether the seed is read as text or hex, and stray spaces or line breaks. If the game's published formula still gives a different result, keep screenshots of the hash, seeds and history."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does provably fair mean the game has no house edge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The check proves a result followed from inputs fixed in advance. The pay table still returns less than you stake on average, and no betting pattern changes that."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <span aria-current="page">How provably fair works</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 10 December 2026</p>
+      <h1>How Provably Fair Works, Step by Step</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="How provably fair works: six linked steps from a locked server seed hash to a verified bet">
+      <p class="lead">Provably fair means you can recompute a casino bet on your own computer and confirm the result was fixed before you played. The site locks in a secret server seed by showing you its hash, you add a client seed of your own, and once the seed is revealed you rerun the same math and compare.</p>
+      <p>Below, one example session goes through all six steps with real numbers, so you can repeat each one and get the same digits. One of its bets fails the check on purpose, so you can see what a mismatch looks like.</p>
+
+      <h2>Provably fair meaning, in short</h2>
+      <p>A provably fair game publishes everything needed to reproduce a result, instead of asking you to trust its random number generator. The word "provably" is meant in the cryptographic sense. The proof rests on SHA-256, the hash function NIST specifies in <a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final">FIPS 180-4</a>, and on HMAC from <a href="https://www.rfc-editor.org/rfc/rfc2104">RFC 2104</a>. There's no official provably fair standard on top of them, so each game describes how it combines the two, and you check a bet against that description.</p>
+      <p>The <a href="../">Provably Fair Guide home page</a> sums up the idea in two sentences. Here we go through the check itself, one step at a time.</p>
+
+      <h2>The example session</h2>
+      <p>Imagine a dice game that rolls a number from 0.00 to 100.00. You open it, see a hashed server seed, set your client seed and place four bets. Later you rotate the seed pair and the site reveals the seed it had been using. Here is everything you end up with. All of it is demo data, not a real wager.</p>
+      <table>
+        <thead><tr><th>What you have</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Hash shown before the first bet</td><td><code>830d816c35aa5417db8ce01158c9d3556e2b3941b6f41a48843a38d07ea951de</code></td></tr>
+          <tr><td>Your client seed</td><td><code>my-own-client-seed</code></td></tr>
+          <tr><td>Bet history (nonce: roll)</td><td>0: 99.28 · 1: 93.38 · 2: 97.64 · 3: 81.30</td></tr>
+          <tr><td>Server seed revealed after rotation</td><td><code>demo-server-seed-how-it-works</code></td></tr>
+        </tbody>
+      </table>
+      <p>The game's published formula, which we'll use in step 6, is HMAC-SHA256 keyed with the server seed over the message <code>client_seed:nonce:0</code>, with the first four bytes of the result turned into the roll.</p>
+
+      <h2>How does provably fair work? The six steps</h2>
+      <p>The first four steps happen while you play, the last two after the seed is revealed. Their order is what gives the check its force.</p>
+      <ol class="steps">
+        <li><strong>Save the hash</strong> of the server seed before you bet.</li>
+        <li><strong>Set your own client seed</strong> after the hash is on screen.</li>
+        <li><strong>Bet</strong> and keep each bet's nonce and result.</li>
+        <li><strong>Rotate the seed pair</strong> so the old server seed is revealed.</li>
+        <li><strong>Hash the revealed seed</strong> and compare it with what you saved.</li>
+        <li><strong>Recompute every bet</strong> from the server seed, client seed and nonce.</li>
+      </ol>
+
+      <h3>Step 1. Copy the hashed server seed</h3>
+      <p>The site generates a long random server seed and keeps it secret, because whoever holds it can work out every upcoming result. What it shows you is the SHA-256 hash, 64 hexadecimal characters. A hash can't be turned back into the seed, yet it pins the seed down. Should the site later reveal a different seed, its hash won't match.</p>
+      <p>Copy the hash somewhere the site can't edit, such as a note or a screenshot. A hash you only ever see on the site's own page is weaker evidence than one you saved yourself.</p>
+
+      <h3>Step 2. Replace the client seed with your own</h3>
+      <p>Many games fill in a client seed for you. If the site already knows your client seed when it picks the server seed, it can try many server seeds and keep one that gives a bad first bet. In our dice game, the chance that a random server seed makes the first roll land under 1.00 is 100 in 10,001, so finding one takes about 100 tries on average. In Python on a laptop, 100 tries take about a tenth of a millisecond.</p>
+      <p>Typing your own client seed after the hash is already on screen closes that gap, because the server seed was fixed before your input existed. In the session above, <code>my-own-client-seed</code> was typed in after the hash appeared.</p>
+
+      <h3>Step 3. Bet, and keep the nonce</h3>
+      <p>The nonce is a counter. The first bet on a seed pair gets 0, the next 1, and so on. Some games start at 1, which is worth knowing before you check anything. The nonce is what makes four bets on the same two seeds come out differently.</p>
+      <p>A digest from HMAC-SHA256 is 32 bytes, enough for eight 4-byte numbers. A dice roll needs one, so the last field of the message stays 0. Games that need more numbers per bet, such as a 16-row plinko drop, raise that last field to 1, 2 and so on. It's often called the cursor or round.</p>
+
+      <h3>Step 4. Rotate the seed pair</h3>
+      <p>The server seed is revealed only when it can no longer decide a bet, which in practice means when you ask for a new seed pair. You get the old seed and a fresh hash for the next session. Many games refuse to rotate while a round is still open, a mines board you haven't cashed out of for example. How long to keep one pair and when to switch is covered in our guide to choosing and rotating a provably fair seed.</p>
+
+      <h3>Step 5. Hash the revealed seed</h3>
+      <p>Run SHA-256 on the revealed seed and compare it with the hash from step 1. On macOS (on Linux, <code>sha256sum</code> works the same way):</p>
+<pre><code>printf '%s' 'demo-server-seed-how-it-works' | shasum -a 256
+830d816c35aa5417db8ce01158c9d3556e2b3941b6f41a48843a38d07ea951de  -</code></pre>
+      <p>It matches the saved hash, so the seed wasn't swapped during the session. Two details trip people up here. The command <code>echo</code> adds a line break to the text, and with it the same seed hashes to <code>908432e2…</code>, which looks like a failed check but isn't. And a single character matters. Change only the last letter, to <code>demo-server-seed-how-it-workz</code>, and the hash becomes <code>3492e434…</code>, with nothing in common with the original.</p>
+
+      <h3>Step 6. Recompute every bet</h3>
+      <p>Now the result itself. For each nonce, build the message and compute the keyed hash with the server seed as the key:</p>
+<pre><code>digest = HMAC-SHA256(key = "demo-server-seed-how-it-works",
+                     message = "my-own-client-seed:" + nonce + ":0")</code></pre>
+      <p>Take the first 8 hexadecimal characters of the digest, which are its first 4 bytes, and read them as a whole number. Dividing by 2<sup>32</sup> (4,294,967,296) gives a fraction from 0 up to 1. The roll is that fraction times 10,001, rounded down, then divided by 100. For nonce 0, <code>fe231875</code> is 4,263,712,885, the fraction is 0.992723, and 0.992723 × 10,001 = 9,928.2 rounds down to 9,928, a roll of 99.28.</p>
+      <table>
+        <thead><tr><th>Nonce</th><th>First 8 hex</th><th>Recomputed roll</th><th>In your history</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td><code>fe231875</code></td><td>99.28</td><td>99.28, matches</td></tr>
+          <tr><td>1</td><td><code>ef0d9311</code></td><td>93.38</td><td>93.38, matches</td></tr>
+          <tr><td>2</td><td><code>f9ef97fd</code></td><td>97.64</td><td>97.64, matches</td></tr>
+          <tr><td>3</td><td><code>14d27fd3</code></td><td>8.13</td><td>81.30, does not match</td></tr>
+        </tbody>
+      </table>
+      <p>HMAC is used here instead of a plain hash of the seed and message glued together, because that simpler approach has known weaknesses and HMAC was designed for mixing a secret key with a public message. Our <a href="../hmac-sha256/">HMAC-SHA256 explainer</a> shows the construction and how to compute it in different languages.</p>
+
+      <h2>When a bet doesn't match</h2>
+      <p>Bet 3 says 81.30, the seeds say 8.13. If that came from a real history, the commitment would still hold while that one result didn't follow from the seeds. Before you call it cheating, rule out the ordinary causes first:</p>
+      <ul>
+        <li>the message is built in another order, such as nonce before client seed, or without the last field;</li>
+        <li>the nonce in the history starts at 1, so every bet is off by one;</li>
+        <li>the seed is meant to be read as hex bytes rather than as text, or a space came along when you copied it;</li>
+        <li>the game turns the fraction into a result with its own formula, which is common.</li>
+      </ul>
+      <p>If you've followed the game's published formula exactly and a bet still disagrees, keep screenshots of the hash, the seeds and the history. Gaps in the history matter as well. If the nonces jump from 3 to 5, bet 4 was never shown to you, and no check can cover it. To try different message layouts quickly, the provably fair calculator lets you edit the template.</p>
+
+      <h2>Run the check in code</h2>
+      <p>Python's standard library is enough to repeat steps 5 and 6:</p>
+<pre><code>import hashlib, hmac
+
+server_seed = "demo-server-seed-how-it-works"
+client_seed = "my-own-client-seed"
+saved_hash = "830d816c35aa5417db8ce01158c9d3556e2b3941b6f41a48843a38d07ea951de"
+history = {0: 99.28, 1: 93.38, 2: 97.64, 3: 81.30}
+
+print("hash matches:", hashlib.sha256(server_seed.encode()).hexdigest() == saved_hash)
+for nonce, reported in history.items():
+    message = f"{client_seed}:{nonce}:0".encode()
+    digest = hmac.new(server_seed.encode(), message, hashlib.sha256).digest()
+    n = int.from_bytes(digest[:4], "big")
+    roll = (n * 10001 // 2**32) / 100
+    print(nonce, f"{roll:.2f}", "ok" if roll == reported else f"MISMATCH, history says {reported:.2f}")</code></pre>
+      <p>It prints:</p>
+<pre><code>hash matches: True
+0 99.28 ok
+1 93.38 ok
+2 97.64 ok
+3 8.13 MISMATCH, history says 81.30</code></pre>
+      <p>The roll is computed on whole numbers, so a fraction sitting right on a rounding boundary can't shift the result by a hundredth. If you'd rather check a whole session in Node.js, our open-source <a href="https://github.com/LabelGeneralTypify/provably-fair-verifier">provably-fair-verifier</a> library on GitHub uses the same message layout and dice formula. Given the four bets above and the saved hash, its <code>verifyHistory</code> function returns <code>commitment: "match"</code>, 3 of 4 bets matched, a mismatch at nonce 3 with 8.13 expected, and no missing or repeated nonces. The browser version, a single static page, is the <a href="https://github.com/LabelGeneralTypify/provably-fair-calculator">provably-fair-calculator</a> repository, which also covers limbo, plinko, mines and crash.</p>
+
+      <h2>Walk through the steps in your browser</h2>
+      <p>The form below is filled in with the example session. Press the button and each step shows its intermediate value. Then change a single character of the server seed and run it again to see step 5 fail. Everything is computed on your device with the browser's built-in Web Crypto, and nothing is sent anywhere.</p>
+      <form class="calc" id="pf-walk" onsubmit="return false">
+        <label for="pf-hash">Hash you saved in step 1</label>
+        <input id="pf-hash" value="830d816c35aa5417db8ce01158c9d3556e2b3941b6f41a48843a38d07ea951de" autocomplete="off" spellcheck="false">
+        <label for="pf-server">Revealed server seed</label>
+        <input id="pf-server" value="demo-server-seed-how-it-works" autocomplete="off" spellcheck="false">
+        <label for="pf-client">Your client seed</label>
+        <input id="pf-client" value="my-own-client-seed" autocomplete="off" spellcheck="false">
+        <label for="pf-nonce">Nonce</label>
+        <input id="pf-nonce" type="number" min="0" step="1" value="3">
+        <label for="pf-reported">Roll in your history (optional)</label>
+        <input id="pf-reported" value="81.30" autocomplete="off" inputmode="decimal">
+        <p class="hint">Message layout used here: client_seed:nonce:0. A game that documents another layout needs the calculator linked above.</p>
+        <button type="button" id="pf-run">Run steps 5 and 6</button>
+      </form>
+      <dl class="out" id="pf-out" aria-live="polite">
+        <dt>Status</dt>
+        <dd>Press the button to run the check.</dd>
+      </dl>
+
+      <h2>The provably fair system around the six steps</h2>
+      <p>What the steps describe is a commit-and-reveal scheme, and that scheme is the provably fair system in every version you'll meet. The details vary from game to game. Some use HMAC-SHA512 and read more bytes per digest, others put the nonce first or leave out the cursor. Multiplayer crash games often work differently again, taking every round from a chain of hashes published in advance, because one result has to serve all players at once. Our page on the crash game algorithm walks through that chain.</p>
+      <p>Because there's no single standard, a check is only as good as the formula you check against. When a game doesn't publish its formula, its bets can't be verified, whatever its fairness page says.</p>
+
+      <h2>Provably fair technology next to a certified RNG</h2>
+      <p>Licensed casinos usually rely on a random number generator certified by a test lab. The certificate covers the generator as built and tested, and you can't use it to recheck the bet you placed last night. Provably fair technology turns that around. Nobody vouches for the generator in general, but anyone can recompute any single bet from the published inputs. A site can use both.</p>
+      <p>On blockchains the same commit-and-reveal idea is sometimes handled by a smart contract that asks for a random number together with a cryptographic proof, a verifiable random function. The commitment then sits on a public ledger instead of a casino page, and the check works the same way.</p>
+
+      <h2>What six passed checks still don't tell you</h2>
+      <p>A match proves the seed fits the hash and the results follow from the formula, but it says nothing about the price of a bet. Take a dice bet that pays 2 times your stake when the roll is under 49.50. Under the formula above, 4,950 of the 10,001 possible rolls win, so $1 comes back as $0.9899 on average and you lose about a cent per dollar bet, on every bet, whatever pattern you follow. A verifiable game is still priced in the house's favour, and no staking system or doubling after a loss changes the sign of that number.</p>
+      <p>Nor does a passed check say whether the site is licensed or pays withdrawals. That's a separate check, set out in how to tell if a crypto casino is legit.</p>
+      <div class="note">
+        <p>Provably fair protects the integrity of each bet, not your bankroll. All seeds, hashes and rolls on this page are demo values.</p>
+      </div>
+
+      <h2>Provably fair: quick answers</h2>
+      <h3>What does provably fair mean?</h3>
+      <p>It means you can recompute a bet yourself instead of trusting the result. The site shows the SHA-256 hash of a secret server seed before you play, your client seed and a nonce go into each result, and after the seed is revealed you check both the hash and the outcome.</p>
+      <h3>How does provably fair work?</h3>
+      <p>It takes six steps. Save the hashed server seed, set your own client seed, bet and note each nonce, rotate the seed pair so the old server seed is revealed, hash that seed and compare it with your copy, then recompute every bet with the formula the game publishes.</p>
+      <h3>Can a provably fair casino still cheat?</h3>
+      <p>The scheme stops it from changing a result after the hash is shown, but only for bets you can check. If the site chose your client seed, never reveals a seed, or your history skips nonces, those bets fall outside the check. A matching round also says nothing about payouts or licensing.</p>
+      <h3>Why doesn't my recomputed result match the site?</h3>
+      <p>Usually the formula differs, not the seed. Check the order of fields in the message, whether nonces start at 0 or 1, whether the seed is read as text or hex, and stray spaces or line breaks. If the game's published formula still gives a different result, keep screenshots of the hash, seeds and history.</p>
+      <h3>Does provably fair mean the game has no house edge?</h3>
+      <p>No. The check proves a result followed from inputs fixed in advance. The pay table still returns less than you stake on average, and no betting pattern changes that.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var enc = new TextEncoder();
+    var $ = function (id) { return document.getElementById(id); };
+    var out = $('pf-out');
+    function hex(buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    }
+    function esc(s) {
+      return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+    }
+    function sha256(text) {
+      return crypto.subtle.digest('SHA-256', enc.encode(text)).then(hex);
+    }
+    function hmac(key, msg) {
+      return crypto.subtle.importKey('raw', enc.encode(key), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
+        .then(function (k) { return crypto.subtle.sign('HMAC', k, enc.encode(msg)); }).then(hex);
+    }
+    // first 4 bytes -> integer -> roll from 0.00 to 100.00, on whole numbers (n * 10001 stays below 2^53)
+    function rollFromDigest(d) {
+      var n = parseInt(d.slice(0, 8), 16);
+      return { n: n, fraction: n / 4294967296, roll: Math.floor(n * 10001 / 4294967296) / 100 };
+    }
+    function run() {
+      var saved = $('pf-hash').value.trim().toLowerCase();
+      var server = $('pf-server').value;
+      var client = $('pf-client').value;
+      var nonceText = $('pf-nonce').value.trim();
+      var reportedText = $('pf-reported').value.trim().replace(',', '.');
+      if (!/^\d+$/.test(nonceText)) {
+        out.innerHTML = '<dt>Status</dt><dd class="bad">The nonce must be a whole number, 0 or more.</dd>';
+        return;
+      }
+      if (!server) {
+        out.innerHTML = '<dt>Status</dt><dd class="bad">Paste the revealed server seed first.</dd>';
+        return;
+      }
+      var msg = client + ':' + Number(nonceText) + ':0';
+      Promise.all([sha256(server), hmac(server, msg)]).then(function (r) {
+        var h = r[0], d = r[1], x = rollFromDigest(d);
+        var html = '<dt>Step 5. SHA-256 of the revealed seed</dt><dd>' + h + '</dd>';
+        if (saved) {
+          var ok = h === saved;
+          html += '<dt>Matches the hash you saved</dt><dd class="' + (ok ? 'ok' : 'bad') + '">' +
+            (ok ? 'yes, the seed was fixed before your bets' : 'no, this seed is not the one behind that hash') + '</dd>';
+        }
+        html += '<dt>Step 6. Message</dt><dd>' + esc(msg) + '</dd>' +
+          '<dt>HMAC-SHA256 digest</dt><dd>' + d + '</dd>' +
+          '<dt>First 8 hex, as a number</dt><dd>' + d.slice(0, 8) + ' = ' + x.n.toLocaleString('en-CA') + '</dd>' +
+          '<dt>Divided by 2^32</dt><dd>' + x.fraction.toFixed(6) + '</dd>' +
+          '<dt>Roll</dt><dd>' + x.roll.toFixed(2) + '</dd>';
+        if (reportedText) {
+          var rep = Number(reportedText);
+          if (isNaN(rep)) {
+            html += '<dt>Your history</dt><dd class="bad">"' + esc(reportedText) + '" is not a number</dd>';
+          } else {
+            var same = rep.toFixed(2) === x.roll.toFixed(2);
+            html += '<dt>Your history says ' + rep.toFixed(2) + '</dt><dd class="' + (same ? 'ok' : 'bad') + '">' +
+              (same ? 'matches' : 'does not match, see the causes listed above') + '</dd>';
+          }
+        }
+        out.innerHTML = html;
+      });
+    }
+    if (window.crypto && crypto.subtle) {
+      $('pf-run').addEventListener('click', run);
+    } else {
+      out.innerHTML = '<dt>Status</dt><dd>This browser does not expose Web Crypto here. Use the Python code above instead.</dd>';
+    }
+  })();
+  </script>
+</body>
+</html>

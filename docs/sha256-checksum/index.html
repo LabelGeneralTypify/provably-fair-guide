@@ -126,6 +126,7 @@
     <div class="wrap">
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
         <a href="../sha256/">SHA256</a>
         <a href="../hmac-sha256/">HMAC SHA256</a>
         <span aria-current="page">SHA256 checksum</span>
@@ -229,7 +230,7 @@ afcd04d3e7909d2584c03579ed1a46a879ffee4b63a60c64901ff54ffc4e76b3 a9b83ee3c23b383
         <dt>Waiting</dt>
         <dd>Checking the demo list above.</dd>
       </dl>
-      <p>A seed that matches its hash proves only that it's the seed the site committed to. Your result is then computed from that seed, your client seed and a nonce, usually with <a href="../hmac-sha256/">HMAC-SHA256, the keyed version of the hash</a>. Our guide on how provably fair games turn seeds into results walks through that step. None of it changes the odds: the game's payouts are still set with a house edge, so the expected return on every bet stays below your stake whatever the hashes say.</p>
+      <p>A seed that matches its hash proves only that it's the seed the site committed to. Your result is then computed from that seed, your client seed and a nonce, usually with <a href="../hmac-sha256/">HMAC-SHA256, the keyed version of the hash</a>. Our guide on <a href="../how-provably-fair-works/">how provably fair games turn seeds into results</a> walks through that step. None of it changes the odds: the game's payouts are still set with a house edge, so the expected return on every bet stays below your stake whatever the hashes say.</p>
 
       <h2>Why a SHA256 checksum doesn't match</h2>
       <p>A mismatch means the bytes differ, and most of the time the reason is ordinary. Work through these before you assume tampering:</p>

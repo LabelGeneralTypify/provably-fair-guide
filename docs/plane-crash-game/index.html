@@ -93,6 +93,7 @@
     <div class="wrap">
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
         <a href="../crash-game/">Crash game</a>
         <a href="../aviator-game/">Aviator game</a>
         <span aria-current="page">Plane crash game</span>
@@ -219,7 +220,7 @@ for rtp in (0.95, 0.97, 0.99):
         <button type="button" id="pc-check">Compare</button>
       </form>
       <dl class="out" id="pc-hash-out"></dl>
-      <p>A match proves one thing. The seed behind that flight was fixed before you bet and wasn't swapped afterwards. It doesn't prove the RTP, it doesn't tell you anything about the next flight, and a "verify" button with no published formula to recompute proves very little. The idea behind the commitment is explained in our guide to how provably fair works.</p>
+      <p>A match proves one thing. The seed behind that flight was fixed before you bet and wasn't swapped afterwards. It doesn't prove the RTP, it doesn't tell you anything about the next flight, and a "verify" button with no published formula to recompute proves very little. The idea behind the commitment is explained in our guide to <a href="../how-provably-fair-works/">how provably fair works</a>.</p>
 
       <h2>Why the next flight can't be predicted</h2>
       <p>Predictor apps, "signal" channels and history-bar patterns all promise the same thing, a way to know when the plane will go. None of them can see the secret seed, which is the only input that decides the round. In games that mix in players' seeds, part of the input doesn't exist until other people place their bets. A run of early crashes doesn't make a long flight due, because each round's end point comes from its own hash.</p>

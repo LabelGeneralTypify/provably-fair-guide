@@ -93,6 +93,7 @@
     <div class="wrap">
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
         <a href="../crypto-casino/">Crypto casino</a>
         <span aria-current="page">Crypto gambling</span>
       </nav>
@@ -156,7 +157,7 @@
 
       <h2>Checking the games: a lab certificate or a seed you can hash</h2>
       <p>On a regulated site, fairness is checked for you. The random number generator and the game must be approved by the Registrar or certified by a lab the Registrar has registered before they go live, and you rely on that process. You can't rerun any of it from home.</p>
-      <p>Some crypto gambling sites add a different kind of check to their in-house games. Before you bet, the site shows a hash of a secret server seed. Your round is calculated from that seed, your own client seed and a counter called a nonce. Afterwards the site reveals the seed, you hash it, and if it matches the hash you were shown, the site couldn't have swapped it after seeing your bet. You can then recompute the round yourself. Our walkthrough of how provably fair works runs the whole check on a real example.</p>
+      <p>Some crypto gambling sites add a different kind of check to their in-house games. Before you bet, the site shows a hash of a secret server seed. Your round is calculated from that seed, your own client seed and a counter called a nonce. Afterwards the site reveals the seed, you hash it, and if it matches the hash you were shown, the site couldn't have swapped it after seeing your bet. You can then recompute the round yourself. Our <a href="../how-provably-fair-works/">walkthrough of how provably fair works</a> runs the whole check on a real example.</p>
       <p>Each method proves something different. A seed check proves that one round followed a formula fixed in advance. It doesn't prove that the formula pays back what the site claims, and it doesn't cover slots or live tables from outside suppliers, which are drawn on the supplier's servers. A certificate covers how the game is built and how it pays over time, but asks you to trust the paperwork. If a site offers both, the hash check is a bonus, while a fairness badge with nothing behind it that you can recompute gives you neither.</p>
 
       <h2>Payout speed: what a block confirmation adds</h2>

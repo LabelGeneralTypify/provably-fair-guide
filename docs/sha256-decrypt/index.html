@@ -131,6 +131,7 @@
     <div class="wrap">
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
         <span aria-current="page">SHA256 decrypt</span>
       </nav>
     </div>
@@ -217,7 +218,7 @@
       <p>Keep one more thing in mind with online tools. To "encrypt" text on someone else's site you have to send them the text, and that hands your secret to whoever runs the server, and possibly to their next lookup table. The demo above and our SHA256 hash calculator do the hashing inside your browser instead.</p>
 
       <h2>SHA256 breakers and result predictors</h2>
-      <p>Apps and bots sold as SHA256 breakers or crash and dice predictors claim to read the next game result from the hash a provably fair game shows before you bet. That hash is a commitment. The game picks a random server seed, publishes its SHA-256 and keeps the seed itself secret until you rotate it, and then you can hash the revealed seed and check it against the commitment. You can follow the full sequence in our guide on how provably fair works.</p>
+      <p>Apps and bots sold as SHA256 breakers or crash and dice predictors claim to read the next game result from the hash a provably fair game shows before you bet. That hash is a commitment. The game picks a random server seed, publishes its SHA-256 and keeps the seed itself secret until you rotate it, and then you can hash the revealed seed and check it against the commitment. You can follow the full sequence in our guide on <a href="../how-provably-fair-works/">how provably fair works</a>.</p>
       <p>Most games then compute each result from the secret seed together with your client seed and a nonce, typically through <a href="../hmac-sha256/">HMAC-SHA256</a> or HMAC-SHA512. So even the results themselves aren't hashed one by one, and you can't brute-force a crash multiplier or a dice roll the way you'd crack a PIN. To see the next result early, a predictor would need the server seed, which means reversing SHA-256 for one of 2<sup>256</sup> random values, the bottom row of the table above. The same holds for an HMAC, as we explain on why you can't decrypt an HMAC either.</p>
       <p>Testing any predictor's claim takes no trust at all. Write down its next 20 calls before each round, then compare them with the results the game shows, and once the seed is revealed, recompute those rounds yourself. A forecast that's only as good as a random guess has nothing behind it. Don't hand a predictor your casino login or a wallet seed phrase, and don't pay or deposit to "unlock" it. A predictor can't touch the house edge either, which stays the same however you choose your bets.</p>
 

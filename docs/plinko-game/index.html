@@ -124,6 +124,7 @@
       <nav>
         <a href="../plinko/">Plinko paths</a>
         <span aria-current="page">Plinko game</span>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
       </nav>
     </div>
   </header>
@@ -137,7 +138,7 @@
 
       <h2>Play plinko on this board</h2>
       <p>Set the number of rows, then press Low, Medium, or High to load that strip into the multiplier box. You can overwrite the numbers with your own, one per slot from left to right, and every figure under the chart is worked out from whatever is in the box. Drop 1 shows a single ball. Add 1,000 or Add 5,000 stacks up a session, much like the auto-play mode in most online versions. Reset session clears the stack but keeps the strip.</p>
-      <p>The bars show where your balls actually landed, as a share of all drops. The black tick over each slot is where they should land in the long run: the number of paths to that slot, C(n, k), divided by 2 to the power n. Under the chart you get the strip's expected multiplier, its house edge (1 minus that multiplier), the standard deviation of a single drop, your session mean, and the standard error of that mean. Each row's direction comes from one bit of <code>crypto.getRandomValues</code> in your browser. So this is a fair demo, but there is no server seed behind it and no record that anyone was paid. On a real board, a published hash is checked from the server seed, the client seed and the nonce.</p>
+      <p>The bars show where your balls actually landed, as a share of all drops. The black tick over each slot is where they should land in the long run: the number of paths to that slot, C(n, k), divided by 2 to the power n. Under the chart you get the strip's expected multiplier, its house edge (1 minus that multiplier), the standard deviation of a single drop, your session mean, and the standard error of that mean. Each row's direction comes from one bit of <code>crypto.getRandomValues</code> in your browser. So this is a fair demo, but there is no server seed behind it and no record that anyone was paid. On a real board, a published hash is checked from the <a href="../how-provably-fair-works/">server seed, the client seed and the nonce</a>.</p>
       <p>If the controls don't respond, the 27-row table further down lists the same house edges.</p>
       <form class="calc" id="board">
         <label>Rows
@@ -271,7 +272,7 @@ strip(16, "high")</code></pre>
 
       <h2>What a plinko casino game adds</h2>
       <p>A plinko casino game takes real money: you get back your stake times the house multiplier, under the rules of the site that offers it. This board has no cashier and counts in units of 1. If you want to know how the game is treated province by province, see our guide to plinko in Canada. Plinko also sits next to dice, limbo, mines, and hi-lo among the other provably fair games we cover. Keep in mind what a check can and can't prove: a result that matches the formula shows the directions followed that formula, but not that the multipliers average 0.99, and not that a withdrawal will be paid.</p>
-      <p>The strips here are teaching examples, scaled on this page. To score the multipliers of a real game with the same weighted sum, use the house-edge table for each row and risk. One more difference from animated versions: balls on this board never bump into each other, because each one is its own run of bits.</p>
+      <p>The strips here are teaching examples, scaled on this page. To score the multipliers of a real game with the same weighted sum, use the <a href="../plinko-gambling/">house-edge table for each row and risk</a>. One more difference from animated versions: balls on this board never bump into each other, because each one is its own run of bits.</p>
       <p>The same board and strips are also available in Spanish, if you would rather <a href="../es/plinko-juego/">play plinko in that language</a>. For more on fair games and the math behind them, head back to the <a href="../index.html">provably fair guide</a>.</p>
 
       <div class="note">

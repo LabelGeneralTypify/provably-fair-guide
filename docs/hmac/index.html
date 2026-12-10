@@ -106,6 +106,7 @@
     <div class="wrap">
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
         <a href="../sha256/">SHA256</a>
         <a href="../hmac-sha256/">HMAC SHA256</a>
         <span aria-current="page">HMAC</span>
@@ -239,7 +240,7 @@ print(my_hmac(b"Jefe", b"what do ya want for nothing?").hex())</code></pre>
         <li><strong>No length extension.</strong> Suppose a game computed SHA-256(server_seed + client_seed + nonce) instead and ever showed a full digest while the seed was still secret. Because you choose the client seed, you could in principle set a new one made of the old client seed, the old nonce, the glue bytes and some extra text, and work out the digest of your next bet in advance, exactly like the payment forgery above. With HMAC that door doesn't exist, whatever the game displays.</li>
         <li><strong>The same answer everywhere.</strong> HMAC-SHA256 ships in Python's standard library, Node, every browser's Web Crypto and OpenSSL, and RFC 4231 gives fixed test vectors. You can check the checker itself, which is what the self-test in our provably fair calculator does before you trust it with a real bet.</li>
       </ul>
-      <p>Changing a single character of the client seed or bumping the nonce by one gives an unrelated digest, which is why each bet on the same seed pair gets its own result. The whole commit, bet and reveal cycle, with a demo you can run, is laid out in how provably fair works.</p>
+      <p>Changing a single character of the client seed or bumping the nonce by one gives an unrelated digest, which is why each bet on the same seed pair gets its own result. The whole commit, bet and reveal cycle, with a demo you can run, is laid out in <a href="../how-provably-fair-works/">how provably fair works</a>.</p>
       <p>Keep the limits in view. HMAC proves the result came from the committed seed, your client seed and that nonce, and that nobody edited it afterwards. It says nothing about the price of the game. The paytable or multiplier formula is set so the house keeps a share of every bet on average, and your expected result stays a loss however the digest comes out. No choice of client seed or bet size changes that.</p>
 
       <h2>HMAC questions</h2>

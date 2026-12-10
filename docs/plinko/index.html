@@ -104,6 +104,7 @@
     <div class="wrap">
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
         <span aria-current="page">Plinko</span>
         <a href="../keno/">Keno</a>
       </nav>
@@ -132,7 +133,7 @@
         <li>Drop the ball. It takes one direction at each row, and the slot it ends in is simply the number of times it went right.</li>
       </ol>
       <p>Most games also let you speed up the drop, send several balls at once or skip the animation. Balls may look like they bump into each other on screen, but each one still gets its own random number per row, and nothing in the rule links one ball to another. With an instant drop you are paid for the slot without seeing the bounce, which shows that the animation is only a picture of a result already drawn. Once you fix the row count, the chance of each slot stays the same from one drop to the next.</p>
-      <p>After a round you can verify the path with the server seed, client seed and nonce. A match proves the directions followed the formula. It does not tell you what the multipliers pay on average, and it says nothing about whether a withdrawal will be paid.</p>
+      <p>After a round you can <a href="../how-provably-fair-works/">verify the path with the server seed, client seed and nonce</a>. A match proves the directions followed the formula. It does not tell you what the multipliers pay on average, and it says nothing about whether a withdrawal will be paid.</p>
       <p>If you play from Canada, whether plinko is legal in your province is a separate question from the math here. To watch these path counts play out over many drops without risking any money, try our <a href="../plinko-game/">free plinko game simulator</a>. The board at the bottom of this page drops one demo ball at a time, so you can see the formula at work.</p>
 
       <h2>Slot odds from the path count</h2>
@@ -181,7 +182,7 @@
 
       <h2>Expected return: a worked example</h2>
       <p>The expected multiplier is the sum, over all slots, of each slot's chance times its multiplier. With a stake of 1 it is your expected return, and the house edge is 1 minus that return, so a return of 0.99 means a house edge of 0.01, or 1%.</p>
-      <p>The 0.99 below is a round teaching target, not a figure copied from a paytable, and real games can set their return elsewhere. Either way, an expected 0.99 per 1 staked is a loss for you on average. To find the true house edge of a board you need its full strip of multipliers, because the top and bottom values alone leave out the middle slots where most balls land. Our table of plinko house edge by rows and risk does that sum for every slot.</p>
+      <p>The 0.99 below is a round teaching target, not a figure copied from a paytable, and real games can set their return elsewhere. Either way, an expected 0.99 per 1 staked is a loss for you on average. To find the true house edge of a board you need its full strip of multipliers, because the top and bottom values alone leave out the middle slots where most balls land. Our <a href="../plinko-gambling/">table of plinko house edge by rows and risk</a> does that sum for every slot.</p>
       <p>Take a teaching board with 8 rows. Both edges pay 5x, a round number picked for the example, and the other 254 paths all pay the same multiplier M. For the board to return 0.99 on average:</p>
       <pre><code>(2 × 5 + 254 × M) / 256 = 0.99
 M = (0.99 × 256 − 10) / 254

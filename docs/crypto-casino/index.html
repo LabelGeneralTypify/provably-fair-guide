@@ -102,6 +102,7 @@
     <div class="wrap">
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
         <span aria-current="page">Crypto casino</span>
       </nav>
     </div>
@@ -128,7 +129,7 @@
       <p>Crypto casino games online fall into two groups depending on who generates the result, and what you can check depends on the group.</p>
       <p>Slots, roulette and live tables usually come from outside game suppliers, and the supplier's system draws each round. You can't recompute those results from a server seed unless the game itself publishes its inputs and formula, and a fairness badge in the site footer doesn't change that. If you want the return-to-player (RTP) figure for such a game, look for it on the supplier's own page and note when it was published.</p>
       <p>In-house games such as dice, crash, mines and plinko often offer a commit-and-reveal check instead. Before you bet, the site shows you a hash of a secret server seed. Your client seed and a nonce, which changes with every bet, are mixed into the result, so each round gets a fresh outcome. Once the server seed is revealed, you hash it yourself and recompute the round. In the common layout the commitment uses SHA-256 and the mixing uses HMAC-SHA256. A matching hash proves the inputs weren't swapped after you bet. It says nothing about the house edge built into the pay table, and nothing about whether a withdrawal will be paid.</p>
-      <p>To try this on a real round, follow our walkthrough of the hash commitment, and expect each casino's exact formula to differ from the generic HMAC-SHA256 version shown there.</p>
+      <p>To try this on a real round, follow <a href="../how-provably-fair-works/">our walkthrough of the hash commitment</a>, and expect each casino's exact formula to differ from the generic HMAC-SHA256 version shown there.</p>
 
       <h2>Crypto casino gambling still has a house edge</h2>
       <p>Crypto casino gambling is priced like any other casino gambling. Crypto casino play starts when you stake part of your credited balance and the game settles against it. The coin you deposited plays no part in the round.</p>

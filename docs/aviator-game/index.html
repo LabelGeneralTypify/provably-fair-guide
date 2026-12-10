@@ -96,6 +96,7 @@
     <div class="wrap">
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
         <span aria-current="page">Aviator game</span>
       </nav>
     </div>
@@ -138,7 +139,7 @@
         <li>After the round, the green icon next to it in the history, My Bets or Top opens a window with the server seed, the three players' seeds, the combined SHA-512 hash, its hex and decimal forms, and the result.</li>
       </ol>
       <p>Because the server seed hash was published first, the operator can't swap the seed after seeing the bets. Because three players' seeds go into the mix, the operator can't know the final hash in advance. Both hash functions are public standards from NIST's <a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final">Secure Hash Standard, FIPS 180-4</a>, so any SHA-512 tool gives the same hash from the same seeds. If you want your own seed to count, you have to be among the first three to bet in that round. The exact step from the hex digits to a multiplier is worked through on our Aviator game algorithm page, with code you can run.</p>
-      <p>A passing check only tells you that the round you watched came from the seeds shown. It doesn't tell you the next result, and it doesn't change the 97% return. The general idea of committing to a hidden seed is explained on how provably fair works.</p>
+      <p>A passing check only tells you that the round you watched came from the seeds shown. It doesn't tell you the next result, and it doesn't change the 97% return. The general idea of committing to a hidden seed is explained on <a href="../how-provably-fair-works/">how provably fair works</a>.</p>
 
       <h2>How fast the multiplier climbs</h2>
       <p>Spribe's rules give the speed of the climb as a formula, with ms being the milliseconds since takeoff:</p>

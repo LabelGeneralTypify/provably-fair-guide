@@ -102,6 +102,7 @@
     <div class="wrap">
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
         <span aria-current="page">MD5 vs SHA256</span>
       </nav>
     </div>
@@ -152,7 +153,7 @@
       <p>The attack also got more flexible. Wang's method gives two random-looking blocks. Chosen-prefix collisions, developed by Marc Stevens, Arjen Lenstra and Benne de Weger from 2007, let an attacker start from two different meaningful files and still end at one MD5 hash. A later paper by Stevens and six co-authors, presented at Crypto 2009, used a shorter version of the trick to create a rogue certificate authority certificate. RFC 6151 lists both among the attacks on X.509 certificates, the format behind HTTPS.</p>
 
       <h2>Why a seed commitment needs SHA-2</h2>
-      <p>A provably fair game shows you the hash of its server seed before you bet and reveals the seed afterwards, so you can check that it wasn't swapped. Our guide to how provably fair works covers the whole cycle. That hash has two jobs. It has to hide the seed until the reveal, and it has to bind the game to one seed so it can't pick another later. Hiding rests on preimage resistance, binding on collision resistance.</p>
+      <p>A provably fair game shows you the hash of its server seed before you bet and reveals the seed afterwards, so you can check that it wasn't swapped. Our guide to <a href="../how-provably-fair-works/">how provably fair works</a> covers the whole cycle. That hash has two jobs. It has to hide the seed until the reveal, and it has to bind the game to one seed so it can't pick another later. Hiding rests on preimage resistance, binding on collision resistance.</p>
       <p>MD5 still hides fairly well. RFC 6151 puts the best known preimage attack at 2<sup>123.4</sup> operations, far out of reach. Binding is where it fails. A game that commits with MD5 could prepare two seeds with the same MD5, publish the one hash, and decide which seed to reveal after seeing how you bet.</p>
       <p>Here's that trick on the 2004 pair. We used each block as a server seed with the client seed <code>lucky-player</code> and nonces 0 to 4, and turned the first 4 bytes of HMAC-SHA256(server seed, client seed:nonce) into a roll from 0 to 99.99, a common way to turn a hash into a dice result:</p>
       <table>

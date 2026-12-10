@@ -109,6 +109,7 @@
     <div class="wrap">
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
         <a href="../sha256/">SHA256</a>
         <a href="../hmac/">HMAC</a>
         <span aria-current="page">HMAC SHA256</span>
@@ -277,7 +278,7 @@ SHA2-256(stdin)= b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff
         </tbody>
       </table>
       <p>You can reproduce the tag in the checker above by entering the server seed as the key and <code>example-client-seed:7</code> as the message. The last two rows are one common way to get a number from 0 up to 1. Games differ in how they lay out the message, how many bytes they read and how the number becomes a roll, a card or a multiplier, so a given site's formula may not match this one. The steps from tag to game result are covered in the provably fair algorithm, and you can check a real bet with your own seeds in the provably fair calculator.</p>
-      <p>HMAC fits this job for the same reason it fits webhooks. Without the server seed nobody can compute the tag for the next nonce, and once the seed is revealed, any code that passes the RFC 4231 vectors gives you the same result as the game. The full commit, bet and reveal cycle is laid out in how provably fair works.</p>
+      <p>HMAC fits this job for the same reason it fits webhooks. Without the server seed nobody can compute the tag for the next nonce, and once the seed is revealed, any code that passes the RFC 4231 vectors gives you the same result as the game. The full commit, bet and reveal cycle is laid out in <a href="../how-provably-fair-works/">how provably fair works</a>.</p>
       <p>What a matching tag can't do is change the price of the game. It proves your result came from the committed seed, your client seed and that nonce. The payout table or multiplier formula is still set so the house keeps a share of every bet on average, which means your expected result is a loss whatever the tag says, and no client seed or bet size changes that.</p>
 
       <h2>HMAC SHA256 questions</h2>

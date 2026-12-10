@@ -92,6 +92,7 @@
     <div class="wrap">
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
         <a href="../hmac-sha256/">HMAC SHA256</a>
         <span aria-current="page">SHA256</span>
       </nav>
@@ -250,7 +251,7 @@ a = T1 + T2</code></pre>
 
       <h2>Where SHA256 fits in a provably fair check</h2>
       <p>In a provably fair game, the casino commits to a server seed by publishing its SHA-256 digest before you bet. Once the seed is revealed, you hash those bytes yourself and compare all 64 characters. Because the function is one-way, seeing the digest early doesn't give the seed away, but it does let you catch a seed that was swapped after the hash went out.</p>
-      <p>The digest doesn't decide your payout, though. A round can match its hash perfectly and still be priced with a house edge, so the expected return stays under your stake, and changing your bet size doesn't remove that edge. To check a revealed server seed properly, you also need the client seed and the nonce. Results that depend on both a secret and public data use <a href="../hmac-sha256/">HMAC-SHA256, a keyed hash built on SHA-256</a>, and turning that keyed digest into a dice roll or a multiplier takes a further formula that isn't part of FIPS 180-4.</p>
+      <p>The digest doesn't decide your payout, though. A round can match its hash perfectly and still be priced with a house edge, so the expected return stays under your stake, and changing your bet size doesn't remove that edge. To <a href="../how-provably-fair-works/">check a revealed server seed</a> properly, you also need the client seed and the nonce. Results that depend on both a secret and public data use <a href="../hmac-sha256/">HMAC-SHA256, a keyed hash built on SHA-256</a>, and turning that keyed digest into a dice roll or a multiplier takes a further formula that isn't part of FIPS 180-4.</p>
 
       <h2>Hash SHA256: quick answers</h2>
       <h3>What is a SHA256 hash?</h3>
