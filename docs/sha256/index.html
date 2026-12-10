@@ -262,7 +262,7 @@ a = T1 + T2</code></pre>
       <h3>Is SHA256 encryption?</h3>
       <p>No. SHA-256 uses no key and runs only one way, from the message to the digest. Encryption is reversible: with the right key you get the original message back. That's the core difference between hashing and encryption.</p>
       <h3>Can you reverse a SHA256 hash?</h3>
-      <p>No. FIPS 180-4 calls SHA-256 a one-way hash function, so there's no practical way to work the message back out of the digest. All you can do is guess candidate strings and hash them forward until one matches, and that search is what people really mean by decrypting a SHA256 hash.</p>
+      <p>No. FIPS 180-4 calls SHA-256 a one-way hash function, so there's no practical way to work the message back out of the digest. All you can do is guess candidate strings and hash them forward until one matches, and that search is what people really mean by <a href="../sha256-decrypt/">decrypting a SHA256 hash</a>.</p>
 
       <h2>The same rounds, in Python</h2>
       <p>The listing below follows section 6.2 step by step and imports nothing. At the end it checks itself against the empty message, <code>abc</code> and the demo seed.</p>

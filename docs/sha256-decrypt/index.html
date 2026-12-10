@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SHA256 Decrypt: Why Hashes Can't Be Reversed</title>
+  <meta name="description" content="SHA256 decrypt tools only guess and compare. Brute-force a 4-digit hash in your browser, see why long inputs never fall, and why result predictors fail.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/sha256-decrypt/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="SHA256 Decrypt: Why Hashes Can't Be Reversed">
+  <meta property="og:description" content="SHA256 decrypt tools only guess and compare. Brute-force a 4-digit hash in your browser, see why long inputs never fall, and why result predictors fail.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/sha256-decrypt/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/sha256-decrypt/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/sha256-decrypt/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    form.calc select {
+      display: block;
+      width: 100%;
+      margin-top: 0.3rem;
+      font: 0.92rem/1.4 "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 0.45rem 0.55rem;
+    }
+    form.calc .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; align-items: end; }
+    form.calc .row { display: grid; grid-template-columns: 1fr 7rem; gap: 0.6rem; align-items: end; }
+    form.calc .row button { margin-top: 0; }
+    form.calc button + button { margin-left: 0.5rem; }
+    form.calc > .hint { display: block; }
+    form.calc button:disabled { opacity: 0.45; cursor: default; }
+    dl.out dd { word-break: break-all; }
+    @media (max-width: 560px) { form.calc .pair, form.calc .row { grid-template-columns: 1fr; } }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "SHA256 Decrypt: Why Hashes Can't Be Reversed",
+        "description": "SHA256 decrypt tools only guess and compare. Brute-force a 4-digit hash in your browser, see why long inputs never fall, and why result predictors fail.",
+        "datePublished": "2026-12-08",
+        "dateModified": "2026-12-08",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/sha256-decrypt/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/sha256-decrypt/",
+        "author": {
+          "@type": "Organization",
+          "name": "Provably Fair Guide"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Provably Fair Guide"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "SHA256 brute-force demo",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Any modern web browser",
+        "description": "Guesses short inputs for a SHA-256 hash in the browser, times the search and estimates how long longer inputs would take.",
+        "url": "https://labelgeneraltypify.github.io/provably-fair-guide/sha256-decrypt/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "CAD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can you decrypt SHA256?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. SHA-256 is a one-way hash with no key, so there's nothing to decrypt and no formula that runs it backwards. You can only guess an input, hash it and compare. That finds a 4-digit PIN in a fraction of a second, but a random 32-byte seed has 2^256 possibilities and no computer can get through them."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do sites that decrypt SHA256 online work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "They keep a list of hashes they've already computed for common words, passwords and short strings, and look up the one you paste. If your input was on their list you get it back. If it wasn't, or a salt was added before hashing, the lookup finds nothing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a SHA256 breaker or hash predictor that works?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A breaker can only run the same guess-and-compare search, so it succeeds on short or common inputs and nowhere else. A predictor that read a game's next result from its published server seed hash would have to reverse SHA-256 for a 256-bit random secret, which FIPS 180-4 describes as computationally infeasible."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you decrypt SHA512?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, for the same reason. SHA-512 is also a one-way function from FIPS 180-4, with a 512-bit output written as 128 hex characters. Short or common inputs fall to guessing just as they do with SHA-256, and long random ones don't."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you decode a SHA256 hash?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can only decode its spelling. A SHA-256 hash is 32 bytes, usually shown as 64 hex characters or 44 Base64 characters, and decoding either form gives you those 32 bytes back. It never gives you the text that was hashed."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <span aria-current="page">SHA256 decrypt</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 8 December 2026</p>
+      <h1>SHA256 Decrypt: Why You Can Only Guess, Never Reverse</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="SHA256 decrypt by brute force: a grid of guessed inputs with one match against the target hash">
+      <p class="lead">You can't decrypt SHA-256, because it isn't encryption. There's no key and no reverse formula, so every SHA256 decrypt tool does the same thing underneath. It guesses an input, hashes it and checks whether the result matches. That finds a 4-digit PIN almost instantly, while a server seed of 64 random hex characters would take around 10<sup>63</sup> years at a million guesses a second.</p>
+      <p>The demo below runs that guessing in your own browser, times it and turns your speed into a forecast for longer inputs. Further down you'll see why no shortcut exists, what online decrypters really look up, and why apps that claim to predict game results from a hash can't work.</p>
+
+      <h2>Reverse SHA256 by brute force in your browser</h2>
+      <p>Type a short secret and press <em>Hash it</em>, or paste any SHA-256 hash you want to attack. Then choose which characters to try and the longest length, and start the search. It tries every string from one character up, shortest first, and stops at the first match. Everything runs on your device, and nothing you type is sent anywhere.</p>
+      <form id="bf" class="calc">
+        <div class="row">
+          <label>Secret to hash (optional)
+            <input name="secret" value="7351" autocomplete="off" spellcheck="false">
+          </label>
+          <button type="button" id="hashbtn">Hash it</button>
+        </div>
+        <label>Target SHA-256 hash
+          <input name="target" value="2c16a0622069b5e83fa149e604e24040856495fcd41b254301538a85f36b1f01" autocomplete="off" spellcheck="false">
+          <span class="hint">64 hex characters. The default is the hash of the 4-digit number 7351.</span>
+        </label>
+        <div class="pair">
+          <label>Characters to try
+            <select name="chars">
+              <option value="0123456789" selected>Digits 0-9 (10)</option>
+              <option value="abcdefghijklmnopqrstuvwxyz">Lowercase a-z (26)</option>
+              <option value="abcdefghijklmnopqrstuvwxyz0123456789">Lowercase and digits (36)</option>
+              <option value="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789">Letters and digits (62)</option>
+            </select>
+          </label>
+          <label>Longest length
+            <select name="maxlen">
+              <option>1</option><option>2</option><option>3</option><option selected>4</option>
+              <option>5</option><option>6</option><option>7</option><option>8</option>
+            </select>
+          </label>
+        </div>
+        <span class="hint">The search only finds a secret made of the characters you choose. Above 300 million guesses it tells you how long the job would take instead of starting it.</span>
+        <button type="submit" id="startbtn">Start search</button>
+        <button type="button" id="stopbtn" disabled>Stop</button>
+      </form>
+      <dl class="out" id="bfout" aria-live="polite">
+        <dt>Waiting</dt>
+        <dd>Press Start search to crack the 4-digit example.</dd>
+      </dl>
+      <noscript><p>The demo needs JavaScript. The Node.js script near the end of the page runs the same search.</p></noscript>
+      <p>With the default settings the search finds 7351 after 8,462 guesses, because it first works through every string of one to three digits and then counts up from 0000. Switch to lowercase letters and hash a word like <code>dog</code>, and it falls in 3,101 guesses. A five-letter word can keep it busy for 20 seconds or so, since the search may need all 12,356,630 strings of one to five letters.</p>
+
+      <h2>How long a SHA256 brute force takes</h2>
+      <p>Each extra character multiplies the work by the size of the alphabet. The table counts every possible input of one exact shape and the time to try them all. On average the right one turns up halfway through, which halves each figure but doesn't change the picture. The third column starts at 1 million guesses a second and switches to your own measured speed once you've run the demo. The last column imagines dedicated hardware doing a trillion. A year here is 365.25 days.</p>
+      <table id="timetable">
+        <caption>Time to try every input of a given shape</caption>
+        <thead>
+          <tr>
+            <th>Input</th>
+            <th>Possible values</th>
+            <th id="ratehead">At 1 million a second</th>
+            <th>At 1 trillion a second</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>4-digit PIN</td><td>10,000</td><td>0.01 s</td><td>under a microsecond</td></tr>
+          <tr><td>6-digit code</td><td>1,000,000</td><td>1 s</td><td>1 microsecond</td></tr>
+          <tr><td>8 lowercase letters</td><td>208,827,064,576</td><td>2.4 days</td><td>0.21 s</td></tr>
+          <tr><td>8 letters and digits</td><td>218,340,105,584,896</td><td>6.9 years</td><td>3.6 min</td></tr>
+          <tr><td>12 letters and digits</td><td>3.2 × 10<sup>21</sup></td><td>102 million years</td><td>102 years</td></tr>
+          <tr><td>Random 32-byte seed</td><td>1.16 × 10<sup>77</sup></td><td>3.7 × 10<sup>63</sup> years</td><td>3.7 × 10<sup>57</sup> years</td></tr>
+        </tbody>
+      </table>
+      <p>Short codes and dictionary words fall at any speed. Twelve random characters already stretch past a lifetime even on the imagined trillion-a-second machine. The bottom row is the one that matters for games. A server seed made of 32 random bytes, shown as 64 hex characters, is one of 2<sup>256</sup> possible values, and hardware a thousand times faster would only knock three off an exponent of 57.</p>
+
+      <h2>Why no formula runs SHA-256 backwards</h2>
+      <p>Encryption is built to be undone by whoever holds the key. A hash has no key and throws information away on purpose. <a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final">FIPS 180-4</a>, the standard that defines SHA-256, lets it take any message shorter than 2<sup>64</sup> bits and always returns 256 bits. Inputs vastly outnumber outputs, so any given hash belongs to countless different messages. Among 33-byte messages alone there are 2<sup>264</sup> inputs for 2<sup>256</sup> possible hashes, or 256 per hash on average. A true inverse couldn't even tell you which of them was meant.</p>
+      <p>The standard calls SHA-256 secure because finding a message that matches a given hash is computationally infeasible. Its 64 rounds stir every input bit into every output bit. Hash 7351 and then 7352, and 136 of the 256 output bits come out different, so a near miss tells a guesser nothing about how close it came. You can follow the rounds one by one in our explainer on <a href="../sha256/">how the SHA256 hash function works</a>. Mixing up hashing and encryption is common enough that we gave it its own page on why SHA256 isn't encryption.</p>
+      <p>What a hash does give you is a cheap way to confirm a match. If you already have a candidate, hash it and compare, which is how a <a href="../sha256-checksum/">SHA256 checksum confirms a downloaded file</a> and how a game lets you check a seed it revealed. SHA-512 works the same way with a 512-bit output and 128 hex characters, so asking to decrypt SHA512 runs into the same wall, only taller.</p>
+
+      <h2>What sites that decrypt SHA256 online really do</h2>
+      <p>A site that promises to decode a hash keeps a big table of inputs it has hashed in advance, such as dictionary words, leaked passwords and short strings, and looks up the hash you paste. A rainbow table is a more compact form of the same idea that trades storage for some extra computing at lookup time. Both can only return something that was in the list before you arrived.</p>
+      <p>A salt defeats those tables. When a random value is mixed into each input before hashing, a table built for plain words no longer matches. NIST's digital identity guidelines, <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">SP 800-63B</a>, section 3.1.1.2, say stored passwords must be salted and hashed with a password hashing scheme and that the salt must be at least 32 bits long. Such schemes also take a cost factor that makes every guess slower, which is why passwords shouldn't be stored as one plain SHA-256.</p>
+      <p>Keep one more thing in mind with online tools. To "encrypt" text on someone else's site you have to send them the text, and that hands your secret to whoever runs the server, and possibly to their next lookup table. The demo above and our SHA256 hash calculator do the hashing inside your browser instead.</p>
+
+      <h2>SHA256 breakers and result predictors</h2>
+      <p>Apps and bots sold as SHA256 breakers or crash and dice predictors claim to read the next game result from the hash a provably fair game shows before you bet. That hash is a commitment. The game picks a random server seed, publishes its SHA-256 and keeps the seed itself secret until you rotate it, and then you can hash the revealed seed and check it against the commitment. You can follow the full sequence in our guide on how provably fair works.</p>
+      <p>Most games then compute each result from the secret seed together with your client seed and a nonce, typically through <a href="../hmac-sha256/">HMAC-SHA256</a> or HMAC-SHA512. So even the results themselves aren't hashed one by one, and you can't brute-force a crash multiplier or a dice roll the way you'd crack a PIN. To see the next result early, a predictor would need the server seed, which means reversing SHA-256 for one of 2<sup>256</sup> random values, the bottom row of the table above. The same holds for an HMAC, as we explain on why you can't decrypt an HMAC either.</p>
+      <p>Testing any predictor's claim takes no trust at all. Write down its next 20 calls before each round, then compare them with the results the game shows, and once the seed is revealed, recompute those rounds yourself. A forecast that's only as good as a random guess has nothing behind it. Don't hand a predictor your casino login or a wallet seed phrase, and don't pay or deposit to "unlock" it. A predictor can't touch the house edge either, which stays the same however you choose your bets.</p>
+
+      <h2>SHA256 decrypt questions</h2>
+      <h3>Can you decrypt SHA256?</h3>
+      <p>No. SHA-256 is a one-way hash with no key, so there's nothing to decrypt and no formula that runs it backwards. You can only guess an input, hash it and compare. That finds a 4-digit PIN in a fraction of a second, but a random 32-byte seed has 2<sup>256</sup> possibilities and no computer can get through them.</p>
+      <h3>How do sites that decrypt SHA256 online work?</h3>
+      <p>They keep a list of hashes they've already computed for common words, passwords and short strings, and look up the one you paste. If your input was on their list you get it back. If it wasn't, or a salt was added before hashing, the lookup finds nothing.</p>
+      <h3>Is there a SHA256 breaker or hash predictor that works?</h3>
+      <p>No. A breaker can only run the same guess-and-compare search, so it succeeds on short or common inputs and nowhere else. A predictor that read a game's next result from its published server seed hash would have to reverse SHA-256 for a 256-bit random secret, which FIPS 180-4 describes as computationally infeasible.</p>
+      <h3>Can you decrypt SHA512?</h3>
+      <p>No, for the same reason. SHA-512 is also a one-way function from FIPS 180-4, with a 512-bit output written as 128 hex characters. Short or common inputs fall to guessing just as they do with SHA-256, and long random ones don't.</p>
+      <h3>How do you decode a SHA256 hash?</h3>
+      <p>You can only decode its spelling. A SHA-256 hash is 32 bytes, usually shown as 64 hex characters or 44 Base64 characters, and decoding either form gives you those 32 bytes back. It never gives you the text that was hashed.</p>
+
+      <h2>The same search in Node.js</h2>
+      <p>If you'd rather check the numbers outside a browser, this script uses Node's built-in <code>crypto</code> module, cracks the 4-digit example and turns its own speed into a forecast for a 32-byte seed:</p>
+      <pre><code>const { createHash } = require("crypto");
+const sha256 = (s) =&gt; createHash("sha256").update(s).digest("hex");
+
+const target = sha256("7351"); // pretend we only know this
+let found = null, tries = 0;
+const t0 = process.hrtime.bigint();
+for (let n = 0; n &lt; 10000 &amp;&amp; !found; n++) {
+  const guess = String(n).padStart(4, "0");
+  tries++;
+  if (sha256(guess) === target) found = guess;
+}
+const ms = Number(process.hrtime.bigint() - t0) / 1e6;
+const perSecond = tries / (ms / 1000);
+console.log("found", found, "after", tries, "guesses");
+
+// Worst case for a random 32-byte server seed at that speed
+const years = 2 ** 256 / perSecond / 31557600;
+console.log("2^256 guesses would take about", years.toExponential(1), "years");</code></pre>
+      <p>On a small server it printed:</p>
+      <pre><code>found 7351 after 7352 guesses
+2^256 guesses would take about 1.1e+64 years</code></pre>
+      <p>The guess count is 7,352 rather than the demo's 8,462 because the script only tries four-digit strings. The second line moves a little from run to run, since a 7,352-guess sample is a rough way to measure speed, but its exponent stays around 64. For more on the hash itself and how games use it, head back to the <a href="../index.html">Provably Fair Guide</a> home page.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var K = new Int32Array([
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ]);
+    var H0 = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    var W = new Int32Array(64), OUT = new Int32Array(8);
+
+    // SHA-256 of a short ASCII string (up to 55 characters, so it fits one 512-bit block).
+    // Writes the 8 output words into OUT.
+    function sha256short(str) {
+      var n = str.length, i, t;
+      for (i = 0; i < 16; i++) W[i] = 0;
+      for (i = 0; i < n; i++) W[i >> 2] |= str.charCodeAt(i) << (24 - 8 * (i & 3));
+      W[n >> 2] |= 0x80 << (24 - 8 * (n & 3));
+      W[15] = n * 8;
+      for (i = 16; i < 64; i++) {
+        var a = W[i - 15], b = W[i - 2];
+        var s0 = ((a >>> 7) | (a << 25)) ^ ((a >>> 18) | (a << 14)) ^ (a >>> 3);
+        var s1 = ((b >>> 17) | (b << 15)) ^ ((b >>> 19) | (b << 13)) ^ (b >>> 10);
+        W[i] = (W[i - 16] + s0 + W[i - 7] + s1) | 0;
+      }
+      var A = H0[0], B = H0[1], C = H0[2], D = H0[3], E = H0[4], F = H0[5], G = H0[6], H = H0[7];
+      for (i = 0; i < 64; i++) {
+        var S1 = ((E >>> 6) | (E << 26)) ^ ((E >>> 11) | (E << 21)) ^ ((E >>> 25) | (E << 7));
+        var ch = (E & F) ^ (~E & G);
+        var t1 = (H + S1 + ch + K[i] + W[i]) | 0;
+        var S0 = ((A >>> 2) | (A << 30)) ^ ((A >>> 13) | (A << 19)) ^ ((A >>> 22) | (A << 10));
+        var maj = (A & B) ^ (A & C) ^ (B & C);
+        t = (S0 + maj) | 0;
+        H = G; G = F; F = E; E = (D + t1) | 0; D = C; C = B; B = A; A = (t1 + t) | 0;
+      }
+      OUT[0] = A + H0[0]; OUT[1] = B + H0[1]; OUT[2] = C + H0[2]; OUT[3] = D + H0[3];
+      OUT[4] = E + H0[4]; OUT[5] = F + H0[5]; OUT[6] = G + H0[6]; OUT[7] = H + H0[7];
+    }
+    function hexOf(words) {
+      var s = "";
+      for (var i = 0; i < 8; i++) s += ("00000000" + (words[i] >>> 0).toString(16)).slice(-8);
+      return s;
+    }
+    function wordsOf(hex) {
+      var w = new Int32Array(8);
+      for (var i = 0; i < 8; i++) w[i] = parseInt(hex.substr(i * 8, 8), 16) | 0;
+      return w;
+    }
+    // Tries every string over `chars` of length 1..maxLen, shortest first.
+    // Calls back every `chunk` guesses so the page can redraw. Returns { found, tries }.
+    function makeSearch(targetHex, chars, maxLen) {
+      var target = wordsOf(targetHex), k = chars.length;
+      var len = 1, idx = [0], tries = 0, done = false, found = null;
+      function current() {
+        var s = "";
+        for (var j = 0; j < len; j++) s += chars[idx[j]];
+        return s;
+      }
+      function step(chunk) {
+        for (var c = 0; c < chunk && !done; c++) {
+          var s = current();
+          sha256short(s);
+          tries++;
+          if (OUT[0] === target[0] && OUT[1] === target[1] && OUT[2] === target[2] && OUT[3] === target[3] &&
+              OUT[4] === target[4] && OUT[5] === target[5] && OUT[6] === target[6] && OUT[7] === target[7]) {
+            found = s; done = true; break;
+          }
+          var p = len - 1;
+          while (p >= 0 && ++idx[p] === k) { idx[p] = 0; p--; }
+          if (p < 0) {
+            len++;
+            if (len > maxLen) { done = true; break; }
+            idx = []; for (var q = 0; q < len; q++) idx.push(0);
+          }
+        }
+        return { done: done, found: found, tries: tries };
+      }
+      return step;
+    }
+    // Number of strings of length 1..maxLen over k characters
+    function spaceSize(k, maxLen) {
+      var total = 0, p = 1;
+      for (var i = 1; i <= maxLen; i++) { p *= k; total += p; }
+      return total;
+    }
+
+    var form = document.getElementById("bf"), out = document.getElementById("bfout");
+    var stopBtn = document.getElementById("stopbtn"), startBtn = document.getElementById("startbtn");
+    var running = false, stopFlag = false;
+    var SHAPES = [1e4, 1e6, Math.pow(26, 8), Math.pow(62, 8), Math.pow(62, 12), Math.pow(2, 256)];
+
+    function num(n) { return Math.round(n).toLocaleString("en-CA"); }
+    function sci(x) {
+      var e = Math.floor(Math.log10(x)), m = x / Math.pow(10, e);
+      return m.toFixed(1) + " × 10<sup>" + e + "</sup>";
+    }
+    function duration(sec) {
+      var y = sec / 31557600;
+      if (sec < 1e-6) return "under a microsecond";
+      if (sec < 1e-3) { var us = Math.round(sec * 1e6); return us + (us === 1 ? " microsecond" : " microseconds"); }
+      if (sec < 1) return (sec < 0.01 ? sec.toFixed(4) : sec.toFixed(2)) + " s";
+      if (sec < 120) return sec.toFixed(1) + " s";
+      if (sec < 7200) return (sec / 60).toFixed(1) + " min";
+      if (sec < 172800) return (sec / 3600).toFixed(1) + " hours";
+      if (y < 2) return (sec / 86400).toFixed(1) + " days";
+      if (y < 100) return y.toFixed(1) + " years";
+      if (y < 1e6) return num(y) + " years";
+      if (y < 1e9) return (y / 1e6).toFixed(0) + " million years";
+      return sci(y) + " years";
+    }
+    function show(rows) {
+      out.innerHTML = rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("");
+    }
+    function fillTable(rate) {
+      document.getElementById("ratehead").textContent = "At your speed, " + num(rate) + " a second";
+      var rows = document.querySelectorAll("#timetable tbody tr");
+      for (var i = 0; i < rows.length; i++) rows[i].cells[2].innerHTML = duration(SHAPES[i] / rate);
+    }
+    // Short searches finish too fast to time well, so measure the speed for 0.3 s
+    function bench() {
+      var n = 0, t = performance.now(), sec;
+      do { for (var i = 0; i < 2000; i++) sha256short("guess" + (n + i)); n += 2000; } while ((sec = (performance.now() - t) / 1000) < 0.3);
+      return n / sec;
+    }
+    async function hashText(s) {
+      var d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+      return Array.from(new Uint8Array(d), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+    }
+    document.getElementById("hashbtn").addEventListener("click", async function () {
+      if (!(globalThis.crypto && crypto.subtle)) {
+        show([["Can't hash here", "This page needs to be opened over https for the browser's built-in SHA-256."]]);
+        return;
+      }
+      form.target.value = await hashText(form.secret.value);
+      show([["Target set", "SHA-256 of “" + form.secret.value.replace(/</g, "&lt;") + "”. Choose the characters and length, then start the search."]]);
+    });
+    stopBtn.addEventListener("click", function () { stopFlag = true; });
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (running) return;
+      var target = form.target.value.trim().toLowerCase();
+      if (!/^[0-9a-f]{64}$/.test(target)) {
+        show([["Check the hash", "A SHA-256 hash is exactly 64 hex characters (0-9, a-f)."]]);
+        return;
+      }
+      var chars = form.chars.value, maxLen = +form.maxlen.value;
+      var space = spaceSize(chars.length, maxLen);
+      if (space > 3e8) {
+        show([["Too big for a demo", num(space) + " strings to try. At 1 million a second that's " + duration(space / 1e6) +
+          ", so pick fewer characters or a shorter length."]]);
+        return;
+      }
+      var step = makeSearch(target, chars, maxLen), t0 = performance.now(), r;
+      running = true; stopFlag = false; stopBtn.disabled = false; startBtn.disabled = true;
+      (function tick() {
+        var slice = performance.now();
+        do { r = step(4000); } while (!r.done && performance.now() - slice < 40);
+        var sec = (performance.now() - t0) / 1000, rate = r.tries / Math.max(sec, 1e-3);
+        var base = [["Guesses", num(r.tries) + " of up to " + num(space)], ["Time", sec.toFixed(2) + " s"],
+          ["Speed", num(rate) + " hashes a second"]];
+        if (r.done || stopFlag) {
+          running = false; stopBtn.disabled = true; startBtn.disabled = false;
+          fillTable(sec > 0.3 ? rate : bench());
+          if (r.found !== null) {
+            show([["Found", "<span class=\"ok\">" + r.found + "</span>"]].concat(base));
+          } else if (stopFlag) {
+            show([["Stopped", "No match yet."]].concat(base));
+          } else {
+            show([["No match", "<span class=\"bad\">None of these strings hashes to the target.</span> Try more characters or a longer length."]].concat(base));
+          }
+          return;
+        }
+        show([["Searching", "Still guessing…"]].concat(base));
+        setTimeout(tick, 0);
+      })();
+    });
+  })();
+  </script>
+</body>
+</html>
