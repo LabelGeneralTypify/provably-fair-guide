@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SHA256 Checksum: Verify a File or a Published Seed List</title>
+  <meta name="description" content="A SHA256 checksum is the 64-character fingerprint of a file. Check one on Windows, macOS or Linux, or in your browser, and verify a published seed list.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/sha256-checksum/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="SHA256 Checksum: Verify a File or a Published Seed List">
+  <meta property="og:description" content="A SHA256 checksum is the 64-character fingerprint of a file. Check one on Windows, macOS or Linux, or in your browser, and verify a published seed list.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/sha256-checksum/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/sha256-checksum/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/sha256-checksum/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    form.calc select, form.calc textarea {
+      display: block;
+      width: 100%;
+      margin-top: 0.3rem;
+      font: 0.92rem/1.4 "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 0.45rem 0.55rem;
+    }
+    form.calc textarea { resize: vertical; }
+    form.calc input[type="file"] { font-family: "Segoe UI", "Avenir Next", "Trebuchet MS", sans-serif; }
+    td code, dl.out dd { word-break: break-all; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "SHA256 Checksum: Verify a File or a Published Seed List",
+      "description": "A SHA256 checksum is the 64-character fingerprint of a file. Check one on Windows, macOS or Linux, or in your browser, and verify a published seed list.",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "inLanguage": "en-CA",
+      "image": "https://labelgeneraltypify.github.io/provably-fair-guide/sha256-checksum/cover.webp",
+      "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/sha256-checksum/",
+      "author": {
+        "@type": "Organization",
+        "name": "Provably Fair Guide"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Provably Fair Guide"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "SHA256 checksum checker",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CAD"
+      },
+      "url": "https://labelgeneraltypify.github.io/provably-fair-guide/sha256-checksum/",
+      "description": "Hashes a file with SHA-256 inside the browser using Web Crypto, compares it with a published checksum and checks a list of revealed seeds against their hashes. Files are not uploaded."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I verify a SHA256 checksum?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hash your copy of the file with Get-FileHash on Windows, shasum -a 256 on macOS or sha256sum on Linux, then compare the result with the checksum the publisher posted. All 64 characters must agree; capital and small letters count as the same. If they match, your file is byte for byte the file the checksum was made from."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the SHA256 checksum command on the Linux command line?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "sha256sum followed by the file name prints the hash. To verify, run sha256sum -c with a SHA256SUMS file, or pipe in one line made of the hash, two spaces and the file name. Add --ignore-missing when the list names files you haven't downloaded."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "MD5 vs SHA256 checksum: which should I use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use SHA-256 whenever it's offered. Both detect accidental corruption, but MD5 is no longer considered safe against deliberate tampering, while SHA-256 has no known practical collision. You can tell them apart by length: an MD5 checksum has 32 hex characters and a SHA-256 checksum has 64."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get the SHA256 hash of a file on Windows?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In PowerShell, run Get-FileHash followed by the file path; SHA256 is the default algorithm. In the Command Prompt, run certutil -hashfile followed by the file path and SHA256. PowerShell shows the hash in uppercase, which doesn't affect the comparison."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why doesn't my SHA256 checksum match?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually because the download was incomplete, you're comparing against the checksum of a different file or version, the published value is MD5 or SHA-1, or a text file's line endings or final newline changed. Download again from the official source; if a fresh copy still fails, don't use the file."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../sha256/">SHA256</a>
+        <a href="../hmac-sha256/">HMAC SHA256</a>
+        <span aria-current="page">SHA256 checksum</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 8 December 2026</p>
+      <h1>SHA256 Checksum: How to Verify a File or a Seed List</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="SHA256 checksum: two copies of a file produce the same 64-character fingerprint">
+      <p class="lead">A SHA256 checksum is the SHA-256 hash of a file, written as 64 hexadecimal characters, that the publisher posts next to a download. To verify it, you hash your own copy and compare the result with the published value: if all 64 characters agree, you have exactly the same bytes, and if even one differs, you don't.</p>
+      <p>On Windows that takes <code>Get-FileHash</code>, on macOS <code>shasum -a 256</code>, and on Linux <code>sha256sum</code>. You can also drop the file into the checker below, which hashes it inside your browser. The same check works on a text file of seed hashes that a provably fair game publishes in advance, and the last part of this guide shows how to verify every revealed seed on such a list in one go.</p>
+      <p>How the hash itself works, round by round, is covered in our <a href="../sha256/">step-by-step SHA-256 explainer</a>, but you need none of that to check a download.</p>
+
+      <h2>Check a file's SHA256 checksum in your browser</h2>
+      <p>Pick a file and paste the checksum you were given. It can be a bare hash, an uppercase PowerShell value, a whole <code>hash  filename</code> line from a SHA256SUMS file, or certutil output with spaces in it. Your browser computes the hash with its built-in Web Crypto, so the file is read on your device and never uploaded. If the values don't match and the file is text, the checker also tests the usual line-ending slips and tells you if one of them explains the difference.</p>
+      <form id="fileform" class="calc">
+        <label>File
+          <input type="file" name="file">
+        </label>
+        <label>Published SHA256 checksum (optional)
+          <input name="expected" autocomplete="off" spellcheck="false" placeholder="64 hex characters">
+          <span class="hint">Leave it empty to just get the file's hash.</span>
+        </label>
+        <button type="submit">Hash and compare</button>
+      </form>
+      <dl class="out" id="fileout" aria-live="polite">
+        <dt>Waiting</dt>
+        <dd>Choose a file, then press the button.</dd>
+      </dl>
+      <noscript><p>The checker needs JavaScript. The terminal commands below give the same hash.</p></noscript>
+      <p>The browser reads the whole file into memory before hashing it, which is fine for documents, installers and seed lists. For a disk image of several gigabytes, the terminal commands below are quicker and gentler on memory. To hash a short string rather than a file, our SHA-256 calculator for text is the simpler tool.</p>
+
+      <h2>SHA256 hash of a file on Windows, macOS and Linux</h2>
+      <p>Every desktop system can compute a file's SHA-256 without installing anything. Run the command from the folder that holds the file, or give the full path.</p>
+      <table>
+        <caption>Commands that print a file's SHA-256 hash</caption>
+        <thead>
+          <tr><th>System</th><th>Command</th><th>Watch out for</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Windows PowerShell</td><td><code>Get-FileHash .\file.iso</code></td><td>Prints uppercase; SHA256 is the default</td></tr>
+          <tr><td>Windows Command Prompt</td><td><code>certutil -hashfile file.iso SHA256</code></td><td>Name SHA256 at the end</td></tr>
+          <tr><td>macOS Terminal</td><td><code>shasum -a 256 file.iso</code></td><td>Without -a 256 you get SHA-1</td></tr>
+          <tr><td>Linux terminal</td><td><code>sha256sum file.iso</code></td><td>Add -c to check a whole list</td></tr>
+        </tbody>
+      </table>
+      <h3>Windows</h3>
+      <p><code>Get-FileHash</code> uses SHA256 unless you ask for another algorithm, so the short form above is enough. According to <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash">Microsoft's Get-FileHash reference</a>, it also accepts SHA1, SHA384, SHA512 and MD5 through <code>-Algorithm</code>. Rather than comparing 64 characters by eye, let PowerShell do it:</p>
+      <pre><code>(Get-FileHash .\seed-hashes.txt).Hash -eq '37ccfa04c32cb51435bca456330df9718e37123407d9432a9a15e15c1be6fb71'</code></pre>
+      <p>That prints True or False. Since PowerShell compares strings without regard to case, the uppercase hash it computes matches a lowercase one copied from a website. In the Command Prompt, <code>certutil -hashfile</code> needs the algorithm name at the end; always type <code>SHA256</code> there, because certutil doesn't compare anything for you and a hash of the wrong type will simply never match.</p>
+      <h3>macOS</h3>
+      <p>The one trap on a Mac is that <code>shasum</code> on its own computes SHA-1, a 40-character value. Add <code>-a 256</code> every time. To check against a published list, add <code>-c</code>: <code>shasum -a 256 -c SHA256SUMS</code> reads each line of the list and prints the file name with OK or FAILED.</p>
+
+      <h2>SHA256 checksum on the Linux command line</h2>
+      <p>On most Linux distributions the checksum tools come with GNU coreutils, and their real strength is check mode. A publisher's SHA256SUMS file is just lines in the same format that <code>sha256sum</code> prints: the 64-character hash, a space, a mode flag (a second space for text, <code>*</code> for binary), then the file name. Give that file to <code>-c</code> and it does all the comparing:</p>
+      <pre><code>$ sha256sum seed-hashes.txt
+37ccfa04c32cb51435bca456330df9718e37123407d9432a9a15e15c1be6fb71  seed-hashes.txt
+
+$ sha256sum -c SHA256SUMS
+seed-hashes.txt: OK
+other-file.iso: FAILED open or read</code></pre>
+      <p>Here the list names a second file that was never downloaded, so the run fails even though the file you care about is fine. When a project publishes one list for many downloads, add <code>--ignore-missing</code> and only the files you actually have are checked; the same run then exits with status 0. The <a href="https://www.gnu.org/software/coreutils/manual/html_node/cksum-common-options.html">GNU coreutils manual</a> lists the other check-mode switches: <code>--quiet</code> hides the OK lines, <code>--status</code> prints nothing and leaves the answer in the exit code for scripts, and <code>--strict</code> fails on badly formatted lines.</p>
+      <p>When the publisher gives you just a hash on a web page, you don't need a SHA256SUMS file. Pipe one line into check mode, with two spaces between the hash and the name:</p>
+      <pre><code>$ echo "37ccfa04c32cb51435bca456330df9718e37123407d9432a9a15e15c1be6fb71  seed-hashes.txt" | sha256sum -c
+seed-hashes.txt: OK</code></pre>
+      <p>The binary and text flags make no difference on GNU systems, so a line with <code>*</code> before the name checks the same way. <code>sha256sum --tag</code> prints the BSD layout, <code>SHA256 (seed-hashes.txt) = 37cc…</code>, which names the algorithm and is handy when a list mixes hash types. For hashing strings and seeds in the terminal, PowerShell one-liners and more, see our SHA256 command line guide.</p>
+
+      <h2>Verifying a published list of seed hashes</h2>
+      <p>Provably fair games rest on a commitment: the site publishes the SHA-256 hash of a server seed before you play and reveals the seed afterwards, so you can confirm it wasn't swapped. A site can also commit to a whole batch at once by publishing a list of upcoming seed hashes, plus a single checksum of the list file. That gives you two separate checks, and our three-line demo list shows both.</p>
+      <p>First, the list itself. Save it exactly as published and compare its checksum, just as you would for an installer. Our demo file is 195 bytes, three lines of 64 characters each ending in a newline, and its SHA-256 is <code>37ccfa04…15c1be6fb71</code>. Converted to Windows line endings, it grows to 198 bytes and hashes to <code>274ebe18…71040eb67</code>, even though it looks identical on screen. So if a list you copied fails, check the line endings before you suspect anything worse. The browser checker above tests that for you.</p>
+      <p>Second, each seed once it's revealed. Put one pair per line, hash first, then seed, and let a short loop hash every seed and compare:</p>
+      <pre><code>$ cat revealed.txt
+969c8343531ea46cecb3e038a88c86859e28791bb0559601ed5635573f1a39a6 509fb04b5db2cd142ead82c8ee44666cdbd1e58369708e5ed8446315f75c0fdb
+afcd04d3e7909d2584c03579ed1a46a879ffee4b63a60c64901ff54ffc4e76b3 a9b83ee3c23b38393c7b6f724a838ff4690fad3fa2c085c8caaa61d8342d97e8
+249b8a2a33095e3b23905232b7afe57a806b7d1319b1ba235d92ed539ebb895f b126c02afd4389e03a9d3dabc48dede99a766e813c9b110ab2371fb5598009c0
+
+$ while read -r h s; do
+    if [ "$(printf '%s' "$s" | sha256sum | cut -c1-64)" = "$h" ]; then echo "OK   $s"; else echo "FAIL $s"; fi
+  done &lt; revealed.txt
+OK   509fb04b5db2cd142ead82c8ee44666cdbd1e58369708e5ed8446315f75c0fdb
+OK   a9b83ee3c23b38393c7b6f724a838ff4690fad3fa2c085c8caaa61d8342d97e8
+OK   b126c02afd4389e03a9d3dabc48dede99a766e813c9b110ab2371fb5598009c0</code></pre>
+      <p>Use <code>printf '%s'</code>, not <code>echo</code>. Plain <code>echo</code> adds a newline, so the first seed would hash to <code>321bbd0f…cef4fe44dfb</code> instead of the committed <code>969c8343…573f1a39a6</code> and every line would fail. The loop also hashes each seed as text, the 64 characters you see. If a site's fairness page says it hashes the raw bytes behind the hex, switch the checker below to hex mode.</p>
+      <form id="seedform" class="calc">
+        <label>Hash and seed, one pair per line
+          <textarea name="list" rows="4" spellcheck="false">969c8343531ea46cecb3e038a88c86859e28791bb0559601ed5635573f1a39a6 509fb04b5db2cd142ead82c8ee44666cdbd1e58369708e5ed8446315f75c0fdb
+afcd04d3e7909d2584c03579ed1a46a879ffee4b63a60c64901ff54ffc4e76b3 a9b83ee3c23b38393c7b6f724a838ff4690fad3fa2c085c8caaa61d8342d97e8
+249b8a2a33095e3b23905232b7afe57a806b7d1319b1ba235d92ed539ebb895f b126c02afd4389e03a9d3dabc48dede99a766e813c9b110ab2371fb5598009c0</textarea>
+        </label>
+        <label>Seed format
+          <select name="mode">
+            <option value="text" selected>Text: hash the characters as typed</option>
+            <option value="hex">Hex: hash the bytes the hex stands for</option>
+          </select>
+        </label>
+        <button type="submit">Check every seed</button>
+      </form>
+      <dl class="out" id="seedout" aria-live="polite">
+        <dt>Waiting</dt>
+        <dd>Checking the demo list above.</dd>
+      </dl>
+      <p>A seed that matches its hash proves only that it's the seed the site committed to. Your result is then computed from that seed, your client seed and a nonce, usually with <a href="../hmac-sha256/">HMAC-SHA256, the keyed version of the hash</a>. Our guide on how provably fair games turn seeds into results walks through that step. None of it changes the odds: the game's payouts are still set with a house edge, so the expected return on every bet stays below your stake whatever the hashes say.</p>
+
+      <h2>Why a SHA256 checksum doesn't match</h2>
+      <p>A mismatch means the bytes differ, and most of the time the reason is ordinary. Work through these before you assume tampering:</p>
+      <ul>
+        <li>The download stopped early or was corrupted. Download it again, ideally from the official link.</li>
+        <li>You're comparing against the checksum of another version or another file on the same page, such as the 64-bit build instead of the ARM one.</li>
+        <li>The published value isn't SHA-256 at all. A 32-character value is MD5, and 40 characters is SHA-1.</li>
+        <li>A text file was opened and saved again, which can change line endings or add a byte order mark. Text copied and pasted into a new file often picks up an extra newline too.</li>
+        <li>The pasted checksum has a stray space or a missing character. Count to 64, or let the checker or <code>sha256sum -c</code> compare for you.</li>
+      </ul>
+      <p>If none of these explains it, don't open or install the file. A checksum that still fails on a fresh download from the official source is exactly the warning it exists to give.</p>
+
+      <h2>MD5 vs SHA256 checksum</h2>
+      <p>Both catch accidental damage, and the difference shows up when someone is trying to fool you. MD5 should not be considered secure against malicious tampering, the GNU coreutils manual warns, because certain files, digital certificates among them, can be altered so they still appear valid under an MD5 signature. Microsoft says the same about MD5 and SHA1 and recommends them only for simple change checks. No such attack is known on SHA-256, so it's the checksum to rely on, and it's also the hash provably fair games use for their seed commitments.</p>
+      <table>
+        <caption>Common checksum lengths in hex</caption>
+        <thead>
+          <tr><th>Algorithm</th><th>Bits</th><th>Hex characters</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>MD5</td><td>128</td><td>32</td></tr>
+          <tr><td>SHA-1</td><td>160</td><td>40</td></tr>
+          <tr><td>SHA-256</td><td>256</td><td>64</td></tr>
+          <tr><td>SHA-512</td><td>512</td><td>128</td></tr>
+        </tbody>
+      </table>
+      <p>The length is the quickest way to tell which one you've been given. If a publisher offers both, check the SHA-256 one. Our <a href="../md5-vs-sha256/">side-by-side of MD5 and SHA256</a> goes into the collision attacks and the speed of each algorithm.</p>
+
+      <h2>What a match does and doesn't prove</h2>
+      <p>A matching checksum proves that your file is identical to the one the checksum was made from. It says nothing about who made that file. If an attacker can change both the download and the web page that lists its hash, the two will still agree. That's why careful projects sign their checksum lists with a key you can verify separately, and why the safest place to read a checksum is a page served over HTTPS from the publisher's own domain, not a copy on a forum.</p>
+      <p>The same logic applies to seed commitments. A hash posted before you play can't be changed without everyone who saved it noticing, so keep your own copy of any seed hash or seed list you plan to check later, rather than trusting the site to show you the original afterwards.</p>
+
+      <h2>SHA256 checksum questions</h2>
+      <h3>How do I verify a SHA256 checksum?</h3>
+      <p>Hash your copy of the file with Get-FileHash on Windows, shasum -a 256 on macOS or sha256sum on Linux, then compare the result with the checksum the publisher posted. All 64 characters must agree; capital and small letters count as the same. If they match, your file is byte for byte the file the checksum was made from.</p>
+      <h3>What is the SHA256 checksum command on the Linux command line?</h3>
+      <p>sha256sum followed by the file name prints the hash. To verify, run sha256sum -c with a SHA256SUMS file, or pipe in one line made of the hash, two spaces and the file name. Add --ignore-missing when the list names files you haven't downloaded.</p>
+      <h3>MD5 vs SHA256 checksum: which should I use?</h3>
+      <p>Use SHA-256 whenever it's offered. Both detect accidental corruption, but MD5 is no longer considered safe against deliberate tampering, while SHA-256 has no known practical collision. You can tell them apart by length: an MD5 checksum has 32 hex characters and a SHA-256 checksum has 64.</p>
+      <h3>How do I get the SHA256 hash of a file on Windows?</h3>
+      <p>In PowerShell, run Get-FileHash followed by the file path; SHA256 is the default algorithm. In the Command Prompt, run certutil -hashfile followed by the file path and SHA256. PowerShell shows the hash in uppercase, which doesn't affect the comparison.</p>
+      <h3>Why doesn't my SHA256 checksum match?</h3>
+      <p>Usually because the download was incomplete, you're comparing against the checksum of a different file or version, the published value is MD5 or SHA-1, or a text file's line endings or final newline changed. Download again from the official source; if a fresh copy still fails, don't use the file.</p>
+      <p>More guides on hashes, seeds and the math behind casino games are on the <a href="../index.html">Provably Fair Guide home page</a>.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var subtle = (globalThis.crypto || {}).subtle;
+    var enc = new TextEncoder();
+    var NAMES = { 32: "an MD5", 40: "a SHA-1", 56: "a SHA-224", 96: "a SHA-384", 128: "a SHA-512" };
+
+    function toHex(buf) {
+      return Array.from(new Uint8Array(buf), function (x) { return x.toString(16).padStart(2, "0"); }).join("");
+    }
+    function hexToBytes(s) {
+      if (s.length % 2 || /[^0-9a-f]/i.test(s)) return null;
+      var out = new Uint8Array(s.length / 2);
+      for (var i = 0; i < out.length; i++) out[i] = parseInt(s.substr(i * 2, 2), 16);
+      return out;
+    }
+    async function sha256Hex(bytes) {
+      return toHex(await subtle.digest("SHA-256", bytes));
+    }
+    // Pulls the expected digest out of whatever was pasted: a bare hash, an uppercase
+    // PowerShell hash, a "hash  filename" line, a "SHA256 (file) = hash" line,
+    // or a hash split by spaces. Returns {hex} or {other: length} or null.
+    function readExpected(raw) {
+      var t = String(raw || "").trim().toLowerCase();
+      if (!t) return null;
+      var eq = t.lastIndexOf("=");
+      if (eq > -1 && /^sha256 ?\(/.test(t)) t = t.slice(eq + 1).trim();
+      var runs = t.match(/[0-9a-f]+/g) || [];
+      for (var i = 0; i < runs.length; i++) if (runs[i].length === 64) return { hex: runs[i] };
+      var joined = t.replace(/\s+/g, "");
+      if (/^[0-9a-f]{64}$/.test(joined)) return { hex: joined };
+      var longest = runs.reduce(function (a, b) { return b.length > a.length ? b : a; }, "");
+      if (/^[0-9a-f]+$/.test(joined) && joined.length > longest.length) longest = joined;
+      return longest.length >= 32 ? { other: longest.length } : null;
+    }
+    function lfToCrlf(b) {
+      var n = 0;
+      for (var i = 0; i < b.length; i++) if (b[i] === 10 && (i === 0 || b[i - 1] !== 13)) n++;
+      var out = new Uint8Array(b.length + n), j = 0;
+      for (var k = 0; k < b.length; k++) {
+        if (b[k] === 10 && (k === 0 || b[k - 1] !== 13)) out[j++] = 13;
+        out[j++] = b[k];
+      }
+      return out;
+    }
+    function crlfToLf(b) {
+      var out = new Uint8Array(b.length), j = 0;
+      for (var i = 0; i < b.length; i++) if (!(b[i] === 13 && b[i + 1] === 10)) out[j++] = b[i];
+      return out.slice(0, j);
+    }
+    // For text files: tries the usual line-ending slips and reports the one that matches
+    async function diagnose(bytes, expected) {
+      if (bytes.length > 50 * 1024 * 1024) return null;
+      var tries = [
+        ["the line endings changed from Windows (CRLF) to Unix (LF)", crlfToLf(bytes)],
+        ["the line endings changed from Unix (LF) to Windows (CRLF)", lfToCrlf(bytes)]
+      ];
+      if (bytes.length && bytes[bytes.length - 1] === 10) {
+        var cut = bytes[bytes.length - 2] === 13 ? 2 : 1;
+        tries.push(["the newline at the end of the file removed", bytes.slice(0, bytes.length - cut)]);
+      } else {
+        var plus = new Uint8Array(bytes.length + 1);
+        plus.set(bytes); plus[bytes.length] = 10;
+        tries.push(["a newline added to the end of the file", plus]);
+      }
+      if (bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) tries.push(["the UTF-8 byte order mark at the start removed", bytes.slice(3)]);
+      for (var i = 0; i < tries.length; i++) {
+        if (tries[i][1].length === bytes.length && tries[i][0].indexOf("line endings") === 0) continue;
+        if (await sha256Hex(tries[i][1]) === expected) return tries[i][0];
+      }
+      return null;
+    }
+    async function checkBytes(bytes, expectedRaw) {
+      var got = await sha256Hex(bytes);
+      var exp = readExpected(expectedRaw);
+      var res = { hash: got, size: bytes.length, verdict: "none", hint: null };
+      if (!exp) return res;
+      if (exp.other) {
+        res.verdict = "wrongtype";
+        res.hint = NAMES[exp.other] ? NAMES[exp.other] + " value" : "a " + exp.other + "-character value";
+        return res;
+      }
+      res.expected = exp.hex;
+      if (exp.hex === got) { res.verdict = "match"; return res; }
+      res.verdict = "mismatch";
+      res.hint = await diagnose(bytes, exp.hex);
+      return res;
+    }
+    // Lines of "<64-hex hash> <seed>". mode "text" hashes the seed's characters, "hex" its bytes.
+    async function checkSeedList(text, mode) {
+      var rows = [];
+      var lines = String(text || "").split(/\r?\n/);
+      for (var i = 0; i < lines.length; i++) {
+        var parts = lines[i].trim().split(/\s+/);
+        if (!parts[0]) continue;
+        var h = parts[0].toLowerCase(), seed = parts.slice(1).join(" ");
+        if (!/^[0-9a-f]{64}$/.test(h) || !seed) { rows.push({ line: i + 1, status: "skip", seed: lines[i].trim() }); continue; }
+        var bytes = mode === "hex" ? hexToBytes(seed) : enc.encode(seed);
+        if (!bytes) { rows.push({ line: i + 1, status: "badhex", seed: seed }); continue; }
+        var got = await sha256Hex(bytes);
+        rows.push({ line: i + 1, status: got === h ? "ok" : "fail", seed: seed, got: got });
+      }
+      return rows;
+    }
+
+    if (typeof module !== "undefined" && module.exports) {
+      module.exports = { sha256Hex: sha256Hex, readExpected: readExpected, checkBytes: checkBytes,
+        checkSeedList: checkSeedList, lfToCrlf: lfToCrlf, crlfToLf: crlfToLf };
+    }
+    if (typeof document === "undefined") return;
+
+    function esc(s) {
+      return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+    }
+    function show(el, pairs) {
+      el.innerHTML = pairs.map(function (p) { return "<dt>" + esc(p[0]) + "</dt><dd" + (p[2] ? ' class="' + p[2] + '"' : "") + ">" + esc(p[1]) + "</dd>"; }).join("");
+    }
+
+    var fileForm = document.getElementById("fileform");
+    var fileOut = document.getElementById("fileout");
+    if (!subtle) {
+      show(fileOut, [["Not available", "This browser doesn't offer Web Crypto here. Open the page over HTTPS in a current browser, or use the commands below.", "bad"]]);
+    }
+    fileForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var f = fileForm.file.files[0];
+      if (!f) { show(fileOut, [["No file", "Choose a file first.", "bad"]]); return; }
+      show(fileOut, [["Working", "Reading " + f.name + " (" + f.size.toLocaleString("en-CA") + " bytes) and hashing it on this device."]]);
+      try {
+        var bytes = new Uint8Array(await f.arrayBuffer());
+        var r = await checkBytes(bytes, fileForm.expected.value);
+        var out = [["File", f.name + ", " + r.size.toLocaleString("en-CA") + " bytes"], ["SHA-256", r.hash]];
+        if (r.verdict === "match") out.push(["Result", "Match. All 64 characters agree with the checksum you pasted.", "ok"]);
+        else if (r.verdict === "mismatch") {
+          out.push(["Expected", r.expected]);
+          out.push(["Result", "No match. This copy isn't the file the checksum was published for.", "bad"]);
+          if (r.hint) out.push(["Likely cause", "The checksum matches the same file with " + r.hint + ". The bytes differ, so treat it as a different file until you know why.", "bad"]);
+        } else if (r.verdict === "wrongtype") {
+          out.push(["Result", "What you pasted looks like " + r.hint + ", not a SHA-256 checksum. Compare it with a hash of the same type.", "bad"]);
+        }
+        show(fileOut, out);
+      } catch (err) {
+        show(fileOut, [["Error", "The browser couldn't read this file into memory. For very large files use the terminal commands below.", "bad"]]);
+      }
+    });
+
+    var seedForm = document.getElementById("seedform");
+    var seedOut = document.getElementById("seedout");
+    seedForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var rows = await checkSeedList(seedForm.list.value, seedForm.mode.value);
+      if (!rows.length) { show(seedOut, [["Empty", "Paste one hash and seed per line.", "bad"]]); return; }
+      var ok = rows.filter(function (r) { return r.status === "ok"; }).length;
+      var out = [["Summary", ok + " of " + rows.length + " lines match", ok === rows.length ? "ok" : "bad"]];
+      rows.forEach(function (r) {
+        var label = { ok: "OK", fail: "FAIL", skip: "SKIPPED", badhex: "NOT HEX" }[r.status];
+        var note = r.status === "fail" ? r.seed + " hashes to " + r.got
+          : r.status === "skip" ? r.seed + " (needs a 64-character hash, a space, then the seed)"
+          : r.status === "badhex" ? r.seed + " (switch the seed format to text)" : r.seed;
+        out.push(["Line " + r.line + ": " + label, note, r.status === "ok" ? "ok" : "bad"]);
+      });
+      show(seedOut, out);
+    });
+    seedForm.dispatchEvent(new Event("submit", { cancelable: true }));
+  })();
+  </script>
+</body>
+</html>

@@ -92,6 +92,10 @@ An [aviator game](docs/aviator-game/index.html) guide: Spribe's multiplayer cras
 
 A [keno smart pick](docs/keno-smart-pick/index.html) built from hot or overdue numbers has the same odds as a quick pick or your own fixed set. The page shows the math and a browser simulator for 70- and 80-number boards.
 
+## Keno odds
+
+[Keno odds](docs/keno-odds/index.html) lists every catch for 1 to 10 spots on a 20-of-80 draw as a percentage, a 1-in figure and an exact fraction, from 1 in 4 on a single spot to 1 in 8,911,711 for 10 of 10. The table is also a CC0 CSV ([keno-odds.csv](docs/keno-odds/keno-odds.csv)) with the Python script that builds it.
+
 ## Best crypto casino
 
 [Best crypto casino: how to choose](docs/best-crypto-casino/index.html) is a weighted checklist and scorecard instead of a ranking: three pass/fail conditions, six weighted criteria and a worked example.
@@ -102,7 +106,9 @@ A mines game opens tiles on a grid and pays a multiplier if you cash out before 
 
 [Mines game: rules, probabilities and payout math](docs/mines-game/index.html).
 
-Mines game free is a no-money demo where each hidden tile shows the chance of a mine and the multiplier if it is safe.
+[Mines game free](docs/mines-game-free/index.html) is a no-money demo where each hidden tile shows the chance of a mine and the multiplier if it is safe.
+
+[Mines gambling game](docs/mines-gambling-game/index.html): check whether a multiplier matches the stated RTP and rebuild a board from its server seed, client seed and nonce.
 
 ## SHA256
 
@@ -118,6 +124,8 @@ A [crash game](docs/crash-game/index.html) is a bet on a multiplier that climbs 
 
 [Plinko free](docs/plinko-free/index.html) is a no-money demo with session statistics: drops, actual return against the expected one, the longest losing run, and how a demo differs from playing for money.
 
+[Plinko simulator](docs/plinko-simulator/index.html) drops up to 1,000,000 balls in the browser, compares each slot with the binomial odds, runs a chi-squared test and exports the drops as CSV.
+
 ## Pages
 
 - [Crash game](docs/crash-game/index.html)
@@ -128,20 +136,28 @@ A [crash game](docs/crash-game/index.html) is a bet on a multiplier that climbs 
 - [Crypto gambling: how it differs from regular casinos](docs/crypto-gambling/index.html)
 - [Crypto gambling sites: a 10-minute verification method](docs/crypto-gambling-sites/index.html)
 - [Keno](docs/keno/index.html)
+- [Keno odds](docs/keno-odds/index.html)
 - [Keno smart pick](docs/keno-smart-pick/index.html)
 - [How to play keno](docs/how-to-play-keno/index.html)
 - [Free keno](docs/free-keno/index.html)
 - [Plinko](docs/plinko/index.html)
 - [Plinko free](docs/plinko-free/index.html)
+- [Plinko simulator](docs/plinko-simulator/index.html)
 - [Plinko game](docs/plinko-game/index.html)
 - [Plinko en español](docs/es/plinko/index.html)
 - [Aviator en español](docs/es/aviator/index.html)
 - [Plinko juego online: simulador con probabilidades reales](docs/es/plinko-juego/index.html)
 - [Coin flip online: lanza una moneda justa y verificable](docs/es/coin-flip-online/index.html)
 - [Plinko casino: cómo revisar el sitio antes de jugar](docs/es/plinko-casino/index.html)
+- [¿Plinko es seguro? Cómo saber si un Plinko es confiable](docs/es/plinko-es-seguro/index.html)
 - [Aviator game](docs/aviator-game/index.html)
 - [Mines game](docs/mines-game/index.html)
+- [Mines game free](docs/mines-game-free/index.html)
+- [Mines gambling game: is it fair and who has the edge?](docs/mines-gambling-game/index.html)
 - [HMAC: hash-based message authentication code](docs/hmac/index.html)
+- [HMAC SHA256: sign, verify and test vectors](docs/hmac-sha256/index.html)
+- [SHA256 checksum: verify a file or a published seed list](docs/sha256-checksum/index.html)
+- [MD5 vs SHA256 vs SHA1 vs SHA512: which to trust](docs/md5-vs-sha256/index.html)
 - [SHA256](docs/sha256/index.html)
 
 ## Questions people ask

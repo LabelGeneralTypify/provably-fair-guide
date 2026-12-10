@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MD5 vs SHA256 vs SHA1 vs SHA512: Which to Trust</title>
+  <meta name="description" content="MD5 vs SHA256 compared: a real MD5 collision you can check, our own Node.js speed test, and where SHA-1, SHA-224 and SHA-512 fit in seed commitments.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/md5-vs-sha256/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MD5 vs SHA256 vs SHA1 vs SHA512: Which to Trust">
+  <meta property="og:description" content="MD5 vs SHA256 compared: a real MD5 collision you can check, our own Node.js speed test, and where SHA-1, SHA-224 and SHA-512 fit in seed commitments.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/md5-vs-sha256/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/md5-vs-sha256/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/md5-vs-sha256/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    form.calc input { font-family: "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; }
+    dl.out dd { word-break: break-all; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "MD5 vs SHA256 vs SHA1 vs SHA512: Which to Trust",
+      "description": "MD5 vs SHA256 compared: a real MD5 collision you can check, our own Node.js speed test, and where SHA-1, SHA-224 and SHA-512 fit in seed commitments.",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "inLanguage": "en-CA",
+      "image": "https://labelgeneraltypify.github.io/provably-fair-guide/md5-vs-sha256/cover.webp",
+      "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/md5-vs-sha256/",
+      "author": {
+        "@type": "Organization",
+        "name": "Provably Fair Guide"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Provably Fair Guide"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is SHA256 better than MD5?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For anything an attacker could tamper with, yes. Two different inputs with the same MD5 hash can be produced in seconds on an ordinary computer, while SHA-256 still meets the full collision resistance NIST expects of it. MD5 is only good enough for catching accidental errors, and on processors with SHA-256 instructions it isn't even faster."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is MD5 faster than SHA256?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only on processors without SHA-256 instructions. In our Node.js test on an AMD EPYC server with those instructions turned off, MD5 hashed 622 MB/s and SHA-256 397 MB/s. With them on, SHA-256 reached 1,474 MB/s against 628 MB/s for MD5, and an Apple M4 showed 1,528 MB/s against 437 MB/s."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use SHA1 or SHA256?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SHA-256. A real SHA-1 collision was published in 2017, and NIST wants SHA-1 phased out by 31 December 2030. SHA-256 gives a 256-bit hash with 128-bit collision resistance and costs nothing extra on modern hardware, where it hashed about as fast as SHA-1 in our test."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is SHA512 more secure than SHA256?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On paper, yes. NIST rates SHA-512 at 256 bits of collision resistance against 128 for SHA-256. In practice both are far beyond any computer, so pick by speed and compatibility. In our test SHA-512 was faster only with the processor's SHA-256 instructions switched off, and with them on SHA-256 won clearly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between SHA224 and SHA256?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SHA-224 runs the same 64 rounds as SHA-256 from different starting values and keeps only 224 bits of the result. That makes it no faster, and its collision resistance drops to 112 bits. Canada's Cyber Centre says SHA-224 should be phased out by the end of 2030, so SHA-256 is the better default."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <span aria-current="page">MD5 vs SHA256</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 9 December 2026</p>
+      <h1>MD5 vs SHA256: Collisions, Speed and Which Hash to Trust</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="MD5 vs SHA256: two nearly identical blocks of bytes leading to one shared MD5 hash">
+      <p class="lead">In the MD5 vs SHA256 match-up, SHA-256 wins anywhere someone might cheat. Anyone can make two different inputs with the same MD5 hash in seconds, while SHA-256 still meets the full collision resistance NIST expects of it. MD5 is fine for catching accidental corruption, but it can't hold a promise, and on processors with SHA-256 instructions, like both machines we tested, it isn't even the faster of the two.</p>
+      <p>Below you can check a famous MD5 collision in your own browser, see our speed test on two machines, and find out why a game that commits to its server seed needs a hash from the SHA-2 family. SHA-1, SHA-224 and SHA-512 get their own short comparisons further down, and the rest of the <a href="../index.html">Provably Fair Guide</a> covers how games turn these hashes into results.</p>
+
+      <h2>MD5 and SHA256 side by side</h2>
+      <p>MD5 dates from 1992 and is defined in RFC 1321. SHA-1, SHA-224, SHA-256, SHA-384 and SHA-512 all come from the US Secure Hash Standard, FIPS 180-4, where everything except SHA-1 belongs to the SHA-2 family. A hash of n bits should take about 2<sup>n/2</sup> attempts to collide, which NIST calls n/2 bits of collision resistance. MD5 and SHA-1 fall far short of that, and the SHA-2 hashes still meet it.</p>
+      <table>
+        <caption>Output size and collision resistance</caption>
+        <thead>
+          <tr><th>Hash</th><th>Output</th><th>Collision resistance</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>MD5</td><td>128 bits, 32 hex characters</td><td>broken, collisions in seconds</td><td>error checks only</td></tr>
+          <tr><td>SHA-1</td><td>160 bits, 40 hex characters</td><td>below 80 bits, collision published in 2017</td><td>being retired</td></tr>
+          <tr><td>SHA-224</td><td>224 bits, 56 hex characters</td><td>112 bits</td><td>to be phased out in Canada by end of 2030</td></tr>
+          <tr><td>SHA-256</td><td>256 bits, 64 hex characters</td><td>128 bits</td><td>recommended</td></tr>
+          <tr><td>SHA-512</td><td>512 bits, 128 hex characters</td><td>256 bits</td><td>recommended</td></tr>
+        </tbody>
+      </table>
+      <p>The collision figures for the SHA family come from NIST SP 800-107, Table 1. Inside, the designs are close relatives. MD5, SHA-1 and SHA-256 all cut the message into 512-bit blocks and work on 32-bit words. MD5 runs 64 steps per block, SHA-1 runs 80 and SHA-256 runs 64 heavier ones. SHA-512 switches to 1,024-bit blocks, 64-bit words and 80 rounds. If you want to watch those rounds happen, our walk-through of <a href="../sha256/">how the SHA256 hash function works</a> goes through them one at a time.</p>
+
+      <h2>An MD5 collision you can check yourself</h2>
+      <p>The two 128-byte blocks below differ in 6 bytes, and each of those bytes differs in a single bit. They're one of the two collisions Xiaoyun Wang, Dengguo Feng, Xuejia Lai and Hongbo Yu published in <a href="https://eprint.iacr.org/2004/199">Collisions for Hash Functions MD4, MD5, HAVAL-128 and RIPEMD</a> in 2004, written out as bytes. Press the button and your browser hashes both. MD5 comes from the small function in this page's code, SHA-1 and SHA-256 from the browser's built-in Web Crypto.</p>
+      <form id="cmp" class="calc">
+        <label>Block A, in hex
+          <input name="a" value="d131dd02c5e6eec4693d9a0698aff95c2fcab58712467eab4004583eb8fb7f8955ad340609f4b30283e488832571415a085125e8f7cdc99fd91dbdf280373c5bd8823e3156348f5bae6dacd436c919c6dd53e2b487da03fd02396306d248cda0e99f33420f577ee8ce54b67080a80d1ec69821bcb6a8839396f9652b6ff72a70" autocomplete="off" spellcheck="false">
+        </label>
+        <label>Block B, in hex
+          <input name="b" value="d131dd02c5e6eec4693d9a0698aff95c2fcab50712467eab4004583eb8fb7f8955ad340609f4b30283e4888325f1415a085125e8f7cdc99fd91dbd7280373c5bd8823e3156348f5bae6dacd436c919c6dd53e23487da03fd02396306d248cda0e99f33420f577ee8ce54b67080280d1ec69821bcb6a8839396f965ab6ff72a70" autocomplete="off" spellcheck="false">
+          <span class="hint">Change any character in either block and hash again. The MD5 match disappears, because the collision was built for these exact bytes.</span>
+        </label>
+        <button type="submit">Hash both blocks</button>
+      </form>
+      <dl class="out" id="cmpout" aria-live="polite">
+        <dt>Waiting</dt>
+        <dd>Press Hash both blocks.</dd>
+      </dl>
+      <noscript><p>The checker needs JavaScript. The Node.js script at the end of the page runs the same comparison.</p></noscript>
+      <p>Both blocks give the MD5 hash <code>79054025255fb1a26e4bc422aef54eb4</code>. Their SHA-1 and SHA-256 hashes have nothing in common. <a href="https://www.rfc-editor.org/rfc/rfc6151">RFC 6151</a>, the IETF's 2011 update to MD5's security considerations, cites later work that finds collisions in 10 seconds or less on a 2.6 GHz Pentium 4 and concludes that MD5 is no longer acceptable where collision resistance is required.</p>
+      <p>The attack also got more flexible. Wang's method gives two random-looking blocks. Chosen-prefix collisions, developed by Marc Stevens, Arjen Lenstra and Benne de Weger from 2007, let an attacker start from two different meaningful files and still end at one MD5 hash. A later paper by Stevens and six co-authors, presented at Crypto 2009, used a shorter version of the trick to create a rogue certificate authority certificate. RFC 6151 lists both among the attacks on X.509 certificates, the format behind HTTPS.</p>
+
+      <h2>Why a seed commitment needs SHA-2</h2>
+      <p>A provably fair game shows you the hash of its server seed before you bet and reveals the seed afterwards, so you can check that it wasn't swapped. Our guide to how provably fair works covers the whole cycle. That hash has two jobs. It has to hide the seed until the reveal, and it has to bind the game to one seed so it can't pick another later. Hiding rests on preimage resistance, binding on collision resistance.</p>
+      <p>MD5 still hides fairly well. RFC 6151 puts the best known preimage attack at 2<sup>123.4</sup> operations, far out of reach. Binding is where it fails. A game that commits with MD5 could prepare two seeds with the same MD5, publish the one hash, and decide which seed to reveal after seeing how you bet.</p>
+      <p>Here's that trick on the 2004 pair. We used each block as a server seed with the client seed <code>lucky-player</code> and nonces 0 to 4, and turned the first 4 bytes of HMAC-SHA256(server seed, client seed:nonce) into a roll from 0 to 99.99, a common way to turn a hash into a dice result:</p>
+      <table>
+        <caption>Same MD5 commitment, two different sets of dice rolls</caption>
+        <thead>
+          <tr><th>Nonce</th><th>Roll with block A</th><th>Roll with block B</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0</td><td>5.32</td><td>51.21</td></tr>
+          <tr><td>1</td><td>24.61</td><td>96.67</td></tr>
+          <tr><td>2</td><td>37.48</td><td>69.56</td></tr>
+          <tr><td>3</td><td>21.74</td><td>11.85</td></tr>
+          <tr><td>4</td><td>85.89</td><td>75.09</td></tr>
+        </tbody>
+      </table>
+      <p>If you had bet on "over 50" five times, block A pays once and block B pays four times. Both pass the check against the published MD5 hash, so a dishonest game would simply reveal A. With SHA-256 as the commitment there's no second seed to fall back on, because finding one would take around 2<sup>128</sup> operations. We treated the seeds as raw bytes, and many games show them as hex text, which makes the search harder to adapt. A commitment that holds only because an attack is awkward isn't much of a guarantee, though.</p>
+      <p>So when you check a game, look at the length of the seed hash it shows before you play. 64 hex characters usually means SHA-256 and 128 means SHA-512, while 32 characters points to MD5 and 40 to SHA-1. The results themselves usually come from HMAC-SHA256 or HMAC-SHA512 rather than a bare hash. Plain MD5, SHA-1, SHA-256 and SHA-512 are open to length extension, a weakness HMAC avoids, as our length-extension demo on sha256(key + message) shows. None of this changes the odds. A fair commitment proves the game didn't swap seeds, and the house edge stays exactly where the paytable puts it.</p>
+
+      <h2>Is MD5 faster than SHA256? Our benchmark</h2>
+      <p>MD5's reputation for speed comes from older processors. We timed all six hashes in Node.js on two machines, hashing a 1 MiB buffer over and over for one second and keeping the best of five runs. The server is an AMD EPYC 7302 (Ubuntu 24.04, Node 24.22.3, OpenSSL 3.5.9), and the desktop is an Apple M4 Mac (Node 25.8.1, OpenSSL 3.6.1). Both chips have built-in SHA-256 instructions, so we also ran the EPYC with OpenSSL told not to use them, which roughly mimics an older x86 processor.</p>
+      <table>
+        <caption>Throughput in MB/s, higher is faster</caption>
+        <thead>
+          <tr><th>Hash</th><th>AMD EPYC 7302</th><th>Same, SHA instructions off</th><th>Apple M4</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>MD5</td><td>628</td><td>622</td><td>437</td></tr>
+          <tr><td>SHA-1</td><td>1,570</td><td>816</td><td>1,531</td></tr>
+          <tr><td>SHA-224</td><td>1,474</td><td>397</td><td>1,533</td></tr>
+          <tr><td>SHA-256</td><td>1,474</td><td>397</td><td>1,528</td></tr>
+          <tr><td>SHA-384</td><td>628</td><td>573</td><td>860</td></tr>
+          <tr><td>SHA-512</td><td>606</td><td>620</td><td>857</td></tr>
+        </tbody>
+      </table>
+      <p>With the hardware instructions in use, SHA-256 ran 2.3 times as fast as MD5 on the EPYC and 3.5 times as fast on the M4. Switch them off and the old picture comes back. MD5 is ahead, SHA-256 manages about 64% of its speed, and SHA-512 overtakes SHA-256 because its 64-bit words suit a 64-bit processor. For short inputs such as a 64-character seed, the gap almost vanishes. Every algorithm hashed somewhere between 0.6 and 1.6 million seeds a second, mostly because the cost of each call in Node outweighs the hashing itself. Your numbers will differ. Repeat runs on the Mac came out up to a quarter slower across the board, with the ranking unchanged. Either way, speed is no reason to pick MD5 for anything new. For passwords, raw speed of any of these hashes is a drawback rather than a feature, and a slow password hashing scheme is the right tool.</p>
+
+      <h2>SHA1 hash vs SHA256</h2>
+      <p>SHA-1 gives a 160-bit hash, 40 hex characters, and SHA-256 gives 256 bits. The bigger difference is that SHA-1 is broken for collisions. In February 2017 researchers from CWI Amsterdam and Google published two different PDF files with the same SHA-1 hash, after about 9.2 quintillion (2<sup>63</sup>) SHA-1 computations. That's enormous, yet more than 100,000 times faster than brute force, and within reach of a well-funded attacker. NIST announced on 15 December 2022 that SHA-1 should be phased out by 31 December 2030 in favour of SHA-2 and SHA-3.</p>
+      <p>Canada's federal guidance spells this out in more detail. ITSP.40.111 from the <a href="https://www.cyber.gc.ca/en/guidance/cryptographic-algorithms-unclassified-protected-protected-b-information-itsp40111">Canadian Centre for Cyber Security</a> says SHA-1 must not be used for digital signatures or anywhere collision resistance is needed, and should be phased out for HMAC, key derivation and random bit generation too. MD5 doesn't appear on its list of recommended hashes at all. On hardware with SHA instructions, SHA-1 is barely faster than SHA-256, as the table shows, so there's little left to argue for it outside old systems.</p>
+
+      <h2>SHA256 vs SHA512</h2>
+      <p>Both are SHA-2 and share the same design, but SHA-512 works on 64-bit words, 1,024-bit blocks and 80 rounds, and returns 512 bits. NIST rates its collision resistance at 256 bits against 128 for SHA-256. That gap is academic, since 2<sup>128</sup> operations is already far beyond any computer, so the choice usually comes down to speed and compatibility. In our test SHA-512 came out ahead only with the SHA instructions switched off. With them on, SHA-256 was 2.4 times as fast on the EPYC and 1.8 times on the M4.</p>
+      <p>Some games use HMAC-SHA512 for results, and one call gives 64 bytes, enough for several dice rolls or card draws. SHA-384 and SHA-512/256 are SHA-512 run from their own starting values and cut to a shorter output, which can be handy where you want SHA-512's speed on a 64-bit processor with a hash the size of SHA-256. Whether SHA-256 itself could ever fall is a separate question, and we put numbers on it in how secure SHA-256 really is.</p>
+
+      <h2>SHA224 vs SHA256</h2>
+      <p>SHA-224 is SHA-256 started from different initial values, with the final result cut to 224 bits. It does the same work, which is why the two ran at practically identical speeds in every column of our benchmark, and it gives less in return, 112 bits of collision resistance against 128. The Canadian Cyber Centre still lists SHA-224 but says it should be phased out by the end of 2030. Unless a system demands 56-character hashes, SHA-256 is the better default.</p>
+
+      <h2>When MD5 is still good enough</h2>
+      <p>RFC 6151 still accepts an MD5 checksum whose only job is to catch accidental errors, such as a flipped bit in transit. Noise doesn't build collisions, so for that purpose MD5 works. The moment someone could benefit from swapping a file or a value, you need SHA-256. That's also why a published download hash should be SHA-256, as our guide to <a href="../sha256-checksum/">checking a SHA256 checksum</a> explains.</p>
+      <p>HMAC-MD5 is a gentler case. RFC 6151 finds no practical attack on it as a message authentication code and says it isn't urgent to remove from existing protocols, but it shouldn't go into new designs, and HMAC-SHA256 is the alternative it names. You also can't convert an MD5 hash into a SHA-256 hash. Moving a system over means hashing the original data again.</p>
+
+      <h2>MD5 vs SHA256 questions</h2>
+      <h3>Is SHA256 better than MD5?</h3>
+      <p>For anything an attacker could tamper with, yes. Two different inputs with the same MD5 hash can be produced in seconds on an ordinary computer, while SHA-256 still meets the full collision resistance NIST expects of it. MD5 is only good enough for catching accidental errors, and on processors with SHA-256 instructions it isn&#x27;t even faster.</p>
+      <h3>Is MD5 faster than SHA256?</h3>
+      <p>Only on processors without SHA-256 instructions. In our Node.js test on an AMD EPYC server with those instructions turned off, MD5 hashed 622 MB/s and SHA-256 397 MB/s. With them on, SHA-256 reached 1,474 MB/s against 628 MB/s for MD5, and an Apple M4 showed 1,528 MB/s against 437 MB/s.</p>
+      <h3>Should I use SHA1 or SHA256?</h3>
+      <p>SHA-256. A real SHA-1 collision was published in 2017, and NIST wants SHA-1 phased out by 31 December 2030. SHA-256 gives a 256-bit hash with 128-bit collision resistance and costs nothing extra on modern hardware, where it hashed about as fast as SHA-1 in our test.</p>
+      <h3>Is SHA512 more secure than SHA256?</h3>
+      <p>On paper, yes. NIST rates SHA-512 at 256 bits of collision resistance against 128 for SHA-256. In practice both are far beyond any computer, so pick by speed and compatibility. In our test SHA-512 was faster only with the processor&#x27;s SHA-256 instructions switched off, and with them on SHA-256 won clearly.</p>
+      <h3>What is the difference between SHA224 and SHA256?</h3>
+      <p>SHA-224 runs the same 64 rounds as SHA-256 from different starting values and keeps only 224 bits of the result. That makes it no faster, and its collision resistance drops to 112 bits. Canada&#x27;s Cyber Centre says SHA-224 should be phased out by the end of 2030, so SHA-256 is the better default.</p>
+
+      <h2>Check the collision and the dice rolls in Node.js</h2>
+      <p>This script uses only Node's built-in <code>crypto</code> module. It prints the three hashes of both blocks and the five rolls from the table above:</p>
+      <pre><code>const { createHash, createHmac } = require("crypto");
+const A = Buffer.from("d131dd02c5e6eec4693d9a0698aff95c2fcab58712467eab4004583eb8fb7f8955ad340609f4b30283e488832571415a085125e8f7cdc99fd91dbdf280373c5bd8823e3156348f5bae6dacd436c919c6dd53e2b487da03fd02396306d248cda0e99f33420f577ee8ce54b67080a80d1ec69821bcb6a8839396f9652b6ff72a70", "hex");
+const B = Buffer.from("d131dd02c5e6eec4693d9a0698aff95c2fcab50712467eab4004583eb8fb7f8955ad340609f4b30283e4888325f1415a085125e8f7cdc99fd91dbd7280373c5bd8823e3156348f5bae6dacd436c919c6dd53e23487da03fd02396306d248cda0e99f33420f577ee8ce54b67080280d1ec69821bcb6a8839396f965ab6ff72a70", "hex");
+
+for (const alg of ["md5", "sha1", "sha256"]) {
+  const ha = createHash(alg).update(A).digest("hex");
+  const hb = createHash(alg).update(B).digest("hex");
+  console.log(alg, ha === hb ? "SAME" : "different", ha, hb);
+}
+
+// Dice roll 0.00-99.99 from HMAC-SHA256(server seed, "client:nonce")
+const roll = (seed, nonce) =&gt; {
+  const d = createHmac("sha256", seed).update("lucky-player:" + nonce).digest();
+  return Math.floor(d.readUInt32BE(0) / 2 ** 32 * 10000) / 100;
+};
+for (let n = 0; n &lt; 5; n++) console.log(n, roll(A, n), roll(B, n));</code></pre>
+      <p>The speed test is just as short. Run it as it is, and on an x86 machine with SHA instructions run it a second time as <code>OPENSSL_ia32cap=":~0x20000000" node bench.js</code> to see the speeds without them:</p>
+      <pre><code>const { createHash, randomBytes } = require("crypto");
+const buf = randomBytes(1 &lt;&lt; 20); // 1 MiB
+
+for (const alg of ["md5", "sha1", "sha224", "sha256", "sha384", "sha512"]) {
+  let best = 0;
+  for (let run = 0; run &lt; 5; run++) {
+    let n = 0, sec;
+    const t0 = process.hrtime.bigint();
+    do { createHash(alg).update(buf).digest(); n++; }
+    while ((sec = Number(process.hrtime.bigint() - t0) / 1e9) &lt; 1);
+    best = Math.max(best, n / sec);
+  }
+  console.log(alg, Math.round(best), "MB/s");
+}</code></pre>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+// MD5 of a Uint8Array (RFC 1321), returns 32 hex characters
+function md5(bytes) {
+  var K = [], S = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21], i;
+  for (i = 0; i < 64; i++) K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) | 0;
+  var n = bytes.length, total = ((n + 8) >> 6) + 1, M = new Int32Array(total * 16);
+  for (i = 0; i < n; i++) M[i >> 2] |= bytes[i] << ((i & 3) * 8);
+  M[n >> 2] |= 0x80 << ((n & 3) * 8);
+  M[total * 16 - 2] = (n * 8) | 0;
+  M[total * 16 - 1] = Math.floor(n / 536870912);
+  var a0 = 0x67452301, b0 = 0xefcdab89 | 0, c0 = 0x98badcfe | 0, d0 = 0x10325476;
+  for (var blk = 0; blk < total * 16; blk += 16) {
+    var A = a0, B = b0, C = c0, D = d0, F, g;
+    for (i = 0; i < 64; i++) {
+      if (i < 16) { F = (B & C) | (~B & D); g = i; }
+      else if (i < 32) { F = (D & B) | (~D & C); g = (5 * i + 1) & 15; }
+      else if (i < 48) { F = B ^ C ^ D; g = (3 * i + 5) & 15; }
+      else { F = C ^ (B | ~D); g = (7 * i) & 15; }
+      var s = S[(i >> 4) * 4 + (i & 3)];
+      var x = (A + F + K[i] + M[blk + g]) | 0;
+      A = D; D = C; C = B; B = (B + ((x << s) | (x >>> (32 - s)))) | 0;
+    }
+    a0 = (a0 + A) | 0; b0 = (b0 + B) | 0; c0 = (c0 + C) | 0; d0 = (d0 + D) | 0;
+  }
+  var out = "", w = [a0, b0, c0, d0];
+  for (i = 0; i < 16; i++) out += ("0" + ((w[i >> 2] >>> ((i & 3) * 8)) & 255).toString(16)).slice(-2);
+  return out;
+}
+
+    function bytesOf(hex) {
+      hex = hex.replace(/\s+/g, "").toLowerCase();
+      if (!/^([0-9a-f]{2})*$/.test(hex)) return null;
+      var out = new Uint8Array(hex.length / 2);
+      for (var i = 0; i < out.length; i++) out[i] = parseInt(hex.substr(i * 2, 2), 16);
+      return out;
+    }
+    async function digest(name, bytes) {
+      var d = await crypto.subtle.digest(name, bytes);
+      return Array.from(new Uint8Array(d), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+    }
+    var form = document.getElementById("cmp"), out = document.getElementById("cmpout");
+    form.addEventListener("submit", async function (ev) {
+      ev.preventDefault();
+      var a = bytesOf(form.a.value), b = bytesOf(form.b.value);
+      if (!a || !b) {
+        out.innerHTML = "<dt>Check the input</dt><dd>Each block must be hex with an even number of characters.</dd>";
+        return;
+      }
+      var rows = [["MD5", md5(a), md5(b)]];
+      if (window.crypto && crypto.subtle) {
+        rows.push(["SHA-1", await digest("SHA-1", a), await digest("SHA-1", b)]);
+        rows.push(["SHA-256", await digest("SHA-256", a), await digest("SHA-256", b)]);
+      }
+      var diff = 0;
+      for (var i = 0; i < a.length && i < b.length; i++) if (a[i] !== b[i]) diff++;
+      var html = "<dt>Blocks</dt><dd>" + a.length + " and " + b.length + " bytes, " +
+        (a.length === b.length ? diff + " bytes differ" : "different lengths") + "</dd>";
+      rows.forEach(function (r) {
+        var eq = r[1] === r[2];
+        html += "<dt>" + r[0] + (eq ? ' <span class="bad">same hash</span>' : ' <span class="ok">different</span>') + "</dt>" +
+          "<dd>A: " + r[1] + "<br>B: " + r[2] + "</dd>";
+      });
+      if (!(window.crypto && crypto.subtle)) html += "<dt>Note</dt><dd>This browser blocks Web Crypto here, so only MD5 was computed.</dd>";
+      out.innerHTML = html;
+    });
+  })();
+  </script>
+</body>
+
+</html>

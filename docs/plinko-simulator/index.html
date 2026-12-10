@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plinko Simulator: 1 Million Drops, Real Distribution</title>
+  <meta name="description" content="Free plinko simulator: drop up to 1 million balls, compare every slot with the fair odds, test the board with chi-squared and download the drops as CSV.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/plinko-simulator/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Plinko Simulator: 1 Million Drops, Real Distribution">
+  <meta property="og:description" content="Free plinko simulator: drop up to 1 million balls, compare every slot with the fair odds, test the board with chi-squared and download the drops as CSV.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/plinko-simulator/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/plinko-simulator/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/plinko-simulator/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    form.calc .pair { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+    form.calc .pair label { flex: 1 1 9rem; }
+    form.calc select {
+      display: block; width: 100%; margin-top: 0.3rem; background: #fff; color: var(--ink);
+      border: 1px solid var(--line); padding: 0.45rem 0.55rem;
+      font: 0.92rem/1.4 "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    form.calc input[type="range"] { padding: 0; border: 0; background: transparent; }
+    form.calc .rowbtns { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    form.calc button:disabled { opacity: 0.55; cursor: wait; }
+    #chart svg { display: block; width: 100%; height: auto; background: var(--panel); border: 1px solid var(--line); }
+    #status { font-family: "Segoe UI", "Avenir Next", "Trebuchet MS", sans-serif; font-size: 0.9rem; color: var(--muted); }
+    table.slots td, table.slots th { padding: 0.4rem 0.45rem; font-size: 0.92rem; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Plinko Simulator: 1 Million Drops, Real Distribution",
+        "description": "Free plinko simulator: drop up to 1 million balls, compare every slot with the fair odds, test the board with chi-squared and download the drops as CSV.",
+        "datePublished": "2026-12-10",
+        "dateModified": "2026-12-10",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/plinko-simulator/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/plinko-simulator/",
+        "author": {
+          "@type": "Organization",
+          "name": "Provably Fair Guide"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Provably Fair Guide"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Plinko simulator with chi-squared test and CSV export",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "CAD"
+        },
+        "isAccessibleForFree": true,
+        "description": "Drops up to 1,000,000 plinko balls in the browser on 8 to 16 rows, compares every slot with the fair binomial odds, runs a chi-squared test, compares betting patterns and exports the slot counts or every drop as CSV."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a plinko simulator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It's a tool that drops virtual balls through rows of pegs and counts where they land, so you can compare the result with the odds of a fair board. This one runs up to a million drops in your browser, scores each drop on a multiplier strip, and tests the whole sample with chi-squared. No money is involved."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a plinko simulator the same as the real game?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The slot odds are the same as on any online board that sends the ball left or right with equal chance, because they depend only on the number of rows. The payouts aren't: this simulator uses teaching strips that return about 0.99 per unit, and each real game prints its own multipliers, so its return can be different."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many balls do you need to drop to see the real distribution?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The bell shape is clear after a few thousand drops. The house edge takes much longer: about 900 drops on 16 rows at low risk, but around 150,000 on any high strip, because single drops swing so widely. A million drops shows both."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a plinko strategy that beats the house edge?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Rows, risk and bet size change how results are spread, never the chance of each slot, and every strip in the simulator returns less than 1 per unit bet. Doubling after losses only raises the total you bet, and the expected loss grows with it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I export plinko simulator results?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. After a run you can download the slot counts, or every drop with its slot, bet, multiplier, payout and running result, as CSV files. The seed lets you or anyone else repeat the exact same run."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../plinko/">Plinko</a>
+        <a href="../plinko-game/">Plinko game</a>
+        <a href="../plinko-free/">Plinko free</a>
+        <span aria-current="page">Plinko simulator</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 10 December 2026</p>
+      <h1>Plinko Simulator: 1 Million Drops Against the Real Odds</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Plinko simulator: cyan balls stacked into a bell shape under a violet curve of the fair odds">
+      <p class="lead">This plinko simulator drops up to 1,000,000 balls in your browser in a second or two and shows the count in every slot next to what a fair board should give. You choose the rows, the risk and a betting pattern, and then you can check the sample with a chi-squared test or download every drop as a CSV file.</p>
+      <p>A million drops is enough to make the bell shape sharp and the house edge plain to see. A session of a few hundred drops can't show either, so the simulator gives you the long run that a short session hides.</p>
+
+      <h2>Run the plinko simulator</h2>
+      <p>Pick 8 to 16 rows, a risk level and a number of drops, then press Run. At each row the ball goes right with the chance set on the tilt slider, 0.50 on a fair board. The multipliers are the same low, medium and high teaching strips as on our <a href="../plinko-game/">plinko game board with all 27 strips</a>, each built to pay back about 0.99 per unit bet. Real games print their own multipliers, so treat the payouts as an example and the slot odds as the general rule.</p>
+      <form class="calc" id="sim">
+        <div class="pair">
+          <label>Rows
+            <select name="rows">
+              <option>8</option><option>9</option><option>10</option><option>11</option><option>12</option>
+              <option>13</option><option>14</option><option>15</option><option selected>16</option>
+            </select>
+          </label>
+          <label>Risk
+            <select name="risk">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high" selected>High</option>
+            </select>
+          </label>
+        </div>
+        <div class="pair">
+          <label>Drops
+            <select name="drops">
+              <option value="1000">1,000</option>
+              <option value="10000">10,000</option>
+              <option value="100000">100,000</option>
+              <option value="1000000" selected>1,000,000</option>
+            </select>
+          </label>
+          <label>Betting pattern
+            <select name="strategy">
+              <option value="flat" selected>Flat: 1 unit every drop</option>
+              <option value="double">Double after a drop under 1x (up to 1,024)</option>
+              <option value="chase">Switch to high risk after 5 drops under 1x</option>
+            </select>
+          </label>
+        </div>
+        <label>Seed
+          <input name="seed" value="plinko" maxlength="64" autocomplete="off">
+          <span class="hint">Any text. The same seed and settings always give the same drops, so you can repeat a run or share it.</span>
+        </label>
+        <label>Tilt: chance of a right bounce <output id="tiltval">0.50</output>
+          <input id="tilt" type="range" min="40" max="60" step="1" value="50">
+          <span class="hint">Leave it at 0.50 for a fair board. Move it to see how fast the test below catches a board that leans.</span>
+        </label>
+        <div class="rowbtns">
+          <button type="submit" id="run">Run</button>
+          <button type="button" id="csvslots" disabled>Slot counts CSV</button>
+          <button type="button" id="csvdrops" disabled>Every drop CSV</button>
+        </div>
+      </form>
+      <p id="status">If nothing happens, JavaScript is switched off in your browser. The tables further down show what a million drops looks like.</p>
+      <div id="chart"></div>
+      <dl class="out" id="simout"></dl>
+      <table class="slots">
+        <caption>Slot by slot: fair odds against this run</caption>
+        <thead>
+          <tr><th>Slot</th><th>Multiplier</th><th>Fair chance</th><th>Expected</th><th>Landed</th><th>Share</th></tr>
+        </thead>
+        <tbody id="slotrows"></tbody>
+      </table>
+      <p>The green bars are where your balls landed. The red tick over each bar marks the share a fair board gives that slot in the long run. Every amount is in units, nothing is deposited, and the drops come from a seeded generator in this page, not from any casino server.</p>
+
+      <h2>What a million drops look like</h2>
+      <p>On a fair board the slot is the number of right bounces, so its chance is the number of paths into it divided by all paths: C(n, k) / 2<sup>n</sup>, the binomial distribution behind every <a href="https://mathworld.wolfram.com/GaltonBoard.html">Galton board</a>. On 16 rows that's 65,536 paths. The centre slot has 12,870 of them, a chance of 19.64%, while each edge slot has exactly one, 1 in 65,536. The average slot is n / 2 and the spread is √n / 2, so 8 and 2 on 16 rows.</p>
+      <p>With the default settings (16 rows, high risk, seed "plinko") the simulator gives this:</p>
+      <table>
+        <caption>1,000,000 drops on 16 rows, seed "plinko"</caption>
+        <thead>
+          <tr><th>Slot</th><th>Fair chance</th><th>Expected</th><th>Landed</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0</td><td>0.0015%</td><td>15.26</td><td>15</td></tr>
+          <tr><td>4</td><td>2.7771%</td><td>27,771.00</td><td>27,602</td></tr>
+          <tr><td>8 (centre)</td><td>19.6381%</td><td>196,380.62</td><td>196,152</td></tr>
+          <tr><td>12</td><td>2.7771%</td><td>27,771.00</td><td>27,860</td></tr>
+          <tr><td>16</td><td>0.0015%</td><td>15.26</td><td>25</td></tr>
+        </tbody>
+      </table>
+      <p>The centre came in 229 balls short of its expected count. That sounds like a lot until you know that the usual random swing for a slot that size is about 397 balls, so the gap is just over half of one swing. The right edge caught 25 balls against 15.26 expected, which is unusual for a single slot. With 17 slots in play, one of them landing well off its mark is normal, and that is why you judge the whole board at once.</p>
+      <p>The law of large numbers works on shares, not counts. After 1,000 drops a slot's share can sit a point or two off the tick, and after a million the bars and the ticks line up so closely the difference is hard to see. The raw gaps in counts keep growing, roughly with the square root of the drops, but they shrink as a share of the total.</p>
+
+      <h2>Is the board fair? The chi-squared check</h2>
+      <p>The summary panel runs a chi-squared goodness-of-fit test against a fair 50/50 board. For each slot it squares the gap between landed and expected, divides by expected, and adds the results up. Slots with fewer than 5 expected balls are merged into their neighbour first, the usual rule in the <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda35f.htm">NIST handbook entry on the chi-square test</a>, so on 1,000 drops the 16-row board is tested as 11 groups instead of 17.</p>
+      <p>The default run scores 15.65 on 16 degrees of freedom, with a p-value of 0.4775. The p-value is the chance that a truly fair board gives a result at least this far from the ideal, so anything not close to 0 means the sample fits. The panel warns you when it falls below 0.01. A fair board still drops below 0.05 about once in every 20 runs, so a single low p-value from one seed proves nothing. Try a few seeds before you read anything into it.</p>
+      <p>The tilt slider shows what the test can and can't catch. We ran 300 seeds for each case on 16 rows with the right-bounce chance set to 0.51:</p>
+      <ul>
+        <li>after 1,000 drops the test flagged the tilted board in only about 37% of runs, so a lean that small usually slips through a short session;</li>
+        <li>after 10,000 drops it flagged every run;</li>
+        <li>at 0.52, even 1,000 drops were enough in about 98% of runs.</li>
+      </ul>
+      <p>A tilt doesn't always cost the player. On the 16-row high strip a 0.51 board pushes balls towards one rich edge, and the million-drop run returned 0.9998 per unit instead of about 0.99. The test only tells you whether the drops match the published odds. Whether the payouts are worth it is a separate question about the strip.</p>
+      <p>A physical board is never a perfect 50/50 machine, since pegs, spin and collisions between balls all nudge the path. In most online versions physics doesn't decide the result. The slot comes from random numbers, and the animation just follows them. On a provably fair game those numbers come from a server seed, a client seed and a nonce, and you can recheck any single drop with our provably fair calculator. One verified drop shows the result wasn't changed after your bet. Only a large sample, like the one above, shows whether the slot odds are what the game claims.</p>
+
+      <h2>How many drops before the house edge shows</h2>
+      <p>On every teaching strip the expected return is about 0.99, an edge of about 1%. A single drop swings far more than that, so the edge is invisible in short play. The standard error of your average multiplier is the strip's standard deviation divided by √drops, and you need about two of those to fit inside the 0.01 gap before a session reliably shows a loss. So the number of drops is (2 × SD / house edge)².</p>
+      <table>
+        <caption>Teaching strips: swing per drop and drops needed to see a 1% edge</caption>
+        <thead>
+          <tr><th>Strip</th><th>SD of one drop</th><th>Swing after 10,000 drops (± 2 SE)</th><th>Drops before the edge shows</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>8 rows, low</td><td>0.2351</td><td>± 0.0047</td><td>2,222</td></tr>
+          <tr><td>8 rows, medium</td><td>1.0642</td><td>± 0.0213</td><td>45,291</td></tr>
+          <tr><td>8 rows, high</td><td>1.9701</td><td>± 0.0394</td><td>154,510</td></tr>
+          <tr><td>12 rows, low</td><td>0.1829</td><td>± 0.0037</td><td>1,334</td></tr>
+          <tr><td>12 rows, medium</td><td>0.9198</td><td>± 0.0184</td><td>33,766</td></tr>
+          <tr><td>12 rows, high</td><td>1.9886</td><td>± 0.0398</td><td>158,150</td></tr>
+          <tr><td>16 rows, low</td><td>0.1514</td><td>± 0.0030</td><td>918</td></tr>
+          <tr><td>16 rows, medium</td><td>0.7953</td><td>± 0.0159</td><td>25,184</td></tr>
+          <tr><td>16 rows, high</td><td>1.9422</td><td>± 0.0388</td><td>150,339</td></tr>
+        </tbody>
+      </table>
+      <p>On 16 rows at low risk the loss shows up within about 900 drops. On any high strip you need around 150,000, and in a normal session the luck of a few edge hits buries the edge completely. That's why a good evening on high risk can feel like proof of a method, when it's only a sample too small to show the 1% the strip takes from every unit bet.</p>
+
+      <h2>What each betting pattern costs</h2>
+      <p>The betting pattern menu tests three common ideas. Each one changes how much you bet, never the chance of a slot. The expected loss of any pattern is simply the total you bet times the house edge, so a pattern that makes you bet more can only make the expected loss bigger. Here is one million drops of each on 16 rows with seed "plinko":</p>
+      <table>
+        <caption>1,000,000 drops on 16 rows, seed "plinko", in units</caption>
+        <thead>
+          <tr><th>Pattern</th><th>Total bet</th><th>Result</th><th>Expected result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Flat 1 unit, high risk</td><td>1,000,000</td><td>−9,901.42</td><td>−10,018.28</td></tr>
+          <tr><td>Flat 1 unit, low risk</td><td>1,000,000</td><td>−9,876.68</td><td>−9,990.61</td></tr>
+          <tr><td>Low risk, high after 5 drops under 1x</td><td>1,000,000</td><td>−9,515.70</td><td>−9,993.33</td></tr>
+          <tr><td>Double after a drop under 1x, low risk</td><td>9,399,807</td><td>−101,522.06</td><td>−93,909.83</td></tr>
+          <tr><td>Double after a drop under 1x, high risk</td><td>130,681,770</td><td>−1,383,266.64</td><td>−1,309,206.17</td></tr>
+        </tbody>
+      </table>
+      <p>Flat betting loses close to 1% of a million units whatever the risk. Switching to high after a run of losses moves the result a few hundred units either way and changes nothing in the long run, because the next ball doesn't know about the last five. If you already play high risk, this pattern is the same as flat betting. Doubling is where the cost really grows. On the high strip about 79% of drops pay under 1x, so the bet keeps climbing to the 1,024 cap, and the same million drops put more than 130 million units through the board. The return per unit stayed near 0.99, but 1% of 130 million is a loss of over 1.3 million units, and at its worst point the run was down 1,607,053.84 units. If you'd like to see the same thing in a session with a 1,000-credit balance, our <a href="../plinko-free/">free plinko demo with session statistics</a> counts your longest losing run as you play.</p>
+
+      <h2>Download the drops as CSV</h2>
+      <p>After a run, Slot counts CSV saves one line per slot with the multiplier, the number of paths, the fair chance, the expected and landed counts, and the share. Every drop CSV saves the whole run, one line per ball, with these columns: drop, slot, risk, bet, multiplier, payout and running_result. For a million drops that file is about 41 MB, so a spreadsheet may struggle with it, while Python or R open it easily.</p>
+      <p>You can redo the slot counts from that file in a few lines of Python 3:</p>
+      <pre><code>import csv
+from collections import Counter
+from math import comb
+
+rows = 16
+counts = Counter()
+total = 0
+with open("plinko-drops.csv") as f:
+    for line in csv.DictReader(f):
+        counts[int(line["slot"])] += 1
+        total += 1
+
+for k in range(rows + 1):
+    expected = total * comb(rows, k) / 2 ** rows
+    print(k, counts[k], round(expected, 2))</code></pre>
+      <p>Rename the file to plinko-drops.csv first, or change the name in the script. On the default run it prints 15 against 15.26 expected for slot 0 and 196,152 against 196,380.62 for slot 8 (Python prints the numbers without the commas), the same figures as the table above. The path math behind those expected counts is explained step by step in our <a href="../plinko/">plinko guide</a>.</p>
+
+      <h2>Plinko simulator questions</h2>
+      <h3>What is a plinko simulator?</h3>
+      <p>It's a tool that drops virtual balls through rows of pegs and counts where they land, so you can compare the result with the odds of a fair board. This one runs up to a million drops in your browser, scores each drop on a multiplier strip, and tests the whole sample with chi-squared. No money is involved.</p>
+      <h3>Is a plinko simulator the same as the real game?</h3>
+      <p>The slot odds are the same as on any online board that sends the ball left or right with equal chance, because they depend only on the number of rows. The payouts aren't: this simulator uses teaching strips that return about 0.99 per unit, and each real game prints its own multipliers, so its return can be different.</p>
+      <h3>How many balls do you need to drop to see the real distribution?</h3>
+      <p>The bell shape is clear after a few thousand drops. The house edge takes much longer: about 900 drops on 16 rows at low risk, but around 150,000 on any high strip, because single drops swing so widely. A million drops shows both.</p>
+      <h3>Is there a plinko strategy that beats the house edge?</h3>
+      <p>No. Rows, risk and bet size change how results are spread, never the chance of each slot, and every strip in the simulator returns less than 1 per unit bet. Doubling after losses only raises the total you bet, and the expected loss grows with it.</p>
+      <h3>Can I export plinko simulator results?</h3>
+      <p>Yes. After a run you can download the slot counts, or every drop with its slot, bet, multiplier, payout and running result, as CSV files. The seed lets you or anyone else repeat the exact same run.</p>
+
+      <p>For more plinko math and the rest of our provably fair tools, go back to the <a href="../index.html">Provably Fair Guide</a> home page.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+function comb(n, k) {
+  var r = 1;
+  for (var i = 1; i <= k; i++) r = r * (n - k + i) / i;
+  return Math.round(r);
+}
+function strip(n, risk) {
+  var raw = [], i, t;
+  for (i = 0; i <= n; i++) {
+    t = Math.abs(i - n / 2) / (n / 2);
+    if (risk === 'low') raw.push(0.85 + 1.4 * Math.pow(t, 1.6));
+    else if (risk === 'medium') raw.push(0.35 + 8 * Math.pow(t, 2.4));
+    else raw.push(0.12 + 40 * Math.pow(t, 3.2));
+  }
+  var mean = 0;
+  for (i = 0; i <= n; i++) mean += comb(n, i) * raw[i];
+  mean /= Math.pow(2, n);
+  var scale = 0.99 / mean;
+  return raw.map(function (m) { return Math.round(m * scale * 10000) / 10000; });
+}
+function slotProbs(n, p) {
+  var out = [];
+  for (var k = 0; k <= n; k++) out.push(comb(n, k) * Math.pow(p, k) * Math.pow(1 - p, n - k));
+  return out;
+}
+function stripStats(mult, probs) {
+  var ev = 0, v = 0, k;
+  for (k = 0; k < mult.length; k++) ev += probs[k] * mult[k];
+  for (k = 0; k < mult.length; k++) v += probs[k] * (mult[k] - ev) * (mult[k] - ev);
+  return { ev: ev, sd: Math.sqrt(v) };
+}
+function seedWords(str) {
+  var h1 = 1779033703, h2 = 3144134277, h3 = 1013904242, h4 = 2773480762, i, k;
+  for (i = 0; i < str.length; i++) {
+    k = str.charCodeAt(i);
+    h1 = h2 ^ Math.imul(h1 ^ k, 597399067);
+    h2 = h3 ^ Math.imul(h2 ^ k, 2869860233);
+    h3 = h4 ^ Math.imul(h3 ^ k, 951274213);
+    h4 = h1 ^ Math.imul(h4 ^ k, 2716044179);
+  }
+  h1 = Math.imul(h3 ^ (h1 >>> 18), 597399067);
+  h2 = Math.imul(h4 ^ (h2 >>> 22), 2869860233);
+  h3 = Math.imul(h1 ^ (h3 >>> 17), 951274213);
+  h4 = Math.imul(h2 ^ (h4 >>> 19), 2716044179);
+  h1 ^= (h2 ^ h3 ^ h4); h2 ^= h1; h3 ^= h1; h4 ^= h1;
+  return [h1 >>> 0, h2 >>> 0, h3 >>> 0, h4 >>> 0];
+}
+function sfc32(w) {
+  var a = w[0], b = w[1], c = w[2], d = w[3];
+  return function () {
+    a |= 0; b |= 0; c |= 0; d |= 0;
+    var t = (a + b | 0) + d | 0;
+    d = d + 1 | 0;
+    a = b ^ b >>> 9;
+    b = c + (c << 3) | 0;
+    c = (c << 21 | c >>> 11);
+    c = c + t | 0;
+    return t >>> 0;
+  };
+}
+function popcount(x) {
+  x = x - ((x >>> 1) & 0x55555555);
+  x = (x & 0x33333333) + ((x >>> 2) & 0x33333333);
+  return (((x + (x >>> 4)) & 0x0F0F0F0F) * 0x01010101) >>> 24;
+}
+function makeRun(o) {
+  var risks = ['low', 'medium', 'high'];
+  var strips = risks.map(function (r) { return strip(o.rows, r); });
+  var probs = slotProbs(o.rows, 0.5);
+  var evs = strips.map(function (s) { return stripStats(s, probs).ev; });
+  var base = risks.indexOf(o.risk);
+  return {
+    o: o, strips: strips, probs: probs, evs: evs, base: base,
+    rng: sfc32(seedWords(o.seed)),
+    mask: o.rows === 32 ? 0xFFFFFFFF : ((1 << o.rows) >>> 0) - 1,
+    thr: Math.floor(o.p * 4294967296),
+    counts: new Float64Array(o.rows + 1),
+    slots: new Uint8Array(o.drops), bets: new Float64Array(o.drops), riskIdx: new Uint8Array(o.drops),
+    done: 0, wagered: 0, returned: 0, expected: 0, net: 0, low: 0, maxBet: 0, under1: 0,
+    bet: 1, lossRun: 0, sumM: 0, sumM2: 0
+  };
+}
+function step(R, upto) {
+  var o = R.o, n = o.rows, fair = o.p === 0.5, i, j, k, ri, m, pay;
+  for (i = R.done; i < upto; i++) {
+    if (fair) k = popcount(R.rng() & R.mask);
+    else { k = 0; for (j = 0; j < n; j++) if (R.rng() < R.thr) k++; }
+    ri = R.base;
+    if (o.strategy === 'chase' && R.lossRun >= 5) ri = 2;
+    if (o.strategy !== 'double') R.bet = 1;
+    m = R.strips[ri][k];
+    pay = R.bet * m;
+    R.counts[k]++;
+    R.slots[i] = k; R.bets[i] = R.bet; R.riskIdx[i] = ri;
+    R.wagered += R.bet; R.returned += pay; R.expected += R.bet * R.evs[ri];
+    R.net += pay - R.bet;
+    if (R.net < R.low) R.low = R.net;
+    if (R.bet > R.maxBet) R.maxBet = R.bet;
+    R.sumM += m; R.sumM2 += m * m;
+    if (m < 1) { R.under1++; R.lossRun++; } else R.lossRun = 0;
+    if (o.strategy === 'double') R.bet = m < 1 ? Math.min(R.bet * 2, 1024) : 1;
+  }
+  R.done = upto;
+}
+function gammaQ(a, x) {
+  if (x <= 0) return 1;
+  var gln = lnGamma(a), sum, del, ap, n, b, c, d, h, an;
+  if (x < a + 1) {
+    ap = a; sum = 1 / a; del = sum;
+    for (n = 0; n < 500; n++) { ap++; del *= x / ap; sum += del; if (Math.abs(del) < Math.abs(sum) * 1e-15) break; }
+    return 1 - sum * Math.exp(-x + a * Math.log(x) - gln);
+  }
+  b = x + 1 - a; c = 1e300; d = 1 / b; h = d;
+  for (n = 1; n < 500; n++) {
+    an = -n * (n - a); b += 2;
+    d = an * d + b; if (Math.abs(d) < 1e-300) d = 1e-300;
+    c = b + an / c; if (Math.abs(c) < 1e-300) c = 1e-300;
+    d = 1 / d; del = d * c; h *= del;
+    if (Math.abs(del - 1) < 1e-15) break;
+  }
+  return Math.exp(-x + a * Math.log(x) - gln) * h;
+}
+function lnGamma(z) {
+  var g = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+  var x = z, y = z, tmp = x + 5.5, ser = 1.000000000190015, j;
+  tmp -= (x + 0.5) * Math.log(tmp);
+  for (j = 0; j < 6; j++) ser += g[j] / ++y;
+  return -tmp + Math.log(2.5066282746310005 * ser / x);
+}
+function chiSquare(counts, probs, total) {
+  var bins = [], i, lo = 0, hi = counts.length - 1, oc = 0, ec = 0;
+  var obs = Array.prototype.slice.call(counts), exp = probs.map(function (q) { return q * total; });
+  var left = { o: 0, e: 0 }, right = { o: 0, e: 0 };
+  while (lo < hi && left.e + exp[lo] < 5) { left.o += obs[lo]; left.e += exp[lo]; lo++; }
+  while (hi > lo && right.e + exp[hi] < 5) { right.o += obs[hi]; right.e += exp[hi]; hi--; }
+  if (left.e > 0) { obs[lo] += left.o; exp[lo] += left.e; }
+  if (right.e > 0) { obs[hi] += right.o; exp[hi] += right.e; }
+  var x = 0;
+  for (i = lo; i <= hi; i++) x += (obs[i] - exp[i]) * (obs[i] - exp[i]) / exp[i];
+  var df = hi - lo;
+  return { x: x, df: df, p: df > 0 ? gammaQ(df / 2, x / 2) : 1, bins: hi - lo + 1 };
+}
+if (typeof module !== 'undefined' && module.exports) module.exports = { comb: comb, strip: strip, slotProbs: slotProbs, stripStats: stripStats, makeRun: makeRun, step: step, chiSquare: chiSquare, gammaQ: gammaQ };
+
+(function () {
+  var form = document.getElementById('sim');
+  if (!form) return;
+  var out = document.getElementById('simout');
+  var chart = document.getElementById('chart');
+  var tbody = document.getElementById('slotrows');
+  var status = document.getElementById('status');
+  var btnRun = document.getElementById('run');
+  var btnSlots = document.getElementById('csvslots');
+  var btnDrops = document.getElementById('csvdrops');
+  var tilt = document.getElementById('tilt');
+  var tiltOut = document.getElementById('tiltval');
+  var R = null, busy = false;
+  var riskNames = ['low', 'medium', 'high'];
+
+  function fmt(x, d) { return x.toLocaleString('en-CA', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function pct(x, d) { return fmt(x * 100, d) + '%'; }
+  function pval(p) { return p < 0.000001 ? 'under 0.000001' : fmt(p, 4); }
+
+  tilt.addEventListener('input', function () { tiltOut.textContent = fmt(tilt.value / 100, 2); });
+
+  function draw() {
+    var n = R.o.rows, N = R.done, w = 640, h = 240, pad = 22, bw = (w - 2 * pad) / (n + 1);
+    var maxv = 0, k;
+    for (k = 0; k <= n; k++) maxv = Math.max(maxv, R.counts[k] / N, R.probs[k]);
+    var svg = '<svg viewBox="0 0 ' + w + ' ' + (h + 30) + '" role="img" aria-label="Share of balls in each slot against the fair-board odds">';
+    for (k = 0; k <= n; k++) {
+      var x = pad + k * bw, share = R.counts[k] / N, bh = share / maxv * h, th = h - R.probs[k] / maxv * h;
+      svg += '<rect x="' + (x + 2).toFixed(1) + '" y="' + (h - bh).toFixed(1) + '" width="' + (bw - 4).toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="#0f5c56"></rect>';
+      svg += '<line x1="' + (x + 1).toFixed(1) + '" x2="' + (x + bw - 1).toFixed(1) + '" y1="' + th.toFixed(1) + '" y2="' + th.toFixed(1) + '" stroke="#9a3412" stroke-width="3"></line>';
+      svg += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (h + 18) + '" font-size="12" text-anchor="middle" fill="#5e564c" font-family="sans-serif">' + k + '</text>';
+    }
+    svg += '<line x1="' + pad + '" x2="' + (w - pad) + '" y1="' + h + '" y2="' + h + '" stroke="#d9cbb6"></line></svg>';
+    chart.innerHTML = svg;
+  }
+
+  function table() {
+    var n = R.o.rows, N = R.done, s = R.strips[R.base], html = '', k, e;
+    for (k = 0; k <= n; k++) {
+      e = R.probs[k] * N;
+      html += '<tr><td>' + k + '</td><td>' + s[k].toFixed(4) + '</td><td>' + pct(R.probs[k], 4) + '</td><td>' + fmt(e, 2) +
+        '</td><td>' + fmt(R.counts[k], 0) + '</td><td>' + pct(R.counts[k] / N, 4) + '</td></tr>';
+    }
+    tbody.innerHTML = html;
+  }
+
+  function summary() {
+    var N = R.done, n = R.o.rows, c = chiSquare(R.counts, R.probs, N);
+    var mean = 0, k;
+    for (k = 0; k <= n; k++) mean += k * R.counts[k];
+    mean /= N;
+    var sdM = Math.sqrt(Math.max(0, R.sumM2 / N - (R.sumM / N) * (R.sumM / N)));
+    var rows = [
+      ['Drops', fmt(N, 0)],
+      ['Average slot', fmt(mean, 4) + ' (fair board: ' + fmt(n / 2, 4) + ')'],
+      ['Chi-squared against a fair board', fmt(c.x, 2) + ' on ' + c.df + ' degrees of freedom, p = ' + pval(c.p) +
+        (c.p < 0.01 ? ' <span class="bad">(this sample does not look like a 50/50 board)</span>' : ' <span class="ok">(consistent with a 50/50 board)</span>')],
+      ['Total bet', fmt(R.wagered, 0) + ' units'],
+      ['Total paid back', fmt(R.returned, 2) + ' units'],
+      ['Return per unit bet', fmt(R.returned / R.wagered, 5) + ' (expected on a fair board: ' + fmt(R.expected / R.wagered, 5) + ')'],
+      ['Result', fmt(R.net, 2) + ' units (expected: ' + fmt(R.expected - R.wagered, 2) + ')'],
+      ['Lowest point', fmt(R.low, 2) + ' units'],
+      ['Biggest single bet', fmt(R.maxBet, 0) + (R.maxBet === 1 ? ' unit' : ' units')],
+      ['Drops paying under 1x', pct(R.under1 / N, 2)],
+      ['Standard error of the average multiplier', fmt(sdM / Math.sqrt(N), 5)]
+    ];
+    out.innerHTML = rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('');
+  }
+
+  function finish() {
+    busy = false; btnRun.disabled = false; btnSlots.disabled = false; btnDrops.disabled = false;
+    status.textContent = fmt(R.done, 0) + ' drops done. Seed "' + R.o.seed + '" gives the same run every time.';
+    draw(); table(); summary();
+  }
+
+  function start() {
+    if (busy) return;
+    var o = {
+      rows: parseInt(form.elements.rows.value, 10),
+      risk: form.elements.risk.value,
+      drops: parseInt(form.elements.drops.value, 10),
+      seed: form.elements.seed.value.trim() || 'plinko',
+      p: Math.round(parseFloat(tilt.value)) / 100,
+      strategy: form.elements.strategy.value
+    };
+    R = makeRun(o);
+    busy = true; btnRun.disabled = true; btnSlots.disabled = true; btnDrops.disabled = true;
+    (function chunk() {
+      var upto = Math.min(R.done + 100000, o.drops);
+      step(R, upto);
+      if (R.done < o.drops) {
+        status.textContent = 'Dropping balls: ' + fmt(R.done, 0) + ' of ' + fmt(o.drops, 0);
+        setTimeout(chunk, 0);
+      } else finish();
+    })();
+  }
+
+  function save(parts, name) {
+    var url = URL.createObjectURL(new Blob(parts, { type: 'text/csv' }));
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }
+  function tag() { return R.o.rows + 'rows-' + R.o.risk + '-' + R.done + '-' + R.o.seed.replace(/[^a-z0-9]+/gi, '_'); }
+
+  btnSlots.addEventListener('click', function () {
+    if (!R) return;
+    var s = R.strips[R.base], lines = ['slot,multiplier,paths,fair_probability,expected_count,observed_count,observed_share\n'];
+    for (var k = 0; k <= R.o.rows; k++) {
+      lines.push(k + ',' + s[k].toFixed(4) + ',' + comb(R.o.rows, k) + ',' + R.probs[k].toPrecision(10) + ',' +
+        (R.probs[k] * R.done).toFixed(4) + ',' + R.counts[k] + ',' + (R.counts[k] / R.done).toPrecision(10) + '\n');
+    }
+    save(lines, 'plinko-slots-' + tag() + '.csv');
+  });
+
+  btnDrops.addEventListener('click', function () {
+    if (!R) return;
+    var parts = ['drop,slot,risk,bet,multiplier,payout,running_result\n'], buf = [], net = 0, i, m, pay;
+    for (i = 0; i < R.done; i++) {
+      m = R.strips[R.riskIdx[i]][R.slots[i]];
+      pay = R.bets[i] * m;
+      net += pay - R.bets[i];
+      buf.push((i + 1) + ',' + R.slots[i] + ',' + riskNames[R.riskIdx[i]] + ',' + R.bets[i] + ',' + m.toFixed(4) + ',' + pay.toFixed(4) + ',' + net.toFixed(4));
+      if (buf.length === 50000) { parts.push(buf.join('\n') + '\n'); buf = []; }
+    }
+    if (buf.length) parts.push(buf.join('\n') + '\n');
+    save(parts, 'plinko-drops-' + tag() + '.csv');
+  });
+
+  form.addEventListener('submit', function (ev) { ev.preventDefault(); start(); });
+  start();
+})();
+
+  </script>
+</body>
+</html>

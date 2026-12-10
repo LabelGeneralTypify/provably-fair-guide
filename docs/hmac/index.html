@@ -107,6 +107,7 @@
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
         <a href="../sha256/">SHA256</a>
+        <a href="../hmac-sha256/">HMAC SHA256</a>
         <span aria-current="page">HMAC</span>
       </nav>
     </div>
@@ -227,7 +228,7 @@ print(my_hmac(b"Jefe", b"what do ya want for nothing?").hex())</code></pre>
       <p>RFC 2104 lets the key be any length but strongly discourages keys shorter than L bytes, so 32 random bytes for HMAC-SHA256. Longer keys are allowed but add little strength, and anything over the block size is hashed down to L bytes anyway. The key should come from a cryptographically strong random generator, not a memorable phrase, and generating one properly is covered in our page on the HMAC key and how to generate it.</p>
       <p>You may cut the tag short. The RFC names this HMAC-H-t, keeping the leftmost t bits, and recommends t of at least half the hash output and at least 80 bits. RFC 4231 test case 5 checks exactly this, an HMAC-SHA256 truncated to 128 bits.</p>
       <p>To verify a tag, run HMAC over the message with your copy of the key and compare the result with the tag you received. Compare in constant time, with <code>hmac.compare_digest</code> in Python or <code>crypto.timingSafeEqual</code> in Node. An ordinary string comparison stops at the first wrong byte, and the time that takes can leak, byte by byte, how much of a forged tag was right. RFC 7518, which defines the HS256 algorithm for JSON Web Tokens, asks for a constant-time comparison for this reason.</p>
-      <p>Most of the HMAC in the wild is HMAC-SHA256. The JWT algorithm HS256 is literally "HMAC using SHA-256", webhook and API request signatures usually follow the same pattern, and TLS 1.3 derives its session keys with HKDF, a key derivation function built from repeated HMAC calls (RFC 5869). How HMAC-SHA256 signatures are put together for those uses is the subject of our HMAC-SHA256 guide.</p>
+      <p>Most of the HMAC in the wild is HMAC-SHA256. The JWT algorithm HS256 is literally "HMAC using SHA-256", webhook and API request signatures usually follow the same pattern, and TLS 1.3 derives its session keys with HKDF, a key derivation function built from repeated HMAC calls (RFC 5869). How HMAC-SHA256 signatures are put together for those uses is the subject of our <a href="../hmac-sha256/">HMAC-SHA256 guide</a>.</p>
 
       <h2>Why provably fair games are built on HMAC</h2>
       <p>A provably fair game has a tricky set of requirements. The result has to be impossible to predict while the server seed is secret, it has to depend on a client seed you choose so the operator can't pick a seed that suits it, and after the reveal anyone has to be able to recompute it with standard tools. That's the description of a keyed function where the server seed is the key, which is HMAC's job:</p>

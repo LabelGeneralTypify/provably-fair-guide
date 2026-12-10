@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HMAC SHA256: How It Works, With Test Vectors</title>
+  <meta name="description" content="HMAC SHA256 signs a message with a secret key and SHA-256. Sign and verify one in your browser, check RFC 4231 test vectors and see JS, Python and OpenSSL.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/hmac-sha256/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="HMAC SHA256: How It Works, With Test Vectors">
+  <meta property="og:description" content="HMAC SHA256 signs a message with a secret key and SHA-256. Sign and verify one in your browser, check RFC 4231 test vectors and see JS, Python and OpenSSL.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/hmac-sha256/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/hmac-sha256/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/hmac-sha256/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    form.calc select, form.calc textarea {
+      display: block;
+      width: 100%;
+      margin-top: 0.3rem;
+      font: 0.92rem/1.4 "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 0.45rem 0.55rem;
+    }
+    form.calc textarea { resize: vertical; }
+    form.calc .pair { display: grid; grid-template-columns: 1fr 9rem; gap: 0.6rem; align-items: end; }
+    form.calc button + button { margin-left: 0.5rem; }
+    dl.out dd { word-break: break-all; }
+    td code { word-break: break-all; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "HMAC SHA256: How It Works, With Test Vectors",
+        "description": "HMAC SHA256 signs a message with a secret key and SHA-256. Sign and verify one in your browser, check RFC 4231 test vectors and see JS, Python and OpenSSL.",
+        "datePublished": "2026-12-08",
+        "dateModified": "2026-12-08",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/hmac-sha256/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/hmac-sha256/",
+        "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+        "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is HMAC-SHA256?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "HMAC-SHA256 is HMAC, the keyed construction from RFC 2104, run with the SHA-256 hash. It takes a secret key and a message and returns a 32-byte tag. Only someone with the same key can produce or check that tag, which is why it's used to sign API requests, webhooks and HS256 tokens."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is an HMAC SHA256 signature?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It's the HMAC-SHA256 tag of an agreed string, sent next to the message, usually in a header. The receiver rebuilds the same string from the raw request, computes the tag with its copy of the shared secret and compares the two in constant time. Strictly speaking it's a MAC rather than a digital signature, because both sides hold the same key."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long is an HMAC-SHA256 output?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Always 32 bytes, whatever the length of the key or message. Written in hex that's 64 characters, in Base64 it's 44 characters ending in one equals sign, and in unpadded base64url, the form used in JSON Web Tokens, it's 43 characters."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What's the difference between SHA256 and HMAC-SHA256?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SHA-256 has no key, so anyone can compute the hash of any message, and it proves only that the data didn't change since the hash was taken. HMAC-SHA256 mixes in a secret key by hashing twice, so only a key holder can produce a valid tag. That turns a checksum into a check of who sent the message."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can HMAC-SHA256 be decrypted?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. HMAC-SHA256 isn't encryption, and the tag doesn't contain the message or the key, so there is nothing to decrypt. Tools that claim to reverse it can only guess inputs and compare tags, which works only for short, guessable keys. With a random 32-byte key, guessing is hopeless."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../sha256/">SHA256</a>
+        <a href="../hmac/">HMAC</a>
+        <span aria-current="page">HMAC SHA256</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 8 December 2026</p>
+      <h1>HMAC SHA256: Sign, Verify and Test It</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="HMAC SHA256: a secret key and a message combined into a 32-byte signature">
+      <p class="lead">HMAC SHA256 is the HMAC construction run on the SHA-256 hash. You give it a secret key and a message, and it returns a 32-byte tag, usually written as 64 hex characters. Anyone holding the same key can recompute the tag, so it serves as the signature on API requests, webhooks and HS256 tokens, and as the step that turns seeds into results in provably fair games.</p>
+      <p>The double hashing with ipad and opad is taken apart step by step in our <a href="../hmac/">explainer on how HMAC is built</a>, and the hash underneath in the <a href="../sha256/">walk-through of SHA-256</a>. Below you'll see how a signature is made and checked, then get a checker that runs in your browser, the official RFC 4231 test vectors, and the same answer from JavaScript, Python and OpenSSL.</p>
+
+      <h2>What is HMAC-SHA256?</h2>
+      <p>HMAC is defined in RFC 2104 for any iterated hash, and RFC 4231 pins down the SHA-2 versions with identifiers and test vectors. In its words, HMAC-SHA-256 is "the realization of the HMAC message authentication code using the SHA-256 hash function". You'll see the same thing written as HMAC-SHA256, HMAC SHA-256 or HS256, and in code as <code>sha256</code> passed to an HMAC function.</p>
+      <p>Two inputs go in. The key is a shared secret, and the message is whatever bytes you want to protect: a request body, a token header and payload, or a client seed and nonce. One output comes out, a 32-byte tag. Change a single bit of either input and the tag changes completely, and without the key nobody can produce the right tag for a new message.</p>
+      <p>When documentation says "HMAC-SHA2", it means one of four variants. They share the construction and differ only in the hash, which sets the internal block size and the length of the tag:</p>
+      <table>
+        <caption>The HMAC SHA2 family</caption>
+        <thead>
+          <tr><th>Variant</th><th>Block size</th><th>Tag length</th><th>Hex characters</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>HMAC-SHA224</td><td>64 bytes</td><td>28 bytes</td><td>56</td></tr>
+          <tr><td>HMAC-SHA256</td><td>64 bytes</td><td>32 bytes</td><td>64</td></tr>
+          <tr><td>HMAC-SHA384</td><td>128 bytes</td><td>48 bytes</td><td>96</td></tr>
+          <tr><td>HMAC-SHA512</td><td>128 bytes</td><td>64 bytes</td><td>128</td></tr>
+        </tbody>
+      </table>
+      <p>HMAC-SHA256 is the one you'll meet most often. JSON Web Tokens name three of the four as HS256, HS384 and HS512 in <a href="https://www.rfc-editor.org/rfc/rfc7518.html#section-3.2">RFC 7518</a>, and HS256 is the one implementations are required to support.</p>
+      <p>The key can be any length, but RFC 2104 strongly discourages keys shorter than the tag, and RFC 7518 turns that into a rule for tokens: an HS256 key must be at least 256 bits. In practice that means 32 random bytes from a secure generator, not a password, and our page on choosing and generating an HMAC key shows how to make one. A key longer than the 64-byte block is hashed down to 32 bytes before use.</p>
+      <p>HMAC-SHA256 isn't encryption. The message stays readable, and the tag can't be turned back into the message or the key, which is why sites promising to decrypt an HMAC can only guess inputs and compare.</p>
+
+      <h2>How an HMAC SHA256 signature is made and checked</h2>
+      <p>Strictly, an HMAC tag is a message authentication code rather than a digital signature, because both sides hold the same key. Most API and webhook documentation still calls it a signature, and the routine is the same everywhere:</p>
+      <ol class="steps">
+        <li>Sender and receiver agree on a secret key and on the exact string to sign, for example a timestamp, a dot and the raw request body.</li>
+        <li>The sender computes HMAC-SHA256 of that string and sends the tag with the message, usually in a header as hex or Base64, sometimes with a prefix such as <code>sha256=</code>.</li>
+        <li>The receiver rebuilds the string from the bytes it actually received, computes the tag with its own copy of the key and compares the two.</li>
+        <li>If they match and the timestamp is recent, the message is accepted. Otherwise it's rejected.</li>
+      </ol>
+      <p>Here's a worked example. The key is <code>demo-signing-key</code>, the timestamp is 1796731200 (12:00 UTC on 8 December 2026), and the body is <code>{"order":1042,"amount":"25.00"}</code>. The string to sign is the 42 bytes <code>1796731200.{"order":1042,"amount":"25.00"}</code>, and its HMAC-SHA256 is:</p>
+      <pre><code>hex     6ec04ad2c164b392fe83cfc6dca89ebeb6dd3b9addccdadf900cf2acff5c5438
+base64  bsBK0sFks5L+g8/G3KievrbdO5rdzNrfkAzyrP9cVDg=</code></pre>
+      <p>Both lines are the same 32 bytes in two spellings. Hex uses 64 characters, Base64 uses 44 with one <code>=</code> of padding, and the base64url form used in tokens swaps <code>+</code> and <code>/</code> for <code>-</code> and <code>_</code> and drops the padding, leaving 43.</p>
+      <p>Three details decide whether verification works in real code. Sign the raw bytes you received, not a re-serialized copy, because parsing JSON and writing it back can change spacing or key order and with it the tag. Compare in constant time, with <code>hmac.compare_digest</code> in Python or <code>crypto.timingSafeEqual</code> in Node; RFC 7518 makes this a must for HS256 so a forger can't learn the right tag byte by byte from response times. And put a timestamp or a unique ID inside the signed string, since HMAC on its own doesn't stop someone from sending the same valid message twice.</p>
+      <p>A JSON Web Token signed with HS256 follows exactly this pattern. The signed string is the base64url header, a dot and the base64url payload, and the third part of the token is the HMAC-SHA256 tag of that string in base64url.</p>
+
+      <h2>Sign and verify a message in your browser</h2>
+      <p>Type a key and a message and pick whether each is plain text or hex. To check a signature you received, paste it in hex or Base64, with or without a <code>sha256=</code> prefix. The tag is computed by your browser's built-in Web Crypto, and nothing you enter leaves your device. When a signature doesn't match, the checker also tries the common slips listed further down and tells you if one of them explains it.</p>
+      <form id="sigform" class="calc">
+        <div class="pair">
+          <label>Key
+            <input name="key" value="demo-signing-key" autocomplete="off" spellcheck="false">
+          </label>
+          <label>Key format
+            <select name="keymode">
+              <option value="text" selected>Text (UTF-8)</option>
+              <option value="hex">Hex</option>
+            </select>
+          </label>
+        </div>
+        <div class="pair">
+          <label>Message
+            <textarea name="msg" rows="3" spellcheck="false">1796731200.{"order":1042,"amount":"25.00"}</textarea>
+          </label>
+          <label>Message format
+            <select name="msgmode">
+              <option value="text" selected>Text (UTF-8)</option>
+              <option value="hex">Hex</option>
+            </select>
+          </label>
+        </div>
+        <label>Signature to check (optional)
+          <input name="sig" value="6ec04ad2c164b392fe83cfc6dca89ebeb6dd3b9addccdadf900cf2acff5c5438" autocomplete="off" spellcheck="false">
+          <span class="hint">Hex, Base64 or base64url. Leave empty to just compute the tag.</span>
+        </label>
+        <button type="submit">Sign and check</button>
+        <button type="button" id="rfcbtn">Run RFC 4231 test vectors</button>
+      </form>
+      <dl class="out" id="sigout" aria-live="polite">
+        <dt>Waiting</dt>
+        <dd>Working out the example above.</dd>
+      </dl>
+      <noscript><p>The checker needs JavaScript. The Python and OpenSSL lines further down give the same tags.</p></noscript>
+      <p>The test-vector button runs all seven RFC 4231 cases through the same function as the form, so you can see that this browser computes HMAC-SHA256 correctly before you trust it with anything else. To set a key or message in hex for those cases, switch the format to Hex. If you need HMAC over SHA-1, SHA-384 or SHA-512, our HMAC calculator covers the other hashes.</p>
+
+      <h2>HMAC SHA256 test vectors from RFC 4231</h2>
+      <p>Test vectors are fixed inputs with published outputs. If your code returns these exact tags, your key handling, message encoding and hash are all right. These are the HMAC-SHA256 results from <a href="https://www.rfc-editor.org/rfc/rfc4231.html">RFC 4231</a>, published in December 2005, with keys and data given as the RFC lists them:</p>
+      <table>
+        <caption>RFC 4231 test cases for HMAC-SHA256</caption>
+        <thead>
+          <tr><th>Case</th><th>Key</th><th>Data</th><th>HMAC-SHA256</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>20 bytes of 0x0b</td><td>"Hi There"</td><td><code>b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7</code></td></tr>
+          <tr><td>2</td><td>"Jefe"</td><td>"what do ya want for nothing?"</td><td><code>5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843</code></td></tr>
+          <tr><td>3</td><td>20 bytes of 0xaa</td><td>50 bytes of 0xdd</td><td><code>773ea91e36800e46854db8ebd09181a72959098b3ef8c122d9635514ced565fe</code></td></tr>
+          <tr><td>4</td><td>bytes 0x01 to 0x19 (25 bytes)</td><td>50 bytes of 0xcd</td><td><code>82558a389a443c0ea4cc819899f2083a85f0faa3e578f8077a2e3ff46729665b</code></td></tr>
+          <tr><td>5</td><td>20 bytes of 0x0c</td><td>"Test With Truncation"</td><td><code>a3b6167473100ee06e0c796c2955552b</code> (first 128 bits)</td></tr>
+          <tr><td>6</td><td>131 bytes of 0xaa</td><td>"Test Using Larger Than Block-Size Key - Hash Key First"</td><td><code>60e431591ee0b67f0d8a26aacbf5b77f8e0bc6213728c5140546040f0ee37f54</code></td></tr>
+          <tr><td>7</td><td>131 bytes of 0xaa</td><td>"This is a test using a larger than block-size key and a larger than block-size data. The key needs to be hashed before being used by the HMAC algorithm."</td><td><code>9b09ffa71b942fcb27635fbcd5b0e944bfdc63644f0713938a7f51535c3a35e2</code></td></tr>
+        </tbody>
+      </table>
+      <p>Each case aims at a different weak spot. Case 2 uses a key shorter than the tag. Cases 3 and 4 push key plus data past the 64-byte block, case 5 checks a tag cut to its first 16 bytes, and cases 6 and 7 use a key longer than the block, which has to be hashed before use. If your own implementation passes 1 and 2 but fails 6, check first whether it hashes long keys before use.</p>
+      <p>Case 2 is the easiest to type by hand, so it's the one used in the code below. Another HMAC SHA256 example you'll see often isn't in the RFC but is easy to check: key <code>key</code> and message <code>The quick brown fox jumps over the lazy dog</code> give <code>f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8</code>.</p>
+
+      <h2>The same tag in JavaScript, Python and OpenSSL</h2>
+      <p>All three of these print <code>5bdcc146…64ec3843</code> for RFC 4231 case 2. They're kept short on purpose, and each language has its own page with fuller examples.</p>
+      <h3>JavaScript (browser or Node)</h3>
+      <p>Web Crypto ships in every current browser and, as the global <code>crypto</code>, in current Node, so this runs in both without a library:</p>
+      <pre><code>const enc = new TextEncoder();
+async function hmacSha256Hex(key, message) {
+  const k = await crypto.subtle.importKey(
+    "raw", enc.encode(key), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign("HMAC", k, enc.encode(message));
+  return [...new Uint8Array(sig)].map(b =&gt; b.toString(16).padStart(2, "0")).join("");
+}
+hmacSha256Hex("Jefe", "what do ya want for nothing?").then(console.log);</code></pre>
+      <p>In Node you can also write <code>createHmac("sha256", key).update(message).digest("hex")</code> from <code>node:crypto</code>. Both forms, with checks against the vectors, are in our guide to HMAC-SHA256 in JavaScript and Node.js.</p>
+      <h3>Python</h3>
+      <pre><code>import base64, hashlib, hmac
+
+key = b"Jefe"
+msg = b"what do ya want for nothing?"
+tag = hmac.new(key, msg, hashlib.sha256).digest()
+print(tag.hex())
+print(base64.b64encode(tag).decode())
+expected = "5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843"
+print(hmac.compare_digest(tag.hex(), expected))</code></pre>
+      <p>It prints the hex tag, then <code>W9zBRr9gdU5qBCQmCJV1x1oAPwidJzmDnexYuWTsOEM=</code>, then <code>True</code>. Both modules are in the standard library, and more patterns are collected in HMAC in Python.</p>
+      <h3>OpenSSL on the command line</h3>
+      <pre><code>printf '%s' 'what do ya want for nothing?' | openssl dgst -sha256 -hmac 'Jefe'
+SHA2-256(stdin)= 5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843
+
+printf '%s' 'Hi There' | openssl dgst -sha256 -mac HMAC \
+  -macopt hexkey:0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b
+SHA2-256(stdin)= b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7</code></pre>
+      <p>The second command passes a binary key as hex, which is how you'd reproduce case 1. Add <code>-binary | base64</code> to the first one to get the Base64 form. The output shown is from OpenSSL 3.0, and the label before the <code>=</code> may differ in other versions. Checking a bet this way is covered in OpenSSL HMAC SHA256 from the command line.</p>
+
+      <h2>Why two HMAC SHA256 values don't match</h2>
+      <p>HMAC-SHA256 itself is deterministic, so when two tools disagree, they were fed different bytes. These are the usual causes:</p>
+      <ul>
+        <li><strong>A trailing newline.</strong> <code>echo</code> adds one, <code>printf '%s'</code> doesn't. Piping case 2 through <code>echo</code> gives <code>8cc1a9739eea9fe9…7fd5438e</code> instead of <code>5bdcc146…</code>. Text editors and copied lines can add one too.</li>
+        <li><strong>A hex key read as text.</strong> The string <code>0b0b0b0b</code> typed as text is eight ASCII characters, not four bytes of 0x0b. A secret or seed shown in hex may be used either way, so check which one your system expects.</li>
+        <li><strong>Different spellings of the output.</strong> Hex and Base64 of the same tag look nothing alike, uppercase and lowercase hex compare as different strings, and base64url swaps two characters. Decode both sides to bytes before comparing.</li>
+        <li><strong>Key and message swapped.</strong> Some helpers take <code>(key, message)</code>, others <code>(message, key)</code>. The result looks valid and is simply wrong.</li>
+        <li><strong>The message rebuilt instead of copied.</strong> A re-serialized JSON body, a missing separator, a different timestamp format or non-ASCII text in another encoding all change the bytes.</li>
+      </ul>
+      <p>The checker above tests the first, second and fourth of these automatically when a signature doesn't match.</p>
+
+      <h2>HMAC-SHA256 in provably fair games</h2>
+      <p>Many provably fair games use HMAC-SHA256 the same way an API uses a signing key, with roles that fit a bet. The server seed is the key and stays secret, the message is your client seed plus a counter called the nonce, and the tag becomes the raw material for the result. Before you bet, the game shows only the SHA-256 hash of the server seed. After the seed is revealed, you can recompute every tag yourself.</p>
+      <p>Here's one bet worked through with made-up seeds, server seed <code>example-server-seed-7f3a91</code>, client seed <code>example-client-seed</code> and nonce 7.</p>
+      <table>
+        <caption>One bet, from seeds to a number between 0 and 1</caption>
+        <thead>
+          <tr><th>Step</th><th>Input</th><th>Output</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Commitment shown before the bet</td><td>SHA-256 of the server seed</td><td><code>96b06ef6e125111edac8ba55581bd789d01ca903e2f3f54160d15f3d1a4bf625</code></td></tr>
+          <tr><td>Tag for the bet</td><td>HMAC-SHA256, key = server seed, message <code>example-client-seed:7</code></td><td><code>f26ac686d6af379f8289c9955e7a220df619f062c0eda19dcfc1d146c7f615ab</code></td></tr>
+          <tr><td>First 4 bytes as a number</td><td><code>f26ac686</code></td><td>4,067,083,910</td></tr>
+          <tr><td>Divided by 2<sup>32</sup></td><td>4,067,083,910 ÷ 4,294,967,296</td><td>0.9469417646</td></tr>
+        </tbody>
+      </table>
+      <p>You can reproduce the tag in the checker above by entering the server seed as the key and <code>example-client-seed:7</code> as the message. The last two rows are one common way to get a number from 0 up to 1. Games differ in how they lay out the message, how many bytes they read and how the number becomes a roll, a card or a multiplier, so a given site's formula may not match this one. The steps from tag to game result are covered in the provably fair algorithm, and you can check a real bet with your own seeds in the provably fair calculator.</p>
+      <p>HMAC fits this job for the same reason it fits webhooks. Without the server seed nobody can compute the tag for the next nonce, and once the seed is revealed, any code that passes the RFC 4231 vectors gives you the same result as the game. The full commit, bet and reveal cycle is laid out in how provably fair works.</p>
+      <p>What a matching tag can't do is change the price of the game. It proves your result came from the committed seed, your client seed and that nonce. The payout table or multiplier formula is still set so the house keeps a share of every bet on average, which means your expected result is a loss whatever the tag says, and no client seed or bet size changes that.</p>
+
+      <h2>HMAC SHA256 questions</h2>
+      <h3>What is HMAC-SHA256?</h3>
+      <p>HMAC-SHA256 is HMAC, the keyed construction from RFC 2104, run with the SHA-256 hash. It takes a secret key and a message and returns a 32-byte tag. Only someone with the same key can produce or check that tag, which is why it's used to sign API requests, webhooks and HS256 tokens.</p>
+      <h3>What is an HMAC SHA256 signature?</h3>
+      <p>It's the HMAC-SHA256 tag of an agreed string, sent next to the message, usually in a header. The receiver rebuilds the same string from the raw request, computes the tag with its copy of the shared secret and compares the two in constant time. Strictly speaking it's a MAC rather than a digital signature, because both sides hold the same key.</p>
+      <h3>How long is an HMAC-SHA256 output?</h3>
+      <p>Always 32 bytes, whatever the length of the key or message. Written in hex that's 64 characters, in Base64 it's 44 characters ending in one equals sign, and in unpadded base64url, the form used in JSON Web Tokens, it's 43 characters.</p>
+      <h3>What's the difference between SHA256 and HMAC-SHA256?</h3>
+      <p>SHA-256 has no key, so anyone can compute the hash of any message, and it proves only that the data didn't change since the hash was taken. HMAC-SHA256 mixes in a secret key by hashing twice, so only a key holder can produce a valid tag. That turns a checksum into a check of who sent the message.</p>
+      <h3>Can HMAC-SHA256 be decrypted?</h3>
+      <p>No. HMAC-SHA256 isn't encryption, and the tag doesn't contain the message or the key, so there is nothing to decrypt. Tools that claim to reverse it can only guess inputs and compare tags, which works only for short, guessable keys. With a random 32-byte key, guessing is hopeless.</p>
+      <p>More on hashes, seeds and the math behind casino games is on the <a href="../index.html">Provably Fair Guide home page</a>.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var subtle = (globalThis.crypto || {}).subtle;
+    var enc = new TextEncoder();
+
+    function hexToBytes(s) {
+      var h = s.replace(/\s+/g, "").replace(/^0x/i, "");
+      if (h.length % 2 || /[^0-9a-f]/i.test(h)) return null;
+      var out = new Uint8Array(h.length / 2);
+      for (var i = 0; i < out.length; i++) out[i] = parseInt(h.substr(i * 2, 2), 16);
+      return out;
+    }
+    function toHex(b) {
+      return Array.from(b, function (x) { return x.toString(16).padStart(2, "0"); }).join("");
+    }
+    function toBase64(b) {
+      var s = "";
+      for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+      return btoa(s);
+    }
+    function base64ToBytes(s) {
+      var t = s.replace(/-/g, "+").replace(/_/g, "/");
+      while (t.length % 4) t += "=";
+      try {
+        var bin = atob(t), out = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out;
+      } catch (e) { return null; }
+    }
+    function readInput(value, mode) {
+      return mode === "hex" ? hexToBytes(value) : enc.encode(value);
+    }
+    async function hmacSha256(keyBytes, msgBytes) {
+      var k = await subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+      return new Uint8Array(await subtle.sign("HMAC", k, msgBytes));
+    }
+    // Hex, Base64 or base64url, with an optional "sha256=" prefix
+    function readSignature(s) {
+      var t = s.trim().replace(/^sha256=/i, "");
+      if (!t) return null;
+      if (/^[0-9a-f]+$/i.test(t) && t.length % 2 === 0) return { bytes: hexToBytes(t), form: "hex" };
+      var b = base64ToBytes(t);
+      return b ? { bytes: b, form: "Base64" } : { bytes: null, form: "unreadable" };
+    }
+    // Looks at every byte instead of stopping at the first difference
+    function sameBytes(a, b) {
+      if (!a || !b || a.length !== b.length) return false;
+      var diff = 0;
+      for (var i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+      return diff === 0;
+    }
+    function concat(a, b) {
+      var out = new Uint8Array(a.length + b.length);
+      out.set(a, 0); out.set(b, a.length);
+      return out;
+    }
+    // Tries the common slips and returns the first one that reproduces the signature
+    async function diagnose(keyStr, keyMode, msgStr, msgMode, sig) {
+      var key = readInput(keyStr, keyMode), msg = readInput(msgStr, msgMode);
+      var tries = [["a newline added to the end of the message", key, msg ? concat(msg, new Uint8Array([10])) : null]];
+      if (msg && msg.length && msg[msg.length - 1] === 10) tries.push(["the newline at the end of the message removed", key, msg.slice(0, -1)]);
+      var otherMode = keyMode === "hex" ? "text" : "hex";
+      tries.push(["the key read as " + (otherMode === "hex" ? "hex" : "text"), readInput(keyStr, otherMode), msg]);
+      tries.push(["the key and the message swapped", msg, key]);
+      for (var i = 0; i < tries.length; i++) {
+        var t = tries[i];
+        if (!t[1] || !t[2] || !t[1].length) continue;
+        var tag = await hmacSha256(t[1], t[2]);
+        if (sameBytes(tag.slice(0, sig.length), sig)) return t[0];
+      }
+      return null;
+    }
+    var RFC4231 = [
+      { n: 1, key: "0b".repeat(20), data: "4869205468657265", mac: "b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7" },
+      { n: 2, key: "4a656665", data: "7768617420646f2079612077616e7420666f72206e6f7468696e673f", mac: "5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843" },
+      { n: 3, key: "aa".repeat(20), data: "dd".repeat(50), mac: "773ea91e36800e46854db8ebd09181a72959098b3ef8c122d9635514ced565fe" },
+      { n: 4, key: "0102030405060708090a0b0c0d0e0f10111213141516171819", data: "cd".repeat(50), mac: "82558a389a443c0ea4cc819899f2083a85f0faa3e578f8077a2e3ff46729665b" },
+      { n: 5, key: "0c".repeat(20), data: "546573742057697468205472756e636174696f6e", mac: "a3b6167473100ee06e0c796c2955552b" },
+      { n: 6, key: "aa".repeat(131), data: "54657374205573696e67204c6172676572205468616e20426c6f636b2d53697a65204b6579202d2048617368204b6579204669727374", mac: "60e431591ee0b67f0d8a26aacbf5b77f8e0bc6213728c5140546040f0ee37f54" },
+      { n: 7, key: "aa".repeat(131), data: "5468697320697320612074657374207573696e672061206c6172676572207468616e20626c6f636b2d73697a65206b657920616e642061206c6172676572207468616e20626c6f636b2d73697a6520646174612e20546865206b6579206e6565647320746f20626520686173686564206265666f7265206265696e6720757365642062792074686520484d414320616c676f726974686d2e", mac: "9b09ffa71b942fcb27635fbcd5b0e944bfdc63644f0713938a7f51535c3a35e2" }
+    ];
+    async function runVectors() {
+      var res = [];
+      for (var i = 0; i < RFC4231.length; i++) {
+        var v = RFC4231[i];
+        var got = toHex(await hmacSha256(hexToBytes(v.key), hexToBytes(v.data))).slice(0, v.mac.length);
+        res.push({ n: v.n, ok: got === v.mac, got: got });
+      }
+      return res;
+    }
+
+    if (typeof module !== "undefined" && module.exports) {
+      module.exports = { hmacSha256: hmacSha256, readInput: readInput, readSignature: readSignature, sameBytes: sameBytes,
+        diagnose: diagnose, runVectors: runVectors, toHex: toHex, toBase64: toBase64 };
+    }
+    if (typeof document === "undefined") return;
+
+    var form = document.getElementById("sigform");
+    var out = document.getElementById("sigout");
+    function row(title, text, cls) {
+      var t = document.createElement("dt"), d = document.createElement("dd");
+      t.textContent = title; d.textContent = text;
+      if (cls) d.className = cls;
+      out.appendChild(t); out.appendChild(d);
+    }
+    function b64url(s) { return s.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+
+    async function sign() {
+      out.textContent = "";
+      if (!subtle) { row("Not available", "This browser blocks Web Crypto on this page, so the checker can't run here.", "bad"); return; }
+      var f = form.elements;
+      var key = readInput(f.key.value, f.keymode.value), msg = readInput(f.msg.value, f.msgmode.value);
+      if (!key) { row("Key", "That isn't valid hex: use pairs of 0-9 and a-f.", "bad"); return; }
+      if (!msg) { row("Message", "That isn't valid hex: use pairs of 0-9 and a-f.", "bad"); return; }
+      if (!key.length) { row("Key", "Web Crypto refuses an empty key. Enter at least one byte.", "bad"); return; }
+      var tag = await hmacSha256(key, msg);
+      row("Input", "Key " + key.length + " bytes, message " + msg.length + " bytes");
+      row("HMAC-SHA256 (hex)", toHex(tag));
+      row("Base64", toBase64(tag));
+      row("base64url", b64url(toBase64(tag)));
+      var s = f.sig.value.trim();
+      if (!s) return;
+      var sig = readSignature(s);
+      if (!sig || !sig.bytes) { row("Check", "The signature isn't readable as hex or Base64.", "bad"); return; }
+      if (sig.bytes.length !== 32) {
+        if (sig.bytes.length < 32 && sameBytes(tag.slice(0, sig.bytes.length), sig.bytes)) {
+          row("Check", "Match on the first " + sig.bytes.length + " bytes. The signature is a truncated tag.", "ok");
+          return;
+        }
+        row("Check", "The signature is " + sig.bytes.length + " bytes as " + sig.form + ". A full HMAC-SHA256 tag is 32 bytes.", "bad");
+      } else if (sameBytes(tag, sig.bytes)) {
+        row("Check", "Match. The signature (" + sig.form + ") equals the tag for this key and message.", "ok");
+        return;
+      } else {
+        row("Check", "No match. The signature (" + sig.form + ") differs from the tag for this key and message.", "bad");
+      }
+      var why = await diagnose(f.key.value, f.keymode.value, f.msg.value, f.msgmode.value, sig.bytes);
+      row("Likely cause", why ? "It matches with " + why + "." : "None of the common slips explains it. Check the exact string that was signed and which key was used.", why ? "ok" : null);
+    }
+
+    form.addEventListener("submit", function (e) { e.preventDefault(); sign(); });
+    document.getElementById("rfcbtn").addEventListener("click", async function () {
+      out.textContent = "";
+      if (!subtle) { row("Not available", "This browser blocks Web Crypto on this page.", "bad"); return; }
+      var r = await runVectors(), passed = 0;
+      r.forEach(function (x) {
+        if (x.ok) passed++;
+        row("Case " + x.n + (x.n === 5 ? " (first 128 bits)" : ""), x.got + (x.ok ? "  pass" : "  FAIL"), x.ok ? "ok" : "bad");
+      });
+      row("RFC 4231 test vectors", passed + " of " + r.length + " match.", passed === r.length ? "ok" : "bad");
+    });
+    sign();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mines Game Free: Demo With Live Odds on Every Tile</title>
+  <meta name="description" content="Play the mines game free with 1,000 demo credits and no sign-up. Every hidden tile shows its mine chance and the payout if it is safe, live after each click.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/mines-game-free/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Mines Game Free: Demo With Live Odds on Every Tile">
+  <meta property="og:description" content="Play the mines game free with 1,000 demo credits and no sign-up. Every hidden tile shows its mine chance and the payout if it is safe, live after each click.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/mines-game-free/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/mines-game-free/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/mines-game-free/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <style>
+    form.calc .pair { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+    form.calc .pair label { flex: 1 1 9rem; }
+    form.calc select {
+      display: block; width: 100%; margin-top: 0.3rem; background: #fff; color: var(--ink);
+      border: 1px solid var(--line); padding: 0.45rem 0.55rem;
+      font: 0.92rem/1.4 "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    form.calc .rowbtns { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    form.calc button:disabled { background: #b9ada0; cursor: default; }
+    .mgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 1rem 0 0.4rem; max-width: 26rem; }
+    form.calc .mgrid button {
+      margin: 0; padding: 0; min-width: 0; aspect-ratio: 1 / 1; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem;
+      font: 0.72rem/1.1 "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: #fff; color: var(--ink); border: 1px solid var(--line);
+    }
+    form.calc .mgrid button:hover { border-color: var(--teal); background: #fff; color: var(--ink); }
+    form.calc .mgrid button .risk { color: var(--accent); font-weight: bold; }
+    form.calc .mgrid button .pay { color: var(--teal); }
+    form.calc .mgrid button.safe { background: var(--teal); border-color: var(--teal); color: #fffaf3; font-size: 1.1rem; }
+    form.calc .mgrid button.boom { background: var(--accent); border-color: var(--accent); color: #fffaf3; font-size: 1.1rem; }
+    form.calc .mgrid button.mine { background: #efe4d4; color: var(--accent); font-size: 1.1rem; }
+    form.calc .mgrid button.idle { color: var(--muted); }
+    p.legend { font-size: 0.9rem; color: var(--muted); margin: 0 0 1rem; }
+    table.small td, table.small th { padding: 0.45rem 0.4rem; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Mines Game Free: Demo With Live Odds on Every Tile",
+      "description": "Play the mines game free with 1,000 demo credits and no sign-up. Every hidden tile shows its mine chance and the payout if it is safe, live after each click.",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "inLanguage": "en-CA",
+      "image": "https://labelgeneraltypify.github.io/provably-fair-guide/mines-game-free/cover.webp",
+      "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/mines-game-free/",
+      "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+      "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Free mines game demo with a live probability counter",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Web",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CAD" },
+      "isAccessibleForFree": true,
+      "description": "A mines demo on a 5 by 5 board that runs in the browser on 1,000 demo credits with no deposit, account or download. Each hidden tile shows the chance that it hides a mine and the cash-out multiplier if it is safe, and a session panel compares the actual return with the 97% the multipliers are built on."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I play the mines game online free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The demo on this page runs in your browser with 1,000 demo credits and needs no account, email, deposit or download. Nothing is saved or sent anywhere, and a new session is one click away."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you win real money on a free mines game?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Demo credits are fake money with no cash value, so they can't be withdrawn or exchanged. A mines game that pays real money always takes a real stake, and its multipliers are set so that the average return stays below what you put in."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a mines game demo the same as the real game?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The odds work the same way if the board, the mine count and the published return match. This demo uses 25 tiles and multipliers built on a 97% return. What differs is the cost of a loss, and a good demo session says nothing about the next paid one, since every round starts from the same odds."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does every hidden tile show the same mine chance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the mines are placed at random before your first click, so no hidden tile is more likely than another to hold one. The chance is the number of mines divided by the number of tiles still hidden, and it rises as you open safe tiles."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which mine count is best in a mines casino game free demo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "None of them is better on average. Every mine count and every cash-out point returns 97 credits per 100 staked over the long run here. The mine count only changes the spread. With 1 mine you lose a little almost every session, and with 24 mines a session swings far up or far down."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../mines-game/">Mines game</a>
+        <span aria-current="page">Mines game free</span>
+        <a href="../free-keno/">Free keno</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 9 December 2026</p>
+      <h1>Mines Game Free: Demo With Live Odds on Every Tile</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Mines game free demo: a 5 by 5 grid of tiles with small probability rings, a few opened in cyan, one mine in violet, and curves for the payout and the chance of staying safe">
+      <p class="lead">You can play the mines game free on this page, with 1,000 demo credits and nothing to download, sign up for or deposit. Every hidden tile on the board shows the chance that it hides a mine and the multiplier you could cash out if it turns out safe, and both numbers update after each click.</p>
+      <p>The board has 25 tiles and you choose from 1 to 24 mines. Each multiplier is 0.97 divided by your chance of getting that far, which matches the 97% return to player and the x5,044,291 top win that the developer Spribe lists for its Mines. So the demo shows the same trade between risk and payout, without a cent at stake.</p>
+
+      <h2>Play the free mines demo</h2>
+      <ol class="steps">
+        <li>Choose the number of mines and a bet in demo credits.</li>
+        <li>Click any tile. The first click places the bet, hides the mines and then opens that tile, so the mines are set before anything is revealed.</li>
+        <li>Keep opening tiles or press Cash out to take your bet times the current multiplier.</li>
+        <li>Hit a mine and the round is lost. The board then shows where every mine was, and New round clears it.</li>
+      </ol>
+      <form class="calc" id="demo" onsubmit="return false">
+        <div class="pair">
+          <label>Mines
+            <select id="mines"></select>
+          </label>
+          <label>Bet (demo credits)
+            <select id="bet">
+              <option>1</option><option>2</option><option>5</option><option selected>10</option>
+            </select>
+          </label>
+        </div>
+        <div class="mgrid" id="board" role="group" aria-label="Mines board, 25 tiles"></div>
+        <p class="legend">On each hidden tile, the top figure is the chance it hides a mine and the lower one is the multiplier you could take if it is safe.</p>
+        <div class="rowbtns">
+          <button type="button" id="cash">Cash out</button>
+          <button type="button" id="random">Open a random tile</button>
+          <button type="button" id="next">New round</button>
+        </div>
+        <p class="hint" id="note" aria-live="polite"></p>
+        <div class="pair">
+          <label>Auto: cash out after
+            <select id="target"></select>
+          </label>
+          <label>Rounds
+            <select id="rounds"><option>10</option><option selected>100</option><option>1000</option></select>
+          </label>
+        </div>
+        <div class="rowbtns">
+          <button type="button" id="auto">Run auto rounds</button>
+          <button type="button" id="reset">New session (1,000 credits)</button>
+        </div>
+      </form>
+      <dl class="out" id="round"></dl>
+      <dl class="out" id="stats"></dl>
+      <p>If the board stays empty, JavaScript is switched off in your browser; the tables further down show what the demo would tell you. The mines are placed with <a href="https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues">your browser's built-in random generator</a>, which shuffles the 25 positions and puts the mines on the first ones, so every layout is equally likely. Nothing leaves your device, and the demo works on a phone as well as on a computer.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>What the numbers on each tile mean</h2>
+      <p>The red figure is the chance of a mine under that tile right now. With 3 mines on a fresh board it reads 12.0% everywhere, because 3 of the 25 tiles are mines and you have no information about which. Open one safe tile and the figure on all the others becomes 3/24, or 12.5%. After five safe tiles it reads 15.0%, and after ten it is 20.0%. The mines never move, but the safe tiles keep leaving the board, so each click is a little riskier than the last.</p>
+      <p>The green figure is the multiplier you could cash out if that click is safe. It is 0.97 divided by the chance of surviving every click so far, including that one. With 3 mines the first safe tile pays x1.10, the fifth pays x1.96, and the tenth x4.90. If you'd like the formula derived step by step, with the published maximum win checked against it, the <a href="../mines-game/">full breakdown of mines game rules and payout math</a> walks through it.</p>
+      <p>Since every hidden tile shows the same two numbers, the board is telling you something that is easy to forget in a paid game. Corners, edges, diagonals and last round's lucky cell are all identical. The only choices that change anything are how many mines you play and when you stop.</p>
+
+      <h2>Why only the first click costs you anything</h2>
+      <p>Under the board, the round panel shows what one more click is worth on average. Before you open anything, a 10-credit bet is worth 9.70 credits in expectation, because the multipliers return 97% over the long run. That 0.30 is the price of the round, and you pay it the moment the bet goes in.</p>
+      <p>After that, each extra click is a fair bet. With 3 mines and one safe tile you can take 11.02 credits now. Click again and you win x1.26 with a chance of 21/24, or lose everything with a chance of 3/24, and <code>21/24 × 12.597 = 11.02</code>. The panel shows the same number for cashing out and for clicking on, round after round, which is the clearest way to see that no stopping point beats another. Clicking on raises the risk of the round, not its expected value. The same test run as a simulation over thousands of rounds is on our page about why no mines pattern or cash-out rule changes the expected return.</p>
+
+      <h2>Mines game demo sessions: same return, different swings</h2>
+      <p>If every setting returns 97%, the mine count might seem not to matter. It matters a lot for how a session feels. The table compares sessions of 100 rounds at 1 credit each, with the same tiles-then-cash-out plan every round, and counts what comes back per 100 credits staked.</p>
+      <table class="small">
+        <caption>100 rounds of 1 credit, 25 tiles, multipliers at a 97% return</caption>
+        <thead>
+          <tr><th>Mines, safe tiles before cash-out</th><th>Sessions that finish ahead</th><th>Worst 10% get back at most</th><th>Best 10% get back at least</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1 mine, 1 tile</td><td>8.72%</td><td>93.97</td><td>99.02</td></tr>
+          <tr><td>3 mines, 1 tile</td><td>22.57%</td><td>92.59</td><td>101.41</td></tr>
+          <tr><td>3 mines, 5 tiles</td><td>34.94%</td><td>84.15</td><td>109.59</td></tr>
+          <tr><td>10 mines, 3 tiles</td><td>41.90%</td><td>73.55</td><td>122.58</td></tr>
+          <tr><td>24 mines, 1 tile</td><td>37.11%</td><td>48.50</td><td>169.75</td></tr>
+        </tbody>
+      </table>
+      <p>The figures are exact, counted from the binomial distribution of wins over 100 rounds, and 20,000 simulated sessions per row through the demo's own code land within half a percentage point of each figure. The cautious setting of 1 mine and one tile rarely wins a session, because each win adds only about 0.01 credits and a single loss erases the profit of nearly 100 wins. The wild setting of 24 mines finishes ahead more often, but in nearly one session in four it gives back half the stake or less.</p>
+      <p>A higher chance of finishing ahead is not a better deal. In every row the average session gets back 97 credits per 100, and the losing sessions of the riskier settings lose far more. Pick the row by how much swing you can live with, then watch the panel's actual return drift around 97% as the rounds pile up. Run the Auto mode with 1,000 rounds and you will see it settle much closer than it does over 10.</p>
+      <p>This short script gives the same table from first principles:</p>
+      <pre><code>from math import comb
+from fractions import Fraction as F
+
+def session(mines, tiles, rounds=100, rtp=F(97, 100)):
+    p = F(comb(25 - mines, tiles), comb(25, tiles))   # chance a round reaches the cash-out
+    mult = rtp / p                                     # multiplier paid at that point
+    dist = [(comb(rounds, w) * p**w * (1 - p)**(rounds - w), w * mult)
+            for w in range(rounds + 1)]
+    ahead = sum(pr for pr, back in dist if back &gt; rounds)
+    return float(p), float(mult), float(ahead)
+
+print(session(24, 1))   # (0.04, 24.25, 0.3711...)</code></pre>
+
+      <h2>Mines casino game free versions you will come across</h2>
+      <p>A search for a mines gambling game free to play turns up three different things, and it helps to know which one you're looking at.</p>
+      <p><strong>Demo modes of the casino game.</strong> Many casino versions of Mines can be played on a virtual balance, and some review sites embed the developer's demo in the page. Board size, the mine range and the published return can differ between versions, so a demo tells you about the paid game only when those match.</p>
+      <p><strong>Free bets.</strong> Some versions list free bets among their features. A free bet is a stake handed out as a promotion, so it is not a demo. It plays on the same multipliers and the same odds, so it is still a 97% game; it just starts from a stake you didn't pay for.</p>
+      <p><strong>Puzzle apps.</strong> Many free "mines" apps are Minesweeper, where opened cells show how many mines touch them and nothing is staked. That is a logic game, and none of the odds on this page apply to it.</p>
+      <p>A demo with fake money is the right place to learn how the game behaves, but it can't tell you whether a paid game is honest. That question belongs on our page asking <a href="../mines-gambling-game/">whether the mines gambling game is fair and who holds the edge</a>. On a provably fair version you can also check a finished round from its seeds, as explained in how provably fair games lock the result in advance.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Questions about free mines demos</h2>
+      <h3>Can I play the mines game online free?</h3>
+      <p>Yes. The demo on this page runs in your browser with 1,000 demo credits and needs no account, email, deposit or download. Nothing is saved or sent anywhere, and a new session is one click away.</p>
+      <h3>Can you win real money on a free mines game?</h3>
+      <p>No. Demo credits are fake money with no cash value, so they can't be withdrawn or exchanged. A mines game that pays real money always takes a real stake, and its multipliers are set so that the average return stays below what you put in.</p>
+      <h3>Is a mines game demo the same as the real game?</h3>
+      <p>The odds work the same way if the board, the mine count and the published return match. This demo uses 25 tiles and multipliers built on a 97% return. What differs is the cost of a loss, and a good demo session says nothing about the next paid one, since every round starts from the same odds.</p>
+      <h3>Why does every hidden tile show the same mine chance?</h3>
+      <p>Because the mines are placed at random before your first click, so no hidden tile is more likely than another to hold one. The chance is the number of mines divided by the number of tiles still hidden, and it rises as you open safe tiles.</p>
+      <h3>Which mine count is best in a mines casino game free demo?</h3>
+      <p>None of them is better on average. Every mine count and every cash-out point returns 97 credits per 100 staked over the long run here. The mine count only changes the spread. With 1 mine you lose a little almost every session, and with 24 mines a session swings far up or far down.</p>
+
+      <div class="note">
+        <p>Gambling involves risk. Play responsibly. Demo credits are worth nothing, and no mine count, tile choice or cash-out point lifts the return above 97%. More games and fairness checks are on the <a href="../index.html">Provably Fair Guide</a> home page.</p>
+      </div>
+    </article>
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+      <p>This page is not directed at residents of the United States, the United Kingdom, France, the Netherlands, Slovakia, Brazil, Germany, Japan, India, Argentina, Kazakhstan, or Australia. The demo plays with demo credits only. It is not a casino game and takes no bets.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    /*CORE*/
+    var N = 25, RTP = 0.97;
+    function comb(n, k) {
+      if (k < 0 || k > n) return 0;
+      if (k > n - k) k = n - k;
+      var c = 1;
+      for (var i = 0; i < k; i++) c = c * (n - i) / (i + 1);
+      return Math.round(c);
+    }
+    // chance that k opened tiles are all safe with m mines on n tiles
+    function pReach(n, m, k) { return comb(n - m, k) / comb(n, k); }
+    // cash-out multiplier after k safe tiles: return divided by the chance of getting there
+    function mult(n, m, k) { return k === 0 ? 1 : RTP * comb(n, k) / comb(n - m, k); }
+    // chance that the next tile is a mine after k safe opens
+    function bustNext(n, m, k) { return m / (n - k); }
+    // unbiased integer in [0, n) from a 32-bit source
+    function randInt(n, rnd32) {
+      var lim = 4294967296 - (4294967296 % n), x;
+      do { x = rnd32(); } while (x >= lim);
+      return x % n;
+    }
+    // Fisher-Yates: the first m positions of a shuffled board hold the mines
+    function placeMines(n, m, rnd32) {
+      var idx = [], board = [];
+      for (var i = 0; i < n; i++) { idx.push(i); board.push(false); }
+      for (var j = 0; j < m; j++) {
+        var r = j + randInt(n - j, rnd32);
+        var t = idx[j]; idx[j] = idx[r]; idx[r] = t;
+        board[idx[j]] = true;
+      }
+      return board;
+    }
+    // one automatic round: open random tiles until a mine or `target` safe tiles, then cash out
+    function autoRound(n, m, target, rnd32) {
+      var board = placeMines(n, m, rnd32), hidden = [];
+      for (var i = 0; i < n; i++) hidden.push(i);
+      for (var k = 0; k < target; k++) {
+        var pick = hidden.splice(randInt(hidden.length, rnd32), 1)[0];
+        if (board[pick]) return { safe: k, paid: 0, board: board };
+      }
+      return { safe: target, paid: mult(n, m, target), board: board };
+    }
+    /*END CORE*/
+    var START = 1000;
+    var el = function (id) { return document.getElementById(id); };
+    function rnd32() { var b = new Uint32Array(1); crypto.getRandomValues(b); return b[0]; }
+    function fmt(x, d) { return x.toLocaleString("en-CA", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+    function pct(x, d) { return (x * 100).toFixed(d) + "%"; }
+    var ses, rnd = null, note = "";
+    // rnd: {board, open: [], safe, state: "play" | "bust" | "cashed", bet, m, boom}
+    function newSession() {
+      ses = { balance: START, rounds: 0, staked: 0, returned: 0, busts: 0, best: 0, lowest: START };
+    }
+    function mines() { return parseInt(el("mines").value, 10); }
+    function bet() { return parseInt(el("bet").value, 10); }
+    function settle(paid, staked, multTaken) {
+      ses.rounds += 1;
+      ses.staked += staked;
+      ses.returned += paid;
+      ses.balance += paid;
+      if (paid === 0) ses.busts += 1;
+      if (multTaken > ses.best) ses.best = multTaken;
+    }
+    function startRound() {
+      var b = bet(), m = mines();
+      if (ses.balance < b) { note = "The balance can't cover this bet. With real money the session would end here. Lower the bet or start a new session."; return false; }
+      ses.balance -= b;
+      if (ses.balance < ses.lowest) ses.lowest = ses.balance;
+      rnd = { board: placeMines(N, m, rnd32), open: [], safe: 0, state: "play", bet: b, m: m, boom: -1 };
+      return true;
+    }
+    function openTile(i) {
+      if (rnd && rnd.state !== "play") { note = "This round is over. Press New round to play again."; return; }
+      if (!rnd && !startRound()) return;
+      if (rnd.open.indexOf(i) >= 0) return;
+      rnd.open.push(i);
+      if (rnd.board[i]) {
+        rnd.state = "bust"; rnd.boom = i;
+        settle(0, rnd.bet, 0);
+        note = "Mine. The round is lost and the " + rnd.bet + "-credit bet with it.";
+        return;
+      }
+      rnd.safe += 1;
+      if (rnd.safe === N - rnd.m) {
+        cashOut(); note = "Every safe tile is open, so the round cashed out automatically. " + note;
+        return;
+      }
+      note = "Safe. You can take x" + mult(N, rnd.m, rnd.safe).toFixed(2) + " now or keep going.";
+    }
+    function cashOut() {
+      if (!rnd || rnd.state !== "play" || rnd.safe === 0) { note = "Open at least one safe tile before cashing out."; return; }
+      var x = mult(N, rnd.m, rnd.safe), paid = rnd.bet * x;
+      rnd.state = "cashed";
+      settle(paid, rnd.bet, x);
+      note = "Cashed out at x" + x.toFixed(2) + " for " + fmt(paid, 2) + " credits.";
+    }
+    function hiddenTiles() {
+      var h = [];
+      for (var i = 0; i < N; i++) if (rnd === null || rnd.open.indexOf(i) < 0) h.push(i);
+      return h;
+    }
+    function fillSelects() {
+      var opts = [];
+      for (var m = 1; m <= 24; m++) opts.push("<option" + (m === 3 ? " selected" : "") + ">" + m + "</option>");
+      el("mines").innerHTML = opts.join("");
+      fillTarget();
+    }
+    function fillTarget() {
+      var m = mines(), keep = parseInt(el("target").value, 10) || 3, opts = [];
+      for (var k = 1; k <= N - m; k++) opts.push("<option value=\"" + k + "\"" + (k === Math.min(keep, N - m) ? " selected" : "") + ">" + k + (k === 1 ? " safe tile" : " safe tiles") + "</option>");
+      el("target").innerHTML = opts.join("");
+    }
+    function buildBoard() {
+      var html = [];
+      for (var i = 0; i < N; i++) html.push('<button type="button" data-i="' + i + '"></button>');
+      el("board").innerHTML = html.join("");
+      el("board").addEventListener("click", function (e) {
+        var b = e.target.closest("button");
+        if (!b) return;
+        openTile(parseInt(b.getAttribute("data-i"), 10));
+        render();
+      });
+    }
+    function paintBoard() {
+      var m = rnd ? rnd.m : mines(), k = rnd ? rnd.safe : 0, ended = rnd && rnd.state !== "play";
+      var risk = pct(bustNext(N, m, k), 1), pay = "x" + mult(N, m, k + 1).toFixed(2);
+      var btns = el("board").querySelectorAll("button");
+      for (var i = 0; i < N; i++) {
+        var b = btns[i], opened = rnd && rnd.open.indexOf(i) >= 0;
+        if (opened && !rnd.board[i]) {
+          b.className = "safe"; b.innerHTML = "&#9670;"; b.setAttribute("aria-label", "Tile " + (i + 1) + ", safe");
+        } else if (ended && rnd.board[i]) {
+          b.className = i === rnd.boom ? "boom" : "mine"; b.innerHTML = "&#10040;";
+          b.setAttribute("aria-label", "Tile " + (i + 1) + ", mine");
+        } else if (ended) {
+          b.className = "idle"; b.innerHTML = "&middot;"; b.setAttribute("aria-label", "Tile " + (i + 1) + ", safe, not opened");
+        } else {
+          b.className = "";
+          b.innerHTML = '<span class="risk">' + risk + '</span><span class="pay">' + pay + "</span>";
+          b.setAttribute("aria-label", "Tile " + (i + 1) + ", hidden, mine chance " + risk + ", pays " + pay + " if safe");
+        }
+      }
+    }
+    function render() {
+      paintBoard();
+      var playing = rnd && rnd.state === "play";
+      el("mines").disabled = !!playing;
+      el("bet").disabled = !!playing;
+      el("cash").disabled = !(playing && rnd.safe > 0);
+      el("random").disabled = !!(rnd && !playing);
+      el("note").textContent = note;
+      var m = rnd ? rnd.m : mines(), k = rnd ? rnd.safe : 0, b = rnd ? rnd.bet : bet(), out = "";
+      out += "<dt>Board</dt><dd>" + m + (m === 1 ? " mine" : " mines") + " on " + N + " tiles, " + k + " safe opened, " + (N - k) + " hidden</dd>";
+      if (!rnd || playing) {
+        out += "<dt>Chance the next tile is a mine</dt><dd>" + m + "/" + (N - k) + " = " + pct(bustNext(N, m, k), 2) + "</dd>";
+        out += "<dt>Chance of having got this far</dt><dd>" + pct(pReach(N, m, k), 2) + "</dd>";
+        out += "<dt>Cash out now</dt><dd>" + (k ? "x" + mult(N, m, k).toFixed(4) + " = " + fmt(b * mult(N, m, k), 2) + " credits" : "nothing yet, open a safe tile first") + "</dd>";
+        out += "<dt>Next tile if safe</dt><dd>x" + mult(N, m, k + 1).toFixed(4) + " = " + fmt(b * mult(N, m, k + 1), 2) + " credits</dd>";
+        out += "<dt>Expected value of opening one more tile</dt><dd>" + fmt((1 - bustNext(N, m, k)) * b * mult(N, m, k + 1), 2) + " credits" +
+          (k ? ", the same as cashing out" : " for a " + b + "-credit bet") + "</dd>";
+      } else {
+        out += "<dt>Round result</dt><dd>" + (rnd.state === "bust" ? "Mine after " + k + " safe tiles, lost " + b + " credits" : "Cashed out after " + k + " safe tiles at x" + mult(N, m, k).toFixed(4)) + "</dd>";
+      }
+      el("round").innerHTML = out;
+      var st = "<dt>Demo balance</dt><dd>" + fmt(ses.balance, 2) + " credits (started with " + fmt(START, 0) + ")</dd>";
+      if (ses.rounds) {
+        var actual = ses.returned / ses.staked;
+        st += "<dt>Rounds</dt><dd>" + fmt(ses.rounds, 0) + ", total bet " + fmt(ses.staked, 0) + " credits, " + fmt(ses.busts, 0) + " ended on a mine</dd>" +
+          "<dt>Actual return</dt><dd class=\"" + (actual >= RTP ? "ok" : "bad") + "\">" + pct(actual, 2) + " (paid back " + fmt(ses.returned, 2) + ")</dd>" +
+          "<dt>Expected return</dt><dd>97.00% (about " + fmt(ses.staked * RTP, 2) + " for these bets)</dd>" +
+          "<dt>Best cash-out</dt><dd>" + (ses.best ? "x" + ses.best.toFixed(4) : "none yet") + "</dd>" +
+          "<dt>Lowest balance</dt><dd>" + fmt(ses.lowest, 2) + " credits</dd>";
+      } else {
+        st += "<dt>Session</dt><dd>No rounds yet.</dd>";
+      }
+      el("stats").innerHTML = st;
+    }
+    function runAuto() {
+      if (rnd && rnd.state === "play") { note = "Finish or cash out the open round first."; render(); return; }
+      var m = mines(), b = bet(), target = parseInt(el("target").value, 10), count = parseInt(el("rounds").value, 10), played = 0, last = null;
+      for (var r = 0; r < count; r++) {
+        if (ses.balance < b) break;
+        ses.balance -= b;
+        if (ses.balance < ses.lowest) ses.lowest = ses.balance;
+        last = autoRound(N, m, target, rnd32);
+        settle(b * last.paid, b, last.paid);
+        played++;
+      }
+      rnd = null;
+      note = played ? played + " rounds played, cashing out after " + target + (target === 1 ? " safe tile" : " safe tiles") + " with " + m + (m === 1 ? " mine." : " mines.") + (played < count ? " The balance ran out before the end." : "")
+        : "Not enough credits for this bet.";
+      render();
+    }
+    newSession();
+    fillSelects();
+    buildBoard();
+    el("mines").addEventListener("change", function () { fillTarget(); if (rnd && rnd.state !== "play") rnd = null; note = ""; render(); });
+    el("bet").addEventListener("change", render);
+    el("cash").addEventListener("click", function () { cashOut(); render(); });
+    el("random").addEventListener("click", function () { var h = hiddenTiles(); openTile(h[randInt(h.length, rnd32)]); render(); });
+    el("next").addEventListener("click", function () { if (rnd && rnd.state === "play") { note = "Cash out or finish this round first."; } else { rnd = null; note = ""; } render(); });
+    el("auto").addEventListener("click", runAuto);
+    el("reset").addEventListener("click", function () { newSession(); rnd = null; note = ""; render(); });
+    render();
+  })();
+  </script>
+</body>
+</html>

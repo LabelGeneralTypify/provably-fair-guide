@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mines Gambling Game: Is It Fair and Who Has the Edge?</title>
+  <meta name="description" content="Is the mines gambling game fair? The board can be checked from its seeds, but the house keeps its edge in the multiplier. See the math and test a round.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/mines-gambling-game/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Mines Gambling Game: Is It Fair and Who Has the Edge?">
+  <meta property="og:description" content="Is the mines gambling game fair? The board can be checked from its seeds, but the house keeps its edge in the multiplier. See the math and test a round.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/mines-gambling-game/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/mines-gambling-game/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/mines-gambling-game/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Mines Gambling Game: Is It Fair and Who Has the Edge?",
+        "description": "Is the mines gambling game fair? The board can be checked from its seeds, but the house keeps its edge in the multiplier. See the math and test a round.",
+        "datePublished": "2026-12-10",
+        "dateModified": "2026-12-10",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/mines-gambling-game/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/mines-gambling-game/",
+        "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+        "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the mines gambling game rigged?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On a provably fair version, the casino commits to a hash of its server seed before you play, so it can't move the mines after you click without the check failing. The game is still built to win over time, because the multiplier is set below the fair price, and that gap is the house edge."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is mines game legit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The game itself can be. Check the return printed in the game's info panel, whether the shown multiplier times your chance of reaching that tile equals that return, and whether you can rebuild past boards from the revealed seeds. A fair board doesn't make the site behind it legit, so check its licence and withdrawal terms too."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who has the edge in a mines betting game?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The house. With a published 97% return, every round is worth 0.97 per 1 staked on average, whatever mine count you choose and whenever you cash out. The missing 0.03 is the house edge, so 500 rounds at $1 cost $15 on average."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a mines predictor tell where the mines are?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Before the round the mines depend on a server seed you only see as a SHA-256 hash, and working back from that hash to the seed isn't feasible. Apps and bots that sell predictions can't know the board; at best they guess, and the odds on each click stay the same."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does picking more mines give better odds?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. More mines make the multiplier climb faster and make each click riskier by the same factor. When the game pays its published return divided by your chance of reaching a tile, every mine count returns the same amount per 1 staked."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../mines-game/">Mines game</a>
+        <span aria-current="page">Mines gambling game</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 10 December 2026</p>
+      <h1>Mines Gambling Game: Is It Fair, and Who Has the Edge?</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Mines gambling game: a 5 by 5 grid of cyan safe tiles and violet mines beside a chain of hash blocks">
+      <p class="lead">The mines gambling game can be fair in the sense that matters for cheating. On a provably fair version, the mines are fixed by seeds before you click, and you can rebuild any finished board yourself. The house still has the edge, because every multiplier is set a few percent below the fair price, so a game with a published 97% return keeps 3 cents of every dollar you stake over time.</p>
+      <p>Those are two separate questions, and they need two separate checks. Below you'll find how to test the multiplier against the published return, how to rebuild a board from its seeds, and what neither check can tell you.</p>
+
+      <h2>What you're betting on in a mines money game</h2>
+      <p>A mines betting game is played on a grid, in most versions 5 by 5, with a number of hidden mines you choose before the round. Many versions let you pick anywhere from 1 to 24 mines on 25 tiles. You stake money, open tiles one by one, and after each safe tile you can cash out for your stake times the current multiplier. Hit a mine and the stake is gone, along with everything the safe tiles had built up.</p>
+      <p>So the bet isn't on a single click. It's on reaching a certain number of safe tiles before you stop, and the payout for that depends only on how likely you were to get there. The full rules, the step-by-step chance of each click and a table of multipliers are on our <a href="../mines-game/">mines game rules and payout page</a>. This page stays on what people ask before they put real money in. Can the game cheat, and how much does it take?</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>Who has the edge, and how big it is</h2>
+      <p>Say the board has n tiles and m mines, and you've opened k safe tiles. Because every hidden tile is equally likely to hide a mine, your chance of getting that far is</p>
+      <pre><code>P(k) = C(n − m, k) / C(n, k)</code></pre>
+      <p>A fair game would pay 1 / P(k), so that winning rounds exactly cover the losing ones. A real game pays its return times that figure. On 25 tiles with 3 mines, one safe tile comes up with chance 22/25, so the fair multiplier is 25/22, about 1.1364. At a 97% return the game pays 0.97 × 25/22, about 1.1023, and <code>22/25 × 1.1023 = 0.97</code>.</p>
+      <p>You can see this rule in a published game. Spribe's Mines lists a 97% return and a maximum win of x5,044,291. There are 5,200,300 ways to choose 12 tiles out of 25, and <code>0.97 × 5,200,300 = 5,044,291</code>, which is exactly what the 97% rule pays for clearing the whole board with 12 mines. The edge is in the price the game pays, not in where the mines land.</p>
+      <p>That's also why no setting moves it. More mines make the multiplier grow faster and cut your chance of reaching each tile by the same factor. Cashing out later gives a bigger payout for a smaller chance. Either way the product comes back to the same 0.97. Some versions publish a different return, and the arithmetic works the same with that figure in place of 0.97.</p>
+      <p>In money, the edge is simple to price. Expected loss is stake × rounds × edge, so 500 rounds at $1 with a 3% edge cost $15 on average, and 300 rounds at $2 cost $18. Autoplay doesn't change the edge per round, but it plays more rounds per hour, so the hourly cost goes up with it.</p>
+
+      <h2>Check the multiplier against the published return</h2>
+      <p>The first test needs nothing but the screen. Note the multiplier the game shows after a given number of safe tiles, multiply it by your chance of reaching that tile, and compare the result with the return in the game's info panel. If a game shows 1.10 after one safe tile with 3 mines, the return is <code>22/25 × 1.10 = 0.968</code>. That's 97% with the multiplier rounded down to two decimals, so it checks out. If it showed 1.08 instead, the return would be 0.9504, and the real edge would be about 5%, not the 3% printed in the panel.</p>
+      <p>Enter what your game shows:</p>
+      <form class="calc" id="edge-form">
+        <label>Tiles on the board
+          <input id="edge-tiles" type="number" min="2" max="40" step="1" value="25">
+        </label>
+        <label>Mines
+          <input id="edge-mines" type="number" min="1" max="39" step="1" value="3">
+        </label>
+        <label>Safe tiles opened
+          <input id="edge-safe" type="number" min="1" max="39" step="1" value="1">
+        </label>
+        <label>Multiplier shown by the game
+          <input id="edge-mult" type="number" min="0" step="0.01" value="1.10">
+        </label>
+        <label>Return printed in the info panel, percent
+          <input id="edge-rtp" type="number" min="1" max="100" step="0.01" value="97">
+        </label>
+        <p class="hint">Use a multiplier from a few tiles deep as well as the first one. Small gaps of a few thousandths come from on-screen rounding.</p>
+        <button type="button" id="edge-go">Check the multiplier</button>
+      </form>
+      <dl class="out" id="edge-out"></dl>
+      <p>Run the check at more than one mine count. A game could print one return in its info panel and pay less at a mine count few players try, and only the multipliers themselves would show it.</p>
+
+      <h2>What provably fair proves in Mines</h2>
+      <p>Provably fair is about the board, not the price. Before you play, the casino picks a secret server seed and shows you its SHA-256 hash. You set a client seed, or accept a random one, and each round raises a counter, the nonce, by one. The mine positions come from an HMAC-SHA256 of those values, the keyed hash defined in <a href="https://www.rfc-editor.org/rfc/rfc2104.html">RFC 2104</a>. When you rotate to a new seed pair, the old server seed is usually revealed. Hash it, and if the result matches the hash you saw earlier, the casino couldn't have swapped seeds during your rounds.</p>
+      <p>Your own client seed matters here. The casino commits to its seed before it knows yours, so it can't pick a server seed that happens to put mines under the tiles you like. If you never change the client seed, the check still works, but setting your own removes any doubt about who chose what. The general scheme, with a diagram, is in our guide on how a hashed server seed locks the result in advance.</p>
+      <p>What it doesn't prove is just as important. A matching hash says nothing about whether the multipliers are generous, whether the return in the info panel is true, or whether the site will process your withdrawal. That's why the multiplier check above comes first.</p>
+
+      <h2>Rebuild a mines board from its seeds</h2>
+      <p>A common way to place the mines works like this. HMAC-SHA256 is computed with the server seed as the key and <code>client_seed:nonce:round</code> as the message, starting at round 0. Every 4 bytes of the 32-byte output become a number between 0 and 1. The first number picks one of the 25 tiles, that tile is removed, the next number picks from the 24 left, and so on until all mines are placed. Tiles are numbered 0 to 24, left to right and top to bottom.</p>
+      <p>Each casino documents its own formula on its fairness page, and some use a different message format, byte order or shuffle. If your board doesn't match below, check the formula before you assume anything is wrong. With a server seed of <code>server seed</code>, a client seed of <code>client seed</code> and nonce 1, this scheme puts 3 mines on tiles 18, 15 and 5, the same result an open-source Rust verifier gives in its tests.</p>
+      <form class="calc" id="seed-form">
+        <label>Server seed (revealed after rotation)
+          <input id="seed-server" type="text" value="server seed" autocomplete="off" spellcheck="false">
+        </label>
+        <label>Client seed
+          <input id="seed-client" type="text" value="client seed" autocomplete="off" spellcheck="false">
+        </label>
+        <label>Nonce
+          <input id="seed-nonce" type="number" min="0" step="1" value="1">
+        </label>
+        <label>Mines
+          <input id="seed-mines" type="number" min="1" max="24" step="1" value="3">
+        </label>
+        <p class="hint">Everything runs in your browser. Use only seeds that have already been revealed, never the active one.</p>
+        <button type="button" id="seed-go">Rebuild the board</button>
+      </form>
+      <dl class="out" id="seed-out"></dl>
+      <p>The same logic in Python, using only the standard library:</p>
+      <pre><code>import hashlib, hmac
+
+def numbers(server_seed, client_seed, nonce):
+    round_ = 0
+    while True:
+        msg = f"{client_seed}:{nonce}:{round_}".encode()
+        digest = hmac.new(server_seed.encode(), msg, hashlib.sha256).digest()
+        for i in range(0, 32, 4):
+            yield sum(b / 256 ** (j + 1) for j, b in enumerate(digest[i:i + 4]))
+        round_ += 1
+
+def mine_tiles(server_seed, client_seed, nonce, mines, tiles=25):
+    left = list(range(tiles))
+    gen = numbers(server_seed, client_seed, nonce)
+    return [left.pop(int(next(gen) * len(left))) for _ in range(mines)]
+
+print(hashlib.sha256(b"server seed").hexdigest())
+print(mine_tiles("server seed", "client seed", 1, 3))</code></pre>
+      <p>It prints the hash <code>a4e53dc2f480b8fce6fe688b1317658b446299df23ad533394406427c8c19557</code> and the tiles <code>[18, 15, 5]</code>. Our provably fair calculator shows the raw HMAC output for any seed pair if you want to follow the bytes by hand.</p>
+
+      <h2>Why you can finish ahead, and why it fades</h2>
+      <p>A negative edge doesn't mean you lose every session. It means the average drifts down as rounds pile up. Take a 97% game on 25 tiles with 3 mines. If you always cash out after one safe tile, the multiplier is 97/88 and each round is safe with chance 0.88. If you always go to five safe tiles, the multiplier is about 1.957 and you get there with chance 57/115, about 0.4957. Here is the chance of being ahead after a set number of rounds at a flat stake:</p>
+      <table>
+        <thead>
+          <tr><th>Rounds played</th><th>Cash out after 1 tile</th><th>Cash out after 5 tiles</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>10</td><td>27.9%</td><td>36.6%</td></tr>
+          <tr><td>100</td><td>22.6%</td><td>34.9%</td></tr>
+          <tr><td>1,000</td><td>0.29%</td><td>17.4%</td></tr>
+        </tbody>
+      </table>
+      <p>Both columns come from the binomial distribution. After 100 rounds of one-tile cash-outs you need at least 91 wins to be ahead; after 100 rounds of five-tile cash-outs you need 52. The riskier plan is ahead more often at every length in the table because its results swing harder, not because it returns more. Both are worth 0.97 per 1 staked, and the gap between 17.4% and 0.29% at 1,000 rounds is variance, not an edge. Why picking corners, diagonals or "hot" tiles changes none of this is covered in our page on mines patterns and expected value.</p>
+
+      <h2>Is mines game legit? A short check before you play online</h2>
+      <p>A mines gambling game online is only as trustworthy as the site running it, so split the question in two. For the game, use the checks on this page:</p>
+      <ol class="steps">
+        <li>Find the return in the game's info panel. If there isn't one, you can't price the bet.</li>
+        <li>Test a few shown multipliers against that return with the calculator above.</li>
+        <li>Make sure the hash of the next server seed is shown before you play, and set your own client seed.</li>
+        <li>After rotating seeds, rebuild two or three past boards and compare them with your history.</li>
+      </ol>
+      <p>For the site, the board can't help you. Look at the licence and whether it's listed in the regulator's own register, the countries it accepts, and how withdrawals work, as laid out in our checklist on telling whether a crypto casino is legit. In Canada, legal gambling is run or licensed province by province, so what's allowed depends on where you live.</p>
+      <p>Skip anything sold as a mines predictor, signal bot or "hack". Before a round, the only public trace of the board is a SHA-256 hash, and you can't work back from it to the seed. A tool that claims to know the mines is guessing, so paying for one, or giving it your account login, buys you nothing. If you'd like to learn the game without money on the line, a <a href="../mines-game-free/">free mines demo with a live odds counter</a> lets you click as long as you like.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Questions about the mines gambling game</h2>
+      <h3>Is the mines gambling game rigged?</h3>
+      <p>On a provably fair version, the casino commits to a hash of its server seed before you play, so it can't move the mines after you click without the check failing. The game is still built to win over time, because the multiplier is set below the fair price, and that gap is the house edge.</p>
+      <h3>Is mines game legit?</h3>
+      <p>The game itself can be. Check the return printed in the game's info panel, whether the shown multiplier times your chance of reaching that tile equals that return, and whether you can rebuild past boards from the revealed seeds. A fair board doesn't make the site behind it legit, so check its licence and withdrawal terms too.</p>
+      <h3>Who has the edge in a mines betting game?</h3>
+      <p>The house. With a published 97% return, every round is worth 0.97 per 1 staked on average, whatever mine count you choose and whenever you cash out. The missing 0.03 is the house edge, so 500 rounds at $1 cost $15 on average.</p>
+      <h3>Can a mines predictor tell where the mines are?</h3>
+      <p>No. Before the round the mines depend on a server seed you only see as a SHA-256 hash, and working back from that hash to the seed isn't feasible. Apps and bots that sell predictions can't know the board; at best they guess, and the odds on each click stay the same.</p>
+      <h3>Does picking more mines give better odds?</h3>
+      <p>No. More mines make the multiplier climb faster and make each click riskier by the same factor. When the game pays its published return divided by your chance of reaching a tile, every mine count returns the same amount per 1 staked.</p>
+      <p>For more games checked the same way, go back to the <a href="../index.html">Provably Fair Guide</a> home page.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    // --- core (tested in node) ---
+    function comb(n, k) {
+      if (k < 0 || k > n) return 0;
+      if (k > n - k) k = n - k;
+      var c = 1;
+      for (var i = 1; i <= k; i++) c = c * (n - k + i) / i;
+      return Math.round(c);
+    }
+    function edgeCheck(n, m, k, shown, rtpPct) {
+      var p = comb(n - m, k) / comb(n, k);
+      var implied = shown * p;
+      return { chance: p, fair: 1 / p, implied: implied, edge: 1 - implied, expected: (rtpPct / 100) / p };
+    }
+    function hex(buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+        return ("0" + b.toString(16)).slice(-2);
+      }).join("");
+    }
+    async function hmacBytes(key, msg) {
+      var enc = new TextEncoder();
+      var k = await crypto.subtle.importKey("raw", enc.encode(key), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+      return new Uint8Array(await crypto.subtle.sign("HMAC", k, enc.encode(msg)));
+    }
+    async function mineTiles(server, client, nonce, mines, tiles) {
+      tiles = tiles || 25;
+      var left = [];
+      for (var t = 0; t < tiles; t++) left.push(t);
+      var out = [], round = 0, buf = null, pos = 32;
+      while (out.length < mines) {
+        if (pos >= 32) { buf = await hmacBytes(server, client + ":" + nonce + ":" + round); round++; pos = 0; }
+        var f = buf[pos] / 256 + buf[pos + 1] / 65536 + buf[pos + 2] / 16777216 + buf[pos + 3] / 4294967296;
+        pos += 4;
+        out.push(left.splice(Math.floor(f * left.length), 1)[0]);
+      }
+      return out;
+    }
+    async function sha256Hex(s) {
+      return hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
+    }
+    // --- end core ---
+    if (typeof document === "undefined") {
+      module.exports = { comb: comb, edgeCheck: edgeCheck, mineTiles: mineTiles, sha256Hex: sha256Hex };
+      return;
+    }
+    function esc(s) {
+      return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]; });
+    }
+    function pct(x) { return (x * 100).toFixed(2) + "%"; }
+    function renderEdge() {
+      var n = parseInt(document.getElementById("edge-tiles").value, 10);
+      var m = parseInt(document.getElementById("edge-mines").value, 10);
+      var k = parseInt(document.getElementById("edge-safe").value, 10);
+      var shown = parseFloat(document.getElementById("edge-mult").value);
+      var rtp = parseFloat(document.getElementById("edge-rtp").value);
+      var out = document.getElementById("edge-out");
+      if (!isFinite(n) || !isFinite(m) || !isFinite(k) || !isFinite(shown) || !isFinite(rtp) ||
+          n < 2 || n > 40 || m < 1 || m >= n || k < 1 || k > n - m || shown <= 0 || rtp <= 0 || rtp > 100) {
+        out.innerHTML = "<dt>Check the inputs</dt><dd>Tiles from 2 to 40, at least 1 mine and at least one safe tile left, safe tiles opened no more than the safe tiles on the board, and a positive multiplier.</dd>";
+        return;
+      }
+      var r = edgeCheck(n, m, k, shown, rtp);
+      var gap = r.implied - rtp / 100;
+      var verdict = Math.abs(gap) <= 0.005
+        ? "<dd class=\"ok\">Matches the printed return, within on-screen rounding.</dd>"
+        : (gap < 0
+          ? "<dd class=\"bad\">Pays " + pct(-gap) + " less than the printed return. The real edge here is " + pct(r.edge) + ".</dd>"
+          : "<dd class=\"ok\">Pays more than the printed return. Check the inputs, since a game rarely pays above its own figure.</dd>");
+      out.innerHTML =
+        "<dt>Chance of reaching this tile</dt><dd>" + r.chance.toFixed(6) + "</dd>" +
+        "<dt>Fair multiplier, no edge</dt><dd>" + r.fair.toFixed(4) + "</dd>" +
+        "<dt>Multiplier the printed return implies</dt><dd>" + r.expected.toFixed(4) + "</dd>" +
+        "<dt>Return of the shown multiplier</dt><dd>" + r.implied.toFixed(4) + " per 1 staked, edge " + pct(r.edge) + "</dd>" +
+        "<dt>Verdict</dt>" + verdict;
+    }
+    async function renderSeed() {
+      var out = document.getElementById("seed-out");
+      var server = document.getElementById("seed-server").value;
+      var client = document.getElementById("seed-client").value;
+      var nonce = parseInt(document.getElementById("seed-nonce").value, 10);
+      var mines = parseInt(document.getElementById("seed-mines").value, 10);
+      if (!window.crypto || !crypto.subtle) {
+        out.innerHTML = "<dt>Not available</dt><dd>This browser doesn't offer Web Crypto on this page. Use the Python code below instead.</dd>";
+        return;
+      }
+      if (!server || !isFinite(nonce) || nonce < 0 || !isFinite(mines) || mines < 1 || mines > 24) {
+        out.innerHTML = "<dt>Check the inputs</dt><dd>Enter a server seed, a nonce of 0 or more, and 1 to 24 mines.</dd>";
+        return;
+      }
+      var hash = await sha256Hex(server);
+      var tiles = await mineTiles(server, client, nonce, mines, 25);
+      var set = {};
+      tiles.forEach(function (t) { set[t] = true; });
+      var grid = "";
+      for (var r = 0; r < 5; r++) {
+        var row = [];
+        for (var c = 0; c < 5; c++) row.push(set[r * 5 + c] ? "X" : ".");
+        grid += row.join(" ") + (r < 4 ? "<br>" : "");
+      }
+      out.innerHTML =
+        "<dt>SHA-256 of the server seed (compare with the hash shown before play)</dt><dd>" + hash + "</dd>" +
+        "<dt>Mine tiles, in the order placed</dt><dd>" + esc(tiles.join(", ")) + "</dd>" +
+        "<dt>Board (X = mine)</dt><dd>" + grid + "</dd>";
+    }
+    document.getElementById("edge-form").addEventListener("input", renderEdge);
+    document.getElementById("edge-go").addEventListener("click", renderEdge);
+    document.getElementById("seed-go").addEventListener("click", renderSeed);
+    renderEdge();
+    renderSeed();
+  })();
+  </script>
+</body>
+</html>
