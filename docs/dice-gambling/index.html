@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dice Gambling: Online Crypto Dice Rules and Math</title>
+  <meta name="description" content="Dice gambling online means a roll-under or roll-over bet on a number from 0.00 to 100.00. Learn the rules, the payout formula and the real house edge.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/dice-gambling/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Dice Gambling: Online Crypto Dice Rules and Math">
+  <meta property="og:description" content="Dice gambling online means a roll-under or roll-over bet on a number from 0.00 to 100.00. Learn the rules, the payout formula and the real house edge.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/dice-gambling/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/dice-gambling/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/dice-gambling/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <style>
+    form.calc select {
+      display: block;
+      width: 100%;
+      margin-top: 0.3rem;
+      font: 0.92rem/1.4 "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 0.45rem 0.55rem;
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Dice Gambling: Online Crypto Dice Rules and Math",
+        "description": "Dice gambling online means a roll-under or roll-over bet on a number from 0.00 to 100.00. Learn the rules, the payout formula and the real house edge.",
+        "datePublished": "2026-12-14",
+        "dateModified": "2026-12-14",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/dice-gambling/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/dice-gambling/",
+        "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+        "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Dice bet checker",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any modern web browser",
+        "url": "https://labelgeneraltypify.github.io/provably-fair-guide/dice-gambling/#checker",
+        "description": "Turns a roll-under or roll-over dice bet into its winning rolls, multiplier, exact return per unit and the chance of being ahead after a number of bets.",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CAD" },
+        "inLanguage": "en-CA"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you play dice gambling online?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Choose a stake, set a target between 0.00 and 100.00 and say whether the roll has to land under or over it. The game shows your win chance and the multiplier, then rolls once. If the result is on your side of the target you're paid stake times multiplier; if not, you lose the stake."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the dice gambling rules for roll under and roll over?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Roll under 49.50 wins on every result from 0.00 to 49.49, and roll over 50.50 wins on 50.51 to 100.00. Both cover 4,950 of the 10,001 possible results and pay 2x with a 1% house edge. A roll that lands exactly on the target loses."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the house edge in online dice gambling?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A stated 1% is the usual figure, and the multiplier is set to 0.99 divided by the win chance. On a roll from 0.00 to 100.00 there are 10,001 results while the chance is shown out of 10,000, so the real return is 0.9899 per unit and the real edge is 1.01% at every target."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a betting system beat online dice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Each roll is independent and every target returns the same 0.9899 per unit, so doubling after a loss, switching sides or chasing streaks only changes how your results are spread out. The average loss per unit wagered stays the same."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is online dice gambling fair?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A provably fair dice game lets you check afterwards that a roll came from the seeds committed before the bet, so the site couldn't change it. That proves the roll wasn't tampered with. It doesn't remove the house edge, which is written into the payout."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../crash-game-algorithm/">Crash game algorithm</a>
+        <span aria-current="page">Dice gambling</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 14 December 2026</p>
+      <h1>Dice Gambling: Online Crypto Dice Rules and Math</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Dice gambling: a glowing crystal die on dark ground">
+      <p class="lead">Dice gambling online usually means crypto dice. The game draws a number from 0.00 to 100.00, you bet that it lands under or over a target you set, and the payout shrinks as your chance of winning grows. With the common 1% house edge, a bet with a 49.50% chance pays 2x, and every target hands back about 99 cents per dollar wagered over time.</p>
+      <p>Usually there's no die on the screen at all, just a slider, and no table of bets to learn. The whole game fits in one formula, so once you've seen how the target, the multiplier and the edge are tied together, you can price any bet yourself.</p>
+
+      <h2>How do you play dice gambling online?</h2>
+      <p>A round takes a few seconds and always runs in the same order:</p>
+      <ol class="steps">
+        <li>Enter your stake.</li>
+        <li>Set the target with a slider or by typing it, or type the win chance or multiplier you want and let the game work out the target.</li>
+        <li>Pick a side, roll under or roll over.</li>
+        <li>Press roll. The game draws one number from 0.00 to 100.00.</li>
+        <li>If the number is on your side of the target, you're paid stake times multiplier, stake included. Otherwise the stake is gone.</li>
+      </ol>
+      <p>Most games also have an auto mode that repeats the bet a set number of times and can raise or lower the stake after a win or a loss. It changes how fast you play, not the odds of a single roll. Many sites let you try the game with play money first, and our dice gambling simulator runs thousands of those bets at once so you can see what a betting system actually does to a bankroll.</p>
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>Dice gambling rules: under, over and the target itself</h2>
+      <p>In the common provably fair scheme the roll comes in steps of 0.01, from 0.00 up to and including 100.00. That's 10,001 possible results, one more than you might expect. The target splits them into a winning and a losing part:</p>
+      <ul>
+        <li>Roll under T wins on every result below T. Under 49.50 wins on 0.00 to 49.49, which is 4,950 results.</li>
+        <li>Roll over T wins on every result above T. Over 50.50 wins on 50.51 to 100.00, again 4,950 results.</li>
+        <li>A roll exactly on the target loses on both sides.</li>
+      </ul>
+      <p>The game shows the win chance as the number of winning results out of 10,000, so both bets above are displayed as 49.50%. Roll over is a mirror of roll under, and over 50.50 is priced exactly like under 49.50.</p>
+      <p>Some versions draw only from 0.00 to 99.99. Then there are exactly 10,000 results and the displayed chance is the real one. The rules your game publishes will say which range it uses.</p>
+
+      <h2>One formula for chance, multiplier and house edge</h2>
+      <p>The game takes 1 minus the house edge and divides it by your win chance:</p>
+      <p>multiplier = (1 − edge) ÷ win chance</p>
+      <p>With a 1% edge that's 0.99 ÷ 0.495 = 2x for a 49.50% chance and 0.99 ÷ 0.10 = 9.9x for a 10% chance. A fair game with no edge would pay 1 ÷ chance, so 2.0202x and 10x. The gap between the fair payout and the real one is how the house earns its share. Games usually cut the multiplier down to four decimals, which can shave off a tiny bit more.</p>
+      <p>The extra result at 100.00 takes a little more. Under 49.50 really wins on 4,950 of 10,001 results, so the true chance is 49.4951% rather than 49.50%, and the expected return is 2 × 0.494951 = 0.9899 per unit. That works out to a real edge of 1.01% instead of the advertised 1%, and it's the same at every target:</p>
+      <table>
+        <caption>Common bets with a stated 1% house edge, roll from 0.00 to 100.00</caption>
+        <thead>
+          <tr>
+            <th>Bet</th>
+            <th>Shown chance</th>
+            <th>Multiplier</th>
+            <th>Return per 1</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>under 2.00</td><td>2%</td><td>49.5x</td><td>0.9899</td></tr>
+          <tr><td>under 10.00</td><td>10%</td><td>9.9x</td><td>0.9899</td></tr>
+          <tr><td>under 25.00</td><td>25%</td><td>3.96x</td><td>0.9899</td></tr>
+          <tr><td>under 49.50</td><td>49.50%</td><td>2x</td><td>0.9899</td></tr>
+          <tr><td>over 50.50</td><td>49.50%</td><td>2x</td><td>0.9899</td></tr>
+          <tr><td>under 90.00</td><td>90%</td><td>1.1x</td><td>0.9899</td></tr>
+          <tr><td>under 98.00</td><td>98%</td><td>1.0102x</td><td>0.9899</td></tr>
+        </tbody>
+      </table>
+      <p>On a game that rolls 0.00 to 99.99, the same multipliers return exactly 0.99. Either way, the return doesn't depend on the target you pick. To turn a multiplier back into a chance, divide 0.99 by it, so a 3x payout means a 33% chance. If you want the odds of physical dice, or a target that matches a tabletop event, our <a href="../dice-odds-calculator/">dice odds calculator</a> handles any number of dice and converts the result into a roll-under bet.</p>
+
+      <h2 id="checker">Check a dice bet before you place it</h2>
+      <p>Enter a bet the way your game shows it. The checker lists the rolls that win, the multiplier the formula gives, what one unit really returns on a 0.00 to 100.00 roll, and how likely you are to be ahead after a run of identical bets.</p>
+      <form id="betcheck" class="calc">
+        <label>Side
+          <select name="side">
+            <option value="under">Roll under</option>
+            <option value="over">Roll over</option>
+          </select>
+        </label>
+        <label>Target
+          <input name="target" type="number" min="0.01" max="99.99" step="0.01" value="49.50" inputmode="decimal">
+        </label>
+        <p class="hint">From 0.01 to 99.99. The win chance it gives must be between 0.01% and 98%.</p>
+        <label>Stated house edge, %
+          <input name="edge" type="number" min="0" max="5" step="0.01" value="1" inputmode="decimal">
+        </label>
+        <label>Number of identical bets
+          <input name="bets" type="number" min="1" max="10000" step="1" value="100" inputmode="numeric">
+        </label>
+        <button type="submit">Check the bet</button>
+      </form>
+      <dl class="out" id="betout" aria-live="polite">
+        <dt>Waiting</dt>
+        <dd>Checking roll under 49.50 with a 1% edge over 100 bets.</dd>
+      </dl>
+      <p>"Ahead" means the total paid out is more than the total staked. A result that only breaks even, such as 50 wins out of 100 at 2x, doesn't count.</p>
+
+      <h2>What a run of bets looks like</h2>
+      <p>The expected loss grows in a straight line, 1.01% of everything you wager. With bets of 1, that's about 0.10 after 10 bets, 1.01 after 100 and 10.10 after 1,000, whichever target you play. Your chance of being ahead behaves differently, because it depends on how spread out the results are:</p>
+      <table>
+        <caption>Chance of being ahead after a run of identical bets, 1% stated edge</caption>
+        <thead>
+          <tr>
+            <th>Bets</th>
+            <th>under 10.00 (9.9x)</th>
+            <th>under 49.50 (2x)</th>
+            <th>under 90.00 (1.1x)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>10</td><td>26.39%</td><td>36.46%</td><td>34.83%</td></tr>
+          <tr><td>100</td><td>41.67%</td><td>42.03%</td><td>45.01%</td></tr>
+          <tr><td>1,000</td><td>43.14%</td><td>36.28%</td><td>15.60%</td></tr>
+        </tbody>
+      </table>
+      <p>At 9.9x the chance of being ahead even creeps up over the first 1,000 bets, because one win covers nine losses, yet more than half of those runs still end down. A safe-looking 90% target wins nine rolls in ten and still leaves you ahead after 1,000 bets only 15.60% of the time, since the small edge piles up without big wins to hide it. None of these numbers reaches 50%.</p>
+      <p>The same holds for streak-based systems. Doubling the stake after each loss turns many small wins into one rare, large loss, and on a 2x bet the chance of ten losses in a row is about 0.11%, roughly 1 in 926. The simulator for testing betting systems shows how often that wipes out a bankroll.</p>
+
+      <h2>Where the roll comes from</h2>
+      <p>Crypto dice games are usually built to be provably fair. Before you bet, the site commits to a secret server seed by publishing its SHA-256 hash. Your client seed and a bet counter called the nonce are combined with it through HMAC-SHA256, a keyed hash defined in <a href="https://www.rfc-editor.org/rfc/rfc2104.html">RFC 2104</a>, and the first four bytes of the result become a whole number n from 0 to 4,294,967,295. The roll is then</p>
+      <p>roll = floor(n × 10,001 ÷ 2<sup>32</sup>) ÷ 100</p>
+      <p>which spreads the 2<sup>32</sup> possible values over the 10,001 results almost evenly, 429,453 or 429,454 inputs each. With the reference seeds in our open <a href="https://github.com/LabelGeneralTypify/provably-fair-algorithm">provably fair algorithm repository</a>, nonce 0 gives the bytes 22ecf0c7, n = 585,953,479 and a roll of 13.64, so a bet under 49.50 would win.</p>
+      <p>Once the server seed is revealed, you can repeat that calculation for every bet you placed. Our step-by-step guide to verifying provably fair dice walks through a full check, and the <a href="../how-provably-fair-works/">explanation of commit and reveal</a> covers why the site can't swap the seed afterwards. Sites differ in the details, such as whether the nonce starts at 0 or 1, so always check against the formula your game publishes. A roll that checks out is honest, and it still pays 0.9899 per unit.</p>
+
+      <h2>Other dice gambling games online</h2>
+      <p>The word "dice" also covers games played with real gambling dice or animated ones. Craps uses two dice, and the basic pass line bet wins 244 times in 495, which leaves the house 1.41%. Sic bo uses three dice, and its small bet on totals from 4 to 10, with triples excluded, wins on 105 of the 216 outcomes for an edge of 2.78%. Both are calculated from the dice alone, assuming the even-money payouts most tables use.</p>
+      <p>Crypto dice is the simplest of the three to price, since the edge is the same whatever you choose, while craps and sic bo mix bets with very different edges on one table. Our overview of gambling games played with two and three dice works through those tables bet by bet. If you're wondering about a private game for money with friends, we look at whether rolling dice is gambling under Canadian law separately.</p>
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Dice gambling questions</h2>
+      <h3>How do you play dice gambling online?</h3>
+      <p>Choose a stake, set a target between 0.00 and 100.00 and say whether the roll has to land under or over it. The game shows your win chance and the multiplier, then rolls once. If the result is on your side of the target you're paid stake times multiplier; if not, you lose the stake.</p>
+      <h3>What are the dice gambling rules for roll under and roll over?</h3>
+      <p>Roll under 49.50 wins on every result from 0.00 to 49.49, and roll over 50.50 wins on 50.51 to 100.00. Both cover 4,950 of the 10,001 possible results and pay 2x with a 1% house edge. A roll that lands exactly on the target loses.</p>
+      <h3>What is the house edge in online dice gambling?</h3>
+      <p>A stated 1% is the usual figure, and the multiplier is set to 0.99 divided by the win chance. On a roll from 0.00 to 100.00 there are 10,001 results while the chance is shown out of 10,000, so the real return is 0.9899 per unit and the real edge is 1.01% at every target.</p>
+      <h3>Can a betting system beat online dice?</h3>
+      <p>No. Each roll is independent and every target returns the same 0.9899 per unit, so doubling after a loss, switching sides or chasing streaks only changes how your results are spread out. The average loss per unit wagered stays the same.</p>
+      <h3>Is online dice gambling fair?</h3>
+      <p>A provably fair dice game lets you check afterwards that a roll came from the seeds committed before the bet, so the site couldn't change it. That proves the roll wasn't tampered with. It doesn't remove the house edge, which is written into the payout.</p>
+
+      <h2>Count the results yourself</h2>
+      <p>This Python 3 script counts, for each bet, how many of the 2<sup>32</sup> hash values give a winning roll, then multiplies by the payout:</p>
+      <pre><code>N = 2 ** 32
+
+def inputs_below(r):
+    # how many n give floor(n * 10001 / N) &lt; r
+    return -(-r * N // 10001)
+
+def bet(side, target, edge_bp=100):
+    t = round(target * 100)
+    if side == "under":
+        chance_bp, wins = t, inputs_below(t)
+    else:
+        chance_bp, wins = 10000 - t, N - inputs_below(t + 1)
+    mult = (10000 - edge_bp) * 10000 // chance_bp / 10000
+    return mult, wins / N, mult * wins / N
+
+for side, target in [("under", 2), ("under", 10), ("under", 49.5),
+                     ("over", 50.5), ("under", 90), ("under", 98)]:
+    m, p, ret = bet(side, target)
+    print(side, target, m, round(p * 100, 4), round(ret, 4))</code></pre>
+      <p>It prints:</p>
+      <pre><code>under 2 49.5 1.9998 0.9899
+under 10 9.9 9.999 0.9899
+under 49.5 2.0 49.4951 0.9899
+over 50.5 2.0 49.4951 0.9899
+under 90 1.1 89.991 0.9899
+under 98 1.0102 97.9902 0.9899</code></pre>
+      <p>The numbers match the tables in our <a href="https://github.com/LabelGeneralTypify/dice-odds-calculator">open dice odds library</a>. Every line lands on 0.9899, so the choice of target only changes how bumpy the ride is. For more of the math behind crypto games, head back to the <a href="../index.html">Provably Fair Guide</a> home page.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      /* core: pure functions, tested in Node */
+      var N32 = 4294967296n;
+      function inputsBelow(r) { /* n with floor(n * 10001 / 2^32) < r */
+        var a = BigInt(r) * N32;
+        return (a + 10000n) / 10001n;
+      }
+      function diceBet(side, targetHundredths, edgeBp) {
+        var t = targetHundredths, chanceBp, wins, from, to, results;
+        if (side === "under") {
+          chanceBp = t; wins = inputsBelow(t); from = 0; to = t - 1; results = t;
+        } else {
+          chanceBp = 10000 - t; wins = N32 - inputsBelow(t + 1); from = t + 1; to = 10000; results = 10000 - t;
+        }
+        if (chanceBp < 1 || chanceBp > 9800) return null;
+        var mult4 = Math.floor((10000 - edgeBp) * 10000 / chanceBp);
+        var p = Number(wins) / 4294967296;
+        return { chanceBp: chanceBp, from: from, to: to, results: results, mult4: mult4, p: p, ret: mult4 / 10000 * p };
+      }
+      function chanceAhead(n, p, mult4) {
+        /* ahead when k * mult > n, i.e. k * mult4 > n * 10000 */
+        var kmin = Math.floor(n * 10000 / mult4) + 1;
+        if (kmin > n) return 0;
+        var lf = [0];
+        for (var i = 1; i <= n; i++) lf[i] = lf[i - 1] + Math.log(i);
+        var lp = Math.log(p), lq = Math.log(1 - p), s = 0;
+        for (var k = kmin; k <= n; k++) s += Math.exp(lf[n] - lf[k] - lf[n - k] + k * lp + (n - k) * lq);
+        return Math.min(1, s);
+      }
+      if (typeof module !== "undefined") { module.exports = { diceBet: diceBet, chanceAhead: chanceAhead }; return; }
+      /* page */
+      function h(x) { return (x / 100).toFixed(2); }
+      function row(out, dt, dd, cls) {
+        var t = document.createElement("dt"); t.textContent = dt;
+        var d = document.createElement("dd"); d.textContent = dd; if (cls) d.className = cls;
+        out.appendChild(t); out.appendChild(d);
+      }
+      var form = document.getElementById("betcheck"), out = document.getElementById("betout");
+      function run(ev) {
+        if (ev) ev.preventDefault();
+        var side = form.elements.side.value;
+        var target = Number(form.elements.target.value), edge = Number(form.elements.edge.value), n = Number(form.elements.bets.value);
+        out.innerHTML = "";
+        var t = Math.round(target * 100);
+        if (!(t >= 1 && t <= 9999) || Math.abs(target * 100 - t) > 1e-6) { row(out, "Check the input", "Use a target from 0.01 to 99.99 in steps of 0.01.", "bad"); return; }
+        if (!(edge >= 0 && edge <= 5)) { row(out, "Check the input", "Use a house edge from 0 to 5%.", "bad"); return; }
+        if (!Number.isInteger(n) || n < 1 || n > 10000) { row(out, "Check the input", "Number of bets must be a whole number from 1 to 10,000.", "bad"); return; }
+        var b = diceBet(side, t, Math.round(edge * 100));
+        if (!b) { row(out, "Check the input", "That target gives a win chance outside 0.01% to 98%. Most games don't accept it.", "bad"); return; }
+        row(out, "Winning rolls", h(b.from) + " to " + h(b.to) + " (" + b.results.toLocaleString("en-CA") + " of 10,001 results)", "ok");
+        row(out, "Shown win chance", (b.chanceBp / 100).toFixed(2) + "%");
+        row(out, "Real win chance", (b.p * 100).toFixed(4) + "%");
+        row(out, "Multiplier", (b.mult4 / 10000).toFixed(4) + "x");
+        row(out, "Return per 1 wagered", b.ret.toFixed(4));
+        row(out, "Expected loss over " + n.toLocaleString("en-CA") + " bets of 1", (n * (1 - b.ret)).toFixed(2), "bad");
+        row(out, "Chance of being ahead after " + n.toLocaleString("en-CA") + " bets", (chanceAhead(n, b.p, b.mult4) * 100).toFixed(2) + "%");
+      }
+      form.addEventListener("submit", run);
+      run();
+    })();
+  </script>
+</body>
+</html>

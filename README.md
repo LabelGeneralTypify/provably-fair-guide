@@ -160,6 +160,7 @@ A [crash game](docs/crash-game/index.html) is a bet on a multiplier that climbs 
 - [Keno](docs/keno/index.html)
 - [Keno odds](docs/keno-odds/index.html)
 - [Dice odds calculator](docs/dice-odds-calculator/index.html)
+- [Dice gambling: crypto dice rules, payout formula and house edge](docs/dice-gambling/index.html)
 - [Keno smart pick](docs/keno-smart-pick/index.html)
 - [How to play keno](docs/how-to-play-keno/index.html)
 - [Free keno](docs/free-keno/index.html)
@@ -170,6 +171,7 @@ A [crash game](docs/crash-game/index.html) is a bet on a multiplier that climbs 
 - [Plinko en español](docs/es/plinko/index.html)
 - [Aviator en español](docs/es/aviator/index.html)
 - [Plinko juego online: simulador con probabilidades reales](docs/es/plinko-juego/index.html)
+- [Plinko free: demo gratis sin dinero y sin registro](docs/es/plinko-gratis/index.html)
 - [Coin flip online: lanza una moneda justa y verificable](docs/es/coin-flip-online/index.html)
 - [Plinko casino: cómo revisar el sitio antes de jugar](docs/es/plinko-casino/index.html)
 - [¿Plinko es seguro? Cómo saber si un Plinko es confiable](docs/es/plinko-es-seguro/index.html)
@@ -184,6 +186,7 @@ A [crash game](docs/crash-game/index.html) is a bet on a multiplier that climbs 
 - [HMAC SHA256: sign, verify and test vectors](docs/hmac-sha256/index.html)
 - [SHA256 checksum: verify a file or a published seed list](docs/sha256-checksum/index.html)
 - [SHA256 decrypt: why hashes can't be reversed](docs/sha256-decrypt/index.html)
+- [SHA256 encryption? Why hashing isn't encryption](docs/sha256-encryption/index.html)
 - [MD5 vs SHA256 vs SHA1 vs SHA512: which to trust](docs/md5-vs-sha256/index.html)
 - [SHA256](docs/sha256/index.html)
 

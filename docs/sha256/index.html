@@ -261,7 +261,7 @@ a = T1 + T2</code></pre>
       <h3>What is an example of a SHA256 hash?</h3>
       <p>The 19-byte string <code>pf-server-seed-demo</code> hashes to <code>db7c72760fd40ed6d97eb1b178f16111bebc06904d510b665b0b050d89f9ce1e</code>. Two standard check values: the empty message gives <code>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code>, and <code>abc</code> gives <code>ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad</code>.</p>
       <h3>Is SHA256 encryption?</h3>
-      <p>No. SHA-256 uses no key and runs only one way, from the message to the digest. Encryption is reversible: with the right key you get the original message back. That's the core difference between hashing and encryption.</p>
+      <p>No. SHA-256 uses no key and runs only one way, from the message to the digest. Encryption is reversible: with the right key you get the original message back. That's the core difference between <a href="../sha256-encryption/">hashing and encryption</a>.</p>
       <h3>Can you reverse a SHA256 hash?</h3>
       <p>No. FIPS 180-4 calls SHA-256 a one-way hash function, so there's no practical way to work the message back out of the digest. All you can do is guess candidate strings and hash them forward until one matches, and that search is what people really mean by <a href="../sha256-decrypt/">decrypting a SHA256 hash</a>.</p>
 

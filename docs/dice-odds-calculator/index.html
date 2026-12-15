@@ -209,7 +209,7 @@
 
       <h2>Crypto dice: roll-under odds and payouts</h2>
       <p>Crypto dice drops the physical dice altogether. A typical game rolls a number from 0.00 to 99.99, you choose a target, and you win if the roll comes in under it. Some versions let you roll over a target instead, which mirrors the same math. In provably fair dice the roll comes from a server seed, a client seed and a nonce, and our guide to provably fair dice explains how a roll is derived from them.</p>
-      <p>Since there are 10,000 possible rolls, a target of 50 wins on 5,000 of them, exactly a 50% chance. The game then sets the multiplier so that win chance × multiplier equals 1 minus the house edge. Enter your own target and the edge stated in the game's rules:</p>
+      <p>Since there are 10,000 possible rolls, a target of 50 wins on 5,000 of them, exactly a 50% chance. The game then sets the multiplier so that win chance × multiplier equals 1 minus the house edge. Enter your own target and the edge stated in the game's rules: Some games draw from 0.00 to 100.00 instead, which gives 10,001 possible rolls. A target of 50 then wins on 5,000 of them, a 49.995% chance, so the same 1.98x pays back about 0.9899 rather than 0.99.</p>
       <form id="dicecalc" class="calc">
         <label>Roll under
           <input name="target" type="number" min="0.01" max="98" step="0.01" value="50" inputmode="decimal">
@@ -254,7 +254,7 @@
 
       <h2>Why no target changes the edge</h2>
       <p>Every roll is independent of the last one, so ten misses in a row don't make the next roll any more likely to come in under your target. That rules out the usual systems. Doubling after a loss, switching targets after a streak or betting more on a "hot" number all leave the chance of each roll exactly where it was, and each bet still returns 1 minus the edge on average. Over 100 bets of 1 at a 1% edge you should expect to be down about 1, and the more bets you place, the closer your average loss per bet tends to settle at 1% of the amount.</p>
-      <p>Physical dice games work the same way. In craps most bets pay less than the true odds from the two-dice table, and no mix of bets takes the expectation above zero. If you want a wider look at how dice betting works and what each game returns, start with our article on dice gambling.</p>
+      <p>Physical dice games work the same way. In craps most bets pay less than the true odds from the two-dice table, and no mix of bets takes the expectation above zero. If you want a wider look at how dice betting works and what each game returns, start with our article on <a href="../dice-gambling/">dice gambling</a>.</p>
 
       <h2>Dice odds questions</h2>
       <h3>What are the odds of rolling a 7 with two dice?</h3>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SHA256 Encryption? Why Hashing Isn't Encryption</title>
+  <meta name="description" content="SHA256 encryption doesn't exist: SHA-256 is a one-way hash. See how hashing, encoding and encryption differ and encrypt text with AES-256 in your browser.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/sha256-encryption/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="SHA256 Encryption? Why Hashing Isn't Encryption">
+  <meta property="og:description" content="SHA256 encryption doesn't exist: SHA-256 is a one-way hash. See how hashing, encoding and encryption differ and encrypt text with AES-256 in your browser.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/sha256-encryption/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/sha256-encryption/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/sha256-encryption/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    form.calc textarea {
+      display: block;
+      width: 100%;
+      margin-top: 0.3rem;
+      font: 0.92rem/1.4 "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 0.45rem 0.55rem;
+      resize: vertical;
+    }
+    form.calc button + button { margin-left: 0.5rem; }
+    form.calc button:disabled { opacity: 0.45; cursor: default; }
+    dl.out dd { word-break: break-all; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "SHA256 Encryption? Why Hashing Isn't Encryption",
+        "description": "SHA256 encryption doesn't exist: SHA-256 is a one-way hash. See how hashing, encoding and encryption differ and encrypt text with AES-256 in your browser.",
+        "datePublished": "2026-12-14",
+        "dateModified": "2026-12-14",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/sha256-encryption/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/sha256-encryption/",
+        "author": {
+          "@type": "Organization",
+          "name": "Provably Fair Guide"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Provably Fair Guide"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Hash vs encrypt demo",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Any modern web browser",
+        "description": "Hashes text with SHA-256 and encrypts the same text with AES-256-GCM in the browser, so you can see which output can be turned back into the original.",
+        "url": "https://labelgeneraltypify.github.io/provably-fair-guide/sha256-encryption/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "CAD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is SHA256 an encryption algorithm?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. SHA-256 is a hash function from NIST's FIPS 180-4. It takes no key and turns any input into a fixed 256-bit digest that can't be turned back into the input. Encryption, such as AES, uses a key and is built so the key holder can recover the original data."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between SHA256 and AES-256?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SHA-256 is a hash with a 256-bit output and no key. AES-256 is a block cipher with a 256-bit key that encrypts data in 128-bit blocks and decrypts it again with the same key. The shared number means the output size for SHA-256 and the key size for AES-256."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I encode a string to SHA256?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Turn the string into bytes, almost always UTF-8, run SHA-256 over those bytes and write the 32-byte result as 64 hex characters or 44 Base64 characters. The word hello gives 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824. A capital letter or a trailing newline gives a completely different hash."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I convert a SHA256 hash back to text?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A SHA256 converter only works one way, from text to hash. You can convert the hash between hex and Base64, because both are spellings of the same 32 bytes, but neither gives you the original text. Online tools that claim to do it only look the hash up in lists of common inputs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I encrypt or hash passwords?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hash them, but not with a single plain SHA-256. A service only needs to check a password, never read it back, so it stores a salted hash from a deliberately slow password hashing scheme. Encryption would let anyone who obtains the key read every password at once."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../crash-game-algorithm/">Crash game algorithm</a>
+        <span aria-current="page">SHA256 encryption</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 14 December 2026</p>
+      <h1>SHA256 Encryption: Why a Hash Is Not a Cipher</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="SHA-256 encryption: streams of data pouring into a glowing hash machine">
+      <p class="lead">There's no such thing as SHA256 encryption. SHA-256 is a hash function, so it turns any text or file into a fixed 256-bit fingerprint, and no key or password exists that turns that fingerprint back into the original. If you need to hide data and read it again later, you want a cipher such as AES-256-GCM, and SHA-256 at most plays a supporting role inside it.</p>
+      <p>People mix the two up for honest reasons. Both come from the same corner of cryptography, both produce scrambled-looking output, and many tools file hashing under "encrypt". The demo below hashes and encrypts the same text side by side, and further down you'll see what "SHA256 encode" really means and what to use when you do need encryption.</p>
+
+      <h2>Hashing, encoding and encryption compared</h2>
+      <p>Three different operations hide behind the loose phrase "encrypt with SHA256". Encoding changes how data is written, hashing summarizes it and throws the rest away, and encryption locks it so only a key can open it. The quickest way to tell them apart is to ask whether there's a key and whether the result can be reversed.</p>
+      <table>
+        <caption>Three operations that often get called "encryption"</caption>
+        <thead>
+          <tr>
+            <th>Operation</th>
+            <th>Key?</th>
+            <th>Reversible?</th>
+            <th>Output</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Encoding (hex, Base64)</td><td>No</td><td>Yes, by anyone</td><td>Same data, longer spelling</td></tr>
+          <tr><td>Hashing (SHA-256)</td><td>No</td><td>No</td><td>Always 32 bytes</td></tr>
+          <tr><td>Encryption (AES-256-GCM)</td><td>Yes</td><td>Yes, with the key</td><td>About as long as the input</td></tr>
+        </tbody>
+      </table>
+      <p>The output column shows the real difference. <a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final">FIPS 180-4</a>, the NIST standard that defines SHA-256, accepts any message shorter than 2<sup>64</sup> bits and always returns 256 bits. A one-megabyte document and a single letter both come out as 64 hex characters, so most of the document simply isn't in the hash. A cipher can't work that way, because to give the data back its output has to carry all of it.</p>
+      <p>Hashing is also deterministic and public. Everyone who hashes <code>hello</code> gets the same digest, which is exactly what makes a hash useful for checking things and useless for keeping them secret. If the input is short or guessable, an attacker just hashes guesses until one matches, which is all that SHA256 "decrypt" sites do, as we explain in <a href="../sha256-decrypt/">why a SHA256 hash can't be decrypted</a>.</p>
+
+      <h2>Hash and encrypt the same text in your browser</h2>
+      <p>Type something, pick a password, and press both buttons. The hash stays the same every time you press it, and there's no field to undo it. The ciphertext changes on every press, because each run picks a fresh random salt and IV, yet the matching password always brings the text back. Everything runs in your browser through its built-in Web Crypto API, and nothing is sent anywhere.</p>
+      <form id="he" class="calc">
+        <label>Text
+          <textarea name="text" rows="2" spellcheck="false">server seed 7f3a</textarea>
+        </label>
+        <label>Password for encryption
+          <input name="pw" value="correct horse battery staple" autocomplete="off" spellcheck="false">
+          <span class="hint">The demo turns the password into a 256-bit AES key with PBKDF2-HMAC-SHA256 and 600,000 iterations, so encrypting takes a moment.</span>
+        </label>
+        <button type="button" id="hashbtn">Hash with SHA-256</button>
+        <button type="button" id="encbtn">Encrypt with AES-256-GCM</button>
+      </form>
+      <dl class="out" id="heout" aria-live="polite">
+        <dt>Waiting</dt>
+        <dd>Press a button to see both outputs.</dd>
+      </dl>
+      <form id="dec" class="calc">
+        <label>Ciphertext to decrypt (Base64)
+          <textarea name="blob" rows="3" spellcheck="false"></textarea>
+          <span class="hint">Encrypting fills this in. Change the password above or a single character here, and decryption fails instead of returning garbage.</span>
+        </label>
+        <button type="submit" id="decbtn">Decrypt</button>
+      </form>
+      <dl class="out" id="decout" aria-live="polite">
+        <dt>Waiting</dt>
+        <dd>Encrypt something first.</dd>
+      </dl>
+      <noscript><p>The demo needs JavaScript. The Node.js script near the end of the page does the same thing.</p></noscript>
+      <p>With the default text, the hash is always <code>05eabfe9caa0bd3ee773fdce421874d7fc5c8347da1027ab7b60e75c735457b3</code>. The ciphertext is 80 Base64 characters, holding 60 bytes: a 16-byte salt, a 12-byte IV, the 16 encrypted bytes of the text and a 16-byte authentication tag. Add a word to the text and the ciphertext grows with it, while the hash stays at 64 hex characters whatever you type.</p>
+
+      <h2>What "SHA256 encode" and a SHA256 converter really do</h2>
+      <p>To SHA256 encode a string means to hash it and write the result in a readable form. It takes three steps. First the text becomes bytes, almost always in UTF-8, so <code>hello</code> is 5 bytes and <code>héllo</code> is 6, since the accented letter needs two. Then SHA-256 runs over those bytes and returns 32 bytes. Finally those bytes are written out, usually as 64 hex characters, sometimes as 44 Base64 characters.</p>
+      <table>
+        <caption>The same SHA-256 digests in hex and Base64</caption>
+        <thead>
+          <tr>
+            <th>Input</th>
+            <th>SHA-256 in hex</th>
+            <th>SHA-256 in Base64</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>hello</code></td><td><code>2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824</code></td><td><code>LPJNul+wow4m6DsqxbninhsWHlwfp0JecwQzYpOLmCQ=</code></td></tr>
+          <tr><td><code>Hello</code></td><td><code>185f8db32271fe25f561a6fc938b2e264306ec304eda518007d1764826381969</code></td><td><code>GF+NsyJx/iX1Yab8k4suJkMG7DBO2lGAB9F2SCY4GWk=</code></td></tr>
+          <tr><td><code>hello</code> + newline</td><td><code>5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03</code></td><td><code>WJG1tSLV3whtD/CxEPvZ0hu0/HFjrzTQgoai6Eb2vgM=</code></td></tr>
+          <tr><td>empty string</td><td><code>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code></td><td><code>47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=</code></td></tr>
+        </tbody>
+      </table>
+      <p>Changing one capital letter flips 125 of the 256 bits between the first two rows, about half, as a good hash should. The third row is the classic surprise. Piping <code>echo hello</code> into a hashing command adds a newline, so the command line and an online box give different answers for what looks like the same word.</p>
+      <p>So a SHA256 converter can only go one way, from text to digest. The one conversion it can do in both directions is between hex and Base64, because those are just two spellings of the same 32 bytes. If you want to hash your own strings or files without leaving the browser, our SHA256 hash calculator does that, and the explainer on <a href="../sha256/">how the SHA256 hash function works</a> follows the bytes through all 64 rounds.</p>
+
+      <h2>Why the two get confused</h2>
+      <p>SHA-256 really does show up inside encryption systems, just never as the part that encrypts. TLS, the protocol behind the https padlock, is a good example. Version 1.3, defined in RFC 8446, names its cipher suites like <code>TLS_AES_128_GCM_SHA256</code> and <code>TLS_CHACHA20_POLY1305_SHA256</code>. The AES or ChaCha20 part encrypts your traffic, and the SHA-256 part is the hash used to derive keys with HKDF. The name lists both, which is enough to make people think SHA256 encrypts.</p>
+      <p>The number 256 adds to the muddle. In SHA-256 it's the size of the output. In AES-256 it's the size of the key. <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf">FIPS 197</a> describes AES as a symmetric block cipher that encrypts and decrypts data in 128-bit blocks, with keys of 128, 192 or 256 bits and 10, 12 or 14 rounds respectively. The two numbers just happen to match.</p>
+      <p>There's a deeper family resemblance too. SHA-256's compression step works a lot like a block cipher, with each message block acting as the key that scrambles the current state. The step that makes it one-way comes at the end of every block, where FIPS 180-4 adds the scrambled result back onto the starting value. Once those two are added together, you can't separate them again. You can check that final addition line by line in our open-source <a href="https://github.com/LabelGeneralTypify/sha256">SHA256 from scratch</a> repository, which implements every step in plain Python and tests each round against NIST's worked examples.</p>
+
+      <h2>When you actually need encryption</h2>
+      <p>If the goal is to store or send something and read it again later, skip SHA-256 and use authenticated encryption. Two choices cover almost every case today, AES-256-GCM and ChaCha20-Poly1305. Both ship with OpenSSL, Node and Python's widely used <code>cryptography</code> package, and browsers offer AES-GCM through the Web Crypto API, so you never need to write your own.</p>
+      <ul>
+        <li><strong>Make a real key.</strong> AES-256 wants 32 random bytes. If you start from a password, run it through a key derivation function such as PBKDF2, scrypt or Argon2 with a random salt, as the demo does. Hashing the password once with SHA-256 gives a key of the right length but makes guessing it cheap.</li>
+        <li><strong>Never reuse an IV with the same key.</strong> NIST SP 800-38D, the GCM standard, recommends 96-bit IVs and warns that a repeated IV under the same key can wipe out almost all of GCM's security. A fresh random 12-byte IV per message is the simple fix.</li>
+        <li><strong>Keep the tag and check it.</strong> The 16-byte tag is what makes GCM refuse a wrong password or a tampered byte, as the demo shows. Store it with the ciphertext, salt and IV.</li>
+      </ul>
+      <p>Sometimes encryption isn't what you need either. If you only want to prove that a message wasn't changed and came from someone holding a shared secret, a keyed hash fits better, and <a href="../hmac-sha256/">HMAC-SHA256</a> is the standard way to build one. For passwords, the right tool is a salted, deliberately slow hash, because the service only ever needs to check a password, never read it back. And to confirm that a download arrived intact, a plain <a href="../sha256-checksum/">SHA256 checksum</a> does the job without any key.</p>
+
+      <h2>Hashing and encryption at an online casino</h2>
+      <p>A crypto casino uses both, for different jobs. The connection to the site is encrypted with TLS, which keeps your login and balance away from anyone on the same network. Fair play is checked with hashing, and that's where SHA-256 earns its place.</p>
+      <p>Before you bet, a provably fair game shows you the SHA-256 hash of a secret server seed. That hash is a commitment. It reveals nothing useful about the seed, but once the seed is revealed after you rotate it, anyone can hash it and see whether it matches what was shown earlier. Encryption would be the wrong tool here. A ciphertext is meant to be opened by whoever holds the key, and the game would ask you to trust that the key it reveals later is the one it used. A hash needs no such trust, because the function is public and finding a second seed with the same SHA-256 is computationally infeasible. Results themselves are usually computed from the server seed, your client seed and a nonce with HMAC-SHA256, and our guide on <a href="../how-provably-fair-works/">how provably fair games work</a> walks through the whole sequence.</p>
+      <p>Hashing proves the results weren't changed after you bet. It doesn't change the odds. Every casino game keeps a house edge, so your expected result over many bets is a loss, and no seed choice or betting pattern moves that.</p>
+
+      <h2>SHA256 encryption questions</h2>
+      <h3>Is SHA256 an encryption algorithm?</h3>
+      <p>No. SHA-256 is a hash function from NIST's FIPS 180-4. It takes no key and turns any input into a fixed 256-bit digest that can't be turned back into the input. Encryption, such as AES, uses a key and is built so the key holder can recover the original data.</p>
+      <h3>What is the difference between SHA256 and AES-256?</h3>
+      <p>SHA-256 is a hash with a 256-bit output and no key. AES-256 is a block cipher with a 256-bit key that encrypts data in 128-bit blocks and decrypts it again with the same key. The shared number means the output size for SHA-256 and the key size for AES-256.</p>
+      <h3>How do I encode a string to SHA256?</h3>
+      <p>Turn the string into bytes, almost always UTF-8, run SHA-256 over those bytes and write the 32-byte result as 64 hex characters or 44 Base64 characters. The word hello gives 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824. A capital letter or a trailing newline gives a completely different hash.</p>
+      <h3>Can I convert a SHA256 hash back to text?</h3>
+      <p>No. A SHA256 converter only works one way, from text to hash. You can convert the hash between hex and Base64, because both are spellings of the same 32 bytes, but neither gives you the original text. Online tools that claim to do it only look the hash up in lists of common inputs.</p>
+      <h3>Should I encrypt or hash passwords?</h3>
+      <p>Hash them, but not with a single plain SHA-256. A service only needs to check a password, never read it back, so it stores a salted hash from a deliberately slow password hashing scheme. Encryption would let anyone who obtains the key read every password at once.</p>
+
+      <h2>Hash, encrypt and decrypt in Node.js</h2>
+      <p>The same three steps outside the browser, with nothing but Node's built-in <code>crypto</code> module. The output format matches the demo, so a ciphertext from one opens in the other with the same password.</p>
+      <pre><code>const crypto = require("crypto");
+const text = "server seed 7f3a";
+const password = "correct horse battery staple";
+
+// 1. Hash: no key, fixed 32-byte output, no way back
+const digest = crypto.createHash("sha256").update(text, "utf8").digest("hex");
+console.log("sha256 :", digest);
+
+// 2. Encrypt: AES-256-GCM with a key derived from the password
+const salt = crypto.randomBytes(16);
+const iv = crypto.randomBytes(12);
+const key = crypto.pbkdf2Sync(password, salt, 600000, 32, "sha256");
+const cipher = crypto.createCipheriv("aes-256-gcm", key, iv);
+const ct = Buffer.concat([cipher.update(text, "utf8"), cipher.final()]);
+const blob = Buffer.concat([salt, iv, ct, cipher.getAuthTag()]).toString("base64");
+console.log("cipher :", blob);
+
+// 3. Decrypt: same password, same salt, same IV, tag must match
+const raw = Buffer.from(blob, "base64");
+const body = raw.subarray(28, raw.length - 16);
+const k2 = crypto.pbkdf2Sync(password, raw.subarray(0, 16), 600000, 32, "sha256");
+const decipher = crypto.createDecipheriv("aes-256-gcm", k2, raw.subarray(16, 28));
+decipher.setAuthTag(raw.subarray(raw.length - 16));
+console.log("plain  :", Buffer.concat([decipher.update(body), decipher.final()]).toString("utf8"));</code></pre>
+      <p>One run printed:</p>
+      <pre><code>sha256 : 05eabfe9caa0bd3ee773fdce421874d7fc5c8347da1027ab7b60e75c735457b3
+cipher : sIesQ/kZFVjRgRBKvSy5JIgDLoL6wVd82sgU+wsC+sbM2w6CJrJgiuW9OtmY53McD1nHHX6RHie+k75K
+plain  : server seed 7f3a</code></pre>
+      <p>Run it again and the first line repeats exactly while the second comes out different, which is the whole difference between a hash and a cipher in two lines of output. For more on how hashes keep games honest, go back to the <a href="../index.html">Provably Fair Guide</a> home page.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var ITER = 600000;
+    function toB64(bytes) {
+      var s = "";
+      for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+      return btoa(s);
+    }
+    function fromB64(str) {
+      var s = atob(str.replace(/\s+/g, "")), out = new Uint8Array(s.length);
+      for (var i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+      return out;
+    }
+    function toHex(bytes) {
+      return Array.from(bytes, function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+    }
+    async function sha256(text) {
+      var bytes = new TextEncoder().encode(text);
+      var d = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+      return { inputBytes: bytes.length, hex: toHex(d), b64: toB64(d) };
+    }
+    async function deriveKey(password, salt) {
+      var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+      return crypto.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: ITER, hash: "SHA-256" },
+        base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+    }
+    // Output: Base64 of salt (16 bytes) | IV (12 bytes) | ciphertext | 16-byte tag
+    async function encrypt(text, password) {
+      var salt = crypto.getRandomValues(new Uint8Array(16));
+      var iv = crypto.getRandomValues(new Uint8Array(12));
+      var key = await deriveKey(password, salt);
+      var ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, new TextEncoder().encode(text)));
+      var blob = new Uint8Array(28 + ct.length);
+      blob.set(salt, 0); blob.set(iv, 16); blob.set(ct, 28);
+      return toB64(blob);
+    }
+    async function decrypt(b64, password) {
+      var blob = fromB64(b64);
+      if (blob.length < 44) throw new Error("too short");
+      var key = await deriveKey(password, blob.slice(0, 16));
+      var pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: blob.slice(16, 28) }, key, blob.slice(28));
+      return new TextDecoder().decode(pt);
+    }
+
+    var form = document.getElementById("he"), out = document.getElementById("heout");
+    var dform = document.getElementById("dec"), dout = document.getElementById("decout");
+    var last = {};
+    function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+    function show(el, rows) {
+      el.innerHTML = rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("");
+    }
+    function ready(el) {
+      if (globalThis.crypto && crypto.subtle) return true;
+      show(el, [["Can't run here", "Open this page over https so the browser's Web Crypto API is available."]]);
+      return false;
+    }
+    function render() {
+      var rows = [];
+      if (last.hash) rows.push(["SHA-256, hex (" + last.hash.inputBytes + " input bytes)", last.hash.hex],
+        ["SHA-256, Base64", last.hash.b64]);
+      if (last.blob) rows.push(["AES-256-GCM ciphertext (" + fromB64(last.blob).length + " bytes)", last.blob]);
+      show(out, rows);
+    }
+    document.getElementById("hashbtn").addEventListener("click", async function () {
+      if (!ready(out)) return;
+      last.hash = await sha256(form.text.value);
+      render();
+    });
+    document.getElementById("encbtn").addEventListener("click", async function () {
+      if (!ready(out)) return;
+      var btn = this;
+      btn.disabled = true;
+      show(out, [["Encrypting", "Deriving the key from your password…"]]);
+      try {
+        last.blob = await encrypt(form.text.value, form.pw.value);
+        dform.blob.value = last.blob;
+        render();
+        show(dout, [["Ready", "Press Decrypt to get the text back."]]);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+    dform.addEventListener("submit", async function (ev) {
+      ev.preventDefault();
+      if (!ready(dout)) return;
+      var btn = document.getElementById("decbtn");
+      btn.disabled = true;
+      show(dout, [["Decrypting", "Deriving the key from your password…"]]);
+      try {
+        var text = await decrypt(dform.blob.value.trim(), form.pw.value);
+        show(dout, [["Decrypted", "<span class=\"ok\">" + esc(text) + "</span>"]]);
+      } catch (e) {
+        show(dout, [["Failed", "<span class=\"bad\">Wrong password, or the ciphertext was changed or cut short.</span> GCM refuses to return anything rather than return wrong text."]]);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
