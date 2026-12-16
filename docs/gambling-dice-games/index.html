@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gambling Dice Games: Probabilities for 2 and 3 Dice</title>
+  <meta name="description" content="Gambling dice games compared: craps, sic bo, chuck-a-luck and crypto dice, with each main bet's payout and house edge counted over every possible roll.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/gambling-dice-games/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Gambling Dice Games: Probabilities for 2 and 3 Dice">
+  <meta property="og:description" content="Gambling dice games compared: craps, sic bo, chuck-a-luck and crypto dice, with each main bet's payout and house edge counted over every possible roll.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/gambling-dice-games/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/gambling-dice-games/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/gambling-dice-games/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Gambling Dice Games: Probabilities for 2 and 3 Dice",
+        "description": "Gambling dice games compared: craps, sic bo, chuck-a-luck and crypto dice, with each main bet's payout and house edge counted over every possible roll.",
+        "datePublished": "2026-12-17",
+        "dateModified": "2026-12-17",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/gambling-dice-games/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/gambling-dice-games/",
+        "author": {"@type": "Organization", "name": "Provably Fair Guide"},
+        "publisher": {"@type": "Organization", "name": "Provably Fair Guide"}
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the gambling game using two dice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Craps is the main casino game played with two dice. Its pass line and don't pass bets carry house edges of about 1.41% and 1.36%, among the lowest at any dice table. Under-over 7 is a simpler two-dice game, but its bets give the house about 16.67%."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the 3 dice gambling game called?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sic bo is the casino game played with three dice. Chuck-a-luck and crown and anchor use three dice as well, but offer only a bet on single numbers or symbols."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which dice gambling game has the lowest house edge?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Among the bets covered here, crypto dice is the lowest at a typical 1%, followed by don't pass (1.36%) and pass line (1.41%) in craps and sic bo small or big at 2.78%. Every one of them still loses money on average."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are simple dice games for gambling?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under-over 7, chuck-a-luck and crypto dice each come down to one decision per roll. Simple rules don't mean a small edge, though. Under-over 7 keeps about 16.67% of every bet, while crypto dice usually keeps 1%."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../crash-game-algorithm/">Crash game algorithm</a>
+        <span aria-current="page">Gambling dice games</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 17 December 2026</p>
+      <h1>Gambling Dice Games: Probabilities for 2 and 3 Dice</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Gambling dice games: cyan and violet dice tumbling over a dark blue table">
+      <p class="lead">The main gambling dice games are craps with two dice, sic bo and chuck-a-luck with three, and crypto dice, which rolls a single number between 0 and 100. How much each one costs you depends far more on the bet than on the game. In craps the pass line keeps 1.41% of what you stake on average, while any seven on the same table keeps 16.67%.</p>
+      <p>Every figure below comes from counting all the ways the dice can land, 36 for two dice and 216 for three, against payouts taken from published table-game rules. Nothing here is a strategy. Each bet has a negative expected value, and no way of choosing or sizing bets changes that.</p>
+
+      <h2>Why two dice and three dice behave differently</h2>
+      <p>One fair die gives each face a 1 in 6 chance. Add dice and the totals stop being equal. Two dice can make 7 in six ways but 2 in only one, and three dice make 10 or 11 in 27 ways out of 216 but 3 or 18 in just one. A game sets its payouts around this curve, and the house edge sits in the gap between what a bet pays and what its odds would justify.</p>
+      <table>
+        <thead><tr><th>Total</th><th>Ways with 2 dice (of 36)</th><th>Ways with 3 dice (of 216)</th></tr></thead>
+        <tbody>
+          <tr><td>2</td><td>1</td><td>–</td></tr>
+          <tr><td>3</td><td>2</td><td>1</td></tr>
+          <tr><td>4</td><td>3</td><td>3</td></tr>
+          <tr><td>5</td><td>4</td><td>6</td></tr>
+          <tr><td>6</td><td>5</td><td>10</td></tr>
+          <tr><td>7</td><td>6</td><td>15</td></tr>
+          <tr><td>8</td><td>5</td><td>21</td></tr>
+          <tr><td>9</td><td>4</td><td>25</td></tr>
+          <tr><td>10</td><td>3</td><td>27</td></tr>
+          <tr><td>11</td><td>2</td><td>27</td></tr>
+          <tr><td>12</td><td>1</td><td>25</td></tr>
+          <tr><td>13–18</td><td>–</td><td>21, 15, 10, 6, 3, 1</td></tr>
+        </tbody>
+      </table>
+      <p>To turn ways into a probability, divide by 36 or 216. A 7 with two dice is 6/36, or 16.67%. For any other number of dice or a custom target, the <a href="../dice-odds-calculator/">dice odds calculator</a> does the count for you.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>Craps: the main gambling game using two dice</h2>
+      <p>Craps opens with a come-out roll. On the pass line, 7 or 11 wins straight away and 2, 3 or 12 loses. Any other total becomes the point, and the shooter keeps rolling until either the point comes again (pass wins) or a 7 shows (pass loses). Don't pass is close to the mirror image, except that a 12 on the come-out is a tie rather than a win for the don't side. That single barred number is what keeps don't pass from being a winning bet.</p>
+      <p>The field and any seven are one-roll bets settled on the next throw. The payouts below are the minimums set in the <a href="https://massgaming.com/wp-content/uploads/Rules-Craps-and-Mini-Craps-10-08-2020.pdf" rel="noopener">Massachusetts Gaming Commission rules for craps</a>, which also let a casino pay more. A table that pays 3 to 1 on a field 12 halves that bet's edge.</p>
+      <table>
+        <thead><tr><th>Bet</th><th>Wins on</th><th>Pays</th><th>House edge</th></tr></thead>
+        <tbody>
+          <tr><td>Pass line</td><td>7, 11, or the point before 7</td><td>1 to 1</td><td>1.41%</td></tr>
+          <tr><td>Don't pass</td><td>2, 3, or 7 before the point (12 is a tie)</td><td>1 to 1</td><td>1.36%</td></tr>
+          <tr><td>Field</td><td>2, 3, 4, 9, 10, 11, 12</td><td>1 to 1, 2 to 1 on 2 and 12</td><td>5.56%</td></tr>
+          <tr><td>Field, 3 to 1 on 12</td><td>same totals</td><td>1 to 1, 2 to 1 on 2, 3 to 1 on 12</td><td>2.78%</td></tr>
+          <tr><td>Any seven</td><td>7 on the next roll</td><td>4 to 1</td><td>16.67%</td></tr>
+        </tbody>
+      </table>
+      <p>The pass line figure is exact: you win 244 times in 495 and lose 251, so a $10 bet loses about 14 cents on average. The field looks generous because it covers seven of the eleven totals, but those seven totals come up in only 16 of the 36 rolls. Any seven wins 6 times in 36, so a break-even price would be 5 to 1, and the table pays 4 to 1.</p>
+
+      <h2>Other 2 dice gambling games: under-over 7</h2>
+      <p>Under-over 7 is the simplest of the two-dice gambling games. You bet that the total will be under 7, over 7, or exactly 7. In the usual version the two sides pay 1 to 1 and exactly 7 pays 4 to 1. Because the 7 is left out of both sides, each one wins only 15 times in 36, and all three bets end up with the same 16.67% edge, the same as any seven at craps.</p>
+
+      <h2>Sic bo: the 3 dice gambling game with the most bets</h2>
+      <p>Sic bo is played with three dice shaken in a covered container, and the layout lets you bet on totals, doubles, triples, pairs of numbers and single numbers. Under the <a href="https://massgaming.com/wp-content/uploads/RULES-Sic-Bo-2-1-18.pdf" rel="noopener">Massachusetts Gaming Commission sic bo rules</a>, small wins on totals 4 to 10 and big on 11 to 17, but both lose whenever a triple appears. Those six triples out of 216 rolls are the house's whole edge on the two even-money bets.</p>
+      <table>
+        <thead><tr><th>Bet</th><th>Wins on</th><th>Pays</th><th>House edge</th></tr></thead>
+        <tbody>
+          <tr><td>Small or big</td><td>4–10 or 11–17, no triple</td><td>1 to 1</td><td>2.78%</td></tr>
+          <tr><td>Single number</td><td>your number on 1, 2 or 3 dice</td><td>1, 2 or 3 to 1</td><td>7.87%</td></tr>
+          <tr><td>Two-dice combination</td><td>both chosen numbers show</td><td>5 to 1</td><td>16.67%</td></tr>
+          <tr><td>Any triple</td><td>any three of a kind</td><td>24 to 1</td><td>30.56%</td></tr>
+          <tr><td>Specific triple</td><td>your number on all three</td><td>150 to 1</td><td>30.09%</td></tr>
+          <tr><td>Specific double</td><td>your number on at least two dice</td><td>8 to 1</td><td>33.33%</td></tr>
+        </tbody>
+      </table>
+      <p>Totals are where the edge swings most. A total bet wins whenever the three dice add up to your number, triples included. With the minimum payouts from the same rules:</p>
+      <table>
+        <thead><tr><th>Total</th><th>Ways (of 216)</th><th>Pays</th><th>House edge</th></tr></thead>
+        <tbody>
+          <tr><td>4 or 17</td><td>3</td><td>50 to 1</td><td>29.17%</td></tr>
+          <tr><td>5 or 16</td><td>6</td><td>18 to 1</td><td>47.22%</td></tr>
+          <tr><td>6 or 15</td><td>10</td><td>14 to 1</td><td>30.56%</td></tr>
+          <tr><td>7 or 14</td><td>15</td><td>12 to 1</td><td>9.72%</td></tr>
+          <tr><td>8 or 13</td><td>21</td><td>8 to 1</td><td>12.50%</td></tr>
+          <tr><td>9 or 12</td><td>25</td><td>6 to 1</td><td>18.98%</td></tr>
+          <tr><td>10 or 11</td><td>27</td><td>6 to 1</td><td>12.50%</td></tr>
+        </tbody>
+      </table>
+      <p>These are floors, and the rules let a casino pay more, so read the payout printed on the layout and run the count again with it. Unless the payouts change a lot, small and big stay the cheapest bets on the table, and the long shots cost several times more per dollar.</p>
+
+      <h2>Chuck-a-luck and crown and anchor</h2>
+      <p>Chuck-a-luck is a three-dice game traditionally played with the dice tumbling in a wire cage. You pick a number from 1 to 6. In the simplest version it pays 1 to 1 if one die shows it, 2 to 1 for two dice and 3 to 1 for all three, which is exactly the single-number bet in sic bo and gives the same 7.87% edge. Some versions pay 10 to 1 for three matching dice, and that lowers the edge to 4.63%. Crown and anchor works the same way with six symbols in place of numbers, so the same payouts give the same edges.</p>
+      <p>The bet feels fair because three dice, each with a 1 in 6 chance, seem to add up to a 50% chance of seeing your number. In fact your number misses all three dice in 125 of the 216 rolls, and the extra pay on doubles and triples doesn't make up for those losses.</p>
+
+      <h2>Crypto dice: one roll on a 0 to 100 scale</h2>
+      <p>Crypto dice drops the cubes altogether. The game draws one number, usually with two decimal places, and you win if it lands under (or over) a target you choose. The win chance is your target as a percentage, and the payout is set to 99 divided by that percentage, so a 49.5% chance pays 2x and a 10% chance pays 9.9x. Whatever target you pick, the game keeps a typical 1%. The <a href="../dice-gambling/">rules of online dice gambling</a> go through roll under, roll over and the exact edge, and the page on provably fair dice shows how each roll is derived from seeds you can check after the bet.</p>
+
+      <h2>Which bets cost you least</h2>
+      <p>Put side by side, the cheapest bets in these simple dice games for gambling are the ones that look dullest. Here is the cost of a $100 total stake at each bet's house edge, on average over many rolls:</p>
+      <table>
+        <thead><tr><th>Bet</th><th>Game</th><th>House edge</th><th>Average cost per $100</th></tr></thead>
+        <tbody>
+          <tr><td>Roll under or over</td><td>Crypto dice</td><td>1% (typical)</td><td>$1.00</td></tr>
+          <tr><td>Don't pass</td><td>Craps</td><td>1.36%</td><td>$1.36</td></tr>
+          <tr><td>Pass line</td><td>Craps</td><td>1.41%</td><td>$1.41</td></tr>
+          <tr><td>Small or big</td><td>Sic bo</td><td>2.78%</td><td>$2.78</td></tr>
+          <tr><td>Single number</td><td>Chuck-a-luck, sic bo</td><td>7.87%</td><td>$7.87</td></tr>
+          <tr><td>Under 7, over 7 or 7</td><td>Under-over 7</td><td>16.67%</td><td>$16.67</td></tr>
+          <tr><td>Specific double</td><td>Sic bo</td><td>33.33%</td><td>$33.33</td></tr>
+        </tbody>
+      </table>
+      <p>A low edge only means you lose money more slowly. Over a short session luck swamps these averages, and progressions like doubling after a loss reshape your results without touching the edge. You can watch that happen with real numbers in the dice gambling simulator, and a separate guide explains when rolling dice counts as gambling under Canadian law.</p>
+
+      <h2>Count every roll yourself</h2>
+      <p>The edges on this page come from a short Python script that walks through all 36 or 216 outcomes with exact fractions. Here is the core of it for a few bets; change a payout to match the table in front of you.</p>
+      <pre><code>from fractions import Fraction as F
+from itertools import product
+
+two = list(product(range(1, 7), repeat=2))    # 36 rolls
+three = list(product(range(1, 7), repeat=3))  # 216 rolls
+
+def edge(rolls, net):
+    return -F(sum(net(r) for r in rolls), len(rolls))
+
+def triple(r):
+    return r[0] == r[1] == r[2]
+
+print(edge(two, lambda r: 4 if sum(r) == 7 else -1))           # any seven
+print(edge(three, lambda r: 1 if 4 &lt;= sum(r) &lt;= 10
+           and not triple(r) else -1))                          # sic bo small
+print(edge(three, lambda r: r.count(6) or -1))                  # single number, 1-2-3 to 1
+print(edge(three, lambda r: 6 if sum(r) == 9 else -1))          # sic bo total 9
+
+# craps pass line: come-out, then the point against the 7
+ways = {t: sum(1 for r in two if sum(r) == t) for t in range(2, 13)}
+win = F(ways[7] + ways[11], 36) + sum(
+    F(ways[p], 36) * F(ways[p], ways[p] + ways[7]) for p in (4, 5, 6, 8, 9, 10))
+print(1 - 2 * win)</code></pre>
+      <p>It prints 1/6, 1/36, 17/216, 41/216 and 7/495, which are the 16.67%, 2.78%, 7.87%, 18.98% and 1.41% in the tables above.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Gambling dice games: questions</h2>
+      <h3>What is the gambling game using two dice?</h3>
+      <p>Craps is the main casino game played with two dice. Its pass line and don't pass bets carry house edges of about 1.41% and 1.36%, among the lowest at any dice table. Under-over 7 is a simpler two-dice game, but its bets give the house about 16.67%.</p>
+      <h3>What is the 3 dice gambling game called?</h3>
+      <p>Sic bo is the casino game played with three dice. Chuck-a-luck and crown and anchor use three dice as well, but offer only a bet on single numbers or symbols.</p>
+      <h3>Which dice gambling game has the lowest house edge?</h3>
+      <p>Among the bets covered here, crypto dice is the lowest at a typical 1%, followed by don't pass (1.36%) and pass line (1.41%) in craps and sic bo small or big at 2.78%. Every one of them still loses money on average.</p>
+      <h3>What are simple dice games for gambling?</h3>
+      <p>Under-over 7, chuck-a-luck and crypto dice each come down to one decision per roll. Simple rules don't mean a small edge, though. Under-over 7 keeps about 16.67% of every bet, while crypto dice usually keeps 1%.</p>
+      <p>More guides on game math and fairness checks are on the <a href="../index.html">Provably Fair Guide</a> home page.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+</body>
+</html>
