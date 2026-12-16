@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Provably Fair Hi-Lo Game: Card Odds and Verification</title>
+  <meta name="description" content="A provably fair hi-lo game deals cards from seeds you can check. See the chance and multiplier for every card, the house edge, and how to verify a round.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-hi-lo/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Provably Fair Hi-Lo Game: Card Odds and Verification">
+  <meta property="og:description" content="A provably fair hi-lo game deals cards from seeds you can check. See the chance and multiplier for every card, the house edge, and how to verify a round.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-hi-lo/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-hi-lo/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-hi-lo/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Provably Fair Hi-Lo Game: Card Odds and Verification",
+      "description": "A provably fair hi-lo game deals cards from seeds you can check. See the chance and multiplier for every card, the house edge, and how to verify a round.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en-CA",
+      "image": "https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-hi-lo/cover.webp",
+      "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-hi-lo/",
+      "author": {
+        "@type": "Organization",
+        "name": "Provably Fair Guide"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Provably Fair Guide"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a provably fair hi-lo game?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is a card game where you guess whether the next card will be higher or lower than the current one, and every card is derived from a server seed, your client seed and a nonce. The game publishes a hash of the server seed before you play and reveals the seed afterwards, so you can recompute each card and confirm nothing was changed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the odds in hi-lo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With 13 ranks equally likely, a call that wins on k ranks has a chance of k/13. From a 7, \"higher or same\" wins on 7 through king, 7 ranks, so 53.85%. From a 2 it wins on 12 ranks, 92.31%. On a king, \"same\" wins on one rank only, 7.69%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the hi-lo multiplier calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The multiplier is the game's RTP divided by the chance of your call. At 99% RTP a 69.23% call pays 0.99 ÷ 0.6923, about 1.43×, and a 7.69% call pays about 12.87×. Correct calls in a row multiply together until you cash out or lose."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a strategy beat the house edge in hi-lo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Every call returns the RTP on average, 99 cents per dollar at 99% RTP, or slightly less once the multiplier is rounded down, whichever side you pick. Skipping cards, picking the safer side or cashing out early can change how often you win, but not the average return, and a streak of n calls returns 0.99 to the power of n per dollar on average."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I verify a hi-lo round?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hash the revealed server seed with SHA-256 and compare it with the commitment, then compute HMAC-SHA256 of clientSeed:nonce:round with the server seed as the key. Turn every 4 bytes into a number between 0 and 1, multiply by 52, drop the fraction and look up that position in the game's deck order. The cards should match your bet history."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../crash-game-algorithm/">Crash game algorithm</a>
+        <span aria-current="page">Hi-lo</span>
+      </nav>
+    </div>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 16 December 2026</p>
+      <h1>Provably Fair Hi-Lo Game: Card Odds and Verification</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Provably fair hi-lo game: a dealt card and a face-down card with higher and lower arrows">
+      <p class="lead">A provably fair hi-lo game deals one card, you guess whether the next one will be higher or lower, and every card comes from seeds you can check after the round. Each correct call multiplies your stake by roughly the game's RTP divided by the chance of that call, so a long shot pays more, but on average every call returns slightly less than you put in.</p>
+      <p>Below are the chance and the multiplier for every starting card, where the house edge hides in those numbers, and how to turn a server seed, a client seed and a nonce back into the exact cards you were dealt.</p>
+
+      <h2>How a hi-lo round plays out</h2>
+      <p>In most versions the cards rank from ace (lowest) to king (highest) and suits don't matter. The game shows you a card and you pick one of two calls:</p>
+      <ul>
+        <li><strong>Higher or same.</strong> You win if the next card's rank is equal to or above the current one.</li>
+        <li><strong>Lower or same.</strong> You win if the next card's rank is equal to or below the current one.</li>
+      </ul>
+      <p>On an ace, "higher or same" would always win, so the game offers "higher" and "same" instead. On a king it's "lower" and "same". After each win the next card becomes the new reference, and you can call again or cash out with the running multiplier. A wrong call loses the whole stake. Many games also let you skip a card you don't like and get a fresh one without risking anything.</p>
+      <p>The cards come from an unlimited deck. Every card is a new 1-in-52 draw, so the same card can turn up twice in a row and a run of low cards tells you nothing about the next one. Some versions use strict calls where a card of the same rank loses. The counting works the same way, only with one rank fewer on your side.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>Hi-lo odds and multipliers for every card</h2>
+      <p>With 13 ranks equally likely, a call that wins on k of them has a chance of k/13. From a 5, "higher or same" wins on 5 through king, 9 ranks, so 9/13 = 69.23%. "Lower or same" wins on ace through 5, which is 5/13 = 38.46%.</p>
+      <p>The multiplier is the payout for a win, stake included. In the table we use a 99% RTP, which means a 1% house edge, and round each multiplier down to two decimals:</p>
+      <p><strong>multiplier = 0.99 ÷ chance of the call</strong></p>
+      <table>
+        <thead>
+          <tr><th>Current card</th><th>Higher or same</th><th>Multiplier</th><th>Lower or same</th><th>Multiplier</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A</td><td>92.31% (higher)</td><td>1.07×</td><td>7.69% (same)</td><td>12.87×</td></tr>
+          <tr><td>2</td><td>92.31%</td><td>1.07×</td><td>15.38%</td><td>6.43×</td></tr>
+          <tr><td>3</td><td>84.62%</td><td>1.17×</td><td>23.08%</td><td>4.29×</td></tr>
+          <tr><td>4</td><td>76.92%</td><td>1.28×</td><td>30.77%</td><td>3.21×</td></tr>
+          <tr><td>5</td><td>69.23%</td><td>1.43×</td><td>38.46%</td><td>2.57×</td></tr>
+          <tr><td>6</td><td>61.54%</td><td>1.60×</td><td>46.15%</td><td>2.14×</td></tr>
+          <tr><td>7</td><td>53.85%</td><td>1.83×</td><td>53.85%</td><td>1.83×</td></tr>
+          <tr><td>8</td><td>46.15%</td><td>2.14×</td><td>61.54%</td><td>1.60×</td></tr>
+          <tr><td>9</td><td>38.46%</td><td>2.57×</td><td>69.23%</td><td>1.43×</td></tr>
+          <tr><td>10</td><td>30.77%</td><td>3.21×</td><td>76.92%</td><td>1.28×</td></tr>
+          <tr><td>J</td><td>23.08%</td><td>4.29×</td><td>84.62%</td><td>1.17×</td></tr>
+          <tr><td>Q</td><td>15.38%</td><td>6.43×</td><td>92.31%</td><td>1.07×</td></tr>
+          <tr><td>K</td><td>7.69% (same)</td><td>12.87×</td><td>92.31% (lower)</td><td>1.07×</td></tr>
+        </tbody>
+      </table>
+      <p>The 7 is the only card where both calls have the same chance, because "or same" puts the 7 itself on both sides. With strict calls the picture shifts by one rank: from a 7, "higher" wins on 8 through king, 6 ranks, which is 46.15% and 2.14× at the same 99% RTP. Your game may use a different RTP, which you'll find in its info panel. Divide that RTP by the chance in the table and you have its multiplier.</p>
+
+      <h2>Where the house edge comes from</h2>
+      <p>A fair multiplier would be exactly 1 ÷ chance, so a 69.23% call would pay 1.4444×. The game pays 0.99 ÷ chance instead, and the missing 1% is the house edge. You can check any row the same way, since chance × multiplier is what a call returns on average. For the 5 with "higher or same", 9/13 × 1.43 = 0.99, so a $1 call returns 99 cents on average.</p>
+      <p>Because every multiplier is built from the same 0.99, both calls on a card carry the same edge. Taking the 92% side doesn't make the game cheaper than taking the 8% side. It only changes how often you win and how much each win pays. Skipping doesn't help either. A skipped card costs nothing and gains nothing, because the next card is drawn just as randomly as the one you passed on.</p>
+      <p>Rounding adds a little on top. When 0.99 ÷ chance doesn't come out even, cutting it to two decimals pushes the real edge on that call slightly above 1%. In our table the worst cases are the 4 and the 6 with "higher or same", plus their mirror images, the 8 and the 10 with "lower or same". There 1.28× and 1.60× leave an edge of 1.54%. Crypto dice prices its rolls the same way, and the <a href="../dice-odds-calculator/">dice odds calculator</a> works out the win chance and payout for any roll-under target.</p>
+
+      <h2>Can you multiply your bitcoins on a hi-lo streak?</h2>
+      <p>Yes, in the sense that multipliers stack. Win three calls at 1.17×, 1.43× and 1.07× and your stake is worth about 1.79× before you cash out. That stacking is why hi-lo is often pitched as a way to multiply your bitcoins in a few clicks. The catch is that the 99% compounds too. Each call keeps 1% of whatever you carry into it, so the expected value of a streak shrinks with every call you add.</p>
+      <table>
+        <thead>
+          <tr><th>Calls in a row</th><th>Expected return per $1 at 99% RTP, before rounding</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>$0.99</td></tr>
+          <tr><td>2</td><td>$0.9801</td></tr>
+          <tr><td>3</td><td>$0.9703</td></tr>
+          <tr><td>4</td><td>$0.9606</td></tr>
+          <tr><td>5</td><td>$0.9510</td></tr>
+        </tbody>
+      </table>
+      <p>That holds whichever cards come up and whichever calls you choose, because every call returns 0.99 of its stake on average. There's no order of safe and risky calls that brings the total back to $1. In crypto the swing in coin prices sits on top of this, so a win counted in bitcoin can still be a loss in dollars, and the reverse. Set a limit before the round starts and treat any balance you play with as money you can afford to lose.</p>
+
+      <h2>From seed to card: checking a hi-lo round</h2>
+      <p>The verification follows the usual commit-and-reveal scheme, explained step by step in our guide to <a href="../how-provably-fair-works/">how provably fair works</a>. Before you play, the game shows you the SHA-256 hash of its server seed. After you rotate the seed, it reveals the seed itself, and you can rebuild every card from it.</p>
+      <ol class="steps">
+        <li>Hash the revealed server seed with SHA-256 and compare it with the hash you were shown. They must match.</li>
+        <li>Compute HMAC-SHA256 with the server seed as the key and <code>clientSeed:nonce:round</code> as the message, with <code>round</code> starting at 0. The keyed hash itself is defined in <a href="https://www.rfc-editor.org/rfc/rfc2104.html">RFC 2104</a>, and the <a href="../hmac-sha256/">HMAC-SHA256 page</a> shows how to compute one.</li>
+        <li>Cut the 32-byte result into groups of 4 bytes and turn each group into a number between 0 and 1: <code>b0/256 + b1/256² + b2/256³ + b3/256⁴</code>. One hash gives 8 numbers. For card 9 onward, raise <code>round</code> to 1 and keep reading.</li>
+        <li>Multiply each number by 52 and drop the fraction. The result, 0 to 51, is a position in a fixed deck order: 2♦, 2♥, 2♠, 2♣, 3♦ and so on up to A♣. Card 1 is the starting card, card 2 is the one after your first call or skip, and so on.</li>
+      </ol>
+      <p>The deck order only translates a number into a card. Whether that card counts as higher or lower is decided by the game's ranking, which in most versions puts the ace low. This layout matches the open-source <a href="https://docs.rs/crate/fair/latest">fair</a> library, and the script below, given the library's test seeds, deals the same cards as its published hi-lo tests. Your game may join the message differently or order the deck another way, so compare with its own verification notes first.</p>
+      <p>Here is a worked example with made-up seeds. It isn't a real bet, and it runs in Python 3 with nothing to install:</p>
+      <pre><code>import hashlib, hmac, math
+
+RANKS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"]
+SUITS = ["♦", "♥", "♠", "♣"]
+DECK = [r + s for r in RANKS for s in SUITS]
+
+def floats(server_seed, client_seed, nonce, count):
+    out, rnd = [], 0
+    while len(out) &lt; count:
+        msg = f"{client_seed}:{nonce}:{rnd}".encode()
+        d = hmac.new(server_seed.encode(), msg, hashlib.sha256).digest()
+        for i in range(0, 32, 4):
+            b = d[i:i + 4]
+            out.append(b[0] / 256 + b[1] / 256**2 + b[2] / 256**3 + b[3] / 256**4)
+        rnd += 1
+    return out[:count]
+
+S, C, N = "demo-hilo-server-seed", "demo-hilo-client-seed", 1
+print("commitment", hashlib.sha256(S.encode()).hexdigest())
+for i, f in enumerate(floats(S, C, N, 6)):
+    idx = math.floor(f * 52)
+    print(i, f"{f:.6f}", idx, DECK[idx])</code></pre>
+      <p>It prints:</p>
+      <pre><code>commitment 97460ad09bcbdab1b9e062ff18b92529eabe84a82b2a243c64b1d4b5cec72cd5
+0 0.287298 14 5♠
+1 0.816214 42 Q♠
+2 0.762143 39 J♣
+3 0.121177 6 3♠
+4 0.669938 34 10♠
+5 0.361383 18 6♠</code></pre>
+      <p>Read as a round, the game opens on the 5♠. A "higher or same" call at 1.43× meets the Q♠ and wins. "Lower or same" from the queen at 1.07× gets the J♣, "lower or same" from the jack at 1.17× gets the 3♠, and "higher or same" from the 3 at 1.17× gets the 10♠. Cash out there and the four rounded multipliers give 1.43 × 1.07 × 1.17 × 1.17 = 2.0946×. Played the same way from the 5♠, those four calls succeed together 45.75% of the time, so on average the line returns about $0.958 per $1, a little under the $0.9606 in the streak table because of rounding. The 6♠ was already fixed by the seeds, whether or not you stayed to see it.</p>
+      <p>Change S, C and N to the values from your bet history and the cards should match what you saw, including any you skipped. For other games that read the same stream of numbers, see the overview of provably fair games.</p>
+
+      <h2>What a matching round proves</h2>
+      <p>A match tells you the cards were fixed by seeds committed before you placed the bet, so they couldn't be swapped after you made your call. Your client seed is mixed in, so the server can't pick a seed that suits it either, as long as you change the client seed to your own value. If your cards don't match, check the message format and the deck order before anything else. If the SHA-256 commitment doesn't match the revealed seed, that's the serious failure, since the seed you were promised isn't the one used.</p>
+      <p>What a match can't tell you is whether the multipliers are generous. The house edge sits in the payout table, in plain sight, and verification confirms only that the cards were dealt as committed. To run the hash steps in a browser without writing code, paste your seeds into the provably fair calculator, keeping in mind that a site's exact formula can differ from the standard one. More guides on fair gaming math are on the <a href="../">Provably Fair Guide home page</a>.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Provably fair hi-lo: questions</h2>
+      <h3>What is a provably fair hi-lo game?</h3>
+      <p>It is a card game where you guess whether the next card will be higher or lower than the current one, and every card is derived from a server seed, your client seed and a nonce. The game publishes a hash of the server seed before you play and reveals the seed afterwards, so you can recompute each card and confirm nothing was changed.</p>
+      <h3>What are the odds in hi-lo?</h3>
+      <p>With 13 ranks equally likely, a call that wins on k ranks has a chance of k/13. From a 7, "higher or same" wins on 7 through king, 7 ranks, so 53.85%. From a 2 it wins on 12 ranks, 92.31%. On a king, "same" wins on one rank only, 7.69%.</p>
+      <h3>How is the hi-lo multiplier calculated?</h3>
+      <p>The multiplier is the game's RTP divided by the chance of your call. At 99% RTP a 69.23% call pays 0.99 ÷ 0.6923, about 1.43×, and a 7.69% call pays about 12.87×. Correct calls in a row multiply together until you cash out or lose.</p>
+      <h3>Can a strategy beat the house edge in hi-lo?</h3>
+      <p>No. Every call returns the RTP on average, 99 cents per dollar at 99% RTP, or slightly less once the multiplier is rounded down, whichever side you pick. Skipping cards, picking the safer side or cashing out early can change how often you win, but not the average return, and a streak of n calls returns 0.99 to the power of n per dollar on average.</p>
+      <h3>How do I verify a hi-lo round?</h3>
+      <p>Hash the revealed server seed with SHA-256 and compare it with the commitment, then compute HMAC-SHA256 of clientSeed:nonce:round with the server seed as the key. Turn every 4 bytes into a number between 0 and 1, multiply by 52, drop the fraction and look up that position in the game's deck order. The cards should match your bet history.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mines casino: reglas, probabilidades y ventaja de la casa</title>
+  <meta name="description" content="Mines casino: reglas de la cuadrícula 5x5, probabilidad de cada clic según las minas, cómo sale el multiplicador, ventaja de la casa y demo gratis.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/es/mines-casino/">
+  <link rel="alternate" hreflang="es" href="https://labelgeneraltypify.github.io/provably-fair-guide/es/mines-casino/">
+  <link rel="alternate" hreflang="en" href="https://labelgeneraltypify.github.io/provably-fair-guide/mines-game/">
+  <link rel="alternate" hreflang="x-default" href="https://labelgeneraltypify.github.io/provably-fair-guide/mines-game/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Mines casino: reglas, probabilidades y ventaja de la casa">
+  <meta property="og:description" content="Mines casino: reglas de la cuadrícula 5x5, probabilidad de cada clic según las minas, cómo sale el multiplicador, ventaja de la casa y demo gratis.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/es/mines-casino/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/es/mines-casino/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Mines casino: una mano levanta una casilla de cristal y descubre una gema">
+  <meta property="og:locale" content="es_MX">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mines casino: reglas, probabilidades y ventaja de la casa">
+  <meta name="twitter:description" content="Mines casino: reglas de la cuadrícula 5x5, probabilidad de cada clic según las minas, cómo sale el multiplicador, ventaja de la casa y demo gratis.">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/es/mines-casino/cover.webp">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../assets/promo.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Mines casino: reglas, probabilidades y ventaja de la casa",
+      "description": "Mines casino: reglas de la cuadrícula 5x5, probabilidad de cada clic según las minas, cómo sale el multiplicador, ventaja de la casa y demo gratis.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "es-MX",
+      "image": "https://labelgeneraltypify.github.io/provably-fair-guide/es/mines-casino/cover.webp",
+      "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/es/mines-casino/",
+      "author": {
+        "@type": "Organization",
+        "name": "Provably Fair Guide"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Provably Fair Guide"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cómo funciona Mines en un casino?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Apuestas, eliges cuántas minas se esconden en una cuadrícula de 25 casillas y abres casillas una por una. Cada casilla segura sube el multiplicador y puedes cobrar cuando quieras. Si abres una mina, la ronda termina y pierdes la apuesta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Hay Mines casino gratis o en modo demo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Varias versiones tienen modo demo con créditos de práctica, y en esta página hay una demo gratis con 1,000 créditos que te muestra la probabilidad de pisar una mina antes de cada clic. Las probabilidades de las minas son las mismas que con dinero real."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuál es la ventaja de la casa en Mines?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depende del retorno que publique cada versión. En el Mines de Spribe el RTP publicado es 97%, así que la ventaja de la casa es 3%. En promedio pierdes 3 pesos por cada 100 que apuestas, sin importar cuántas minas pongas ni cuándo cobres."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuántas minas conviene poner en Mines?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ninguna cantidad mejora tu resultado promedio, porque el multiplicador se ajusta al riesgo. Con pocas minas ganas poco pero seguido; con muchas, ganas mucho pero rara vez. Elige según cuánta variación aguantas, no buscando una ventaja."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Se puede ganar siempre en minas apuestas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Cada ronda es independiente y el retorno esperado queda por debajo de lo apostado en cualquier configuración. Puedes terminar una sesión arriba por suerte, pero ningún patrón ni cantidad de minas le quita a la casa su ventaja."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    .tablero { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-width: 360px; margin: 1rem 0; }
+    .tablero button { aspect-ratio: 1; border: 0; border-radius: 8px; background: #1b2a45; color: #fff; font-size: 1.3rem; cursor: pointer; }
+    .tablero button:disabled { cursor: default; }
+    .tablero button.gema { background: #0e5c66; }
+    .tablero button.mina { background: #5b3aa8; }
+    .tablero button.oculta { opacity: .55; }
+  </style>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Jugar implica riesgo. Juega con medida.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../index.html">En español</a>
+        <a href="../plinko/">Plinko</a>
+        <a href="../aviator/">Aviator</a>
+        <span aria-current="page">Mines casino</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Actualizado el 16 de diciembre de 2026</p>
+      <h1>Mines casino: reglas, probabilidades y ventaja de la casa</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Mines casino: una mano levanta una casilla de cristal y descubre una gema">
+      <p class="lead">Mines casino es un juego instantáneo en el que apuestas, eliges cuántas minas se esconden en una cuadrícula de 25 casillas y vas abriendo casillas mientras te atrevas. Cada casilla segura sube el multiplicador, y una mina te quita la apuesta. Tu probabilidad de salir con premio se calcula con una sola fracción, y el multiplicador que te pagan es esa fracción al revés, recortada por la ventaja de la casa.</p>
+      <p>Abajo tienes las reglas de una ronda, la cuenta de cada clic para cualquier número de minas, de dónde sale el pago, cuánto se queda el casino en pesos y una demo gratis donde ves la probabilidad antes de tocar cada casilla.</p>
+
+      <h2>Cómo se juega una ronda de Mines</h2>
+      <p>Casi todas las versiones usan un tablero de 5 x 5 con gemas o estrellas escondidas, y lo común es que puedas elegir entre 1 y 24 minas. La ronda sigue el mismo orden en la computadora y en el celular:</p>
+      <ol class="steps">
+        <li>Escribes el monto de la apuesta y eliges cuántas minas habrá.</li>
+        <li>El juego reparte las minas en casillas que no ves. Ya no se mueven durante la ronda.</li>
+        <li>Tocas una casilla. Si es gema, el multiplicador sube y aparece cuánto cobrarías en ese momento.</li>
+        <li>Decides entre cobrar y seguir. Si cobras, recibes la apuesta por el multiplicador actual.</li>
+        <li>Si tocas una mina, la ronda se acaba, pierdes lo apostado y el tablero muestra dónde estaban las demás.</li>
+      </ol>
+      <p>Las casillas abiertas no traen números que avisen de minas vecinas, como en el Buscaminas, así que no hay nada que deducir y cada clic es puro azar. Muchas versiones, incluida la de Spribe, traen además un modo automático que repite rondas con la configuración que elijas.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>Probabilidad de cada clic según el número de minas</h2>
+      <p>Con m minas en 25 casillas, tu primer clic cae en mina con probabilidad m/25. Si sale gema, quedan 24 casillas y las mismas m minas, así que el segundo clic es un poco más peligroso: m/24. Cada gema que encuentras hace más riesgoso el siguiente toque. Con 3 minas, el riesgo pasa de 12% en el primer clic a 15% en el sexto.</p>
+      <p>La probabilidad de abrir k casillas seguidas sin tocar mina es el producto de todos esos pasos, que se escribe con combinaciones:</p>
+      <pre><code>P(sobrevivir k clics) = C(25 − m, k) / C(25, k)</code></pre>
+      <p>C(25, k) cuenta las formas de elegir k casillas del tablero y C(25 − m, k) las formas de elegirlas todas entre las gemas. La tabla da el resultado para las configuraciones más usadas:</p>
+      <table>
+        <thead><tr><th>Minas</th><th>1 clic</th><th>3 clics</th><th>5 clics</th><th>10 clics</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>96.00%</td><td>88.00%</td><td>80.00%</td><td>60.00%</td></tr>
+          <tr><td>3</td><td>88.00%</td><td>66.96%</td><td>49.57%</td><td>19.78%</td></tr>
+          <tr><td>5</td><td>80.00%</td><td>49.57%</td><td>29.18%</td><td>5.65%</td></tr>
+          <tr><td>10</td><td>60.00%</td><td>19.78%</td><td>5.65%</td><td>0.09%</td></tr>
+        </tbody>
+      </table>
+      <p>Hay una simetría curiosa en esa tabla. Poner 3 minas y abrir 10 casillas tiene exactamente el mismo riesgo que poner 10 minas y abrir 3, y lo mismo pasa con 3 y 5 o con 5 y 10. Por eso el juego también paga lo mismo en esos pares. El número de minas y el número de clics son dos perillas que mueven el mismo riesgo.</p>
+
+      <h2>De dónde sale el multiplicador</h2>
+      <p>Un pago justo devolvería exactamente lo que vale el riesgo: si sobrevives con probabilidad P, el multiplicador justo es 1/P. El casino multiplica eso por el retorno que publica (RTP), y ese recorte es su ganancia:</p>
+      <pre><code>multiplicador = RTP / P(sobrevivir k clics)</code></pre>
+      <p>El proveedor Spribe publica en la ficha oficial de su Mines un RTP de 97%. Con ese retorno, los multiplicadores quedan así:</p>
+      <table>
+        <thead><tr><th>Minas</th><th>1 clic</th><th>3 clics</th><th>5 clics</th><th>10 clics</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>x1.01</td><td>x1.10</td><td>x1.21</td><td>x1.62</td></tr>
+          <tr><td>3</td><td>x1.10</td><td>x1.45</td><td>x1.96</td><td>x4.90</td></tr>
+          <tr><td>5</td><td>x1.21</td><td>x1.96</td><td>x3.32</td><td>x17.16</td></tr>
+          <tr><td>10</td><td>x1.62</td><td>x4.90</td><td>x17.16</td><td>x1,055.84</td></tr>
+        </tbody>
+      </table>
+      <p>Cada versión redondea a su manera, así que en pantalla puedes ver alguna centésima de diferencia. Si una versión publica otro RTP, basta con cambiar el 0.97 de la fórmula. Con 24 minas y un solo clic, por ejemplo, la probabilidad es 1/25 y el multiplicador al 97% es x24.25.</p>
+      <p>La misma fórmula explica el premio máximo de x5,044,291 que publica Spribe. El multiplicador más alto posible se da cuando abres todas las gemas, y C(25, m) llega a su tope de 5,200,300 con 12 o 13 minas. Multiplicado por 0.97 da 5,044,291. La probabilidad de lograrlo es de 1 entre 5,200,300.</p>
+
+      <h2>Ventaja de la casa en Mines: lo que cuesta jugar en pesos</h2>
+      <p>Si cobras después de k clics, lo que recuperas en promedio por cada peso apostado es P × (RTP / P) = RTP. La probabilidad se cancela, así que el retorno esperado es el mismo con 1 mina que con 24, y da igual si cobras al primer clic o al vigésimo. Con un RTP de 97%, la ventaja de la casa es 3% de todo lo que apuestas.</p>
+      <p>En pesos se ve más claro. Si juegas 200 rondas de 20 pesos, mueves 4,000 pesos y tu pérdida esperada es de 120. En una sesión corta el resultado real puede quedar muy lejos de esa cifra, para arriba o para abajo; mientras más rondas juegas, más se acerca el total a ese 3%.</p>
+      <p>Lo que sí cambia con las minas es la forma de los resultados. Con 1 mina y un clic ganas 96 de cada 100 rondas, pero solo 1% de la apuesta. Con 24 minas pierdes 96 de cada 100 rondas y cobras x24.25 en las otras 4. El promedio es el mismo; lo que sientes en el saldo, no. Si quieres ver por qué ningún patrón de casillas ni secuencia de apuestas cambia ese promedio, lo explicamos en la página sobre estrategia en Mines y valor esperado.</p>
+
+      <h2>Cuántas casillas hay que abrir para duplicar la apuesta</h2>
+      <p>Si tu meta es doblar lo apostado, con RTP de 97% esto es lo que hace falta según las minas que elijas:</p>
+      <table>
+        <thead><tr><th>Minas</th><th>Clics para llegar a x2 o más</th><th>Multiplicador al llegar</th><th>Probabilidad de llegar</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>13</td><td>x2.02</td><td>48.00%</td></tr>
+          <tr><td>3</td><td>6</td><td>x2.30</td><td>42.13%</td></tr>
+          <tr><td>5</td><td>4</td><td>x2.53</td><td>38.30%</td></tr>
+          <tr><td>10</td><td>2</td><td>x2.77</td><td>35.00%</td></tr>
+        </tbody>
+      </table>
+      <p>La última columna nunca puede rebasar un tope que vale para cualquier meta. La probabilidad de alcanzar un multiplicador es, como mucho, 0.97 entre ese multiplicador. Para x2 el tope es 48.5%, para x10 es 9.7% y para x100 es 0.97%. Te acercas al tope cuando el último clic deja el multiplicador justo encima de la meta; si el salto es grande, te pasas de largo y la probabilidad real queda más abajo, como ocurre con 10 minas.</p>
+
+      <h2>Mines casino gratis: demo con probabilidades en vivo</h2>
+      <p>En esta demo de Mines casino juegas con 1,000 créditos de práctica, sin registro y sin dinero real. Las minas se reparten al azar en tu navegador y antes de cada clic ves la probabilidad de que la siguiente casilla sea mina y lo que cobrarías si sale gema. Puedes cambiar el RTP para comparar con la versión que juegas.</p>
+      <form class="calc" id="demo" onsubmit="return false">
+        <label>Apuesta en créditos
+          <input id="apuesta" type="number" min="1" step="1" value="10">
+        </label>
+        <label>Número de minas (1 a 24)
+          <input id="minas" type="number" min="1" max="24" step="1" value="3">
+        </label>
+        <label>RTP de la versión, %
+          <input id="rtp" type="number" min="1" max="100" step="0.1" value="97">
+        </label>
+        <button type="button" id="apostar">Apostar</button>
+        <button type="button" id="cobrar" disabled>Cobrar</button>
+        <span class="hint">Los créditos no valen dinero. La demo no guarda nada.</span>
+      </form>
+      <div class="tablero" id="tablero" aria-label="Tablero de 5 x 5"></div>
+      <dl class="out" id="estado">
+        <dt>Saldo</dt><dd id="saldo">1,000</dd>
+        <dt>Probabilidad de que la siguiente casilla sea mina</dt><dd id="riesgo">-</dd>
+        <dt>Multiplicador actual</dt><dd id="multi">-</dd>
+        <dt>Multiplicador si la siguiente es gema</dt><dd id="sig">-</dd>
+        <dt>Probabilidad de haber llegado hasta aquí</dt><dd id="llegar">-</dd>
+      </dl>
+      <p>Prueba una sesión larga con la configuración que prefieras y compara tu saldo con la cuenta del 3%. Verás que unas rachas te dejan arriba y otras abajo. Si te gusta medir los juegos así, el <a href="../plinko-juego/">simulador de Plinko con probabilidades reales</a> hace lo mismo con la bolita y sus casillas.</p>
+
+      <h2>Minas apuestas en línea: qué revisar antes de jugar con dinero</h2>
+      <p>Cuando buscas Mines en un casino online encuentras versiones de distintos proveedores y versiones propias de cada sitio, y no todas tienen el mismo RTP. Antes de apostar, busca en las reglas del juego el retorno publicado y confirma que los multiplicadores en pantalla coinciden con la fórmula de arriba. Si con 3 minas y 5 clics te ofrecen mucho menos que x1.96, la ventaja de la casa es mayor que 3%.</p>
+      <p>En muchas versiones de Mines el resultado se puede verificar. Antes de la ronda el sitio te muestra el hash de su semilla del servidor, tú pones una semilla de cliente y, al cambiar de semilla, puedes recalcular dónde iban las minas en cada ronda pasada. El mecanismo de semillas, nonce y HMAC lo puedes probar paso a paso en el <a href="../coin-flip-online/">volado verificable de águila o sol</a>.</p>
+      <p>En México, los juegos con apuestas necesitan permiso de la Secretaría de Gobernación, que publica la <a href="https://juegosysorteos.segob.gob.mx/salas-de-sorteos-de-numeros-y-centros-de-apuestas-remotas">lista de páginas web autorizadas</a>. Si además piensas depositar con criptomonedas, en la guía del <a href="../casino-cripto/">casino cripto en México</a> está el camino completo de tus pesos, con sus comisiones y riesgos. Y si quieres comparar Mines con otro juego instantáneo donde también decides cuándo cobrar, revisa <a href="../aviator/">cómo funcionan los momios de Aviator</a>.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Preguntas frecuentes sobre Mines casino</h2>
+      <h3>¿Cómo funciona Mines en un casino?</h3>
+      <p>Apuestas, eliges cuántas minas se esconden en una cuadrícula de 25 casillas y abres casillas una por una. Cada casilla segura sube el multiplicador y puedes cobrar cuando quieras. Si abres una mina, la ronda termina y pierdes la apuesta.</p>
+      <h3>¿Hay Mines casino gratis o en modo demo?</h3>
+      <p>Sí. Varias versiones tienen modo demo con créditos de práctica, y en esta página hay una demo gratis con 1,000 créditos que te muestra la probabilidad de pisar una mina antes de cada clic. Las probabilidades de las minas son las mismas que con dinero real.</p>
+      <h3>¿Cuál es la ventaja de la casa en Mines?</h3>
+      <p>Depende del retorno que publique cada versión. En el Mines de Spribe el RTP publicado es 97%, así que la ventaja de la casa es 3%. En promedio pierdes 3 pesos por cada 100 que apuestas, sin importar cuántas minas pongas ni cuándo cobres.</p>
+      <h3>¿Cuántas minas conviene poner en Mines?</h3>
+      <p>Ninguna cantidad mejora tu resultado promedio, porque el multiplicador se ajusta al riesgo. Con pocas minas ganas poco pero seguido; con muchas, ganas mucho pero rara vez. Elige según cuánta variación aguantas, no buscando una ventaja.</p>
+      <h3>¿Se puede ganar siempre en minas apuestas?</h3>
+      <p>No. Cada ronda es independiente y el retorno esperado queda por debajo de lo apostado en cualquier configuración. Puedes terminar una sesión arriba por suerte, pero ningún patrón ni cantidad de minas le quita a la casa su ventaja.</p>
+      <div class="note">
+        <p>Jugar implica riesgo. Juega con medida. Decide antes de empezar cuánto vas a apostar en total y deja de jugar al llegar a ese límite, ganes o pierdas.</p>
+      </div>
+      <p>Más juegos con resultado comprobable en la <a href="../index.html">guía en español</a>.</p>
+    </article>
+    <footer class="colophon">
+      <p>Jugar implica riesgo. Juega con medida. Si el juego te está haciendo daño, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> ofrece orientación y apoyo. 18+.</p>
+      <p>No va dirigida a residentes de Estados Unidos, el Reino Unido, Francia, los Países Bajos, Eslovaquia, Brasil, Alemania, Japón, India, Argentina, Kazajistán ni Australia. Esta guía no recomienda ningún casino y no sustituye la consulta del registro oficial.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var N = 25;
+    function sobrevivir(m, k) {
+      var p = 1;
+      for (var i = 0; i < k; i++) p *= (N - m - i) / (N - i);
+      return p;
+    }
+    function multiplicador(m, k, rtp) {
+      return k === 0 ? 1 : (rtp / 100) / sobrevivir(m, k);
+    }
+    if (typeof module !== 'undefined') { module.exports = { sobrevivir: sobrevivir, multiplicador: multiplicador }; return; }
+
+    var saldo = 1000, ronda = null;
+    var tablero = document.getElementById('tablero');
+    var bApostar = document.getElementById('apostar');
+    var bCobrar = document.getElementById('cobrar');
+    var casillas = [];
+    function fmt(x, d) { return x.toLocaleString('es-MX', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+    function pct(x) { return fmt(x * 100, 2) + '%'; }
+    function azar(n) { var a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; }
+
+    for (var i = 0; i < N; i++) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.disabled = true; b.dataset.i = i; b.setAttribute('aria-label', 'Casilla ' + (i + 1));
+      b.addEventListener('click', abrir);
+      tablero.appendChild(b); casillas.push(b);
+    }
+    function pinta() {
+      document.getElementById('saldo').textContent = fmt(saldo, 2);
+      if (!ronda) { ['riesgo', 'multi', 'sig', 'llegar'].forEach(function (id) { document.getElementById(id).textContent = '-'; }); return; }
+      var m = ronda.m, k = ronda.k;
+      document.getElementById('riesgo').textContent = pct(m / (N - k));
+      document.getElementById('multi').textContent = 'x' + fmt(multiplicador(m, k, ronda.rtp), 2) + ' (cobras ' + fmt(ronda.apuesta * multiplicador(m, k, ronda.rtp), 2) + ')';
+      document.getElementById('sig').textContent = k < N - m ? 'x' + fmt(multiplicador(m, k + 1, ronda.rtp), 2) : '-';
+      document.getElementById('llegar').textContent = pct(sobrevivir(m, k));
+    }
+    function fin() {
+      casillas.forEach(function (c, i) {
+        c.disabled = true;
+        if (!c.textContent) { c.textContent = ronda.minas[i] ? '💣' : '💎'; c.className = 'oculta ' + (ronda.minas[i] ? 'mina' : 'gema'); }
+      });
+      ronda = null; bCobrar.disabled = true; bApostar.disabled = false;
+    }
+    bApostar.addEventListener('click', function () {
+      var apuesta = Math.floor(+document.getElementById('apuesta').value);
+      var m = Math.floor(+document.getElementById('minas').value);
+      var rtp = +document.getElementById('rtp').value;
+      if (!(apuesta >= 1) || apuesta > saldo || !(m >= 1 && m <= 24) || !(rtp > 0 && rtp <= 100)) { alert('Revisa la apuesta, las minas (1 a 24) y el RTP.'); return; }
+      saldo -= apuesta;
+      var minas = new Array(N).fill(false), puestas = 0;
+      while (puestas < m) { var j = azar(N); if (!minas[j]) { minas[j] = true; puestas++; } }
+      ronda = { apuesta: apuesta, m: m, rtp: rtp, k: 0, minas: minas };
+      casillas.forEach(function (c) { c.disabled = false; c.textContent = ''; c.className = ''; });
+      bApostar.disabled = true; bCobrar.disabled = true;
+      pinta();
+    });
+    function abrir(ev) {
+      if (!ronda) return;
+      var c = ev.currentTarget, i = +c.dataset.i;
+      c.disabled = true;
+      if (ronda.minas[i]) { c.textContent = '💣'; c.className = 'mina'; fin(); pinta(); return; }
+      c.textContent = '💎'; c.className = 'gema'; ronda.k++;
+      bCobrar.disabled = false;
+      if (ronda.k === N - ronda.m) { cobrar(); return; }
+      pinta();
+    }
+    function cobrar() {
+      if (!ronda || ronda.k === 0) return;
+      saldo += Math.round(ronda.apuesta * multiplicador(ronda.m, ronda.k, ronda.rtp) * 100) / 100;
+      fin(); pinta();
+    }
+    bCobrar.addEventListener('click', cobrar);
+    pinta();
+  })();
+  </script>
+</body>
+</html>
