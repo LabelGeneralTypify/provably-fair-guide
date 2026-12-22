@@ -120,6 +120,10 @@ A [keno smart pick](docs/keno-smart-pick/index.html) built from hot or overdue n
 
 [Best crypto casino: how to choose](docs/best-crypto-casino/index.html) is a weighted checklist and scorecard instead of a ranking: three pass/fail conditions, six weighted criteria and a worked example.
 
+## Crypto gambling license
+
+[Crypto gambling license](docs/crypto-gambling-license/index.html): which regulators license crypto casinos, where their registers are and how to check a licence number in five minutes.
+
 ## Mines game
 
 A mines game opens tiles on a grid and pays a multiplier if you cash out before a mine. With 3 mines on 25 tiles, the first safe tile has chance 22/25. At a 97% return the multiplier is 97/88, and cashing out later does not raise that return. Spribe's Mines card lists max win x5044291, which is 0.97 times C(25, 12).
@@ -139,6 +143,10 @@ SHA256 is the search name for the SHA-256 hash in [FIPS 180-4](https://doi.org/1
 ## Crash game
 
 A [crash game](docs/crash-game/index.html) is a bet on a multiplier that climbs from 1.00x until it stops; you win stake times the multiplier if you cash out first. On a 99% game every target returns 0.99 per 1 staked, and cashing out by hand is just a target chosen in advance. The page replays 500 demo rounds with a curve, crash points and their spread.
+
+## Crash game free
+
+[Crash game free](docs/crash-game-free/index.html) is a no-money crash demo with a fresh SHA-256 hash chain per session, a panel that compares your rounds with the formula and a round checker.
 
 ## Plinko free
 
