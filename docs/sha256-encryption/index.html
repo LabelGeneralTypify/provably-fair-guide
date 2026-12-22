@@ -16,6 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/sha256-encryption/cover.webp">
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
   <style>
     form.calc textarea {
       display: block;
@@ -129,7 +130,9 @@
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
         <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../provably-fair-calculator/">Provably fair calculator</a>
         <a href="../crash-game-algorithm/">Crash game algorithm</a>
+        <a href="../provably-fair-games/">Provably fair games</a>
         <span aria-current="page">SHA256 encryption</span>
       </nav>
     </div>
@@ -215,6 +218,8 @@
       <p>Changing one capital letter flips 125 of the 256 bits between the first two rows, about half, as a good hash should. The third row is the classic surprise. Piping <code>echo hello</code> into a hashing command adds a newline, so the command line and an online box give different answers for what looks like the same word.</p>
       <p>So a SHA256 converter can only go one way, from text to digest. The one conversion it can do in both directions is between hex and Base64, because those are just two spellings of the same 32 bytes. If you want to hash your own strings or files without leaving the browser, our SHA256 hash calculator does that, and the explainer on <a href="../sha256/">how the SHA256 hash function works</a> follows the bytes through all 64 rounds.</p>
 
+      <div class="promo-slot" data-slot="in-article"></div>
+
       <h2>Why the two get confused</h2>
       <p>SHA-256 really does show up inside encryption systems, just never as the part that encrypts. TLS, the protocol behind the https padlock, is a good example. Version 1.3, defined in RFC 8446, names its cipher suites like <code>TLS_AES_128_GCM_SHA256</code> and <code>TLS_CHACHA20_POLY1305_SHA256</code>. The AES or ChaCha20 part encrypts your traffic, and the SHA-256 part is the hash used to derive keys with HKDF. The name lists both, which is enough to make people think SHA256 encrypts.</p>
       <p>The number 256 adds to the muddle. In SHA-256 it's the size of the output. In AES-256 it's the size of the key. <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf">FIPS 197</a> describes AES as a symmetric block cipher that encrypts and decrypts data in 128-bit blocks, with keys of 128, 192 or 256 bits and 10, 12 or 14 rounds respectively. The two numbers just happen to match.</p>
@@ -233,6 +238,8 @@
       <p>A crypto casino uses both, for different jobs. The connection to the site is encrypted with TLS, which keeps your login and balance away from anyone on the same network. Fair play is checked with hashing, and that's where SHA-256 earns its place.</p>
       <p>Before you bet, a provably fair game shows you the SHA-256 hash of a secret server seed. That hash is a commitment. It reveals nothing useful about the seed, but once the seed is revealed after you rotate it, anyone can hash it and see whether it matches what was shown earlier. Encryption would be the wrong tool here. A ciphertext is meant to be opened by whoever holds the key, and the game would ask you to trust that the key it reveals later is the one it used. A hash needs no such trust, because the function is public and finding a second seed with the same SHA-256 is computationally infeasible. Results themselves are usually computed from the server seed, your client seed and a nonce with HMAC-SHA256, and our guide on <a href="../how-provably-fair-works/">how provably fair games work</a> walks through the whole sequence.</p>
       <p>Hashing proves the results weren't changed after you bet. It doesn't change the odds. Every casino game keeps a house edge, so your expected result over many bets is a loss, and no seed choice or betting pattern moves that.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
 
       <h2>SHA256 encryption questions</h2>
       <h3>Is SHA256 an encryption algorithm?</h3>

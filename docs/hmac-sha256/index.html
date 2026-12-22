@@ -16,6 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/hmac-sha256/cover.webp">
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
   <style>
     form.calc select, form.calc textarea {
       display: block;
@@ -111,6 +112,7 @@
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
         <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../provably-fair-calculator/">Provably fair calculator</a>
         <a href="../sha256/">SHA256</a>
         <a href="../hmac/">HMAC</a>
         <span aria-current="page">HMAC SHA256</span>
@@ -219,6 +221,8 @@ base64  bsBK0sFks5L+g8/G3KievrbdO5rdzNrfkAzyrP9cVDg=</code></pre>
       <p>Each case aims at a different weak spot. Case 2 uses a key shorter than the tag. Cases 3 and 4 push key plus data past the 64-byte block, case 5 checks a tag cut to its first 16 bytes, and cases 6 and 7 use a key longer than the block, which has to be hashed before use. If your own implementation passes 1 and 2 but fails 6, check first whether it hashes long keys before use.</p>
       <p>Case 2 is the easiest to type by hand, so it's the one used in the code below. Another HMAC SHA256 example you'll see often isn't in the RFC but is easy to check: key <code>key</code> and message <code>The quick brown fox jumps over the lazy dog</code> give <code>f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8</code>.</p>
 
+      <div class="promo-slot" data-slot="in-article"></div>
+
       <h2>The same tag in JavaScript, Python and OpenSSL</h2>
       <p>All three of these print <code>5bdcc146…64ec3843</code> for RFC 4231 case 2. They're kept short on purpose, and each language has its own page with fuller examples.</p>
       <h3>JavaScript (browser or Node)</h3>
@@ -278,9 +282,11 @@ SHA2-256(stdin)= b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff
           <tr><td>Divided by 2<sup>32</sup></td><td>4,067,083,910 ÷ 4,294,967,296</td><td>0.9469417646</td></tr>
         </tbody>
       </table>
-      <p>You can reproduce the tag in the checker above by entering the server seed as the key and <code>example-client-seed:7</code> as the message. The last two rows are one common way to get a number from 0 up to 1. Games differ in how they lay out the message, how many bytes they read and how the number becomes a roll, a card or a multiplier, so a given site's formula may not match this one. The steps from tag to game result are covered in the provably fair algorithm, and you can check a real bet with your own seeds in the provably fair calculator.</p>
+      <p>You can reproduce the tag in the checker above by entering the server seed as the key and <code>example-client-seed:7</code> as the message. The last two rows are one common way to get a number from 0 up to 1. Games differ in how they lay out the message, how many bytes they read and how the number becomes a roll, a card or a multiplier, so a given site's formula may not match this one. The steps from tag to game result are covered in the provably fair algorithm, and you can check a real bet with your own seeds in the <a href="../provably-fair-calculator/">provably fair calculator</a>.</p>
       <p>HMAC fits this job for the same reason it fits webhooks. Without the server seed nobody can compute the tag for the next nonce, and once the seed is revealed, any code that passes the RFC 4231 vectors gives you the same result as the game. The full commit, bet and reveal cycle is laid out in <a href="../how-provably-fair-works/">how provably fair works</a>.</p>
       <p>What a matching tag can't do is change the price of the game. It proves your result came from the committed seed, your client seed and that nonce. The payout table or multiplier formula is still set so the house keeps a share of every bet on average, which means your expected result is a loss whatever the tag says, and no client seed or bet size changes that.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
 
       <h2>HMAC SHA256 questions</h2>
       <h3>What is HMAC-SHA256?</h3>

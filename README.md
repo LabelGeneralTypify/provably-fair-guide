@@ -12,6 +12,10 @@ The full scheme, a worked HMAC-SHA256 round in Python and a browser demo of comm
 
 Save the published SHA-256 commitment. Set your own client seed if the site allows it. Note the nonce for the bet. After the server seed is rotated and revealed, hash it yourself and rerun the operator’s formula. SHA-256 is specified in [FIPS 180-4](https://csrc.nist.gov/pubs/fips/180-4/upd1/final). The keyed hash used in the demo is HMAC, from [RFC 2104](https://www.rfc-editor.org/rfc/rfc2104). There is no single standard layout for every casino. If the site has not published its formula, you cannot verify its bets.
 
+## Provably fair calculator
+
+The [provably fair calculator](docs/provably-fair-calculator/index.html) checks a settled bet in the browser: SHA-256 of the revealed server seed, HMAC-SHA256 over a message you lay out from the client seed, nonce and cursor (default `client seed:nonce`), and the first 4 bytes as a number from 0 to 1. A self-test runs the seven RFC 4231 test vectors. A casino's own formula may differ. The demo values match `examples/commitment.py`.
+
 ## Crash game algorithm
 
 How does a crash game work? The crash point is fixed before the round from a hash, usually one link in a SHA-256 chain whose end is published before any bets. A [crash game algorithm](docs/crash-game-algorithm/index.html) takes 52 bits of that hash as X and sets the multiplier to max(1, floor(99 / (1 − X)) / 100), so every cash-out target returns at most 0.99 per 1 staked. The page includes a demo chain, Python code and an in-browser round checker.
@@ -23,6 +27,16 @@ python3 examples/crash_multiplier.py
 ```
 
 The script builds a three-link demo chain and checks the 0.99 bound for every cash-out from 1.01x to 1000x. It is not a betting system.
+
+## Provably fair games
+
+[Provably fair games](docs/provably-fair-games/index.html) such as dice, limbo, plinko, mines, keno and hi-lo usually start from the same stream of floats: HMAC-SHA256 with the server seed as the key and `clientSeed:nonce:round` as the message, four bytes per float. Each game then reads the float its own way: dice as `floor(float * 10001) / 100`, limbo as 0.99 / float, plinko as left or right per row, mines and keno as draws without repeats, hi-lo as `floor(float * 52)`. On the demo seeds the first float is 0.03757683536969125, the dice roll is 3.75 and limbo is 26.34x. The page has a table with links to each game's own guide and an in-browser checker. A matching result does not remove the house edge.
+
+## Is a crypto casino legit?
+
+A crypto casino is legit when its licence shows up as current on the regulator's own register under the same company and number the site gives you, and when it pays a small test withdrawal to your wallet. A footer seal, a company registration number or a provably fair badge is only a claim until you check it.
+
+The page [Is a crypto casino legit? A 12-point check](docs/is-crypto-casino-legit/index.html) walks through the 12 checks, explains how to read a row on the Curaçao licence register and what to do when the status says Expired, and includes a browser checker for a licence row.
 
 ## Server seed, client seed, and nonce
 
@@ -165,14 +179,18 @@ A [crash game](docs/crash-game/index.html) is a bet on a multiplier that climbs 
 ## Pages
 
 - [How provably fair works](docs/how-provably-fair-works/index.html)
+- [Provably fair calculator](docs/provably-fair-calculator/index.html)
 - [Crash game](docs/crash-game/index.html)
 - [Crash game algorithm](docs/crash-game-algorithm/index.html)
 - [Plane crash game](docs/plane-crash-game/index.html)
+- [Provably fair games](docs/provably-fair-games/index.html)
 - [Provably fair hi-lo game: card odds, multipliers and verification](docs/provably-fair-hi-lo/index.html)
+- [Is a crypto casino legit? A 12-point check](docs/is-crypto-casino-legit/index.html)
 - [Crypto casino](docs/crypto-casino/index.html)
 - [Best crypto casino: how to choose, a checklist](docs/best-crypto-casino/index.html)
 - [Best crypto casino Reddit advice, fact-checked](docs/best-crypto-casino-reddit/index.html)
 - [Crypto casino Canada: legal status and a safety checklist](docs/crypto-casino-canada/index.html)
+- [Crypto casino Ontario: what iGaming Ontario allows](docs/crypto-casino-ontario/index.html)
 - [Crypto gambling: how it differs from regular casinos](docs/crypto-gambling/index.html)
 - [Crypto gambling sites: a 10-minute verification method](docs/crypto-gambling-sites/index.html)
 - [Keno](docs/keno/index.html)

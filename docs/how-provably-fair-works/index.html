@@ -16,6 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/how-provably-fair-works/cover.webp">
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -100,7 +101,10 @@
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
         <span aria-current="page">How provably fair works</span>
+        <a href="../provably-fair-calculator/">Provably fair calculator</a>
         <a href="../crash-game-algorithm/">Crash game algorithm</a>
+        <a href="../provably-fair-games/">Provably fair games</a>
+        <a href="../is-crypto-casino-legit/">Is a crypto casino legit</a>
       </nav>
     </div>
   </header>
@@ -185,7 +189,7 @@
         <li>the seed is meant to be read as hex bytes rather than as text, or a space came along when you copied it;</li>
         <li>the game turns the fraction into a result with its own formula, which is common.</li>
       </ul>
-      <p>If you've followed the game's published formula exactly and a bet still disagrees, keep screenshots of the hash, the seeds and the history. Gaps in the history matter as well. If the nonces jump from 3 to 5, bet 4 was never shown to you, and no check can cover it. To try different message layouts quickly, the provably fair calculator lets you edit the template.</p>
+      <p>If you've followed the game's published formula exactly and a bet still disagrees, keep screenshots of the hash, the seeds and the history. Gaps in the history matter as well. If the nonces jump from 3 to 5, bet 4 was never shown to you, and no check can cover it. To try different message layouts quickly, the <a href="../provably-fair-calculator/">provably fair calculator</a> lets you edit the template.</p>
 
       <h2>Run the check in code</h2>
       <p>Python's standard library is enough to repeat steps 5 and 6:</p>
@@ -210,6 +214,8 @@ for nonce, reported in history.items():
 2 97.64 ok
 3 8.13 MISMATCH, history says 81.30</code></pre>
       <p>The roll is computed on whole numbers, so a fraction sitting right on a rounding boundary can't shift the result by a hundredth. If you'd rather check a whole session in Node.js, our open-source <a href="https://github.com/LabelGeneralTypify/provably-fair-verifier">provably-fair-verifier</a> library on GitHub uses the same message layout and dice formula. Given the four bets above and the saved hash, its <code>verifyHistory</code> function returns <code>commitment: "match"</code>, 3 of 4 bets matched, a mismatch at nonce 3 with 8.13 expected, and no missing or repeated nonces. The browser version, a single static page, is the <a href="https://github.com/LabelGeneralTypify/provably-fair-calculator">provably-fair-calculator</a> repository, which also covers limbo, plinko, mines and crash.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
 
       <h2>Walk through the steps in your browser</h2>
       <p>The form below is filled in with the example session. Press the button and each step shows its intermediate value. Then change a single character of the server seed and run it again to see step 5 fail. Everything is computed on your device with the browser's built-in Web Crypto, and nothing is sent anywhere.</p>
@@ -242,10 +248,12 @@ for nonce, reported in history.items():
 
       <h2>What six passed checks still don't tell you</h2>
       <p>A match proves the seed fits the hash and the results follow from the formula, but it says nothing about the price of a bet. Take a dice bet that pays 2 times your stake when the roll is under 49.50. Under the formula above, 4,950 of the 10,001 possible rolls win, so $1 comes back as $0.9899 on average and you lose about a cent per dollar bet, on every bet, whatever pattern you follow. A verifiable game is still priced in the house's favour, and no staking system or doubling after a loss changes the sign of that number.</p>
-      <p>Nor does a passed check say whether the site is licensed or pays withdrawals. That's a separate check, set out in how to tell if a crypto casino is legit.</p>
+      <p>Nor does a passed check say whether the site is licensed or pays withdrawals. That's a separate check, set out in <a href="../is-crypto-casino-legit/">how to tell if a crypto casino is legit</a>.</p>
       <div class="note">
         <p>Provably fair protects the integrity of each bet, not your bankroll. All seeds, hashes and rolls on this page are demo values.</p>
       </div>
+
+      <div class="promo-slot" data-slot="end"></div>
 
       <h2>Provably fair: quick answers</h2>
       <h3>What does provably fair mean?</h3>

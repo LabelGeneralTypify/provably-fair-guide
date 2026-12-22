@@ -18,6 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/free-keno/cover.webp">
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
   <style>
     form.calc .pair { display: flex; flex-wrap: wrap; gap: 0 1rem; }
     form.calc .pair label { flex: 1 1 9rem; }
@@ -207,6 +208,8 @@
       <p>We ran 4,000 simulated sessions of 1,000 rounds each through the demo's own code. On the 8-spot the middle session got back about 20% of its bets, against the 77% the panel lists as expected, and more than 98% of sessions finished below the expected line. On the 4-spot, where the top prize turns up a few times in most sessions, the middle session got back about 70%. So when your actual return sits far under the expected figure, the demo isn't broken. You're simply seeing the part of the paytable that comes up often, and the rest arrives in rare lumps that most sessions never meet.</p>
       <p>The flip side is that a session that does land the top prize jumps far above the expected line. One 8-of-8 catch on a 1-credit bet pays 120,000 credits, as much as the ordinary catches return on average over about 480,000 rounds. That's what a high-variance game looks like, and it's why one lucky session tells you nothing about the next one.</p>
 
+      <div class="promo-slot" data-slot="in-article"></div>
+
       <h2>How long a dry spell lasts</h2>
       <p>The panel's longest run without a prize counts rounds in a row that paid nothing. The chance of a prize on any round depends only on the spot count and the paytable, so you can work out the full distribution of the longest dry spell, the same way you'd work out the longest streak of tails in a run of coin flips. The table gives the median, the length that half of all sessions reach or beat.</p>
       <table class="small">
@@ -277,6 +280,8 @@ print(round(1 / (1 - q), 2), median_longest(q, 1000))   # 48.0 161</code></pre>
       <p><strong>Keno apps.</strong> App store keno games are free to download and play on credits, sometimes with in-app purchases for more credits. Their paytables are set by the developer, and the credits can't be cashed out.</p>
       <p><strong>Video keno.</strong> Many free keno games online are video keno, which keeps the 80-number board but pays its own prize list and sometimes adds multi-card play or bonus multipliers. Its return depends entirely on those numbers, and you can see how that plays out in our page on video keno paytables and their return.</p>
       <p><strong>Lottery keno.</strong> The draw keno sold by Canadian provincial lotteries always costs a ticket, but its paytable is published, so you can work out what it returns. For that paytable or any other, the keno odds calculator takes the prize list and gives the expected return.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
 
       <h2>Free keno: questions</h2>
       <h3>Can I play free keno without signing up?</h3>

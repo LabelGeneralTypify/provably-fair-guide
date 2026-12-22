@@ -17,6 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/es/coin-flip-online/cover.webp">
   <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../assets/promo.js" defer></script>
   <style>
     .moneda { display: flex; align-items: center; gap: 1.2rem; margin: 1rem 0 0.4rem; }
     .moneda .disco { width: 6.5rem; height: 6.5rem; border-radius: 50%; display: flex; align-items: center; justify-content: center;
@@ -189,6 +190,8 @@ for nonce in range(5):
     print(nonce, hmac_hex[:8], f"{x:.5f}", "águila" if x &lt; 0.5 else "sol")</code></pre>
       <p>La primera línea imprime el hash completo y las siguientes, las cinco filas de la tabla. Lo que protege al jugador es el orden. El hash queda fijo antes de que exista tu semilla, así que quien generó la semilla del servidor no pudo escoger una que le convenga para tu texto. Cada juego con dinero tiene su propia fórmula para pasar del HMAC al resultado, y comprobar una ronda de otro juego, como el avión, es el tema de nuestra guía para verificar una ronda de Aviator con SHA-512. El detalle del esquema en general está en la guía de <a href="../../how-provably-fair-works/">cómo funciona provably fair</a>, en inglés.</p>
 
+      <div class="promo-slot" data-slot="in-article"></div>
+
       <h2>Cinco águilas seguidas también es azar</h2>
       <p>Ver el mismo lado cinco o seis veces seguidas hace dudar de cualquier generador, pero con una moneda justa eso pasa todo el tiempo. Contamos todas las secuencias posibles y esta es la probabilidad de que aparezca al menos una racha de cierto largo, de águilas o de soles:</p>
       <table>
@@ -227,6 +230,8 @@ print(f"{comb(1000, 500) / 2**1000:.4f}") # 0.0252</code></pre>
 
       <h2>Cuando un volado paga dinero</h2>
       <p>Si un juego de volado con dinero usa este esquema de semillas, la verificación te dice que la tirada salió de ellas, pero no cambia el pago. Si aciertas con probabilidad 0.5 y el juego te paga 1.98 veces tu apuesta, el retorno esperado es 0.5 × 1.98 = 0.99, o sea, la casa se queda con 1% de lo que juegas. Con un pago de 1.96 la ventaja sube a 2%. Doblar la apuesta después de perder no lo arregla, porque cada volado sigue pagando 0.99 por cada 1 apostado. Además, en 100 volados hay 55% de probabilidad de perder seis seguidos, y después de apostar 1, 2, 4, 8, 16 y 32 ya perdiste 63 y la séptima apuesta tiene que ser de 64. Con el pago de 1.98, si por fin aciertas, cobras 126.72 contra 127 apostados en total y terminas 0.28 abajo. Antes de depositar en un sitio así, revisa <a href="../casino-cripto/">qué mirar en un casino cripto</a> y cómo funciona un casino blockchain.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
 
       <h2>Preguntas sobre el coin flip online</h2>
       <h3>¿El coin flip online es 50/50?</h3>

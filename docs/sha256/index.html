@@ -16,6 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/sha256/cover.webp">
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -203,6 +204,8 @@
       <pre><code>W[t] = σ1(W[t-2]) + W[t-7] + σ0(W[t-15]) + W[t-16]   (mod 2^32)</code></pre>
       <p>Here σ0(x) XORs a rotate-right by 7, a rotate-right by 18 and a shift-right by 3, while σ1(x) XORs a rotate-right by 17, a rotate-right by 19 and a shift-right by 10; section 4.1.2 defines both. On the demo block, W16 comes out as <code>cc6420ef</code> and W63 as <code>00c50565</code>. These words are produced by the formula, so you won't find them among the bytes of the seed.</p>
 
+      <div class="promo-slot" data-slot="in-article"></div>
+
       <h2>What happens in each of the 64 rounds</h2>
       <p>Each block works with eight variables, a through h, loaded from the current hash value. On the first block, a starts as H0 (<code>6a09e667</code>) and h as H7 (<code>5be0cd19</code>). Round t mixes in a constant K[t] from section 4.2.2 and the schedule word W[t]. The 64 constants are the first 32 bits of the fractional parts of the cube roots of the first 64 primes, from K0 = <code>428a2f98</code> to K63 = <code>c67178f2</code>.</p>
       <p>One round looks like this, with every addition taken modulo 2^32 (section 6.2.2):</p>
@@ -253,6 +256,8 @@ a = T1 + T2</code></pre>
       <h2>Where SHA256 fits in a provably fair check</h2>
       <p>In a provably fair game, the casino commits to a server seed by publishing its SHA-256 digest before you bet. Once the seed is revealed, you hash those bytes yourself and compare all 64 characters. Because the function is one-way, seeing the digest early doesn't give the seed away, but it does let you catch a seed that was swapped after the hash went out.</p>
       <p>The digest doesn't decide your payout, though. A round can match its hash perfectly and still be priced with a house edge, so the expected return stays under your stake, and changing your bet size doesn't remove that edge. To <a href="../how-provably-fair-works/">check a revealed server seed</a> properly, you also need the client seed and the nonce. Results that depend on both a secret and public data use <a href="../hmac-sha256/">HMAC-SHA256, a keyed hash built on SHA-256</a>, and turning that keyed digest into a dice roll or a multiplier takes a further formula that isn't part of FIPS 180-4.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
 
       <h2>Hash SHA256: quick answers</h2>
       <h3>What is a SHA256 hash?</h3>

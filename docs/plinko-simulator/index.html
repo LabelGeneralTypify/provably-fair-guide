@@ -16,6 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/plinko-simulator/cover.webp">
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
   <style>
     form.calc .pair { display: flex; flex-wrap: wrap; gap: 0 1rem; }
     form.calc .pair label { flex: 1 1 9rem; }
@@ -232,7 +233,9 @@
         <li>at 0.52, even 1,000 drops were enough in about 98% of runs.</li>
       </ul>
       <p>A tilt doesn't always cost the player. On the 16-row high strip a 0.51 board pushes balls towards one rich edge, and the million-drop run returned 0.9998 per unit instead of about 0.99. The test only tells you whether the drops match the published odds. Whether the payouts are worth it is a separate question about the strip.</p>
-      <p>A physical board is never a perfect 50/50 machine, since pegs, spin and collisions between balls all nudge the path. In most online versions physics doesn't decide the result. The slot comes from random numbers, and the animation just follows them. On a provably fair game those numbers come from a server seed, a client seed and a nonce, and you can recheck any single drop with our provably fair calculator. One verified drop shows the result wasn't changed after your bet. Only a large sample, like the one above, shows whether the slot odds are what the game claims.</p>
+      <p>A physical board is never a perfect 50/50 machine, since pegs, spin and collisions between balls all nudge the path. In most online versions physics doesn't decide the result. The slot comes from random numbers, and the animation just follows them. On a provably fair game those numbers come from a server seed, a client seed and a nonce, and you can recheck any single drop with our <a href="../provably-fair-calculator/">provably fair calculator</a>. One verified drop shows the result wasn't changed after your bet. Only a large sample, like the one above, shows whether the slot odds are what the game claims.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
 
       <h2>How many drops before the house edge shows</h2>
       <p>On every teaching strip the expected return is about 0.99, an edge of about 1%. A single drop swings far more than that, so the edge is invisible in short play. The standard error of your average multiplier is the strip's standard deviation divided by √drops, and you need about two of those to fit inside the 0.01 gap before a session reliably shows a loss. So the number of drops is (2 × SD / house edge)².</p>
@@ -291,6 +294,8 @@ for k in range(rows + 1):
     expected = total * comb(rows, k) / 2 ** rows
     print(k, counts[k], round(expected, 2))</code></pre>
       <p>Rename the file to plinko-drops.csv first, or change the name in the script. On the default run it prints 15 against 15.26 expected for slot 0 and 196,152 against 196,380.62 for slot 8 (Python prints the numbers without the commas), the same figures as the table above. The path math behind those expected counts is explained step by step in our <a href="../plinko/">plinko guide</a>.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
 
       <h2>Plinko simulator questions</h2>
       <h3>What is a plinko simulator?</h3>

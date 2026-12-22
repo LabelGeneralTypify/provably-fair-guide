@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Provably Fair Calculator: Verify Any Bet in Your Browser</title>
+  <meta name="description" content="Provably fair calculator: paste the revealed server seed, client seed and nonce to check the hash and HMAC-SHA256 in your browser. Nothing is uploaded.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Provably Fair Calculator: Verify Any Bet in Your Browser">
+  <meta property="og:description" content="Provably fair calculator: paste the revealed server seed, client seed and nonce to check the hash and HMAC-SHA256 in your browser. Nothing is uploaded.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-calculator/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-calculator/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-calculator/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <style>
+    form.calc select {
+      display: block;
+      width: 100%;
+      margin-top: 0.3rem;
+      font: 0.92rem/1.4 "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 0.45rem 0.55rem;
+    }
+    form.calc button + button { margin-left: 0.5rem; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Provably fair calculator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any modern web browser",
+        "browserRequirements": "JavaScript and the Web Crypto API",
+        "url": "https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-calculator/",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-calculator/cover.webp",
+        "description": "A browser provably fair checker: SHA-256 of the revealed server seed, HMAC-SHA256 of a message you lay out from the client seed, nonce and cursor, and the first 4 bytes as a number from 0 to 1. A casino's own formula may differ.",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CAD" },
+        "inLanguage": "en-CA",
+        "datePublished": "2026-12-07",
+        "dateModified": "2026-12-22",
+        "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+        "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a provably fair calculator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It's a tool that redoes the casino's math for a bet that has already been settled. You paste the revealed server seed, your client seed and the nonce, and it recomputes the SHA-256 hash the casino showed you before you played and the HMAC-SHA256 digest the result was drawn from. If both agree with what the casino published, the seed wasn't swapped after you bet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it safe to use a provably fair checker online?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This one runs in your browser and the calculator script makes no network requests, so your seeds stay on your device. Only paste a server seed after the casino has revealed it. A seed that is still active is secret, and anyone holding it could work out your next results."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a provably fair verifier work for every casino?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Each casino decides how the message is laid out, whether a cursor is added, and how the digest becomes a dice roll or a multiplier. Set the template and key format to match the formula your casino publishes. If the casino publishes no formula, no outside tool can check its bets."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a provably fair calculator predict the next result?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The next result depends on a server seed you only see as a SHA-256 hash, and SHA-256 can't be run backwards to recover the seed. Apps that claim to predict provably fair rounds can't do what they promise."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "If my bets check out, does that mean the game is good value?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A match only shows the inputs weren't changed after you bet. The paytable is still priced in the house's favour, so your expected result over many bets is a loss, and no staking pattern changes that."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
+        <span aria-current="page">Provably fair calculator</span>
+        <a href="../crash-game-algorithm/">Crash game algorithm</a>
+        <a href="../provably-fair-games/">Provably fair games</a>
+        <a href="../is-crypto-casino-legit/">Is a crypto casino legit</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 22 December 2026</p>
+      <h1>Provably Fair Calculator: Verify Any Bet in Your Browser</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Old brass adding machine and a wax-sealed envelope on a green desk">
+      <p class="lead">This provably fair calculator checks a bet that has already been settled. Paste the revealed server seed, your client seed and the nonce, and it recomputes the SHA-256 hash the casino showed before you played and the HMAC-SHA256 digest your result came from. Everything runs in your browser, and the calculator never sends your seeds anywhere.</p>
+      <p>It follows the generic HMAC-SHA256 scheme that many provably fair games describe on their fairness pages. Casinos still differ in the details, such as the order of the inputs, the separator, or a cursor added at the end, so you can change the message layout to match the formula your casino publishes. If you're new to seeds and nonces, <a href="../how-provably-fair-works/">how provably fair works</a> explains the idea from scratch.</p>
+
+      <h2>Check a bet in five steps</h2>
+      <ol class="steps">
+        <li>Rotate your seed pair at the casino. Only then is the old server seed revealed, and only revealed seeds belong in a checker.</li>
+        <li>Copy the revealed server seed, the hashed server seed you saw before betting, your client seed and the nonce of the bet you want to check.</li>
+        <li>Paste them below. Leave the template as <code>{client}:{nonce}</code> unless your casino's fairness page shows a different layout.</li>
+        <li>Press Calculate. The first line tells you whether the revealed seed matches the hash you saved.</li>
+        <li>Compare the HMAC-SHA256 digest, or the number derived from it, with what the casino's own verifier shows for that bet.</li>
+      </ol>
+
+      <form id="calc" class="calc">
+        <label>Server seed (revealed)
+          <input name="server" value="demo-server-seed-not-a-real-bet" autocomplete="off" spellcheck="false">
+        </label>
+        <label>Read the server seed as
+          <select name="keymode">
+            <option value="text" selected>Text, as typed (UTF-8)</option>
+            <option value="hex">Hex bytes</option>
+          </select>
+        </label>
+        <p class="hint">Most casinos use the seed exactly as it's printed. Pick hex bytes only if the formula decodes the hex first.</p>
+        <label>Hashed server seed, optional
+          <input name="published" value="ad3b6f0fda1e98839a34ec206baacc2c671adbd4bb3f4696143b6e3f52638789" autocomplete="off" spellcheck="false">
+        </label>
+        <label>Client seed
+          <input name="client" value="demo-client-seed" autocomplete="off" spellcheck="false">
+        </label>
+        <label>Nonce
+          <input name="nonce" value="0" inputmode="numeric" autocomplete="off" spellcheck="false">
+        </label>
+        <label>Cursor, optional
+          <input name="cursor" value="" inputmode="numeric" autocomplete="off" spellcheck="false">
+        </label>
+        <label>Message template
+          <input name="template" value="{client}:{nonce}" autocomplete="off" spellcheck="false">
+        </label>
+        <p class="hint">Write <code>{client}</code>, <code>{nonce}</code> and <code>{cursor}</code> where your casino puts them, for example <code>{client}:{nonce}:{cursor}</code>. Everything else is copied as is.</p>
+        <button type="submit">Calculate</button>
+        <button type="button" id="selftest">Run RFC 4231 self-test</button>
+      </form>
+      <dl class="out" id="out" aria-live="polite">
+        <dt>Waiting</dt>
+        <dd>Calculating the demo values.</dd>
+      </dl>
+      <noscript><p>The calculator needs JavaScript. With it turned off, use the Python version further down the page.</p></noscript>
+      <p>The boxes open with a made-up demo, not a real bet. Its numbers are worked through further down, so you can see what a correct result looks like before you paste your own.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>What the provably fair checker needs from you</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Field</th>
+            <th>What it is</th>
+            <th>Where to find it</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Server seed</td>
+            <td>The casino's secret for a run of bets, revealed when you rotate seeds</td>
+            <td>Fairness or seed settings, after rotation</td>
+          </tr>
+          <tr>
+            <td>Hashed server seed</td>
+            <td>SHA-256 of that secret, shown before your first bet as a commitment</td>
+            <td>Same panel, before rotation. Save a copy</td>
+          </tr>
+          <tr>
+            <td>Client seed</td>
+            <td>Your contribution to the result. You can usually type your own</td>
+            <td>Fairness or seed settings</td>
+          </tr>
+          <tr>
+            <td>Nonce</td>
+            <td>A counter that goes up by one with every bet on the same seed pair</td>
+            <td>Bet details or bet history</td>
+          </tr>
+          <tr>
+            <td>Cursor</td>
+            <td>A second counter some games use when one bet needs more than one digest, such as a deck of cards or a mines grid</td>
+            <td>The game's fairness description</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>The calculator builds the message from your template, then runs HMAC-SHA256 with the server seed as the key and that message as the data. Change the client seed or the nonce by a single character and the digest changes completely. Without the nonce, every bet on the same seed pair would produce the same result. Setting a client seed of your own is worth the few seconds it takes, because then the casino committed to its seed before it knew yours. The <a href="../hmac-sha256/">HMAC-SHA256 guide</a> covers how the keyed hash itself works.</p>
+
+      <h2>Is this provably fair verifier itself correct?</h2>
+      <p>You shouldn't take a checker on trust any more than a casino. HMAC-SHA256 has official test vectors in <a href="https://www.rfc-editor.org/rfc/rfc4231">RFC 4231</a>, published by the IETF in December 2005. Each one is a fixed key and message with the exact digest a correct implementation must return. The self-test button runs all seven of them through the same function the calculator uses and prints how many passed.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>RFC 4231 case</th>
+            <th>Key</th>
+            <th>What it tests</th>
+            <th>Digest starts with</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>20 bytes of 0x0b</td><td>Basic case, message "Hi There"</td><td><code>b0344c61</code></td></tr>
+          <tr><td>2</td><td>"Jefe"</td><td>Key shorter than the output</td><td><code>5bdcc146</code></td></tr>
+          <tr><td>3</td><td>20 bytes of 0xaa</td><td>Key plus data longer than 64 bytes</td><td><code>773ea91e</code></td></tr>
+          <tr><td>4</td><td>25 bytes, 0x01 to 0x19</td><td>Same, with a different key</td><td><code>82558a38</code></td></tr>
+          <tr><td>5</td><td>20 bytes of 0x0c</td><td>Output cut to 128 bits</td><td><code>a3b61674</code></td></tr>
+          <tr><td>6</td><td>131 bytes of 0xaa</td><td>Key longer than the block</td><td><code>60e43159</code></td></tr>
+          <tr><td>7</td><td>131 bytes of 0xaa</td><td>Long key and long message</td><td><code>9b09ffa7</code></td></tr>
+        </tbody>
+      </table>
+      <p>You can also try case 2 by hand. Type <code>Jefe</code> as the server seed, <code>what do ya want for nothing?</code> as the client seed and plain <code>{client}</code> as the template. The digest should be <code>5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843</code>, the value printed in the RFC.</p>
+
+      <h2>A worked example with demo seeds</h2>
+      <div class="note">
+        <p>These seeds are invented for the example and don't belong to any real bet.</p>
+      </div>
+      <p>With server seed <code>demo-server-seed-not-a-real-bet</code>, client seed <code>demo-client-seed</code>, nonce <code>0</code> and the default template, the message is <code>demo-client-seed:0</code>. SHA-256 of the server seed is the commitment:</p>
+      <pre><code>ad3b6f0fda1e98839a34ec206baacc2c671adbd4bb3f4696143b6e3f52638789</code></pre>
+      <p>HMAC-SHA256 with the server seed as the key and <code>demo-client-seed:0</code> as the message gives the digest:</p>
+      <pre><code>2f63ac508949dc1d1711750e9cf7f03d7536461216fa291ed33ecd3c612dc409</code></pre>
+      <p>Both are 64 hex characters, which is 32 bytes, the full SHA-256 output. Python's <code>hashlib</code> and <code>hmac</code> modules and Node's <code>crypto</code> module return the same two strings, and so does the calculator above when it opens.</p>
+      <p>Small changes to the layout give unrelated digests. That's a common reason a checker disagrees with an honest casino:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Template</th>
+            <th>Message</th>
+            <th>Digest starts with</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>{client}:{nonce}</code></td><td><code>demo-client-seed:0</code></td><td><code>2f63ac508949dc1d</code></td></tr>
+          <tr><td><code>{client}:{nonce}:{cursor}</code>, cursor 0</td><td><code>demo-client-seed:0:0</code></td><td><code>afd1a23c405c1b03</code></td></tr>
+          <tr><td><code>{nonce}:{client}</code></td><td><code>0:demo-client-seed</code></td><td><code>49ba3bb5b6512241</code></td></tr>
+          <tr><td><code>{client}-{nonce}</code></td><td><code>demo-client-seed-0</code></td><td><code>e1b68804e3a49d38</code></td></tr>
+        </tbody>
+      </table>
+
+      <h2>When your result doesn't match</h2>
+      <p>A mismatch doesn't prove cheating on its own. Go through these first:</p>
+      <ul>
+        <li><strong>Wrong seed pair.</strong> The bet was placed before your last rotation, so it belongs to an older server seed. Check the seed pair listed in the bet details.</li>
+        <li><strong>Nonce off by one.</strong> Some games count bets from 0, others from 1. Try the neighbouring nonce.</li>
+        <li><strong>Different message layout.</strong> Separator, order, or a cursor. Copy the layout from the casino's fairness page into the template.</li>
+        <li><strong>Hex seed read as text, or the other way round.</strong> If the hash check fails on a seed you copied correctly, switch "Read the server seed as". The hash check uses the same bytes as the HMAC key.</li>
+        <li><strong>Stray spaces.</strong> A space or line break pasted with the seed changes every byte of the result. In text mode the calculator keeps exactly what you paste into the seed fields, so trim them yourself.</li>
+        <li><strong>A different hash function.</strong> Some games use HMAC-SHA512 or plain SHA-256 instead of HMAC-SHA256. This calculator only does HMAC-SHA256.</li>
+      </ul>
+      <p>If the hashed server seed matches but nothing else does, the problem usually sits in the layout or the final mapping, not in the seed. If the hashed server seed you saved before betting doesn't match the revealed seed, that's a real red flag, and worth taking up with the casino.</p>
+
+      <h2>From digest to a game result</h2>
+      <p>Most provably fair games don't use the digest directly. A common first step reads the first 4 bytes (8 hex characters) as a whole number and divides by 2<sup>32</sup>, which gives a number from 0 up to, but not including, 1. In the demo, <code>2f63ac50</code> is 795,061,328 in decimal, and 795,061,328 ÷ 4,294,967,296 = 0.1851146407. The calculator prints that number too.</p>
+      <p>What happens next is the game's own rule. A dice game scales the number to a roll, a crash game turns it into a multiplier, and a mines or card game may pull several numbers from one digest using a cursor. Those rules differ from game to game, and they are where the house edge is built in, so the calculator stops at this number rather than guess. You'll find the common mappings for dice, limbo, plinko and mines in <a href="../provably-fair-games/">provably fair games</a>, and the multiplier formula behind crash rounds in <a href="../crash-game-algorithm/">how a crash game works</a>.</p>
+
+      <h2>What a match proves, and what it doesn't</h2>
+      <p>A matching hash proves the casino committed to the server seed before you bet and didn't swap it afterwards. A matching digest proves your result came from those seeds and that nonce, under the layout you entered. That's the whole promise of provably fair.</p>
+      <p>It says nothing about the price of the game. The paytable or multiplier formula is set so the house keeps a share of every dollar wagered on average, which means your expected result is a loss however the seeds fall. Raising the stake after a loss, changing client seeds or switching games doesn't change that. A match also tells you nothing about licensing or whether withdrawals get paid; for that side, see how to check <a href="../is-crypto-casino-legit/">whether a crypto casino is legit</a>.</p>
+      <p>No checker can predict a future round either. The next result depends on a server seed you only know by its SHA-256 hash, and SHA-256 can't be reversed, a point the <a href="../sha256/">SHA-256 explainer</a> covers in more detail. Apps sold as provably fair predictors can't do what they claim.</p>
+
+      <h2>Run the same check offline</h2>
+      <p>If you'd rather not paste seeds into any web page, these lines of Python reproduce the demo with nothing but the standard library. Change the four values at the top and the template to check your own bet:</p>
+      <pre><code>import hashlib
+import hmac
+
+server_seed = "demo-server-seed-not-a-real-bet"
+client_seed = "demo-client-seed"
+nonce = 0
+template = "{client}:{nonce}"
+
+message = template.format(client=client_seed, nonce=nonce)
+commitment = hashlib.sha256(server_seed.encode()).hexdigest()
+digest = hmac.new(server_seed.encode(), message.encode(), hashlib.sha256).hexdigest()
+fraction = int(digest[:8], 16) / 2**32
+
+print("message   ", message)
+print("commitment", commitment)
+print("digest    ", digest)
+print("fraction  ", round(fraction, 10))</code></pre>
+      <p>It prints <code>demo-client-seed:0</code>, the two hex strings from the worked example and 0.1851146407. The same layout without the template step is in <code>examples/commitment.py</code> in this site's repository.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Provably fair calculator FAQ</h2>
+      <h3>What is a provably fair calculator?</h3>
+      <p>It's a tool that redoes the casino's math for a bet that has already been settled. You paste the revealed server seed, your client seed and the nonce, and it recomputes the SHA-256 hash the casino showed you before you played and the HMAC-SHA256 digest the result was drawn from. If both agree with what the casino published, the seed wasn't swapped after you bet.</p>
+      <h3>Is it safe to use a provably fair checker online?</h3>
+      <p>This one runs in your browser and the calculator script makes no network requests, so your seeds stay on your device. Only paste a server seed after the casino has revealed it. A seed that is still active is secret, and anyone holding it could work out your next results.</p>
+      <h3>Does a provably fair verifier work for every casino?</h3>
+      <p>No. Each casino decides how the message is laid out, whether a cursor is added, and how the digest becomes a dice roll or a multiplier. Set the template and key format to match the formula your casino publishes. If the casino publishes no formula, no outside tool can check its bets.</p>
+      <h3>Can a provably fair calculator predict the next result?</h3>
+      <p>No. The next result depends on a server seed you only see as a SHA-256 hash, and SHA-256 can't be run backwards to recover the seed. Apps that claim to predict provably fair rounds can't do what they promise.</p>
+      <h3>If my bets check out, does that mean the game is good value?</h3>
+      <p>No. A match only shows the inputs weren't changed after you bet. The paytable is still priced in the house's favour, so your expected result over many bets is a loss, and no staking pattern changes that.</p>
+      <p>More tools and explainers are on the <a href="../">Provably Fair Guide home page</a>.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      /* core: pure functions, tested in Node */
+      var enc = new TextEncoder();
+
+      function toHex(buf) {
+        var bytes = new Uint8Array(buf);
+        var out = "";
+        for (var i = 0; i < bytes.length; i++) out += bytes[i].toString(16).padStart(2, "0");
+        return out;
+      }
+
+      function hexToBytes(text) {
+        var h = text.replace(/\s+/g, "").toLowerCase();
+        if (h.length === 0 || h.length % 2 !== 0 || !/^[0-9a-f]+$/.test(h)) return null;
+        var bytes = new Uint8Array(h.length / 2);
+        for (var i = 0; i < bytes.length; i++) bytes[i] = parseInt(h.substr(i * 2, 2), 16);
+        return bytes;
+      }
+
+      function buildMessage(template, client, nonce, cursor) {
+        return template.split("{client}").join(client).split("{nonce}").join(nonce).split("{cursor}").join(cursor);
+      }
+
+      function sha256Hex(bytes) {
+        return crypto.subtle.digest("SHA-256", bytes).then(toHex);
+      }
+
+      function hmacSha256Hex(keyBytes, msgBytes) {
+        return crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-256" }, false, ["sign"])
+          .then(function (key) { return crypto.subtle.sign("HMAC", key, msgBytes); })
+          .then(toHex);
+      }
+
+      function firstFraction(digestHex) {
+        return parseInt(digestHex.slice(0, 8), 16) / 4294967296;
+      }
+
+      function rep(hexByte, n) { return new Array(n + 1).join(hexByte); }
+
+      var RFC4231 = [
+        { key: rep("0b", 20), data: "4869205468657265", mac: "b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7" },
+        { key: "4a656665", data: "7768617420646f2079612077616e7420666f72206e6f7468696e673f", mac: "5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843" },
+        { key: rep("aa", 20), data: rep("dd", 50), mac: "773ea91e36800e46854db8ebd09181a72959098b3ef8c122d9635514ced565fe" },
+        { key: "0102030405060708090a0b0c0d0e0f10111213141516171819", data: rep("cd", 50), mac: "82558a389a443c0ea4cc819899f2083a85f0faa3e578f8077a2e3ff46729665b" },
+        { key: rep("0c", 20), data: "546573742057697468205472756e636174696f6e", mac: "a3b6167473100ee06e0c796c2955552b" },
+        { key: rep("aa", 131), data: "54657374205573696e67204c6172676572205468616e20426c6f636b2d53697a65204b6579202d2048617368204b6579204669727374", mac: "60e431591ee0b67f0d8a26aacbf5b77f8e0bc6213728c5140546040f0ee37f54" },
+        { key: rep("aa", 131), data: "5468697320697320612074657374207573696e672061206c6172676572207468616e20626c6f636b2d73697a65206b657920616e642061206c6172676572207468616e20626c6f636b2d73697a6520646174612e20546865206b6579206e6565647320746f20626520686173686564206265666f7265206265696e6720757365642062792074686520484d414320616c676f726974686d2e", mac: "9b09ffa71b942fcb27635fbcd5b0e944bfdc63644f0713938a7f51535c3a35e2" }
+      ];
+
+      function selfTest() {
+        return Promise.all(RFC4231.map(function (t) {
+          return hmacSha256Hex(hexToBytes(t.key), hexToBytes(t.data)).then(function (mac) {
+            return mac.slice(0, t.mac.length) === t.mac;
+          });
+        }));
+      }
+      /* end core */
+
+      if (typeof document === "undefined") {
+        module.exports = { toHex: toHex, hexToBytes: hexToBytes, buildMessage: buildMessage, sha256Hex: sha256Hex,
+          hmacSha256Hex: hmacSha256Hex, firstFraction: firstFraction, selfTest: selfTest, RFC4231: RFC4231, enc: enc };
+        return;
+      }
+
+      var form = document.getElementById("calc");
+      var out = document.getElementById("out");
+
+      function addLine(term, value, className) {
+        var dt = document.createElement("dt");
+        var dd = document.createElement("dd");
+        dt.textContent = term;
+        dd.textContent = value;
+        if (className) dd.className = className;
+        out.appendChild(dt);
+        out.appendChild(dd);
+      }
+
+      function fail(text) {
+        out.replaceChildren();
+        addLine("Not calculated", text, "bad");
+      }
+
+      function noCrypto() {
+        if (window.crypto && crypto.subtle) return false;
+        fail("This browser won't run Web Crypto here. Open the page over HTTPS, or use the Python version below.");
+        return true;
+      }
+
+      function run(event) {
+        if (event) event.preventDefault();
+        if (noCrypto()) return;
+        var server = form.elements.server.value;
+        var mode = form.elements.keymode.value;
+        var client = form.elements.client.value;
+        var nonce = form.elements.nonce.value.trim();
+        var cursor = form.elements.cursor.value.trim();
+        var template = form.elements.template.value;
+        var published = form.elements.published.value.replace(/\s+/g, "").toLowerCase();
+        if (server === "") { fail("Paste the revealed server seed."); return; }
+        var key = mode === "hex" ? hexToBytes(server) : enc.encode(server);
+        if (!key) { fail("The server seed isn't valid hex. Switch to text, or check for missing characters."); return; }
+        if (!/^\d+$/.test(nonce)) { fail("The nonce should be a whole number, digits only."); return; }
+        if (cursor !== "" && !/^\d+$/.test(cursor)) { fail("The cursor should be a whole number, or left empty."); return; }
+        if (template.indexOf("{cursor}") >= 0 && cursor === "") { fail("The template uses {cursor}, so fill in a cursor."); return; }
+        if (template.indexOf("{cursor}") < 0 && cursor !== "") { fail("You filled in a cursor, but the template has no {cursor}. Add it where your casino puts it."); return; }
+        var message = buildMessage(template, client, nonce, cursor);
+        Promise.all([sha256Hex(key), hmacSha256Hex(key, enc.encode(message))]).then(function (r) {
+          var commitment = r[0], digest = r[1], hashText, hashClass = "";
+          if (!published) {
+            hashText = "No hashed seed pasted, so there is nothing to compare.";
+          } else if (!/^[0-9a-f]{64}$/.test(published)) {
+            hashText = "The pasted hash isn't 64 hex characters, so it wasn't compared.";
+            hashClass = "bad";
+          } else if (published === commitment) {
+            hashText = "Match. This is the seed the casino committed to.";
+            hashClass = "ok";
+          } else {
+            hashText = "No match. Check the seed pair and the text or hex setting.";
+            hashClass = "bad";
+          }
+          out.replaceChildren();
+          addLine("Hash check", hashText, hashClass);
+          addLine("SHA-256 of the server seed", commitment);
+          addLine("Message", message);
+          addLine("HMAC-SHA256", digest);
+          addLine("First 4 bytes as a number from 0 to 1", firstFraction(digest).toFixed(10));
+          addLine("Note", "This is not a game result yet. Each game turns it into a roll or multiplier with its own rule.");
+        }).catch(function () {
+          fail("The browser refused this calculation.");
+        });
+      }
+
+      document.getElementById("selftest").addEventListener("click", function () {
+        if (noCrypto()) return;
+        selfTest().then(function (res) {
+          var passed = res.filter(Boolean).length;
+          out.replaceChildren();
+          addLine("RFC 4231 self-test", passed + " of " + res.length + " test vectors passed.", passed === res.length ? "ok" : "bad");
+          res.forEach(function (ok, i) { addLine("Test case " + (i + 1), ok ? "pass" : "fail", ok ? "ok" : "bad"); });
+        }).catch(function () {
+          fail("The browser refused the self-test.");
+        });
+      });
+
+      form.addEventListener("submit", run);
+      run();
+    })();
+  </script>
+</body>
+</html>

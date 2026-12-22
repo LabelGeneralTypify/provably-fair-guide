@@ -106,6 +106,7 @@
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
         <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../provably-fair-games/">Provably fair games</a>
         <span aria-current="page">Plinko</span>
         <a href="../keno/">Keno</a>
       </nav>
@@ -121,7 +122,7 @@
       <p>Where the ball lands depends only on how many times it went right, not on the order. Right then left ends in the same slot as left then right, so a board with n rows has n + 1 slots, from zero rights on the far left to n rights on the far right. When every row is a fair 50/50 bounce, the chance of each slot follows the binomial distribution. In most online versions you choose between 8 and 16 rows, which gives 9 to 17 slots, plus a low, medium or high risk level. Risk only changes the multipliers printed in the slots; it does not change how many paths lead to each one.</p>
       <p>The plinko board on <a href="https://priceisright.com/game-page/?id=plinko">The Price Is Right</a> is a different game. Contestants earn chips by matching digits in the prices of small prizes, then release each chip from the top of a real board into a slot worth up to $10,000. That is a physical drop, not a random number turned into left or right.</p>
       <p>Mathematicians know the same picture as the <a href="https://mathworld.wolfram.com/GaltonBoard.html">Galton board</a>, also called a quincunx or bean machine, after Francis Galton. In the ideal model each row is an independent coin flip with the same chance of going right, so the slot follows a binomial distribution, and as you add rows that distribution, once centred and scaled, gets closer and closer to the normal bell curve. A real board also depends on how bouncy the ball is, how big the pegs are and where the ball leaves the funnel. An online plinko path ignores all of that: it simply turns random numbers into directions.</p>
-      <p>Provably fair versions usually turn one random float per row into a direction with <code>floor(float * 2)</code>, where index 0 is left and index 1 is right. A float from 0 up to 0.5 sends the ball left, and a float from 0.5 up to (but not including) 1 sends it right, so as long as the float is uniform on [0, 1), both directions are equally likely. The same kind of draw sits behind other provably fair games such as dice, limbo, mines and hi-lo.</p>
+      <p>Provably fair versions usually turn one random float per row into a direction with <code>floor(float * 2)</code>, where index 0 is left and index 1 is right. A float from 0 up to 0.5 sends the ball left, and a float from 0.5 up to (but not including) 1 sends it right, so as long as the float is uniform on [0, 1), both directions are equally likely. The same kind of draw sits behind <a href="../provably-fair-games/">other provably fair games such as dice, limbo, mines and hi-lo</a>.</p>
 
       <div class="promo-slot" data-slot="in-article"></div>
 

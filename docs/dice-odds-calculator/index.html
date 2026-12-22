@@ -16,6 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/dice-odds-calculator/cover.webp">
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
   <style>
     form.calc select {
       display: block;
@@ -111,7 +112,9 @@
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
         <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../provably-fair-calculator/">Provably fair calculator</a>
         <a href="../crash-game-algorithm/">Crash game algorithm</a>
+        <a href="../provably-fair-games/">Provably fair games</a>
         <span aria-current="page">Dice odds calculator</span>
       </nav>
     </div>
@@ -187,6 +190,8 @@
       <p>Two quick checks help when you read the results. The average total is n × (s + 1) / 2, so 10.5 for three d6s and 105 for ten d20s, and the most likely total always sits at or right next to that average. The extremes are rare: all five dice showing 6 is 1 way in 7,776, and a hundred dice make that kind of corner practically impossible.</p>
       <p>Larger handfuls are where an exact count pays off. Ten d20s total exactly 105 in 220,633,615,280 of their 10,240,000,000,000 outcomes, a chance of 2.1546%, or about 1 in 46.41. A normal-curve approximation drifts away from the true figure near the edges, while the count stays exact all the way out.</p>
 
+      <div class="promo-slot" data-slot="in-article"></div>
+
       <h2>At least one six: rolling the same face</h2>
       <p>A different question comes up just as often: what's the chance a particular face shows on at least one die? Here it's easier to count the misses. Each die avoids a 6 with probability 5/6, so n dice avoid it with (5/6)<sup>n</sup>, and at least one 6 is 1 minus that.</p>
       <table>
@@ -256,6 +261,8 @@
       <h2>Why no target changes the edge</h2>
       <p>Every roll is independent of the last one, so ten misses in a row don't make the next roll any more likely to come in under your target. That rules out the usual systems. Doubling after a loss, switching targets after a streak or betting more on a "hot" number all leave the chance of each roll exactly where it was, and each bet still returns 1 minus the edge on average. Over 100 bets of 1 at a 1% edge you should expect to be down about 1, and the more bets you place, the closer your average loss per bet tends to settle at 1% of the amount.</p>
       <p>Physical dice games work the same way. In craps most bets pay less than the true odds from the two-dice table, and no mix of bets takes the expectation above zero. If you want a wider look at how dice betting works and what each game returns, start with our article on <a href="../dice-gambling/">dice gambling</a>.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
 
       <h2>Dice odds questions</h2>
       <h3>What are the odds of rolling a 7 with two dice?</h3>

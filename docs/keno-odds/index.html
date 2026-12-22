@@ -16,6 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/keno-odds/cover.webp">
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -102,7 +103,9 @@
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
         <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../provably-fair-calculator/">Provably fair calculator</a>
         <a href="../crash-game-algorithm/">Crash game algorithm</a>
+        <a href="../provably-fair-games/">Provably fair games</a>
         <span aria-current="page">Keno odds</span>
       </nav>
     </div>
@@ -314,6 +317,8 @@
       </table>
       <p>Two, three or four catches cover 71.00% of all 10-spot tickets. Catching five or more, where the teaching paytable below starts paying, happens once in about 15.47 draws. Seven or more is already down to 1 in 570.52.</p>
 
+      <div class="promo-slot" data-slot="in-article"></div>
+
       <h2>Keno odds of winning</h2>
       <p>Your chance of winning anything depends on the paytable as well as the draw, because the paytable decides which catches pay. The figures below use the same teaching paytable for a $1 ticket as our <a href="../keno/">keno guide</a> and <a href="../free-keno/">free keno simulator</a>, so the numbers line up across the site. Real games pay different amounts.</p>
       <table>
@@ -393,6 +398,8 @@ with open(&quot;keno-odds.csv&quot;, &quot;w&quot;, newline=&quot;&quot;) as f:
 1,1,883829035553043580,1/4,0.25,4.0000,0.25
 2,0,1980224548011249540,177/316,0.560126582278,1.7853,1</code></pre>
       <p>A quick sanity check is to add the ways column for one spot count. It always gives 3,535,316,142,212,174,320, because every draw produces exactly one catch count for your ticket.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
 
       <h2>Keno odds questions</h2>
 <!--FAQ-->

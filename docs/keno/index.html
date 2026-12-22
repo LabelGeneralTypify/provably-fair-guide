@@ -16,6 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/keno/cover.webp">
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -94,7 +95,9 @@
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
         <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../provably-fair-calculator/">Provably fair calculator</a>
         <a href="../crash-game-algorithm/">Crash game algorithm</a>
+        <a href="../provably-fair-games/">Provably fair games</a>
         <span aria-current="page">Keno</span>
       </nav>
     </div>
@@ -209,6 +212,8 @@
       </table>
       <p>The same draw is often sold at other prices, but paying more doesn't change the catch probabilities. Some games also offer a side bet whose prize is boosted by a drawn multiplier. That bet has its own expected value, and the house-edge table below covers only the plain $1 example.</p>
 
+      <div class="promo-slot" data-slot="in-article"></div>
+
       <h2>Expected return, spot by spot</h2>
       <p>Start with the 4-spot. Catching all 4 pays $180, and multiplied by its probability of 0.0030633923 that row is worth $0.55141. Catching 3 pays $4 with probability 0.0432478913, which is worth $0.17299. Together that's $0.72440 back for every $1, so the house keeps $0.27560 on a 4-spot. The two rows are separate outcomes and never pay together: a ticket that catches 4 doesn't also collect for 3.</p>
       <p>In the table, house edge is 1 minus the expected prize. The expected prize is rounded to four decimals and the percentage is taken from that rounded figure, so the 4-spot's unrounded $0.7244021801 shows as 0.7244 and 27.56%.</p>
@@ -248,6 +253,8 @@
       <p>On our worked example the 8-spot returns the most, $0.7718 per $1, and the 10-spot the least, $0.7135. Even the 8-spot leaves 22.82 cents of every dollar with the game, so choosing it trims your loss without giving you an edge.</p>
       <h3>Do your own numbers or a bigger bet change the edge?</h3>
       <p>No. Every set of numbers of the same size has the same catch probabilities, and a quick pick has the <a href="../keno-smart-pick/">same catch chances as numbers you marked yourself</a>. Hot and cold numbers are just a record of past draws: a number that missed last time isn't due, and each new draw is a fresh trial with the same negative expectation. Raising your bet after a loss doesn't change the catch probabilities either.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
 
       <h2>Add the prizes yourself</h2>
       <p>If you'd like to check the table yourself, this Python 3 script runs the same sum for the $1 example:</p>

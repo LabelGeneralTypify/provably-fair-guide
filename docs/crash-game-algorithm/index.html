@@ -16,6 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/crash-game-algorithm/cover.webp">
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -169,6 +170,8 @@
       <p>Half of all rounds stop below 1.98x and half reach it, so the typical round is short even though the record multipliers in a game's history look huge. The 1.98% of rounds that never reach 1.01x end at 1.00x as soon as they start, about 1 round in 50. If a game uses 97 in place of 99 for a 3% edge, every share shrinks in proportion, 48.5% of rounds reach 2x, and the instant crashes double to 3.96%.</p>
       <p>The streaks people notice in the history bar come straight out of these shares. Five rounds in a row below 2x happen about 3.3% of the time, since 0.505 multiplied by itself five times is 0.0328, and none of them makes the next round any more likely to go high, because each round has its own hash. The 500 demo rounds on our crash game page show what a real stretch looks like against this table.</p>
 
+      <div class="promo-slot" data-slot="in-article"></div>
+
       <h2>Where the house edge sits in the formula</h2>
       <p>In money terms, a bet with auto cash-out at m pays m times the stake with probability 0.99 / m, and the product is 0.99 for every m. At 1.50x you win 66% of rounds and collect $1.50; at 10x you win 9.9% and collect $10. Both come back to 99 cents per dollar, so 100 rounds of $10 at any target cost you $10 on average.</p>
       <p>One rule shifts this a little, and it's worth finding in the rules panel. In some games an auto cash-out set exactly at the crash point pays, which gives the 99 cents above. In others the curve has to pass your target, and then the return dips slightly lower, most at low targets.</p>
@@ -213,7 +216,7 @@
       </form>
       <dl class="out" id="crash-out" aria-live="polite"></dl>
       <p>With the demo values already in the boxes, the checker finds round 1 and 1.98x. To try a salted round, take the example from our open-source <a href="https://github.com/LabelGeneralTypify/crash-game">crash game on GitHub</a>. Its round 5 hash <code>1e8c304d7043b19856eed70b03b8d5ed00512c2298f25d935c049193e5825e18</code>, with the chain end <code>3b9df4f2e6792ae82c49132312f7f99dfa458f8121e583483b18570a97324cd8</code> and the salt <code>readme-demo-salt</code>, gives r = 2,240,640,066,082,965 and 1.97x. Leave the salt out and the same hash gives a different number, which is the whole point of a salt.</p>
-      <p>A real game can differ in small ways. It may hash the hex text of a link instead of its raw bytes, swap the HMAC key and message, or use another constant than 99, and any of those changes the result. So a mismatch here isn't proof of cheating. Use the layout the game documents, and for seed-and-nonce games try our provably fair calculator instead.</p>
+      <p>A real game can differ in small ways. It may hash the hex text of a link instead of its raw bytes, swap the HMAC key and message, or use another constant than 99, and any of those changes the result. So a mismatch here isn't proof of cheating. Use the layout the game documents, and for seed-and-nonce games try our <a href="../provably-fair-calculator/">provably fair calculator</a> instead.</p>
       <p>The same steps in Python 3, with whole-number arithmetic so rounding can't flip a result:</p>
       <pre><code>import hashlib, hmac
 
@@ -263,6 +266,8 @@ print("salted", round_number(salted, end), crash_point(salted, "readme-demo-salt
 3 3 033dbb9ea1bdf575 1.0
 salted 5 1.97</code></pre>
       <p>A crash point that recomputes correctly proves that this hash and this formula give this number, and that the hash belongs to the chain published before play. It doesn't reveal the next round, and it leaves the 1% edge exactly where it was. For the same idea applied to dice, limbo, mines and plinko, our <a href="https://github.com/LabelGeneralTypify/provably-fair-algorithm">provably fair algorithm reference</a> writes each formula down with test vectors.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
 
       <h2>Questions about the crash game algorithm</h2>
       <h3>How does a crash game work?</h3>

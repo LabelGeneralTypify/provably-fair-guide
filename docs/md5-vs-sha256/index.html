@@ -16,6 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/md5-vs-sha256/cover.webp">
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
   <style>
     form.calc input { font-family: "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; }
     dl.out dd { word-break: break-all; }
@@ -104,7 +105,9 @@
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
         <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../provably-fair-calculator/">Provably fair calculator</a>
         <a href="../crash-game-algorithm/">Crash game algorithm</a>
+        <a href="../provably-fair-games/">Provably fair games</a>
         <span aria-current="page">MD5 vs SHA256</span>
       </nav>
     </div>
@@ -192,6 +195,8 @@
       </table>
       <p>With the hardware instructions in use, SHA-256 ran 2.3 times as fast as MD5 on the EPYC and 3.5 times as fast on the M4. Switch them off and the old picture comes back. MD5 is ahead, SHA-256 manages about 64% of its speed, and SHA-512 overtakes SHA-256 because its 64-bit words suit a 64-bit processor. For short inputs such as a 64-character seed, the gap almost vanishes. Every algorithm hashed somewhere between 0.6 and 1.6 million seeds a second, mostly because the cost of each call in Node outweighs the hashing itself. Your numbers will differ. Repeat runs on the Mac came out up to a quarter slower across the board, with the ranking unchanged. Either way, speed is no reason to pick MD5 for anything new. For passwords, raw speed of any of these hashes is a drawback rather than a feature, and a slow password hashing scheme is the right tool.</p>
 
+      <div class="promo-slot" data-slot="in-article"></div>
+
       <h2>SHA1 hash vs SHA256</h2>
       <p>SHA-1 gives a 160-bit hash, 40 hex characters, and SHA-256 gives 256 bits. The bigger difference is that SHA-1 is broken for collisions. In February 2017 researchers from CWI Amsterdam and Google published two different PDF files with the same SHA-1 hash, after about 9.2 quintillion (2<sup>63</sup>) SHA-1 computations. That's enormous, yet more than 100,000 times faster than brute force, and within reach of a well-funded attacker. NIST announced on 15 December 2022 that SHA-1 should be phased out by 31 December 2030 in favour of SHA-2 and SHA-3.</p>
       <p>Canada's federal guidance spells this out in more detail. ITSP.40.111 from the <a href="https://www.cyber.gc.ca/en/guidance/cryptographic-algorithms-unclassified-protected-protected-b-information-itsp40111">Canadian Centre for Cyber Security</a> says SHA-1 must not be used for digital signatures or anywhere collision resistance is needed, and should be phased out for HMAC, key derivation and random bit generation too. MD5 doesn't appear on its list of recommended hashes at all. On hardware with SHA instructions, SHA-1 is barely faster than SHA-256, as the table shows, so there's little left to argue for it outside old systems.</p>
@@ -206,6 +211,8 @@
       <h2>When MD5 is still good enough</h2>
       <p>RFC 6151 still accepts an MD5 checksum whose only job is to catch accidental errors, such as a flipped bit in transit. Noise doesn't build collisions, so for that purpose MD5 works. The moment someone could benefit from swapping a file or a value, you need SHA-256. That's also why a published download hash should be SHA-256, as our guide to <a href="../sha256-checksum/">checking a SHA256 checksum</a> explains.</p>
       <p>HMAC-MD5 is a gentler case. RFC 6151 finds no practical attack on it as a message authentication code and says it isn't urgent to remove from existing protocols, but it shouldn't go into new designs, and HMAC-SHA256 is the alternative it names. You also can't convert an MD5 hash into a SHA-256 hash. Moving a system over means hashing the original data again.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
 
       <h2>MD5 vs SHA256 questions</h2>
       <h3>Is SHA256 better than MD5?</h3>

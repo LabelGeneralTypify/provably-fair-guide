@@ -16,6 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/hmac/cover.webp">
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
   <style>
     form.calc select {
       display: block;
@@ -108,6 +109,7 @@
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
         <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../provably-fair-calculator/">Provably fair calculator</a>
         <a href="../sha256/">SHA256</a>
         <a href="../hmac-sha256/">HMAC SHA256</a>
         <span aria-current="page">HMAC</span>
@@ -219,6 +221,8 @@ print(my_hmac(b"Jefe", b"what do ya want for nothing?").hex())</code></pre>
       <noscript><p>The step viewer needs JavaScript. The Python function above produces the same values.</p></noscript>
       <p>Try a key longer than the block, say 70 characters with SHA-256. The first line then reports that the key was hashed down to 32 bytes before padding, which is the case RFC 4231 tests with its 131-byte key.</p>
 
+      <div class="promo-slot" data-slot="in-article"></div>
+
       <h2>Why not just hash the key and the message?</h2>
       <p>The obvious shortcut is tag = SHA-256(key || message). It looks just as secret, and it fails because of how SHA-256 is built. The hash processes 64-byte blocks one after another and its output is simply the internal state after the last block. Hand someone a digest and you've handed them the state from which hashing could carry on.</p>
       <p>This is the length extension attack. An attacker who sees the message and its tag, and can guess the key length, can compute a valid tag for the original message plus the padding SHA-256 added, plus anything they like. They never learn the key.</p>
@@ -239,10 +243,12 @@ print(my_hmac(b"Jefe", b"what do ya want for nothing?").hex())</code></pre>
       <ul>
         <li><strong>The key stays secret until it can't matter.</strong> Without the server seed you can't compute the digest for the next nonce, just as an attacker can't forge a tag without the key. Before any bet the game shows only the SHA-256 hash of the seed. A plain hash is fine for that commitment, because the seed is the whole message and there's no secret prefix in front of anything you control.</li>
         <li><strong>No length extension.</strong> Suppose a game computed SHA-256(server_seed + client_seed + nonce) instead and ever showed a full digest while the seed was still secret. Because you choose the client seed, you could in principle set a new one made of the old client seed, the old nonce, the glue bytes and some extra text, and work out the digest of your next bet in advance, exactly like the payment forgery above. With HMAC that door doesn't exist, whatever the game displays.</li>
-        <li><strong>The same answer everywhere.</strong> HMAC-SHA256 ships in Python's standard library, Node, every browser's Web Crypto and OpenSSL, and RFC 4231 gives fixed test vectors. You can check the checker itself, which is what the self-test in our provably fair calculator does before you trust it with a real bet.</li>
+        <li><strong>The same answer everywhere.</strong> HMAC-SHA256 ships in Python's standard library, Node, every browser's Web Crypto and OpenSSL, and RFC 4231 gives fixed test vectors. You can check the checker itself, which is what the self-test in our <a href="../provably-fair-calculator/">provably fair calculator</a> does before you trust it with a real bet.</li>
       </ul>
       <p>Changing a single character of the client seed or bumping the nonce by one gives an unrelated digest, which is why each bet on the same seed pair gets its own result. The whole commit, bet and reveal cycle, with a demo you can run, is laid out in <a href="../how-provably-fair-works/">how provably fair works</a>.</p>
       <p>Keep the limits in view. HMAC proves the result came from the committed seed, your client seed and that nonce, and that nobody edited it afterwards. It says nothing about the price of the game. The paytable or multiplier formula is set so the house keeps a share of every bet on average, and your expected result stays a loss however the digest comes out. No choice of client seed or bet size changes that.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
 
       <h2>HMAC questions</h2>
       <h3>What is HMAC?</h3>

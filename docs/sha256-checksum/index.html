@@ -16,6 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/sha256-checksum/cover.webp">
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
   <style>
     form.calc select, form.calc textarea {
       display: block;
@@ -128,6 +129,7 @@
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
         <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../provably-fair-calculator/">Provably fair calculator</a>
         <a href="../sha256/">SHA256</a>
         <a href="../hmac-sha256/">HMAC SHA256</a>
         <span aria-current="page">SHA256 checksum</span>
@@ -233,6 +235,8 @@ afcd04d3e7909d2584c03579ed1a46a879ffee4b63a60c64901ff54ffc4e76b3 a9b83ee3c23b383
       </dl>
       <p>A seed that matches its hash proves only that it's the seed the site committed to. Your result is then computed from that seed, your client seed and a nonce, usually with <a href="../hmac-sha256/">HMAC-SHA256, the keyed version of the hash</a>. Our guide on <a href="../how-provably-fair-works/">how provably fair games turn seeds into results</a> walks through that step. None of it changes the odds: the game's payouts are still set with a house edge, so the expected return on every bet stays below your stake whatever the hashes say.</p>
 
+      <div class="promo-slot" data-slot="in-article"></div>
+
       <h2>Why a SHA256 checksum doesn't match</h2>
       <p>A mismatch means the bytes differ, and most of the time the reason is ordinary. Work through these before you assume tampering:</p>
       <ul>
@@ -263,6 +267,8 @@ afcd04d3e7909d2584c03579ed1a46a879ffee4b63a60c64901ff54ffc4e76b3 a9b83ee3c23b383
       <h2>What a match does and doesn't prove</h2>
       <p>A matching checksum proves that your file is identical to the one the checksum was made from. It says nothing about who made that file. If an attacker can change both the download and the web page that lists its hash, the two will still agree. That's why careful projects sign their checksum lists with a key you can verify separately, and why the safest place to read a checksum is a page served over HTTPS from the publisher's own domain, not a copy on a forum.</p>
       <p>The same logic applies to seed commitments. A hash posted before you play can't be changed without everyone who saved it noticing, so keep your own copy of any seed hash or seed list you plan to check later, rather than trusting the site to show you the original afterwards.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
 
       <h2>SHA256 checksum questions</h2>
       <h3>How do I verify a SHA256 checksum?</h3>

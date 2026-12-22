@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Provably Fair Games: Which Games Can Be Verified and How</title>
+  <meta name="description" content="Provably fair games let you recompute each result from seeds. See how dice, limbo, plinko, mines, keno and hi-lo turn one hash into a result, with a table.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-games/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Provably Fair Games: Which Games Can Be Verified and How">
+  <meta property="og:description" content="Provably fair games let you recompute each result from seeds. See how dice, limbo, plinko, mines, keno and hi-lo turn one hash into a result, with a table.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-games/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-games/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-games/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Provably Fair Games: Which Games Can Be Verified and How",
+        "description": "Provably fair games let you recompute each result from seeds. See how dice, limbo, plinko, mines, keno and hi-lo turn one hash into a result, with a table.",
+        "datePublished": "2026-12-07",
+        "dateModified": "2026-12-22",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-games/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-games/",
+        "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+        "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What are provably fair games?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "They are casino games whose result is a published formula applied to a server seed, your client seed and a bet counter called the nonce. The hash of the server seed is shown before you bet, so once the seed is revealed you can check it against that hash and recompute the result yourself."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which casino games can be provably fair?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mostly the simple in-house games built around one random draw: dice, limbo, crash, plinko, mines, keno, hi-lo, coin flip and wheel. Some sites also offer verifiable roulette, blackjack or baccarat. Slots from outside studios and live dealer tables usually are not provably fair."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I verify a provably fair game result?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Save the server seed hash before you play, note your client seed and the nonce of each bet, then rotate the seed so the site reveals it. Hash the revealed seed with SHA-256 and compare it with the saved hash. If they match, run the game's published formula on the same inputs and compare the result with your bet history."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does provably fair gambling mean the game has no house edge?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Provably fair only shows that the result followed the formula and wasn't changed after you bet. The edge sits in the formula or the paytable. A limbo map with a 0.99 factor, for example, returns 99 cents per dollar staked whatever target you pick."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are slots provably fair?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Usually not. Slots from outside studios run on the studio's own random number generator, which a testing lab certifies, and they don't give you seeds to recompute a spin. A small number of in-house slots do publish a seed formula, and only those can be checked the same way as dice or plinko."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../provably-fair-calculator/">Provably fair calculator</a>
+        <a href="../crash-game-algorithm/">Crash game algorithm</a>
+        <span aria-current="page">Provably fair games</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 22 December 2026</p>
+      <h1>Provably Fair Games: Which Games Can Be Verified and How</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Two dice, a small wooden plinko board and face-down cards on green felt">
+      <p class="lead">Provably fair games are casino games whose every result you can recompute yourself. The site commits to a hashed server seed before you bet, then a published formula turns that seed, your client seed and the bet number into the outcome. Dice, limbo, crash, plinko, mines, keno and hi-lo are the usual ones, and most of them start from the same random number and differ only in how they read it.</p>
+      <p>Below is how that shared number is built, the formula each game applies to it in most versions, a table that puts the games side by side, and a small tool that recomputes six of them from one pair of seeds. None of it changes the odds, and a result that checks out still carries the house edge built into the formula.</p>
+
+      <h2>What makes a game provably fair</h2>
+      <p>Provably fair gambling rests on a commit and reveal. Before your first bet, the site picks a secret server seed and shows you its SHA-256 hash. You add a client seed of your own, and a counter called the nonce goes up by one with every bet. When you rotate to a new seed pair, the old server seed is revealed. Hash it, compare with what you were shown, and you know it wasn't swapped after the bets were placed. Our guide to <a href="../how-provably-fair-works/">how provably fair works</a> goes through that commitment step by step.</p>
+      <p>The check only works for games whose result is a short, public function of those three inputs. That's why the list is dominated by in-house titles with one simple draw per round. A few sites build verifiable roulette, blackjack or baccarat on the same idea, dealing cards from the same stream of numbers. Slots from outside studios and live dealer tables usually run on the studio's own random number generator, certified by a testing lab, and give you no seeds to work with. They may well be fair, but you can't prove a single spin yourself.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>One hash, a stream of floats</h2>
+      <p>The most widespread layout for in-house games works like this. The server seed is the key of an HMAC-SHA256, the keyed hash defined in <a href="https://www.rfc-editor.org/rfc/rfc2104.html">RFC 2104</a>. The message is the text <code>clientSeed:nonce:round</code>, where <code>round</code> starts at 0. Each digest is 32 bytes, and every 4 bytes become one float between 0 and 1:</p>
+      <pre><code>float = b0/256 + b1/256² + b2/256³ + b3/256⁴</code></pre>
+      <p>One digest gives 8 floats. A game that needs more raises <code>round</code> to 1, 2 and so on and keeps reading. Four bytes allow 4,294,967,296 different floats, fine enough that every game below can treat the float as a uniform number in [0, 1).</p>
+      <p>Here is a worked example you can repeat with the code further down. It isn't a real bet.</p>
+      <table>
+        <thead>
+          <tr><th>Input or step</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Server seed</td><td><code>demo-games-server-seed</code></td></tr>
+          <tr><td>Client seed, nonce</td><td><code>demo-games-client-seed</code>, 0</td></tr>
+          <tr><td>SHA-256 of the server seed (the commitment)</td><td><code>392454757e38b001fa5c24101842f4825334f4459d4190d97b6c1a9648d05f7b</code></td></tr>
+          <tr><td>HMAC, round 0</td><td><code>099ea2af537c41e683f08475fc9432e00c733ab496a81e86eed5599edc07b1a6</code></td></tr>
+          <tr><td>First float</td><td>0.03757683536969125</td></tr>
+        </tbody>
+      </table>
+      <p>The first four bytes are 09, 9e, a2 and af, so the float is 9/256 + 158/256² + 162/256³ + 175/256⁴. Each game below reads the stream from this point. The simpler <a href="../provably-fair-calculator/">provably fair calculator</a> on this site stops one step earlier and shows the raw HMAC of <code>client seed:nonce</code>, which is handy when a site publishes its own conversion.</p>
+
+      <h2>How each game reads the float</h2>
+      <p>The formulas below are the ones most provably fair versions of each game use. Board sizes, payout tables and the exact edge differ from site to site, so before you check a real bet, compare them with the formula the site publishes on its fairness page.</p>
+
+      <h3>Dice</h3>
+      <p>Dice multiplies the float by 10,001 and divides by 100, keeping two decimals. That gives one of 10,001 rolls from 0.00 to 100.00. The demo float becomes 3.75. A bet on "under 50.00" wins on 5,000 of those 10,001 values, a chance of 49.995%. At a 1.98x payout the return is 1.98 × 5,000 / 10,001 = 0.9899 per dollar, so about 1% stays with the house. When a game pays 99 divided by the win chance in percent, moving the target changes how often you win and how much, never that 1%. We go deeper on the roll in our page on <a href="../dice-gambling/">crypto dice rules and math</a>.</p>
+
+      <h3>Limbo</h3>
+      <p>In limbo you set a target multiplier, then the game draws a result. The usual map is 0.99 divided by the float, cut down to two decimals, with anything under 1.00 shown as 1.00. The demo float gives 0.99 / 0.0375768 = 26.346, shown as 26.34x. You win when the result reaches your target, and the chance of that is 0.99 / target. A 2x target wins 49.5% of the time and returns 0.99 per dollar. A 100x target wins 0.99% of the time and also returns 0.99.</p>
+
+      <h3>Plinko</h3>
+      <p>Plinko reads one float per row of pegs. <code>floor(float × 2)</code> is 0 for left and 1 for right. Most versions offer 8 to 16 rows, so a 16-row drop runs into the second digest. On 8 rows the demo path is left, left, right, right, left, right, right, right, five rights in all, so the ball lands in slot 5 of 0 to 8. Only the count of rights matters, which makes the middle slots far likelier: on 8 rows the centre slot catches 70 of 256 paths, 27.3%, and each corner slot just 1 in 256. The <a href="../plinko/">plinko page</a> turns those path counts into an expected return.</p>
+
+      <h3>Mines</h3>
+      <p>Mines places its mines with a shuffle that never repeats a tile, the Fisher–Yates method. Number the tiles left to right and top to bottom, take <code>floor(float × tiles still left)</code> as a position in the remaining list, remove that tile, and repeat once per mine. A 25-tile board with 24 mines needs 24 floats, which is three digests. With 3 mines the demo seeds put them on tiles 1, 9 and 14. Because the board is fixed before your first click, the chance of each safe open depends only on how many tiles and mines are left, as our <a href="../mines-game/">mines game guide</a> works out.</p>
+
+      <h3>Keno</h3>
+      <p>Provably fair keno draws its numbers the same way as mines, one float per number, each drawn number removed from the pool. A common layout is a board of 40 with 10 numbers drawn, which takes two digests. The demo seeds draw 2, 14, 22, 40, 3, 25, 37, 34, 21 and 24. Lottery-style keno with 20 numbers drawn from 80 works on the same counting, and our <a href="../keno/">keno odds and house edge</a> page runs the numbers for that board.</p>
+
+      <h3>Hi-lo</h3>
+      <p>Hi-lo deals each card with <code>floor(float × 52)</code>, an index into a deck order that the game publishes. The deck is unlimited, so every card is a fresh 1-in-52 draw and seeing an ace doesn't make the next ace any less likely. That's why counting cards does nothing here. The demo float gives index 1, the second card in the published order. Guessing higher or lower decides whether you get paid, never which card comes next. A dedicated page on <a href="../provably-fair-hi-lo/">provably fair hi-lo</a> covers the payouts.</p>
+
+      <h2>Provably fair games side by side</h2>
+      <p>Crash games and Aviator sit in a separate group. Instead of a fresh HMAC for every bet, they set one result per round for everyone in the room.</p>
+      <table>
+        <thead>
+          <tr><th>Game</th><th>What decides the result</th><th>Typical formula</th><th>Full guide</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Dice</td><td>One float, one roll</td><td><code>floor(float × 10001) / 100</code></td><td><a href="../dice-gambling/">Dice gambling</a></td></tr>
+          <tr><td>Limbo</td><td>One float, one multiplier</td><td>max(1, floor(0.99 / float × 100) / 100)</td><td>This page</td></tr>
+          <tr><td>Plinko</td><td>One float per row, 8 to 16 rows</td><td><code>floor(float × 2)</code>, 0 left, 1 right</td><td><a href="../plinko/">Plinko</a></td></tr>
+          <tr><td>Mines</td><td>One float per mine, no repeats</td><td><code>floor(float × tiles left)</code>, then remove</td><td><a href="../mines-game/">Mines game</a></td></tr>
+          <tr><td>Keno</td><td>One float per drawn number</td><td><code>floor(float × numbers left)</code>, then remove</td><td><a href="../keno/">Keno</a></td></tr>
+          <tr><td>Hi-lo</td><td>One float per card, unlimited deck</td><td><code>floor(float × 52)</code></td><td><a href="../provably-fair-hi-lo/">Provably fair hi-lo</a></td></tr>
+          <tr><td>Crash</td><td>One hash per round from a chain made in advance</td><td>99 / (1 − X) on 52 bits, floored to 2 decimals</td><td><a href="../crash-game-algorithm/">Crash game algorithm</a></td></tr>
+          <tr><td>Aviator</td><td>Server seed plus the first three players' client seeds</td><td>SHA-512 of the combined seeds, turned into a multiplier</td><td><a href="../aviator-game/">Aviator game</a></td></tr>
+        </tbody>
+      </table>
+      <p>Limbo and crash look different on screen but share the same odds. In both, the chance that the result reaches a multiplier t is 0.99 / t. A 3x target in limbo and a 3x cash-out in crash therefore succeed about 33% of the time, and neither returns more than 99 cents per dollar.</p>
+
+      <h2>Recompute six games from one seed pair</h2>
+      <p>Type any seeds and a nonce. The tool runs the layout above in your browser with the built-in Web Crypto functions and sends nothing anywhere. It only matches a real bet if the site uses this same layout and board size.</p>
+      <form class="calc" id="pfg-form">
+        <label>Server seed, as revealed
+          <input id="pfg-server" type="text" value="demo-games-server-seed" spellcheck="false">
+        </label>
+        <label>Client seed
+          <input id="pfg-client" type="text" value="demo-games-client-seed" spellcheck="false">
+        </label>
+        <label>Nonce
+          <input id="pfg-nonce" type="number" value="0" min="0" step="1">
+        </label>
+        <p class="hint">The fields start with the demo seeds from the table above. Nothing is wagered.</p>
+        <button type="button" id="pfg-run">Recompute</button>
+      </form>
+      <pre id="pfg-out" aria-live="polite">Press Recompute to see the results.</pre>
+
+      <h2>Check it in Python</h2>
+      <p>The same steps in Python 3, with nothing to install. Change the three inputs at the bottom to the seeds and nonce from your own bet history.</p>
+      <pre><code>import hashlib, hmac, math
+
+def floats(server_seed, client_seed, nonce, count):
+    out, rnd = [], 0
+    while len(out) &lt; count:
+        msg = f"{client_seed}:{nonce}:{rnd}".encode()
+        d = hmac.new(server_seed.encode(), msg, hashlib.sha256).digest()
+        for i in range(0, 32, 4):
+            b = d[i:i + 4]
+            out.append(b[0] / 256 + b[1] / 256**2 + b[2] / 256**3 + b[3] / 256**4)
+        rnd += 1
+    return out[:count]
+
+def draw(fs, size, k):
+    left, picked = list(range(size)), []
+    for f in fs[:k]:
+        picked.append(left.pop(math.floor(f * len(left))))
+    return picked
+
+S, C, N = "demo-games-server-seed", "demo-games-client-seed", 0
+fs = floats(S, C, N, 24)
+print("commitment", hashlib.sha256(S.encode()).hexdigest())
+print("dice", math.floor(fs[0] * 10001) / 100)
+print("limbo", max(1.0, math.floor(0.99 / fs[0] * 100) / 100))
+print("plinko", "".join("LR"[math.floor(f * 2)] for f in fs[:8]))
+print("mines", [t + 1 for t in draw(fs, 25, 3)])
+print("keno", [n + 1 for n in draw(fs, 40, 10)])
+print("hi-lo index", math.floor(fs[0] * 52))</code></pre>
+      <p>It prints:</p>
+      <pre><code>commitment 392454757e38b001fa5c24101842f4825334f4459d4190d97b6c1a9648d05f7b
+dice 3.75
+limbo 26.34
+plinko LLRRLRRR
+mines [1, 9, 14]
+keno [2, 14, 22, 40, 3, 25, 37, 34, 21, 24]
+hi-lo index 1</code></pre>
+      <p>If your numbers differ from the site's history, look first at the message format (some sites leave out the round or join the parts differently), then at the board size and the deck order. A mismatch on the SHA-256 commitment itself is the serious one, since it means the revealed seed isn't the one you were promised.</p>
+
+      <h2>What a matching result proves, and what it doesn't</h2>
+      <p>A match shows that the result came from the seeds committed before your bet and the formula the site published. It doesn't show that the payouts are generous or that the site will pay your withdrawal. The edge is part of the formula or the paytable, so it shows up in a perfectly verified game just as it does anywhere else.</p>
+      <p>Strategy doesn't touch it either. A lower target, an earlier cash-out, a different row count or a bigger stake after a loss changes how your results swing, while every bet keeps the same negative expectation. The verification is worth doing for its own sake. It just can't turn a game in the house's favour into one in yours. Set a budget before you play, and stop when it's gone.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Provably fair games: questions</h2>
+      <h3>What are provably fair games?</h3>
+      <p>They are casino games whose result is a published formula applied to a server seed, your client seed and a bet counter called the nonce. The hash of the server seed is shown before you bet, so once the seed is revealed you can check it against that hash and recompute the result yourself.</p>
+      <h3>Which casino games can be provably fair?</h3>
+      <p>Mostly the simple in-house games built around one random draw: dice, limbo, crash, plinko, mines, keno, hi-lo, coin flip and wheel. Some sites also offer verifiable roulette, blackjack or baccarat. Slots from outside studios and live dealer tables usually are not provably fair.</p>
+      <h3>How do I verify a provably fair game result?</h3>
+      <p>Save the server seed hash before you play, note your client seed and the nonce of each bet, then rotate the seed so the site reveals it. Hash the revealed seed with SHA-256 and compare it with the saved hash. If they match, run the game's published formula on the same inputs and compare the result with your bet history.</p>
+      <h3>Does provably fair gambling mean the game has no house edge?</h3>
+      <p>No. Provably fair only shows that the result followed the formula and wasn't changed after you bet. The edge sits in the formula or the paytable. A limbo map with a 0.99 factor, for example, returns 99 cents per dollar staked whatever target you pick.</p>
+      <h3>Are slots provably fair?</h3>
+      <p>Usually not. Slots from outside studios run on the studio's own random number generator, which a testing lab certifies, and they don't give you seeds to recompute a spin. A small number of in-house slots do publish a seed formula, and only those can be checked the same way as dice or plinko.</p>
+      <p>More guides on seeds, hashes and the math of each game are on the <a href="../index.html">Provably Fair Guide</a> home page.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+      <p>This page is not directed at residents of the United States, the United Kingdom, France, the Netherlands, Slovakia, Brazil, Germany, Japan, India, Argentina, Kazakhstan, or Australia.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var enc = new TextEncoder();
+
+    function hex(buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+    }
+
+    function floats(server, client, nonce, count) {
+      return crypto.subtle.importKey("raw", enc.encode(server), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]).then(function (key) {
+        var rounds = Math.ceil(count / 8), jobs = [];
+        for (var r = 0; r < rounds; r++) {
+          jobs.push(crypto.subtle.sign("HMAC", key, enc.encode(client + ":" + nonce + ":" + r)));
+        }
+        return Promise.all(jobs).then(function (digests) {
+          var out = [];
+          digests.forEach(function (d) {
+            var b = new Uint8Array(d);
+            for (var i = 0; i < 32; i += 4) {
+              out.push(b[i] / 256 + b[i + 1] / 65536 + b[i + 2] / 16777216 + b[i + 3] / 4294967296);
+            }
+          });
+          return out.slice(0, count);
+        });
+      });
+    }
+
+    function draw(fs, size, k) {
+      var left = [], picked = [];
+      for (var i = 0; i < size; i++) left.push(i + 1);
+      for (var j = 0; j < k; j++) picked.push(left.splice(Math.floor(fs[j] * left.length), 1)[0]);
+      return picked;
+    }
+
+    function results(fs) {
+      var path = fs.slice(0, 8).map(function (f) { return Math.floor(f * 2) ? "R" : "L"; }).join("");
+      return {
+        dice: (Math.floor(fs[0] * 10001) / 100).toFixed(2),
+        limbo: fs[0] > 0 ? Math.max(1, Math.floor(0.99 / fs[0] * 100) / 100).toFixed(2) + "x" : "no result for a float of 0",
+        plinko: path + " (slot " + (path.split("R").length - 1) + ")",
+        mines: draw(fs, 25, 3).join(", "),
+        keno: draw(fs, 40, 10).join(", "),
+        hilo: Math.floor(fs[0] * 52)
+      };
+    }
+
+    if (typeof window === "undefined") { module.exports = { floats: floats, draw: draw, results: results }; return; }
+
+    var out = document.getElementById("pfg-out");
+    document.getElementById("pfg-run").addEventListener("click", function () {
+      var server = document.getElementById("pfg-server").value;
+      var client = document.getElementById("pfg-client").value;
+      var nonce = parseInt(document.getElementById("pfg-nonce").value, 10);
+      if (!crypto.subtle) { out.textContent = "Your browser blocks Web Crypto on this page."; return; }
+      if (!server || isNaN(nonce) || nonce < 0) { out.textContent = "Enter a server seed and a nonce of 0 or more."; return; }
+      Promise.all([crypto.subtle.digest("SHA-256", enc.encode(server)), floats(server, client, nonce, 24)]).then(function (res) {
+        var r = results(res[1]);
+        out.textContent =
+          "SHA-256 of server seed: " + hex(res[0]) + "\n" +
+          "First float:   " + res[1][0] + "\n" +
+          "Dice roll:     " + r.dice + "\n" +
+          "Limbo result:  " + r.limbo + "\n" +
+          "Plinko, 8 rows: " + r.plinko + "\n" +
+          "Mines, 3 on 25 tiles: " + r.mines + "\n" +
+          "Keno, 10 of 40: " + r.keno + "\n" +
+          "Hi-lo card index: " + r.hilo;
+      });
+    });
+  })();
+  </script>
+</body>
+</html>

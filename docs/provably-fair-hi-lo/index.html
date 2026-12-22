@@ -101,7 +101,9 @@
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
         <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../provably-fair-calculator/">Provably fair calculator</a>
         <a href="../crash-game-algorithm/">Crash game algorithm</a>
+        <a href="../provably-fair-games/">Provably fair games</a>
         <span aria-current="page">Hi-lo</span>
       </nav>
     </div>
@@ -212,11 +214,11 @@ for i, f in enumerate(floats(S, C, N, 6)):
 4 0.669938 34 10♠
 5 0.361383 18 6♠</code></pre>
       <p>Read as a round, the game opens on the 5♠. A "higher or same" call at 1.43× meets the Q♠ and wins. "Lower or same" from the queen at 1.07× gets the J♣, "lower or same" from the jack at 1.17× gets the 3♠, and "higher or same" from the 3 at 1.17× gets the 10♠. Cash out there and the four rounded multipliers give 1.43 × 1.07 × 1.17 × 1.17 = 2.0946×. Played the same way from the 5♠, those four calls succeed together 45.75% of the time, so on average the line returns about $0.958 per $1, a little under the $0.9606 in the streak table because of rounding. The 6♠ was already fixed by the seeds, whether or not you stayed to see it.</p>
-      <p>Change S, C and N to the values from your bet history and the cards should match what you saw, including any you skipped. For other games that read the same stream of numbers, see the overview of provably fair games.</p>
+      <p>Change S, C and N to the values from your bet history and the cards should match what you saw, including any you skipped. For other games that read the same stream of numbers, see the overview of <a href="../provably-fair-games/">provably fair games</a>.</p>
 
       <h2>What a matching round proves</h2>
       <p>A match tells you the cards were fixed by seeds committed before you placed the bet, so they couldn't be swapped after you made your call. Your client seed is mixed in, so the server can't pick a seed that suits it either, as long as you change the client seed to your own value. If your cards don't match, check the message format and the deck order before anything else. If the SHA-256 commitment doesn't match the revealed seed, that's the serious failure, since the seed you were promised isn't the one used.</p>
-      <p>What a match can't tell you is whether the multipliers are generous. The house edge sits in the payout table, in plain sight, and verification confirms only that the cards were dealt as committed. To run the hash steps in a browser without writing code, paste your seeds into the provably fair calculator, keeping in mind that a site's exact formula can differ from the standard one. More guides on fair gaming math are on the <a href="../">Provably Fair Guide home page</a>.</p>
+      <p>What a match can't tell you is whether the multipliers are generous. The house edge sits in the payout table, in plain sight, and verification confirms only that the cards were dealt as committed. To run the hash steps in a browser without writing code, paste your seeds into the <a href="../provably-fair-calculator/">provably fair calculator</a>, keeping in mind that a site's exact formula can differ from the standard one. More guides on fair gaming math are on the <a href="../">Provably Fair Guide home page</a>.</p>
 
       <div class="promo-slot" data-slot="end"></div>
 

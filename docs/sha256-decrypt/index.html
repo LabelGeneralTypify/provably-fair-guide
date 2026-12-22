@@ -16,6 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/sha256-decrypt/cover.webp">
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
   <style>
     form.calc select {
       display: block;
@@ -133,7 +134,9 @@
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
         <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../provably-fair-calculator/">Provably fair calculator</a>
         <a href="../crash-game-algorithm/">Crash game algorithm</a>
+        <a href="../provably-fair-games/">Provably fair games</a>
         <span aria-current="page">SHA256 decrypt</span>
       </nav>
     </div>
@@ -214,6 +217,8 @@
       <p>The standard calls SHA-256 secure because finding a message that matches a given hash is computationally infeasible. Its 64 rounds stir every input bit into every output bit. Hash 7351 and then 7352, and 136 of the 256 output bits come out different, so a near miss tells a guesser nothing about how close it came. You can follow the rounds one by one in our explainer on <a href="../sha256/">how the SHA256 hash function works</a>. Mixing up hashing and encryption is common enough that we gave it its own page on <a href="../sha256-encryption/">why SHA256 isn't encryption</a>.</p>
       <p>What a hash does give you is a cheap way to confirm a match. If you already have a candidate, hash it and compare, which is how a <a href="../sha256-checksum/">SHA256 checksum confirms a downloaded file</a> and how a game lets you check a seed it revealed. SHA-512 works the same way with a 512-bit output and 128 hex characters, so asking to decrypt SHA512 runs into the same wall, only taller.</p>
 
+      <div class="promo-slot" data-slot="in-article"></div>
+
       <h2>What sites that decrypt SHA256 online really do</h2>
       <p>A site that promises to decode a hash keeps a big table of inputs it has hashed in advance, such as dictionary words, leaked passwords and short strings, and looks up the hash you paste. A rainbow table is a more compact form of the same idea that trades storage for some extra computing at lookup time. Both can only return something that was in the list before you arrived.</p>
       <p>A salt defeats those tables. When a random value is mixed into each input before hashing, a table built for plain words no longer matches. NIST's digital identity guidelines, <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">SP 800-63B</a>, section 3.1.1.2, say stored passwords must be salted and hashed with a password hashing scheme and that the salt must be at least 32 bits long. Such schemes also take a cost factor that makes every guess slower, which is why passwords shouldn't be stored as one plain SHA-256.</p>
@@ -223,6 +228,8 @@
       <p>Apps and bots sold as SHA256 breakers or crash and dice predictors claim to read the next game result from the hash a provably fair game shows before you bet. That hash is a commitment. The game picks a random server seed, publishes its SHA-256 and keeps the seed itself secret until you rotate it, and then you can hash the revealed seed and check it against the commitment. You can follow the full sequence in our guide on <a href="../how-provably-fair-works/">how provably fair works</a>.</p>
       <p>Most games then compute each result from the secret seed together with your client seed and a nonce, typically through <a href="../hmac-sha256/">HMAC-SHA256</a> or HMAC-SHA512. So even the results themselves aren't hashed one by one, and you can't brute-force a crash multiplier or a dice roll the way you'd crack a PIN. To see the next result early, a predictor would need the server seed, which means reversing SHA-256 for one of 2<sup>256</sup> random values, the bottom row of the table above. The same holds for an HMAC, as we explain on why you can't decrypt an HMAC either.</p>
       <p>Testing any predictor's claim takes no trust at all. Write down its next 20 calls before each round, then compare them with the results the game shows, and once the seed is revealed, recompute those rounds yourself. A forecast that's only as good as a random guess has nothing behind it. Don't hand a predictor your casino login or a wallet seed phrase, and don't pay or deposit to "unlock" it. A predictor can't touch the house edge either, which stays the same however you choose your bets.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
 
       <h2>SHA256 decrypt questions</h2>
       <h3>Can you decrypt SHA256?</h3>

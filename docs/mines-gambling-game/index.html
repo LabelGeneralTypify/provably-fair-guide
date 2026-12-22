@@ -95,6 +95,7 @@
       <a href="../index.html">Provably Fair Guide</a>
       <nav>
         <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../provably-fair-calculator/">Provably fair calculator</a>
         <a href="../mines-game/">Mines game</a>
         <span aria-current="page">Mines gambling game</span>
       </nav>
@@ -191,7 +192,7 @@ def mine_tiles(server_seed, client_seed, nonce, mines, tiles=25):
 
 print(hashlib.sha256(b"server seed").hexdigest())
 print(mine_tiles("server seed", "client seed", 1, 3))</code></pre>
-      <p>It prints the hash <code>a4e53dc2f480b8fce6fe688b1317658b446299df23ad533394406427c8c19557</code> and the tiles <code>[18, 15, 5]</code>. Our provably fair calculator shows the raw HMAC output for any seed pair if you want to follow the bytes by hand.</p>
+      <p>It prints the hash <code>a4e53dc2f480b8fce6fe688b1317658b446299df23ad533394406427c8c19557</code> and the tiles <code>[18, 15, 5]</code>. Our <a href="../provably-fair-calculator/">provably fair calculator</a> shows the raw HMAC output for any seed pair if you want to follow the bytes by hand.</p>
 
       <h2>Why you can finish ahead, and why it fades</h2>
       <p>A negative edge doesn't mean you lose every session. It means the average drifts down as rounds pile up. Take a 97% game on 25 tiles with 3 mines. If you always cash out after one safe tile, the multiplier is 97/88 and each round is safe with chance 0.88. If you always go to five safe tiles, the multiplier is about 1.957 and you get there with chance 57/115, about 0.4957. Here is the chance of being ahead after a set number of rounds at a flat stake:</p>
@@ -215,7 +216,7 @@ print(mine_tiles("server seed", "client seed", 1, 3))</code></pre>
         <li>Make sure the hash of the next server seed is shown before you play, and set your own client seed.</li>
         <li>After rotating seeds, rebuild two or three past boards and compare them with your history.</li>
       </ol>
-      <p>For the site, the board can't help you. Look at the licence and whether it's listed in the regulator's own register, the countries it accepts, and how withdrawals work, as laid out in our checklist on telling whether a crypto casino is legit. In Canada, legal gambling is run or licensed province by province, so what's allowed depends on where you live.</p>
+      <p>For the site, the board can't help you. Look at the licence and whether it's listed in the regulator's own register, the countries it accepts, and how withdrawals work, as laid out in our checklist on <a href="../is-crypto-casino-legit/">telling whether a crypto casino is legit</a>. In Canada, legal gambling is run or licensed province by province, so what's allowed depends on where you live.</p>
       <p>Skip anything sold as a mines predictor, signal bot or "hack". Before a round, the only public trace of the board is a SHA-256 hash, and you can't work back from it to the seed. A tool that claims to know the mines is guessing, so paying for one, or giving it your account login, buys you nothing. If you'd like to learn the game without money on the line, a <a href="../mines-game-free/">free mines demo with a live odds counter</a> lets you click as long as you like.</p>
 
       <div class="promo-slot" data-slot="end"></div>
