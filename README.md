@@ -98,6 +98,10 @@ A crypto casino takes a cryptocurrency deposit and pays a withdrawal as a new bl
 
 An [aviator game](docs/aviator-game/index.html) guide: Spribe's multiplayer crash game, its rules (including the 1.25x / 1.24x auto cash-out rule), how a server seed and the first three players' seeds are merged into a SHA-512 result, how fast the multiplier climbs, and what a 97% RTP means for a session.
 
+## Aviator game demo
+
+[Aviator game demo](docs/aviator-game-demo/index.html) covers Spribe's official free demo and what it leaves out, with a round statistics panel at the 97% RTP and a SHA-256 check for the revealed server seed.
+
 [Aviator en español](docs/es/aviator/index.html) is the same plane game in Spanish.
 
 ## How to play keno
@@ -123,6 +127,10 @@ A [keno smart pick](docs/keno-smart-pick/index.html) built from hot or overdue n
 ## Crypto gambling license
 
 [Crypto gambling license](docs/crypto-gambling-license/index.html): which regulators license crypto casinos, where their registers are and how to check a licence number in five minutes.
+
+## Is crypto gambling legal?
+
+[Is crypto gambling legal?](docs/is-crypto-gambling-legal/index.html): the law and the regulators on online casinos and crypto in Canada, the US, Great Britain, Australia, Germany and the Netherlands.
 
 ## Mines game
 
