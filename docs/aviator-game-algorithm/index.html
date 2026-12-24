@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aviator Game Algorithm: SHA-512, Seeds and the Formula</title>
+  <meta name="description" content="The Aviator game algorithm: four seeds go through SHA-512 and 13 hex digits set the multiplier. See the formula and recompute a round in your browser.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/aviator-game-algorithm/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Aviator Game Algorithm: SHA-512, Seeds and the Formula">
+  <meta property="og:description" content="The Aviator game algorithm: four seeds go through SHA-512 and 13 hex digits set the multiplier. See the formula and recompute a round in your browser.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/aviator-game-algorithm/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/aviator-game-algorithm/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/aviator-game-algorithm/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Aviator Game Algorithm: SHA-512, Seeds and the Formula",
+        "description": "The Aviator game algorithm: four seeds go through SHA-512 and 13 hex digits set the multiplier. See the formula and recompute a round in your browser.",
+        "datePublished": "2026-12-24",
+        "dateModified": "2026-12-24",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/aviator-game-algorithm/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/aviator-game-algorithm/",
+        "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+        "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Aviator round checker",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (runs in the browser)",
+        "description": "Joins a server seed and three client seeds, hashes them with SHA-512 and turns the first 13 hex digits into an Aviator-style multiplier. Optionally checks the server seed against its SHA-256 commitment.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://labelgeneraltypify.github.io/provably-fair-guide/aviator-game-algorithm/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What formula does the Aviator game use?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The game joins the server seed and the three client seeds into one string and hashes it with SHA-512. The first 13 hex digits of the hash become a number h. Spribe's rules don't print the next step, but in every demo round we recomputed the multiplier equalled 0.97 / (1 − h / 2^52), rounded down to hundredths, with anything below 1.00x shown as 1.00x." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Aviator provably fair?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes, in the sense the term is used. The SHA-256 hash of the server seed is shown before the round, three players' seeds are added when it starts, and after the round you can see every seed and the combined SHA-512 hash. Anyone can hash them again and get the same numbers. It proves the round wasn't changed after bets went in, not that the game favours you." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can the Aviator algorithm be predicted or hacked?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Before takeoff the server seed is known only as its SHA-256 hash, and two of the three client seeds belong to other players. SHA-512 turns a one-character change in any seed into an unrelated result, so knowing the formula doesn't help you guess the next flight." }
+          },
+          {
+            "@type": "Question",
+            "name": "What do Hex and Decimal mean in the Aviator fairness window?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Hex is the first 13 characters of the combined SHA-512 hash. Decimal is the same 13 hex digits written as an ordinary number between 0 and 4,503,599,627,370,495. The Result line is the multiplier produced from that number." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the formula keep a house edge?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The 0.97 in the formula means a flight reaches any multiplier m in 0.97 / m of rounds, which matches the 97% return Spribe lists. No timing, target or betting pattern moves that number." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../crash-game-algorithm/">Crash game algorithm</a>
+        <a href="../aviator-game/">Aviator game</a>
+        <span aria-current="page">Aviator game algorithm</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 24 December 2026</p>
+      <h1>Aviator Game Algorithm: SHA-512, Seeds and the Formula</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Aviator game algorithm: a grid of hash digits feeding a rising multiplier curve">
+      <p class="lead">The Aviator game algorithm joins the operator's server seed with the client seeds of the first three players to bet, hashes that string with SHA-512, and turns the first 13 hex digits of the hash into the multiplier where the plane flies away. Spribe doesn't print that last step, but every round we recomputed from the official demo fits one short formula, multiplier = 0.97 / (1 − h / 2<sup>52</sup>), rounded down to hundredths.</p>
+      <p>Below you'll see what Spribe does publish, the formula worked through on a real demo round, a checker that repeats the whole calculation in your browser, and what the formula says about how often each multiplier comes up. The same numbers also show why no "Aviator formula" sold online can call the next flight.</p>
+
+      <h2>What Spribe publishes about the algorithm</h2>
+      <p>Spribe is the studio that makes Aviator, and its description of the algorithm sits inside the game, under the menu item for Provably Fair settings and in the round details. In short, each round has four participants, the game operator and the first three players who bet. The operator makes a random server seed and shows only its SHA-256 hash before the round, so it can't swap the seed later. When the round starts, the game merges the server seed with the three client seeds, hashes the merged symbols with SHA-512, and the rules say the result comes "from this hash".</p>
+      <p>After the flight, the green icon next to a round opens a window with everything you need to repeat the calculation:</p>
+      <ul>
+        <li>the server seed, now revealed,</li>
+        <li>the masked nickname and client seed of each of the three players (empty slots read "Not enough players"),</li>
+        <li>the combined SHA-512 hash, 128 hex characters long,</li>
+        <li>three short lines labelled Hex, Decimal and Result.</li>
+      </ul>
+      <p>The rules describe the server seed as 16 random symbols. In the demo rounds we opened, server seeds were 40 letters and digits long and client seeds 20, so count characters on the round you're checking rather than relying on the length. Your own seed counts only if you're among the first three bets of the round, and you can set it by hand in the same settings window. The rules, bet panels and the speed formula of the climb are covered on our <a href="../aviator-game/">Aviator game guide</a>.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>The Aviator game formula, step by step</h2>
+      <p>Here is demo round 12681802, which ended at 4.68x. All values are copied from its fairness window.</p>
+      <ol class="steps">
+        <li><strong>Join the seeds.</strong> Server seed first, then players 1, 2 and 3, with nothing in between:<br><code>S5pjiYKfAK0lgdwo4IImu7IaOEq0VsQO00oPBtfP</code> + <code>Kfdls5mGzr7wCzeN1Fes</code> + <code>D4KzbpVjyBUyuMjvuqXh</code> + <code>ol7fECwmAJzj92qOwbBi</code></li>
+        <li><strong>Hash with SHA-512.</strong> The 100-character string gives a hash that starts <code>cb03281367b542a6c68f…</code> and matches the window's combined hash in full.</li>
+        <li><strong>Take 13 hex digits.</strong> The window's Hex line is <code>cb03281367b54</code>, the first 13 characters of the hash. Thirteen hex digits hold 52 bits.</li>
+        <li><strong>Read them as a number.</strong> As a decimal integer that's h = 3,571,430,683,212,628, the window's Decimal line. Divide by 2<sup>52</sup> = 4,503,599,627,370,496 and you get X = 0.79302, a number between 0 and 1.</li>
+        <li><strong>Turn X into a multiplier.</strong> 0.97 / (1 − 0.79302) = 4.6864. Rounded down to hundredths, that's 4.68x, the Result line and the flight everyone in the room saw.</li>
+      </ol>
+      <p>In integers, which is how you'd want a checker to do it, the result is floor(97 × 2<sup>52</sup> / (2<sup>52</sup> − h)) hundredths. One more rule shows up at the bottom of the range. In round 12681778 the formula gives 0.99, and the game showed 1.00x, so anything under 1.00 is lifted to 1.00x and every bet in that round loses.</p>
+      <p>Steps 1 to 4 are exactly what the fairness window displays, so they're Spribe's own data. Step 5 is not printed in the rules. We recomputed 20 consecutive demo rounds, from 1.00x up to 80.30x, and the formula matched all 20 to the hundredth, while the same formula with 0.99 or 1.00 in place of 0.97 missed every one. That's strong evidence for the demo you can open yourself. A casino's version could still use a different constant, so the checker below always compares its answer with the Result line rather than assuming it.</p>
+      <p>The formula belongs to a well-known family. Many crash games divide a constant by 1 − X, and the constant sets the house edge. Our page on the <a href="../crash-game-algorithm/">crash game algorithm</a> walks through the hash-chain version of that design with 0.99 in the formula and a 1% edge. Aviator's 0.97 lines up with the 97% return Spribe lists for the game.</p>
+
+      <table>
+        <caption>Demo rounds recomputed with the formula (sample of the 20)</caption>
+        <thead>
+          <tr><th>Round</th><th>Hex (first 13 digits)</th><th>Formula result</th><th>Shown in the game</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>12681778</td><td><code>05869ef02113a</code></td><td>0.99 → 1.00x</td><td>1.00x</td></tr>
+          <tr><td>12681807</td><td><code>4b27c042904df</code></td><td>1.37x</td><td>1.37x</td></tr>
+          <tr><td>12681799</td><td><code>9b4e610ef4f79</code></td><td>2.46x</td><td>2.46x</td></tr>
+          <tr><td>12681775</td><td><code>e198b57efec35</code></td><td>8.16x</td><td>8.16x</td></tr>
+          <tr><td>12681784</td><td><code>fce85a8ff6d97</code></td><td>80.30x</td><td>80.30x</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Recompute an Aviator round</h2>
+      <p>Paste the four seeds from a round's fairness window. The checker joins them, hashes them with SHA-512 and runs the formula. If you copied the "Server seed SHA256" line before the round, paste it too and the checker will tell you whether the revealed seed matches it. Everything runs in your browser, and nothing is sent anywhere.</p>
+      <form class="calc" id="av-form">
+        <label>Server seed
+          <input id="av-s" type="text" value="S5pjiYKfAK0lgdwo4IImu7IaOEq0VsQO00oPBtfP" spellcheck="false" autocomplete="off">
+        </label>
+        <label>Player 1 seed
+          <input id="av-c1" type="text" value="Kfdls5mGzr7wCzeN1Fes" spellcheck="false" autocomplete="off">
+        </label>
+        <label>Player 2 seed
+          <input id="av-c2" type="text" value="D4KzbpVjyBUyuMjvuqXh" spellcheck="false" autocomplete="off">
+        </label>
+        <label>Player 3 seed
+          <input id="av-c3" type="text" value="ol7fECwmAJzj92qOwbBi" spellcheck="false" autocomplete="off">
+        </label>
+        <label>Server seed SHA-256 shown before the round (optional)
+          <input id="av-commit" type="text" value="" spellcheck="false" autocomplete="off">
+        </label>
+        <label>Result shown in the game (optional)
+          <input id="av-shown" type="text" inputmode="decimal" value="4.68" spellcheck="false" autocomplete="off">
+        </label>
+        <p class="hint">The example is demo round 12681802. Spaces at the start or end of a field are removed.</p>
+        <button type="button" id="av-run">Check the round</button>
+        <button type="button" id="av-flip">Change one character of player 3's seed</button>
+      </form>
+      <dl class="out" id="av-out"></dl>
+      <p>Press the second button to see why the formula is no use for guessing. Changing the last letter of player 3's seed from <code>i</code> to <code>j</code> turns the same round from 4.68x into 1.75x, and there's no way to tell in advance which way a change will push it.</p>
+
+      <h2>Provably fair Aviator: what a matching check proves</h2>
+      <p>A full check has two parts. The first is the commitment. Copy the server seed hash from Provably Fair settings before you bet, and after the round hash the revealed server seed with SHA-256. In the demo we copied the hash <code>64858f9a…50d3fc71</code>, and the server seed revealed after the following flight, round 12681823, hashed to exactly that value. The second part is the result, which the checker above recomputes from all four seeds.</p>
+      <p>When both match, you know the server seed was fixed before anyone bet and the multiplier came from the published seeds, with nothing swapped afterwards. SHA-256 and SHA-512 are public standards in NIST's <a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final">Secure Hash Standard, FIPS 180-4</a>, so any tool on any computer gives the same hashes. The general idea of committing to a hidden seed is explained in our guide to <a href="../how-provably-fair-works/">how provably fair works</a>.</p>
+      <p>A match doesn't prove the game is good value for you, and it says nothing about the next round. Whether the game is genuine, and what the apps that claim to read it are really doing, is covered in our answer to <a href="../is-aviator-game-real/">whether the Aviator game is real</a>.</p>
+
+      <h2>Aviator game analysis: what the formula says about results</h2>
+      <p>SHA-512 makes all 2<sup>52</sup> values of h equally likely, so the formula fixes the share of every result, no simulation needed. A flight reaches a multiplier m or higher when 0.97 / (1 − X) ≥ m, which happens in 0.97 / m of all rounds. The bottom case is 1.00x, which comes up in 4 rounds out of 101, about 3.96%.</p>
+      <p>The auto cash-out rule changes the picture slightly. Spribe's rules say that a round ending exactly at your auto cash-out counts as a loss, because the plane only reached the previous hundredth. So a target t pays only when the result is at least t + 0.01x.</p>
+      <table>
+        <caption>Shares of rounds on the formula 0.97 / (1 − X)</caption>
+        <thead>
+          <tr><th>Multiplier</th><th>Rounds reaching it</th><th>Auto cash-out at it wins</th><th>Return per $1 at that target</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1.50x</td><td>64.67%</td><td>64.24%</td><td>$0.964</td></tr>
+          <tr><td>2x</td><td>48.50%</td><td>48.26%</td><td>$0.965</td></tr>
+          <tr><td>5x</td><td>19.40%</td><td>19.36%</td><td>$0.968</td></tr>
+          <tr><td>10x</td><td>9.70%</td><td>9.69%</td><td>$0.969</td></tr>
+          <tr><td>100x</td><td>0.97%</td><td>0.97%</td><td>$0.970</td></tr>
+        </tbody>
+      </table>
+      <p>The win column is 97 / (100t + 1), and the return column multiplies it by t. With the tie counted as a loss, low targets come out a fraction of a cent under 97 cents per dollar, and high targets approach 97 cents. Spribe gives 97% as the game's overall theoretical return. Either way the house keeps about 3% or a little more, and no target escapes it.</p>
+      <p>That's as far as an honest Aviator analysis goes. A history bar of 20 or 50 flights will always contain runs of low results and the odd flight past 20x, and they're exactly what 0.97 / m predicts. Each round starts from fresh seeds, so a run of low flights doesn't make a high one due.</p>
+
+      <h2>Why an "Aviator prediction formula" can't work</h2>
+      <p>To call a flight before takeoff, you'd need all four seeds. You have one at most, your own, and only if you bet early enough to be among the first three. The other two client seeds come from other players' devices when the round starts.</p>
+      <p>The server seed is hidden behind its SHA-256 hash. Working backwards from the hash means trying seeds until one fits. A 40-character seed of letters and digits has 62<sup>40</sup> possibilities, about 2<sup>238</sup>, and even the 16 symbols described in the rules give about 2<sup>95</sup>. No computer gets through either.</p>
+      <p>Knowing the formula doesn't help either. SHA-512 is built so that a one-character change in its input changes about half of the output bits, which is what you saw with the checker's second button. The formula only tells you how a known hash becomes a multiplier, and that hash doesn't exist until the round starts. Apps and Telegram channels selling an "algorithm hack" are selling something the math rules out.</p>
+
+      <h2>The same check in Python</h2>
+      <p>If you'd rather run it yourself, this script does the same steps as the checker with Python 3's standard library and prints 4.68 for the example round.</p>
+      <pre><code>import hashlib
+
+def aviator_round(server_seed, seed1, seed2, seed3):
+    combined = hashlib.sha512((server_seed + seed1 + seed2 + seed3).encode()).hexdigest()
+    hex13 = combined[:13]
+    h = int(hex13, 16)
+    e = 2 ** 52
+    hundredths = 97 * e // (e - h)          # whole-number division rounds down
+    return combined, hex13, h, max(hundredths, 100) / 100
+
+full, hex13, h, result = aviator_round(
+    "S5pjiYKfAK0lgdwo4IImu7IaOEq0VsQO00oPBtfP",
+    "Kfdls5mGzr7wCzeN1Fes", "D4KzbpVjyBUyuMjvuqXh", "ol7fECwmAJzj92qOwbBi")
+print(hex13, h, result)   # cb03281367b54 3571430683212628 4.68
+
+server = "xHdzdJkkKqQWcQqMyQVxd6GSnORypvZ66omKEf87"   # revealed for round 12681823
+print(hashlib.sha256(server.encode()).hexdigest())
+# 64858f9a6af02326a6036492dde9ae4e5849835e1895c861dfdcb84b50d3fc71</code></pre>
+      <p>Want to practise the round check without money first? Spribe's free demo has the same fairness window, and our guide to the <a href="../aviator-game-demo/">Aviator game demo</a> shows where to find it. Wherever you play, set a budget before the first round.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Aviator game algorithm questions</h2>
+      <h3>What formula does the Aviator game use?</h3>
+      <p>The game joins the server seed and the three client seeds into one string and hashes it with SHA-512. The first 13 hex digits of the hash become a number h. Spribe's rules don't print the next step, but in every demo round we recomputed the multiplier equalled 0.97 / (1 − h / 2^52), rounded down to hundredths, with anything below 1.00x shown as 1.00x.</p>
+      <h3>Is Aviator provably fair?</h3>
+      <p>Yes, in the sense the term is used. The SHA-256 hash of the server seed is shown before the round, three players' seeds are added when it starts, and after the round you can see every seed and the combined SHA-512 hash. Anyone can hash them again and get the same numbers. It proves the round wasn't changed after bets went in, not that the game favours you.</p>
+      <h3>Can the Aviator algorithm be predicted or hacked?</h3>
+      <p>No. Before takeoff the server seed is known only as its SHA-256 hash, and two of the three client seeds belong to other players. SHA-512 turns a one-character change in any seed into an unrelated result, so knowing the formula doesn't help you guess the next flight.</p>
+      <h3>What do Hex and Decimal mean in the Aviator fairness window?</h3>
+      <p>Hex is the first 13 characters of the combined SHA-512 hash. Decimal is the same 13 hex digits written as an ordinary number between 0 and 4,503,599,627,370,495. The Result line is the multiplier produced from that number.</p>
+      <h3>Does the formula keep a house edge?</h3>
+      <p>Yes. The 0.97 in the formula means a flight reaches any multiplier m in 0.97 / m of rounds, which matches the 97% return Spribe lists. No timing, target or betting pattern moves that number.</p>
+      <p>More guides to crash games, dice, plinko and keno are on the <a href="../index.html">Provably Fair Guide</a> home page.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+      <p>This page is not directed at residents of the United States, the United Kingdom, France, the Netherlands, Slovakia, Brazil, Germany, Japan, India, Argentina, Kazakhstan, or Australia.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var E = 4503599627370496n;
+    function $(id) { return document.getElementById(id); }
+    function hex(buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+    }
+    function digest(alg, text) {
+      return crypto.subtle.digest(alg, new TextEncoder().encode(text)).then(hex);
+    }
+    function aviatorResult(h) {
+      var hundredths = (97n * E) / (E - h);
+      if (hundredths < 100n) hundredths = 100n;
+      return (Number(hundredths) / 100).toFixed(2);
+    }
+    function row(dt, dd) {
+      return "<dt>" + dt + "</dt><dd>" + dd + "</dd>";
+    }
+    function run() {
+      var out = $("av-out");
+      if (!window.crypto || !crypto.subtle || typeof BigInt === "undefined") {
+        out.innerHTML = row("Error", "This browser can't run SHA-512 here. Try a current version of Chrome, Firefox, Safari or Edge.");
+        return;
+      }
+      var s = $("av-s").value.trim(), c1 = $("av-c1").value.trim(), c2 = $("av-c2").value.trim(), c3 = $("av-c3").value.trim();
+      var commit = $("av-commit").value.trim().toLowerCase();
+      var shown = parseFloat($("av-shown").value.replace(",", "."));
+      if (!s) { out.innerHTML = row("Missing", "Paste the server seed first."); return; }
+      Promise.all([digest("SHA-512", s + c1 + c2 + c3), digest("SHA-256", s)]).then(function (r) {
+        var full = r[0], h13 = full.slice(0, 13), h = BigInt("0x" + h13);
+        var res = aviatorResult(h);
+        var html = row("Combined SHA-512 hash", "<code>" + full + "</code>") +
+          row("Hex (first 13 digits)", "<code>" + h13 + "</code>") +
+          row("Decimal", h.toString()) +
+          row("Multiplier from the formula", res + "x");
+        if (!isNaN(shown)) {
+          html += row("Compared with the game", Math.abs(shown - parseFloat(res)) < 0.005
+            ? "Match. The formula gives the result shown in the round."
+            : "No match. Check that the seeds are in the order server, player 1, 2, 3 and copied in full.");
+        }
+        html += row("SHA-256 of the server seed", "<code>" + r[1] + "</code>");
+        if (commit) {
+          html += row("Commitment", r[1] === commit
+            ? "Match. This server seed is the one committed before the round."
+            : "No match with the hash you pasted.");
+        }
+        out.innerHTML = html;
+      });
+    }
+    $("av-run").addEventListener("click", run);
+    $("av-flip").addEventListener("click", function () {
+      var f = $("av-c3"), v = f.value;
+      if (!v) return;
+      var last = v.charAt(v.length - 1);
+      f.value = v.slice(0, -1) + (last === "i" ? "j" : last === "j" ? "i" : String.fromCharCode(last.charCodeAt(0) ^ 1));
+      $("av-shown").value = "";
+      run();
+    });
+    run();
+  })();
+  </script>
+</body>
+</html>

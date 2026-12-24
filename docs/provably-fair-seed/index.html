@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Provably Fair Seed: Server Seed, Client Seed and Nonce</title>
+  <meta name="description" content="A provably fair seed pair is a hashed server seed, your client seed and a nonce. Learn what each one does, when to rotate and what to check after the reveal.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-seed/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Provably Fair Seed: Server Seed, Client Seed and Nonce">
+  <meta property="og:description" content="A provably fair seed pair is a hashed server seed, your client seed and a nonce. Learn what each one does, when to rotate and what to check after the reveal.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-seed/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-seed/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-seed/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <style>
+    form.calc button + button { margin-left: 0.5rem; }
+    form.calc input:disabled { opacity: 0.6; }
+    .log { font-size: 0.9rem; }
+    .log td { font-family: "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Provably Fair Seed: Server Seed, Client Seed and Nonce",
+        "description": "A provably fair seed pair is a hashed server seed, your client seed and a nonce. Learn what each one does, when to rotate and what to check after the reveal.",
+        "datePublished": "2026-12-24",
+        "dateModified": "2026-12-24",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-seed/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-seed/",
+        "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+        "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a server seed in provably fair?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It's the secret random value the game generates for a run of bets. Before you play you only see its SHA-256 hash, which locks the seed in without giving it away. When you rotate the seed pair, the old server seed is revealed so you can hash it yourself and recompute every bet it decided."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a client seed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It's the value you contribute to every result. It's mixed with the server seed and the nonce, and because you set it after the hashed server seed is shown, the game can't pick its seed to suit your input. Setting your own client seed matters more than which one you pick, because no client seed is luckier than another."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I change my client seed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Set your own one before the first bet of a new pair, especially if the site filled in the field for you. After that, change it when you want to check a session, since a change usually reveals the old server seed. Changing it after a losing streak does nothing to your odds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a nonce in provably fair?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It's a bet counter. The first bet on a seed pair usually has nonce 0, each new bet adds 1, and the count goes back to the start when you rotate. Because the nonce changes, the same server seed and client seed give a different result on every bet."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../provably-fair-calculator/">Provably fair calculator</a>
+        <a href="../provably-fair-dice/">Provably fair dice</a>
+        <a href="../provably-fair-games/">Provably fair games</a>
+        <span aria-current="page">Seeds</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 24 December 2026</p>
+      <h1>Provably Fair Seed: Server Seed, Client Seed and Nonce</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Provably fair seed: a sealed cyan server seed and a violet client seed joined into a chain of bets">
+      <p class="lead">A provably fair seed is one of the inputs every result is built from. The game keeps a secret server seed and shows you only its hash, you add a client seed of your own, and a nonce counts your bets. Every result is computed from those three values, so once the server seed is revealed you can recompute it yourself.</p>
+      <p>This glossary goes through each part, what it protects you from, when to rotate the pair and change your client seed, and what to look at once the old server seed is revealed. There's a seed pair you can play with in your browser further down. If the whole idea is new to you, start with <a href="../how-provably-fair-works/">how provably fair works</a> and come back.</p>
+
+      <h2>The seed pair at a glance</h2>
+      <p>People say "seed pair" because the server seed and client seed are used together until you replace them. The nonce and the hash travel with the pair.</p>
+      <table>
+        <thead>
+          <tr><th>Part</th><th>Who sets it</th><th>When you see it</th><th>What it does</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Server seed</td><td>The game, from a random generator</td><td>Only after rotation</td><td>Secret input to every result on this pair</td></tr>
+          <tr><td>Hashed server seed</td><td>SHA-256 of the server seed</td><td>Before your first bet</td><td>Locks the server seed in advance</td></tr>
+          <tr><td>Client seed</td><td>You, or the site if you don't</td><td>Any time, in the fairness settings</td><td>Your input, so the server can't pick a seed against it</td></tr>
+          <tr><td>Nonce</td><td>The game, counting up</td><td>In your bet history</td><td>Makes every bet on the pair different</td></tr>
+        </tbody>
+      </table>
+      <p>In the common scheme each bet's digest is HMAC-SHA256 with the server seed as the key and a message such as <code>client seed:nonce</code>. Games that need several random numbers for one round add a cursor to that message. The exact layout and the way the digest becomes a roll, a multiplier or a card differ from game to game, and the <a href="../provably-fair-games/">overview of provably fair games</a> shows how each type reads it.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>Server seed: the secret that decides the results</h2>
+      <p>The server seed is a long random string generated for your account. In the usual set-up one server seed covers every bet you place until you rotate, rather than a fresh seed per round. A seed made from 32 random bytes and written as hexadecimal is 64 characters long, and there are 2<sup>256</sup>, about 1.16 × 10<sup>77</sup>, possible values, far too many to guess.</p>
+      <p>While the seed is active it has to stay secret. Whoever holds it, together with your client seed and the next nonce, can work out your next result before you bet. That's why the game shows you its hash instead and why you should never paste an active server seed into any tool. Revealed seeds are safe to share, since they no longer decide anything.</p>
+
+      <h2>Hashed server seed: the commitment</h2>
+      <p>The hashed server seed is the SHA-256 digest of the server seed, also 64 hex characters. SHA-256, specified by NIST in <a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final">FIPS 180-4</a>, can't be reversed to recover the seed, and finding a second seed with the same hash isn't practical. Showing it up front works like handing you a sealed envelope. You can't read the seed, but the game can't swap it later without the hash giving it away. Our <a href="../sha256/">SHA-256 explainer</a> covers why the function behaves that way.</p>
+      <p>The commitment only protects you if you keep a copy. Save the hash, or a screenshot of it, before your first bet on the pair. After the reveal you'll compare the seed against this copy, not against a hash the site shows you later. It also only covers the seed. A hash match says nothing about the paytable, the game rules or whether the site pays withdrawals.</p>
+
+      <h2>Client seed: why your input matters</h2>
+      <p>The client seed is the part you control. Its job is to make the result depend on something the game didn't know when it committed to its server seed. If the site could see your client seed first, it could try server seeds one after another until it found one that gives you a bad first roll, and only then publish the hash. The demo further down does exactly that, and with a 1 in 100 target a search needs about 100 tries on average, a fraction of a second on any computer.</p>
+      <p>When the hash is fixed before you set your client seed, that search is no longer possible. So the useful habit is simple. Look at the hashed server seed, then set a client seed of your own before the first bet. Any string works. A word you like or the random value the site suggests are equally good, because you can't know the server seed either, and no client seed is luckier than another.</p>
+
+      <h2>Nonce: the bet counter</h2>
+      <p>The nonce is a number that goes up by one with every bet on the same seed pair. The first bet on a pair is usually nonce 0. Without it, every bet would use the same server seed and client seed and come out identical. With it, bet 0 and bet 1 produce unrelated digests, and the counter also gives you a way to spot a missing or repeated bet in your history.</p>
+      <p>In games that draw more than one number per round, such as a mines board or a stack of cards, the nonce stays the same for the whole round and a separate cursor counts the extra numbers. Either way, the nonces in your history should run without gaps or repeats from the first bet on the pair to the last.</p>
+
+      <h2>Seed rotation: what happens when you change the pair</h2>
+      <p>Rotating the seed pair, sometimes labelled "change seed", ends the current pair. It usually does three things at once.</p>
+      <ol class="steps">
+        <li>The old server seed is revealed, so every bet it decided can now be checked.</li>
+        <li>A new server seed is generated and you get its hash for the next pair.</li>
+        <li>The nonce starts again from the beginning.</li>
+      </ol>
+      <p>On many sites changing the client seed is itself the rotation, which is why the client seed box often sits next to the "rotate" button. Many games also refuse to rotate while a round is still open, for example a mines board you haven't cashed out of, because the seed is still deciding that round.</p>
+      <p>How long you keep a pair is your choice. Some players rotate after every session so they can check it the same day, others keep a pair for weeks. The only cost of a long pair is that you can't verify any of its bets until it ends.</p>
+
+      <h2>When to change your client seed</h2>
+      <p>There are a few moments when changing the client seed is worth doing, and one when it isn't.</p>
+      <ul>
+        <li><strong>Before the first bet on a new pair</strong>, after you've saved the new hash. This is the change that actually protects you.</li>
+        <li><strong>When the site filled in the client seed for you</strong> and you never touched it. A site-generated client seed is usually fine in practice, but then the site knew both seeds, which is the gap your own seed closes.</li>
+        <li><strong>When you want to check a session.</strong> Since a change usually reveals the old server seed, it's the quickest way to get something to verify.</li>
+        <li><strong>Not after a losing streak.</strong> A new client seed gives you new results, not better ones. Every pair carries the same odds and the same house edge, and the expected return on each bet stays below what you stake.</li>
+      </ul>
+
+      <h2>Try a seed pair in your browser</h2>
+      <p>This demo runs a whole seed pair life cycle with the Web Crypto API built into your browser, with no libraries and no network requests. It generates a server seed from 32 random bytes, shows you only the hash, lets you set a client seed and place demo bets, then reveals the seed when you rotate and checks every bet. Nothing here is a wager. The roll is the first 4 bytes of the HMAC-SHA256 digest read as a number from 0 to 1, times 100, cut to two decimals.</p>
+      <form id="pair" class="calc" onsubmit="return false">
+        <label>Hashed server seed (save this before betting)
+          <input id="hash" readonly>
+        </label>
+        <label>Client seed
+          <input id="client" autocomplete="off">
+        </label>
+        <p class="hint" id="lockhint">You can edit the client seed until the first bet on this pair.</p>
+        <button type="button" id="bet">Place a demo bet</button>
+        <button type="button" id="rotate">Rotate seed pair</button>
+      </form>
+      <table class="log">
+        <thead><tr><th>Nonce</th><th>Message</th><th>Roll</th></tr></thead>
+        <tbody id="bets"><tr><td colspan="3">No bets on this pair yet.</td></tr></tbody>
+      </table>
+      <dl class="out" id="reveal" hidden>
+        <dt>Revealed server seed</dt><dd id="rvSeed"></dd>
+        <dt>SHA-256 of the revealed seed</dt><dd id="rvHash"></dd>
+        <dt>Hash you saw before betting</dt><dd id="rvSaved"></dd>
+        <dt>Result</dt><dd id="rvResult"></dd>
+      </dl>
+      <p>The second demo shows why the order matters. It takes the client seed above as if the server had seen it in advance and keeps generating server seeds until nonce 0 rolls under 1.00, or it gives up after 5,000 tries.</p>
+      <form id="grind" class="calc" onsubmit="return false">
+        <button type="button" id="grindBtn">Search for a bad server seed</button>
+      </form>
+      <dl class="out" id="grindOut" hidden>
+        <dt>Search result</dt><dd id="grindRes"></dd>
+      </dl>
+      <p>Expect a hit within a few hundred tries. The odds of a hit somewhere in the first 100 tries are about 63%, and within 500 tries about 99.3%. Against a hash you saved before you chose your client seed, the same search is useless, because the server seed can no longer change.</p>
+
+      <h2>What to check after the server seed is revealed</h2>
+      <p>Once a pair ends, a full check takes a few minutes. Work through it in this order, since a failure near the top makes the rest pointless.</p>
+      <ol class="steps">
+        <li><strong>Hash.</strong> SHA-256 of the revealed server seed must equal the hash you saved before betting, character for character.</li>
+        <li><strong>Client seed.</strong> The client seed in your bet history must be the one you set, with no extra spaces or changed letters.</li>
+        <li><strong>Nonces.</strong> They should start at the pair's first number and run up by one, with no gaps, repeats or bets you don't recognise.</li>
+        <li><strong>Results.</strong> Recompute a sample of bets, at least the big wins and losses, with the formula the game publishes. The <a href="../provably-fair-calculator/">provably fair calculator</a> does this for any bet, and for roll-under games there's a walk-through of <a href="../provably-fair-dice/">verifying provably fair dice rolls</a>.</li>
+        <li><strong>The next pair.</strong> The new hash should be different from the old one and should have been on screen before your next bet.</li>
+      </ol>
+      <p>For a long session you can check the hash and the nonce sequence in one go. This Node.js script uses only the built-in <code>crypto</code> module. Fill in your own revealed seed, saved hash, client seed and the nonces from your history.</p>
+      <pre><code>const crypto = require('node:crypto');
+
+const session = {
+  serverSeed: 'seed-guide-demo-server-seed',
+  savedHash: '818103230974bf8a62873b6e858ff373bf328353c0eea6ea2a2f5afc051dc96b',
+  clientSeed: 'my-own-client-seed',
+  nonces: [0, 1, 2, 3],
+};
+
+const hash = crypto.createHash('sha256').update(session.serverSeed).digest('hex');
+console.log('hash matches:', hash === session.savedHash);
+
+const gaps = session.nonces.filter((n, i) =&gt; i &gt; 0 &amp;&amp; n !== session.nonces[i - 1] + 1);
+console.log('nonce gaps or repeats:', gaps.length);
+
+for (const nonce of session.nonces) {
+  const d = crypto.createHmac('sha256', session.serverSeed)
+    .update(`${session.clientSeed}:${nonce}`).digest();
+  const x = d[0] / 256 + d[1] / 256 ** 2 + d[2] / 256 ** 3 + d[3] / 256 ** 4;
+  console.log(nonce, (Math.floor(x * 10000) / 100).toFixed(2));
+}</code></pre>
+      <p>With the demo values it prints:</p>
+      <pre><code>hash matches: true
+nonce gaps or repeats: 0
+0 9.00
+1 27.85
+2 27.80
+3 70.74</code></pre>
+      <p>The last four lines use this page's roll rule. Swap in your game's own formula for the result step; the hash and nonce checks stay the same for any game.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Provably fair seed questions</h2>
+      <h3>What is a server seed in provably fair?</h3>
+      <p>It's the secret random value the game generates for a run of bets. Before you play you only see its SHA-256 hash, which locks the seed in without giving it away. When you rotate the seed pair, the old server seed is revealed so you can hash it yourself and recompute every bet it decided.</p>
+      <h3>What is a client seed?</h3>
+      <p>It's the value you contribute to every result. It's mixed with the server seed and the nonce, and because you set it after the hashed server seed is shown, the game can't pick its seed to suit your input. Setting your own client seed matters more than which one you pick, because no client seed is luckier than another.</p>
+      <h3>Should I change my client seed?</h3>
+      <p>Set your own one before the first bet of a new pair, especially if the site filled in the field for you. After that, change it when you want to check a session, since a change usually reveals the old server seed. Changing it after a losing streak does nothing to your odds.</p>
+      <h3>What is a nonce in provably fair?</h3>
+      <p>It's a bet counter. The first bet on a seed pair usually has nonce 0, each new bet adds 1, and the count goes back to the start when you rotate. Because the nonce changes, the same server seed and client seed give a different result on every bet.</p>
+      <p>The keyed hash behind every result has its own page, the <a href="../hmac-sha256/">HMAC-SHA256 guide</a>, and the rest of the series is on the <a href="../">Provably Fair Guide</a> home page.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var enc = new TextEncoder();
+    var subtle = window.crypto && window.crypto.subtle;
+    function hex(buf) {
+      return Array.from(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+    }
+    function randomHex(n) {
+      var a = new Uint8Array(n);
+      window.crypto.getRandomValues(a);
+      return hex(a);
+    }
+    function sha256Hex(text) {
+      return subtle.digest('SHA-256', enc.encode(text)).then(hex);
+    }
+    function hmac(key, msg) {
+      return subtle.importKey('raw', enc.encode(key), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
+        .then(function (k) { return subtle.sign('HMAC', k, enc.encode(msg)); })
+        .then(function (sig) { return new Uint8Array(sig); });
+    }
+    function roll(d) {
+      var x = d[0] / 256 + d[1] / 65536 + d[2] / 16777216 + d[3] / 4294967296;
+      return Math.floor(x * 10000) / 100;
+    }
+    var $ = function (id) { return document.getElementById(id); };
+    if (!subtle) {
+      $('lockhint').textContent = 'This browser has no Web Crypto support, so the demo cannot run. Open the page over https in a current browser.';
+      return;
+    }
+    var state = {};
+    function newPair() {
+      state.seed = randomHex(32);
+      state.nonce = 0;
+      state.bets = [];
+      return sha256Hex(state.seed).then(function (h) {
+        state.hash = h;
+        $('hash').value = h;
+        $('client').disabled = false;
+        if (!$('client').value) $('client').value = randomHex(8);
+        $('lockhint').textContent = 'You can edit the client seed until the first bet on this pair.';
+        $('bets').innerHTML = '<tr><td colspan="3">No bets on this pair yet.</td></tr>';
+      });
+    }
+    function row(cells) {
+      var tr = document.createElement('tr');
+      cells.forEach(function (c) { var td = document.createElement('td'); td.textContent = c; tr.appendChild(td); });
+      return tr;
+    }
+    $('bet').addEventListener('click', function () {
+      var client = $('client').value;
+      if (!client) { $('lockhint').textContent = 'Enter a client seed first.'; return; }
+      var nonce = state.nonce++;
+      if (nonce === 0) $('bets').innerHTML = '';
+      $('client').disabled = true;
+      $('lockhint').textContent = 'Client seed locked for this pair. Rotate to change it.';
+      var msg = client + ':' + nonce;
+      hmac(state.seed, msg).then(function (d) {
+        var r = roll(d);
+        state.bets.push({ msg: msg, roll: r });
+        $('bets').appendChild(row([String(nonce), msg, r.toFixed(2)]));
+      });
+    });
+    $('rotate').addEventListener('click', function () {
+      var old = { seed: state.seed, hash: state.hash, bets: state.bets.slice() };
+      sha256Hex(old.seed).then(function (h) {
+        return Promise.all(old.bets.map(function (b) {
+          return hmac(old.seed, b.msg).then(function (d) { return roll(d) === b.roll; });
+        })).then(function (oks) {
+          var good = oks.filter(Boolean).length;
+          $('rvSeed').textContent = old.seed;
+          $('rvHash').textContent = h;
+          $('rvSaved').textContent = old.hash;
+          var hashOk = h === old.hash;
+          var res = $('rvResult');
+          res.className = hashOk && good === oks.length ? 'ok' : 'bad';
+          res.textContent = (hashOk ? 'Hash matches. ' : 'Hash does not match. ') +
+            good + ' of ' + oks.length + ' bets recompute to the same roll. A new pair has started below with nonce 0.';
+          $('reveal').hidden = false;
+          return newPair();
+        });
+      });
+    });
+    $('grindBtn').addEventListener('click', function () {
+      var client = $('client').value || 'client';
+      var btn = $('grindBtn');
+      btn.disabled = true;
+      $('grindOut').hidden = false;
+      $('grindRes').className = '';
+      $('grindRes').textContent = 'Searching...';
+      var tries = 0;
+      function step() {
+        if (tries >= 5000) {
+          $('grindRes').textContent = 'No hit in 5,000 tries. Run it again.';
+          btn.disabled = false;
+          return;
+        }
+        tries++;
+        var seed = randomHex(32);
+        hmac(seed, client + ':0').then(function (d) {
+          var r = roll(d);
+          if (r < 1) {
+            $('grindRes').className = 'bad';
+            $('grindRes').textContent = 'After ' + tries + ' tries the server found seed ' + seed +
+              ', which rolls ' + r.toFixed(2) + ' on nonce 0 for client seed "' + client + '".';
+            btn.disabled = false;
+          } else {
+            step();
+          }
+        });
+      }
+      step();
+    });
+    newPair();
+  })();
+  </script>
+</body>
+</html>

@@ -157,7 +157,7 @@
       <p>A digest from HMAC-SHA256 is 32 bytes, enough for eight 4-byte numbers. A dice roll needs one, so the last field of the message stays 0. Games that need more numbers per bet, such as a 16-row plinko drop, raise that last field to 1, 2 and so on. It's often called the cursor or round.</p>
 
       <h3>Step 4. Rotate the seed pair</h3>
-      <p>The server seed is revealed only when it can no longer decide a bet, which in practice means when you ask for a new seed pair. You get the old seed and a fresh hash for the next session. Many games refuse to rotate while a round is still open, a mines board you haven't cashed out of for example. How long to keep one pair and when to switch is covered in our guide to choosing and rotating a provably fair seed.</p>
+      <p>The server seed is revealed only when it can no longer decide a bet, which in practice means when you ask for a new seed pair. You get the old seed and a fresh hash for the next session. Many games refuse to rotate while a round is still open, a mines board you haven't cashed out of for example. How long to keep one pair and when to switch is covered in our guide to <a href="../provably-fair-seed/">choosing and rotating a provably fair seed</a>.</p>
 
       <h3>Step 5. Hash the revealed seed</h3>
       <p>Run SHA-256 on the revealed seed and compare it with the hash from step 1. On macOS (on Linux, <code>sha256sum</code> works the same way):</p>

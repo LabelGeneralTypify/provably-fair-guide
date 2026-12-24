@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aviator Casino Game Strategy: What the Math Allows</title>
+  <meta name="description" content="An Aviator casino game strategy can't beat the 97% RTP. Compare 1.5x, 2x, two bets, martingale and d'Alembert by risk of ruin in a free simulator.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/aviator-strategy/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Aviator Casino Game Strategy: What the Math Allows">
+  <meta property="og:description" content="An Aviator casino game strategy can't beat the 97% RTP. Compare 1.5x, 2x, two bets, martingale and d'Alembert by risk of ruin in a free simulator.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/aviator-strategy/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/aviator-strategy/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/aviator-strategy/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Aviator Casino Game Strategy: What the Math Allows",
+        "description": "An Aviator casino game strategy can't beat the 97% RTP. Compare 1.5x, 2x, two bets, martingale and d'Alembert by risk of ruin in a free simulator.",
+        "datePublished": "2026-12-24",
+        "dateModified": "2026-12-24",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/aviator-strategy/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/aviator-strategy/",
+        "author": {
+          "@type": "Organization",
+          "name": "Provably Fair Guide"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Provably Fair Guide"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Aviator strategy simulator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (runs in the browser)",
+        "url": "https://labelgeneraltypify.github.io/provably-fair-guide/aviator-strategy/",
+        "description": "Simulates fixed 1.5x and 2x auto cash-out, a two-bet split, martingale and d'Alembert at 97% RTP and compares average loss, chance to finish ahead and risk of ruin.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "CAD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is there a winning Aviator casino game strategy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Spribe lists a 97% RTP, so every bet returns about 97 cents per dollar on average, whatever target or staking pattern you use. Over a session the expected result is minus 3% of everything you stake. A strategy only changes how often you win, how big the swings are and how likely you are to lose the whole bankroll."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the best cash-out multiplier in Aviator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "None returns more than another. At 97% RTP the chance of passing a target t is 0.97 / t, so 1.5x wins 64.67% of rounds and 2x wins 48.5%, and both give back 97 cents per dollar. Low targets give calmer sessions, high targets give rarer and larger wins."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the martingale strategy work in Aviator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It wins small amounts often and then loses big. With $100, a $1 base stake and a 2x target, 43.9% of 200-round sessions finish ahead, but 51.4% end with less than $1 left. It also stakes about $515 on average instead of $200, so the expected loss grows from $6 to $15.45."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the two-bet strategy in Aviator lower the risk?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It changes the pattern, not the cost. Putting $0.70 on 1.5x and $0.30 on 10x wins a little in about 55% of rounds, but both bets ride the same flight and lose together when it ends early. The return is still 97 cents per dollar and the spread over 200 rounds is slightly wider than a single 2x bet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is an Aviator game strategy PDF worth downloading?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not for winning. The PDFs that circulate describe patterns in past multipliers or times to bet, but no one outside the round can see the server seed or the other players' seeds, so these rules cannot predict a flight. Followed exactly, any of them still returns 97 cents per dollar."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../crash-game-algorithm/">Crash game algorithm</a>
+        <a href="../aviator-game/">Aviator game</a>
+        <span aria-current="page">Aviator strategy</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 24 December 2026</p>
+      <h1>Aviator Casino Game Strategy: What the Math Allows</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Aviator casino game strategy: one rising flight curve above many bankroll paths that drift and fall">
+      <p class="lead">No Aviator casino game strategy changes what the game pays back. Every bet returns about 97 cents per dollar on average, whether you cash out at 1.5x, split your stake over two bets or double after each loss. What a strategy does decide is how that 3% loss reaches you. It can come as a slow, steady drip, or as a long run of small wins that ends with the whole bankroll gone in one streak.</p>
+      <p>Below, five systems that keep turning up in strategy guides play the same 200 rounds with the same $100, and you can see the exact result for each: average loss, how widely sessions swing, and the chance of losing everything. The simulator lets you change the bankroll, the stake and the session length, and the Python at the end recomputes the tables without any random numbers.</p>
+
+      <h2>What a cash-out strategy can and can't change</h2>
+      <p>Spribe, the studio behind Aviator, lists a 97% return to player on its Aviator game card, and the rules panel inside the game prints the RTP of the version you are playing. If every cash-out target returns the same 97%, the chance that a flight goes past a target t is 0.97 / t. A bet at 2x wins 48.5% of the time and pays 2 for 1, so it returns 0.485 × 2 = 0.97. A bet at 1.5x wins 64.67% of the time and returns 0.6467 × 1.5 = 0.97. The same holds at 10x or 100x. The rules count a flight that stops exactly at your target as a loss, which takes a fraction of a cent off low targets, about 96.5 cents at 2x, as the <a href="../aviator-game-algorithm/">Aviator game algorithm</a> page shows. The tables below use the round 97% figure. How the game turns seeds into that crash point is covered on the <a href="../crash-game-algorithm/">crash game algorithm</a> page.</p>
+      <p>Because each round is drawn fresh, every single bet you place keeps that 97 cents per dollar, and a session is just a sum of bets. That gives one rule that no system escapes:</p>
+      <p><strong>expected result of a session = −0.03 × total amount you stake</strong></p>
+      <p>So the only levers a strategy really has are how much you stake in total, how often you win, and how big the swings are. Raising stakes after losses means more money staked, which means a bigger expected loss in dollars, even though the loss per dollar is unchanged.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>Five popular systems on the same $100</h2>
+      <p>Each system starts with $100, uses a $1 base stake and plays 200 rounds or until the balance drops below $1. The progressions bet at 2x. When a progression calls for a stake larger than what's left, it bets the remainder. The numbers are exact probabilities, not a simulation.</p>
+      <table>
+        <caption>Money staked and expected result over 200 rounds, $100 bankroll, $1 base stake</caption>
+        <thead>
+          <tr><th>Strategy</th><th>Average total staked</th><th>Expected result</th><th>Return per $1 staked</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Fixed 1.5x</td><td>$200.00</td><td>−$6.00</td><td>$0.97</td></tr>
+          <tr><td>Fixed 2x</td><td>$200.00</td><td>−$6.00</td><td>$0.97</td></tr>
+          <tr><td>Two bets: $0.70 at 1.5x, $0.30 at 10x</td><td>$200.00</td><td>−$6.00</td><td>$0.97</td></tr>
+          <tr><td>Martingale at 2x</td><td>$514.88</td><td>−$15.45</td><td>$0.97</td></tr>
+          <tr><td>d'Alembert at 2x</td><td>$920.68</td><td>−$27.62</td><td>$0.97</td></tr>
+        </tbody>
+      </table>
+      <p>The last column never moves. The progressions lose more dollars only because they push more money across the table. Where the systems really differ is in the shape of the outcome:</p>
+      <table>
+        <caption>How 200-round sessions end, $100 bankroll, $1 base stake</caption>
+        <thead>
+          <tr><th>Strategy</th><th>Chance to finish ahead</th><th>Chance to lose the bankroll</th><th>Typical swing (standard deviation)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Fixed 1.5x</td><td>27.0%</td><td>0.0%</td><td>$10.14</td></tr>
+          <tr><td>Fixed 2x</td><td>31.0%</td><td>0.0%</td><td>$14.14</td></tr>
+          <tr><td>Two bets: $0.70 at 1.5x, $0.30 at 10x</td><td>34.5%</td><td>0.0%</td><td>$15.85</td></tr>
+          <tr><td>Martingale at 2x</td><td>43.9%</td><td>51.4%</td><td>$91.84</td></tr>
+          <tr><td>d'Alembert at 2x</td><td>39.6%</td><td>54.4%</td><td>$85.14</td></tr>
+        </tbody>
+      </table>
+      <p>Read the martingale row carefully. It finishes ahead more often than any flat strategy, and the winners are up about $85 on average. That's the part people post about. More than half the sessions, though, end with less than $1 left. Flat betting can in theory lose $100 in 200 one-dollar bets, but the chance rounds to 0.0%, and a typical session moves only $10 to $16 either way.</p>
+      <p>How the chance of finishing ahead shrinks as a flat session gets longer, target by target, is set out in the session table on <a href="../is-aviator-game-real/">whether Aviator is real or rigged</a>.</p>
+
+      <h2>Run the Aviator strategy simulator</h2>
+      <p>Pick your own bankroll, base stake and session length. The simulator plays every session with all five systems, using the 97% rule for each flight. With a few thousand sessions its numbers land close to the exact tables above, and the return per $1 staked stays near 0.97 for every row.</p>
+      <form class="calc" id="strat-form">
+        <label>Starting bankroll ($)
+          <input id="strat-bank" type="text" inputmode="decimal" value="100" spellcheck="false">
+        </label>
+        <label>Base stake ($)
+          <input id="strat-base" type="text" inputmode="decimal" value="1" spellcheck="false">
+        </label>
+        <label>Rounds per session
+          <input id="strat-rounds" type="text" inputmode="numeric" value="200" spellcheck="false">
+        </label>
+        <label>Sessions to simulate
+          <input id="strat-n" type="text" inputmode="numeric" value="5000" spellcheck="false">
+        </label>
+        <p class="hint">Rounds up to 5,000 and sessions up to 20,000, with at most 2 million rounds per run (1,000 rounds × 2,000 sessions, for example). The base stake must be smaller than the bankroll. Each run uses fresh random flights, so the last digits change between runs.</p>
+        <button type="button" id="strat-run">Simulate sessions</button>
+      </form>
+      <div id="strat-out" aria-live="polite"></div>
+      <p>Try a longer session, 1,000 rounds for example. Flat betting loses roughly $30 of the $100 on average, and the martingale is wiped out in close to nine sessions out of ten.</p>
+
+      <h2>The 1.5x and 2x auto cash-out</h2>
+      <p>Low targets are the most common advice in Aviator game tips, and what they do well is keep sessions calm. A 1.5x auto cash-out wins about two rounds in three, so your balance moves in small steps and the swing over 200 rounds is the smallest of the five systems. The cost is that you almost never get a session that runs far ahead, and the longer you play, the more surely the 3% shows up.</p>
+      <p>Moving the target to 2x wins less than half the time but pays more when it does, so sessions spread out a little more. Neither target is safer in the sense of losing less. Both lose $6 per 200 one-dollar bets on average. A target of 1.01x follows the same rule too, even though each win there pays only 1 cent per dollar while the average cost of a bet stays at 3 cents. The auto cash-out button itself is explained on the <a href="../aviator-game/">Aviator game rules page</a>, including the detail that a flight ending exactly at your target counts as a loss.</p>
+
+      <h2>The two-bet strategy</h2>
+      <p>Aviator lets you open a second bet panel on the same flight, each with its own stake and cash-out. The usual plan puts a larger stake on a low target to cover the round and a smaller one on a high target for the occasional big hit. In the version above, $0.70 rides to 1.5x and $0.30 to 10x:</p>
+      <ul>
+        <li>the flight ends at 1.5x or lower, 35.33% of rounds: you lose the full $1</li>
+        <li>it passes 1.5x but not 10x, 54.97% of rounds: you collect $1.05, a 5-cent profit</li>
+        <li>it passes 10x, 9.70% of rounds: you collect $1.05 plus $3, a $3.05 profit</li>
+      </ul>
+      <p>Weighted together, that's 0.3533 × 0 + 0.5497 × 1.05 + 0.097 × 4.05 = $0.97 per $1, the same return as a single bet. The two panels don't hedge each other. They ride the same flight, so when the plane leaves early both lose together. The split only reshapes the session, giving more small wins and a slightly wider spread than one bet at 2x.</p>
+
+      <h2>Martingale and d'Alembert: where progressions break</h2>
+      <p>The martingale doubles the stake after every loss and drops back to the base after a win, so each winning cycle nets one base stake. At 2x a single round loses 51.5% of the time. With $100 and a $1 base, the stakes run $1, $2, $4, $8, $16 and $32, which uses $63. After a sixth loss in a row the system wants $64 and only $37 is left. A seventh straight loss ends the session, and the chance of that on any given cycle is 0.515<sup>7</sup>, about 1 in 104. Over 200 rounds you start roughly a hundred cycles, which is why more than half of sessions get there.</p>
+      <p>The d'Alembert raises the stake by one unit after a loss and lowers it by one after a win. It looks gentler, but it assumes wins and losses even out, and at 2x they don't: wins are 48.5% of rounds. The stake creeps upward, total money staked climbs to about $920 in 200 rounds, and the expected loss grows to $27.62. A reverse system that raises the stake after wins has the same 97-cent return per dollar. The betting limits set by each site cap how far any progression can go, which you can check in the game's Limits window as described in the <a href="../aviator-casino-game/">guide to checking an Aviator casino</a>.</p>
+
+      <h2>Aviator game tips that hold up</h2>
+      <p>Since no pattern of targets beats the edge, the useful Aviator game tips and tricks are the ones that control what you spend:</p>
+      <ul>
+        <li>Decide the session budget before the first round and treat it as spent. The expected cost is 3% of everything you stake, so 500 bets of $2 cost about $30 on average.</li>
+        <li>Keep the stake flat. Losses then arrive spread over many rounds instead of in the single large bets that progressions build up after a losing streak.</li>
+        <li>Set the auto cash-out and the auto-play stop conditions before you start, so the decision isn't made mid-flight.</li>
+        <li>Ignore the history bar. A long run of low crashes doesn't make a high one due; each flight comes from new seeds, as the <a href="../how-provably-fair-works/">provably fair check</a> lets you confirm after the round.</li>
+        <li>If you just want to see how a target feels, the free <a href="../aviator-game-demo/">Aviator demo</a> costs nothing.</li>
+      </ul>
+
+      <h2>About Aviator game strategy PDF files</h2>
+      <p>Searches for an Aviator game strategy PDF mostly lead to uploaded documents that promise patterns in the pink multipliers, "safe" times of day or a schedule of when to bet. None of them can see the server seed or the seeds of the other players, so their rules can't predict a flight, and any of them, followed exactly, still returns 97 cents per dollar. Some of these files also push predictor apps or paid signal channels; a test of such signals against random rounds is on the <a href="../is-aviator-game-real/">Aviator real-or-fake page</a>. If you want something to keep offline, print this page or save it as a PDF from your browser, tables included.</p>
+
+      <h2>Check the tables in Python</h2>
+      <p>This Python 3 script tracks the exact probability of every possible balance, round by round, so it needs no random numbers. Money is counted in small units so every payout is a whole number: half-dollars for 1.5x, five-cent units for the two-bet split, dollars for the progressions.</p>
+      <pre><code>from collections import defaultdict
+from math import sqrt
+
+RTP = 0.97
+BANK, BASE, ROUNDS = 100, 1, 200
+
+def win(t):
+    return RTP / t  # chance the flight goes past target t
+
+# Money is counted in small units so every payout is a whole number.
+def fixed(t, unit):
+    p = win(t)
+    return unit, [(p, round(t * unit)), (1 - p, 0)]
+
+def two_bets():  # 70% of the stake at 1.5x, 30% at 10x, units of $0.05
+    a, b = win(1.5), win(10)
+    return 20, [(b, 21 + 60), (a - b, 21), (1 - a, 0)]
+
+def progression(kind):  # martingale or d&#x27;Alembert at 2x, units of $1
+    p = win(2)
+    def stake(lvl):
+        return 2 ** (lvl - 1) if kind == &quot;martingale&quot; else lvl
+    def after(lvl, won):
+        if kind == &quot;martingale&quot;:
+            return 1 if won else lvl + 1
+        return max(1, lvl - 1) if won else lvl + 1
+    return stake, after, p
+
+def run_flat(unit, outcomes):
+    q = BASE * unit
+    dist = {BANK * unit: 1.0}
+    staked = 0.0
+    for _ in range(ROUNDS):
+        nxt = defaultdict(float)
+        for bal, pr in dist.items():
+            if bal &lt; q:
+                nxt[bal] += pr
+                continue
+            staked += pr * q
+            for p, pay in outcomes:
+                nxt[bal - q + pay] += pr * p
+        dist = nxt
+    return summarize({b / unit: p for b, p in dist.items()}, staked / unit)
+
+def run_prog(kind):
+    stake, after, p = progression(kind)
+    dist = {(BANK, 1): 1.0}
+    staked = 0.0
+    for _ in range(ROUNDS):
+        nxt = defaultdict(float)
+        for (bal, lvl), pr in dist.items():
+            if bal &lt; BASE:
+                nxt[(bal, lvl)] += pr
+                continue
+            s = min(stake(lvl) * BASE, bal)  # can&#x27;t cover the step: bet what is left
+            staked += pr * s
+            nxt[(bal + s, after(lvl, True))] += pr * p
+            nxt[(bal - s, after(lvl, False))] += pr * (1 - p)
+        dist = nxt
+    final = defaultdict(float)
+    for (bal, _), pr in dist.items():
+        final[bal] += pr
+    return summarize(final, staked)
+
+def summarize(final, staked):
+    mean = sum(p * (b - BANK) for b, p in final.items())
+    var = sum(p * (b - BANK - mean) ** 2 for b, p in final.items())
+    ahead = sum(p for b, p in final.items() if b &gt; BANK)
+    ruin = sum(p for b, p in final.items() if b &lt; BASE)
+    return staked, mean, sqrt(var), ahead, ruin
+
+rows = {
+    &quot;fixed 1.5x&quot;: run_flat(*fixed(1.5, 2)),
+    &quot;fixed 2x&quot;: run_flat(*fixed(2, 1)),
+    &quot;two bets&quot;: run_flat(*two_bets()),
+    &quot;martingale&quot;: run_prog(&quot;martingale&quot;),
+    &quot;d&#x27;Alembert&quot;: run_prog(&quot;dalembert&quot;),
+}
+for name, (staked, mean, sd, ahead, ruin) in rows.items():
+    print(f&quot;{name:12} staked {staked:7.2f}  result {mean:7.2f}  &quot;
+          f&quot;per $1 {1 + mean / staked:.4f}  sd {sd:6.2f}  &quot;
+          f&quot;ahead {ahead:6.1%}  ruined {ruin:6.1%}&quot;)</code></pre>
+      <p>It prints:</p>
+      <pre><code>fixed 1.5x   staked  200.00  result   -6.00  per $1 0.9700  sd  10.14  ahead  27.0%  ruined   0.0%
+fixed 2x     staked  200.00  result   -6.00  per $1 0.9700  sd  14.14  ahead  31.0%  ruined   0.0%
+two bets     staked  200.00  result   -6.00  per $1 0.9700  sd  15.85  ahead  34.5%  ruined   0.0%
+martingale   staked  514.88  result  -15.45  per $1 0.9700  sd  91.84  ahead  43.9%  ruined  51.4%
+d'Alembert   staked  920.68  result  -27.62  per $1 0.9700  sd  85.14  ahead  39.6%  ruined  54.4%</code></pre>
+      <p>Change <code>BANK</code>, <code>BASE</code> or <code>ROUNDS</code> at the top, in whole dollars and rounds, to test your own session. The "per $1" column stays at 0.9700 whatever you set.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Aviator strategy questions</h2>
+      <h3>Is there a winning Aviator casino game strategy?</h3>
+      <p>No. Spribe lists a 97% RTP, so every bet returns about 97 cents per dollar on average, whatever target or staking pattern you use. Over a session the expected result is minus 3% of everything you stake. A strategy only changes how often you win, how big the swings are and how likely you are to lose the whole bankroll.</p>
+      <h3>What is the best cash-out multiplier in Aviator?</h3>
+      <p>None returns more than another. At 97% RTP the chance of passing a target t is 0.97 / t, so 1.5x wins 64.67% of rounds and 2x wins 48.5%, and both give back 97 cents per dollar. Low targets give calmer sessions, high targets give rarer and larger wins.</p>
+      <h3>Does the martingale strategy work in Aviator?</h3>
+      <p>It wins small amounts often and then loses big. With $100, a $1 base stake and a 2x target, 43.9% of 200-round sessions finish ahead, but 51.4% end with less than $1 left. It also stakes about $515 on average instead of $200, so the expected loss grows from $6 to $15.45.</p>
+      <h3>Does the two-bet strategy in Aviator lower the risk?</h3>
+      <p>It changes the pattern, not the cost. Putting $0.70 on 1.5x and $0.30 on 10x wins a little in about 55% of rounds, but both bets ride the same flight and lose together when it ends early. The return is still 97 cents per dollar and the spread over 200 rounds is slightly wider than a single 2x bet.</p>
+      <h3>Is an Aviator game strategy PDF worth downloading?</h3>
+      <p>Not for winning. The PDFs that circulate describe patterns in past multipliers or times to bet, but no one outside the round can see the server seed or the other players' seeds, so these rules cannot predict a flight. Followed exactly, any of them still returns 97 cents per dollar.</p>
+      <p>For the rules, seeds and odds behind every flight, start from the <a href="../index.html">Provably Fair Guide</a> home page.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+      <p>This page is not directed at residents of the United States, the United Kingdom, France, the Netherlands, Slovakia, Brazil, Germany, Japan, India, Argentina, Kazakhstan, or Australia.</p>
+    </footer>
+  </main>
+  <script>
+function makeRng(seed){let a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
+var RTP=0.97;
+var STRATS=[
+  {id:'f15',name:'Fixed 1.5x',plan:function(st,base){return {legs:[[base,1.5]],next:null};}},
+  {id:'f2',name:'Fixed 2x',plan:function(st,base){return {legs:[[base,2]]};}},
+  {id:'two',name:'Two bets: 70% at 1.5x, 30% at 10x',plan:function(st,base){return {legs:[[base*0.7,1.5],[base*0.3,10]]};}},
+  {id:'mart',name:'Martingale at 2x',prog:'mart'},
+  {id:'dal',name:"d'Alembert at 2x",prog:'dal'}
+];
+function session(s,bank,base,rounds,rnd){
+  var bal=bank,staked=0,level=1,ruined=false;
+  for(var r=0;r<rounds;r++){
+    if(bal<base-1e-9){ruined=true;break;}
+    var legs;
+    if(s.prog){var want=(s.prog==='mart'?Math.pow(2,level-1):level)*base;legs=[[Math.min(want,bal),2]];}
+    else legs=s.plan(null,base).legs;
+    var u=rnd(); // flight passes target t iff u < RTP/t
+    var cost=0,pay=0;
+    for(var i=0;i<legs.length;i++){cost+=legs[i][0];if(u<RTP/legs[i][1])pay+=legs[i][0]*legs[i][1];}
+    bal+=pay-cost;staked+=cost;
+    if(s.prog){var won=pay>0;
+      if(s.prog==='mart')level=won?1:level+1;else level=won?Math.max(1,level-1):level+1;}
+  }
+  if(!ruined&&bal<base-1e-9)ruined=true;
+  return {res:bal-bank,staked:staked,ruined:ruined};
+}
+function simulate(bank,base,rounds,n,seed){
+  var rnd=makeRng(seed),out=[];
+  STRATS.forEach(function(s){
+    var sumR=0,sumR2=0,sumS=0,ahead=0,ruin=0;
+    for(var k=0;k<n;k++){var o=session(s,bank,base,rounds,rnd);sumR+=o.res;sumR2+=o.res*o.res;sumS+=o.staked;if(o.res>1e-9)ahead++;if(o.ruined)ruin++;}
+    var m=sumR/n;
+    out.push({name:s.name,staked:sumS/n,result:m,perDollar:1+sumR/sumS,sd:Math.sqrt(Math.max(0,sumR2/n-m*m)),ahead:ahead/n,ruin:ruin/n,expected:-0.03*sumS/n});
+  });
+  return out;
+}
+  (function () {
+    function num(id) { return parseFloat(String(document.getElementById(id).value).replace(',', '.')); }
+    function money(x) { return (x < 0 ? '−$' : '$') + Math.abs(x).toFixed(2); }
+    function pct(x) { return (x * 100).toFixed(1) + '%'; }
+    var out = document.getElementById('strat-out');
+    document.getElementById('strat-run').addEventListener('click', function () {
+      var bank = num('strat-bank'), base = num('strat-base');
+      var rounds = Math.floor(num('strat-rounds')), n = Math.floor(num('strat-n'));
+      if (!(bank > 0) || !(base > 0) || base >= bank || !(rounds >= 1) || rounds > 5000 || !(n >= 100) || n > 20000 || rounds * n > 2000000) {
+        out.innerHTML = '<p class="note">Check the inputs: a bankroll above the base stake, 1 to 5,000 rounds, 100 to 20,000 sessions, and no more than 2 million rounds in total.</p>';
+        return;
+      }
+      var rows = simulate(bank, base, rounds, n, (Math.random() * 4294967296) >>> 0);
+      var h = '<table><caption>' + n.toLocaleString('en-CA') + ' simulated sessions of ' + rounds.toLocaleString('en-CA') +
+        ' rounds, ' + money(bank) + ' bankroll, ' + money(base) + ' base stake</caption>' +
+        '<thead><tr><th>Strategy</th><th>Average result (exact expectation)</th><th>Finished ahead</th><th>Lost the bankroll</th></tr></thead><tbody>';
+      rows.forEach(function (r) {
+        h += '<tr><td>' + r.name + '</td><td>' + money(r.result) + ' (' + money(r.expected) + ')</td><td>' +
+          pct(r.ahead) + '</td><td>' + pct(r.ruin) + '</td></tr>';
+      });
+      h += '</tbody></table><p class="hint">Exact expectation is −3% of the average amount each system staked. Return per $1 staked: ' +
+        rows.map(function (r) { return r.name + ' ' + r.perDollar.toFixed(3); }).join(', ') + '.</p>';
+      out.innerHTML = h;
+    });
+  })();
+  </script>
+</body>
+</html>

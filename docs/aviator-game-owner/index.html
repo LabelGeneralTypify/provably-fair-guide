@@ -152,7 +152,7 @@
         <li>A SHA-512 hash is taken of the merged characters, and the crash multiplier is derived from that hash.</li>
         <li>After the round, a green icon in the bet history or the Top tab opens the server seed, the three player seeds, the combined hash and the result.</li>
       </ol>
-      <p>Each game room runs its own seeds, so two rooms running at the same moment produce independent rounds. If you want to be one of the three contributors, you have to be among the first three bets in your room. How the 128 hex characters of the hash become a multiplier is covered in our breakdown of the Aviator game algorithm.</p>
+      <p>Each game room runs its own seeds, so two rooms running at the same moment produce independent rounds. If you want to be one of the three contributors, you have to be among the first three bets in your room. How the 128 hex characters of the hash become a multiplier is covered in our breakdown of the <a href="../aviator-game-algorithm/">Aviator game algorithm</a>.</p>
 
       <h2>Check the server seed hash yourself</h2>
       <p>The part you can check with nothing but a browser is the commitment. Before a round you copy the "Next server seed SHA256" value. After the round you copy the revealed server seed from the green icon. If the SHA-256 of the seed equals the hash you saved, the server didn't swap its seed after seeing the bets. Paste both below; the check runs on your device and sends nothing anywhere.</p>

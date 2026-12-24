@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mines Casino Game Strategy: Why Patterns Don't Change EV</title>
+  <meta name="description" content="No mines casino game strategy changes the expected return. Exact math and a simulator show what patterns, mine counts and cash-out timing really change.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/mines-strategy/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Mines Casino Game Strategy: Why Patterns Don't Change EV">
+  <meta property="og:description" content="No mines casino game strategy changes the expected return. Exact math and a simulator show what patterns, mine counts and cash-out timing really change.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/mines-strategy/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/mines-strategy/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/mines-strategy/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <style>
+    form.calc .pair { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+    form.calc .pair label { flex: 1 1 9rem; }
+    form.calc select {
+      display: block; width: 100%; margin-top: 0.3rem; background: #fff; color: var(--ink);
+      border: 1px solid var(--line); padding: 0.45rem 0.55rem;
+      font: 0.92rem/1.4 "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    form.calc .rowbtns { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    form.calc button:disabled { background: #b9ada0; cursor: default; }
+    .runs { font-size: 0.9rem; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Mines Casino Game Strategy: Why Patterns Don't Change EV",
+        "description": "No mines casino game strategy changes the expected return. Exact math and a simulator show what patterns, mine counts and cash-out timing really change.",
+        "datePublished": "2026-12-24",
+        "dateModified": "2026-12-24",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/mines-strategy/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/mines-strategy/",
+        "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+        "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Mines strategy simulator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any modern web browser",
+        "url": "https://labelgeneraltypify.github.io/provably-fair-guide/mines-strategy/#simulator",
+        "description": "Pick a mine count, a cash-out point and a click pattern, then compare the exact expected return with thousands of simulated sessions.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CAD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is there a winning mines casino game strategy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. When every cash-out multiplier equals the game's return divided by the chance of reaching it, each round returns that same share of your stake on average, whatever you do. At a 97% return you lose 3 cents per dollar staked over time. A strategy can only change how bumpy the ride is and how much you stake in total."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the best pattern for mines game?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There isn't one. The mines are placed at random before your first click, so every hidden tile carries the same risk. In a million simulated rounds per pattern with 3 mines and 5 clicks, corners, centre, diagonal, row-by-row and random order all survived between 49.52% and 49.60% of the time, against an exact 49.57%."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many mines should I play with?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The mine count sets the swing, not the price. With 1 mine and one click you win 96% of rounds at x1.0104; with 24 mines and one click you win 4% of rounds at x24.25. Both return 97 cents per dollar on average. Pick the swing you can live with, and size the stake so a losing run doesn't hurt."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should you cash out in mines?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Any time gives the same expected return, because each extra click raises the multiplier by exactly as much as it raises the chance of losing everything. Cashing out early gives frequent small wins; going deep gives rare large ones. Deciding the cash-out point before the round starts mainly helps you stick to a budget."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the martingale work in a mines gambling game strategy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. In our simulation of 200,000 sessions with a 100-unit bankroll, doubling after each loss lost 2.98 cents per unit staked, the same as flat betting. It nearly doubled the total staked, so the average loss nearly doubled too, and 45.5% of sessions ended down 50 units or more."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../provably-fair-calculator/">Provably fair calculator</a>
+        <a href="../provably-fair-games/">Provably fair games</a>
+        <a href="../mines-game/">Mines game</a>
+        <span aria-current="page">Mines strategy</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 24 December 2026</p>
+      <h1>Mines Casino Game Strategy: Why Patterns Don't Change EV</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Mines casino game strategy: a 5 by 5 grid of cyan and violet tiles next to three bell curves sharing one centre">
+      <p class="lead">No mines casino game strategy changes your expected value. Where you click, how many mines you set and when you cash out all leave the long-run return where the game put it, at 97 cents per dollar in our examples. They only trade frequent small wins for rare big ones, and with that they decide how far a session can swing.</p>
+      <p>Below, each claim is checked twice, once with exact probability and once with a simulation you can run in your browser. If you're new to the game itself, the <a href="../mines-game/">rules and payout math of the mines game</a> explain where the multipliers come from. Here we take that formula as given and test the strategies people actually use.</p>
+
+      <h2>The one rule every strategy runs into</h2>
+      <p>A board has 25 tiles and <em>m</em> mines. The chance of opening <em>k</em> safe tiles in a row is</p>
+      <pre><code>P(k) = (25 − m)/25 × (24 − m)/24 × … (k factors)</code></pre>
+      <p>and the usual design sets the cash-out multiplier after <em>k</em> safe tiles to the game's return divided by that chance, <code>M(k) = R / P(k)</code>, give or take on-screen rounding. Multiply the two and you get <code>P(k) × M(k) = R</code> for every mine count and every depth. With R = 0.97, each round you play returns 0.97 per unit staked on average, so you lose 3% of whatever you bet over time.</p>
+      <p>Every strategy in this article is some combination of a mine count, a cash-out depth, a click order and a betting rule. The first three decide <em>which</em> pair of P(k) and M(k) you get, and the product is always R. The betting rule decides how much you put through the game, and the 3% applies to all of it.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>Best pattern for mines game: corners, centre or diagonal?</h2>
+      <p>In a fair game the mines are placed uniformly at random before your first click. Every hidden tile therefore has the same chance of hiding a mine, and a safe tile you reveal tells you nothing about which of the remaining tiles are dangerous, only that one fewer safe tile is left. Clicking corners first, working along a diagonal or tapping the tile that was lucky last round all produce the same P(k).</p>
+      <p>To check, we ran a million rounds for each of five click orders with 3 mines and a cash-out after 5 safe tiles (exact chance 49.57%, multiplier x1.9570), with seeded random boards so the run can be repeated:</p>
+      <table>
+        <thead><tr><th>Click order</th><th>Rounds that paid</th><th>Return per $1</th></tr></thead>
+        <tbody>
+          <tr><td>Four corners first</td><td>49.60%</td><td>$0.9706</td></tr>
+          <tr><td>Centre outwards</td><td>49.52%</td><td>$0.9691</td></tr>
+          <tr><td>Both diagonals</td><td>49.56%</td><td>$0.9699</td></tr>
+          <tr><td>Row by row</td><td>49.55%</td><td>$0.9697</td></tr>
+          <tr><td>Fresh random order each round</td><td>49.58%</td><td>$0.9703</td></tr>
+        </tbody>
+      </table>
+      <p>With a million rounds, the win rate naturally wobbles by about 0.05 percentage points around the true value, and every row sits inside that band. A pattern can feel as if it works for an evening because short runs are noisy, which is the same reason any pattern can feel cursed the next night. If you want to see the board reset and the odds stay flat tile after tile, the <a href="../mines-game-free/">free mines demo with live odds</a> shows the chance on every tile as you play.</p>
+
+      <h2>Mine count sets the swing, not the price</h2>
+      <p>Changing the number of mines moves you along a trade-off between frequent small wins and rare large ones. The return stays at 97 cents per dollar in every row below. What changes is the standard deviation of one $1 round, a measure of how far a single result typically lands from the average. It works out to <code>R × √(1/P − 1)</code>.</p>
+      <table>
+        <thead><tr><th>Setup</th><th>Round pays</th><th>Cash-out multiplier</th><th>Swing per $1 round</th></tr></thead>
+        <tbody>
+          <tr><td>1 mine, 1 tile</td><td>96.00%</td><td>x1.0104</td><td>$0.20</td></tr>
+          <tr><td>3 mines, 1 tile</td><td>88.00%</td><td>x1.1023</td><td>$0.36</td></tr>
+          <tr><td>3 mines, 5 tiles</td><td>49.57%</td><td>x1.9570</td><td>$0.98</td></tr>
+          <tr><td>5 mines, 5 tiles</td><td>29.18%</td><td>x3.3241</td><td>$1.51</td></tr>
+          <tr><td>10 mines, 3 tiles</td><td>19.78%</td><td>x4.9033</td><td>$1.95</td></tr>
+          <tr><td>24 mines, 1 tile</td><td>4.00%</td><td>x24.2500</td><td>$4.75</td></tr>
+        </tbody>
+      </table>
+      <p>The popular "one mine, one tile" approach wins 24 rounds out of 25 and still loses on average, because each win pays a little over one cent per dollar while each loss costs the full dollar. It feels safe because the losses are rare, but over 1,000 such rounds the chance of finishing ahead is about 1 in 99 million. At the other end, 24 mines and one click turns the board into a 1-in-25 shot at x24.25. Opening all 24 safe tiles with a single mine gives exactly the same chance and multiplier, since you are picking the one tile, or the 24 tiles, that avoid a single choice out of 25.</p>
+
+      <h2>When to cash out in mines</h2>
+      <p>Cash-out timing gets the most attention in strategy guides, yet it is the easiest question to settle. Each extra click multiplies your payout by <code>1 / (chance this click is safe)</code> and risks the whole pot with the remaining probability. On average those two effects cancel exactly, so once the first click is placed every further click is a fair bet. You can take the money at x1.10 or ride to x24 and the expected value of the round doesn't move.</p>
+      <p>That holds for rules that react to what happened, too. "Stop as soon as the multiplier passes x2", "stop after a near miss", or "go one more if the last round lost" all end each round at some depth <em>k</em>, and every <em>k</em> returns R. In probability theory this is the <a href="https://en.wikipedia.org/wiki/Optional_stopping_theorem">optional stopping theorem</a>, which says that no quitting rule a player with a finite bankroll can follow turns a fair game into a favourable one. A game with a 3% edge stays a game with a 3% edge.</p>
+      <p>So the only good reason to pick a cash-out point is your own comfort. Choosing it before the round starts, and using the same one all session, keeps you from chasing a bigger number after a run of small wins.</p>
+
+      <h2>Mines gambling game strategy over a whole session</h2>
+      <p>Betting systems change how much you stake from round to round. We simulated 200,000 sessions of up to 200 rounds each, starting with 100 units, on 3 mines with a cash-out after 5 tiles. Flat betting stakes 1 unit every round. "Stops" also bets 1 unit but quits at +10 or −20. The martingale doubles the stake after each loss, goes back to 1 after a win and stops when it can't cover the next bet.</p>
+      <table>
+        <thead><tr><th>Betting rule</th><th>Average staked</th><th>Average result</th><th>Sessions ahead</th></tr></thead>
+        <tbody>
+          <tr><td>Flat 1 unit</td><td>200.0</td><td>−5.99</td><td>31.8%</td></tr>
+          <tr><td>Flat with stops</td><td>147.2</td><td>−4.45</td><td>39.3%</td></tr>
+          <tr><td>Martingale</td><td>378.2</td><td>−11.28</td><td>33.5%</td></tr>
+        </tbody>
+      </table>
+      <p>Divide each average result by the average staked and you get −3.00, −3.02 and −2.98 cents per unit. The edge is the same in every row; only the volume differs. Stops reduce the loss because you bet less, and finishing ahead more often doesn't make up for it, since the wins stop at about +10 while the losses run to −20. The martingale bets almost twice as much as flat play and loses almost twice as much, and in 45.5% of sessions it ended down 50 units or more, against 0.1% for flat betting. For flat play, the 31.8% share of winning sessions agrees with the exact binomial value, 31.68%.</p>
+      <p>The longer you play, the more the edge outweighs luck. Here is the exact chance of being ahead after a run of $1 rounds at a 97% return:</p>
+      <table>
+        <thead><tr><th>Setup</th><th>After 100 rounds</th><th>After 1,000</th><th>After 10,000</th></tr></thead>
+        <tbody>
+          <tr><td>1 mine, 1 tile</td><td>8.72%</td><td>about 1 in 99 million</td><td>practically 0</td></tr>
+          <tr><td>3 mines, 5 tiles</td><td>34.94%</td><td>17.38%</td><td>0.11%</td></tr>
+          <tr><td>24 mines, 1 tile</td><td>37.11%</td><td>39.54%</td><td>26.03%</td></tr>
+        </tbody>
+      </table>
+      <p>The 24-mine row rises between 100 and 1,000 rounds because wins come in whole numbers. After 100 rounds you need 5 hits against an average of 4, a bar 25% above the average. After 1,000 rounds you need 42 hits against an average of 40, only 5% above it. Over 10,000 rounds the edge wins out there too. High-mine play keeps the door open longer only because each round swings so much, and the price per dollar is identical.</p>
+
+      <h2 id="simulator">Test your own strategy</h2>
+      <p>Set a mine count, the number of safe tiles to open before cashing out, the return your game publishes and a click order. The top panel gives the exact figures; the button below runs real boards, with the mines placed by your browser's <a href="https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues">cryptographic random generator</a>, and adds each run to a comparison table.</p>
+      <form class="calc" id="sim" onsubmit="return false">
+        <div class="pair">
+          <label>Mines
+            <select id="mines"></select>
+          </label>
+          <label>Cash out after (safe tiles)
+            <select id="tiles"></select>
+          </label>
+        </div>
+        <div class="pair">
+          <label>Game return, %
+            <input id="ret" type="number" min="80" max="100" step="0.1" value="97">
+          </label>
+          <label>Click order
+            <select id="pattern">
+              <option value="random">Random each round</option>
+              <option value="corners">Corners first</option>
+              <option value="center">Centre outwards</option>
+              <option value="diagonal">Diagonals</option>
+              <option value="rows">Row by row</option>
+            </select>
+          </label>
+        </div>
+        <div class="pair">
+          <label>Rounds per session ($1 each)
+            <select id="rounds"><option>10</option><option selected>100</option><option>1000</option></select>
+          </label>
+          <label>Sessions to simulate
+            <select id="sessions"><option>500</option><option selected>1000</option><option>2000</option></select>
+          </label>
+        </div>
+        <dl class="out" id="exact"></dl>
+        <div class="rowbtns">
+          <button type="button" id="run">Simulate and add to comparison</button>
+          <button type="button" id="clear">Clear comparison</button>
+        </div>
+        <p class="hint" id="note" aria-live="polite"></p>
+      </form>
+      <table class="runs">
+        <thead><tr><th>Setup</th><th>Return per $1, simulated</th><th>Sessions ahead, simulated / exact</th><th>Worst session</th></tr></thead>
+        <tbody id="log"><tr><td colspan="4">Run a simulation to fill this table.</td></tr></tbody>
+      </table>
+      <p>Try the same mine count with two click orders, then the same click order with 1 and 20 mines. The return column hovers around your chosen return for everyday setups, while the share of winning sessions and the worst session move a lot. With many mines and deep cash-outs a win is so rare that even 100,000 rounds hold only a handful, and then the simulated return can sit far from the exact one in either direction. That gap is the swing itself showing up. If the table stays empty, JavaScript is switched off; the tables above hold the same results.</p>
+
+      <h2>What actually moves your result</h2>
+      <p>If the strategy can't change the edge, three things are left. The first is <strong>how much you put through the game</strong>. Your expected loss is the edge times your total stake, so a $2 bet loses twice as much on average as a $1 bet, and 400 quick one-click rounds an hour lose more than 60 slow deep ones. A setting that ends rounds fast, like one mine and one click, tends to push volume up without your noticing.</p>
+      <p>The second is <strong>the return of the game itself</strong>. You can check any cell of a payout table by multiplying its multiplier by its chance from the formula above. If the result matches the advertised return everywhere, no setting is cheaper than another. If a game rounds its multipliers down, a few settings land slightly below the advertised figure, and those are the ones to skip. How to read a published return and audit a round is covered in <a href="../mines-gambling-game/">who has the edge in the mines gambling game</a>.</p>
+      <p>The third is <strong>whether the board was fixed before you clicked</strong>. A provably fair game publishes a hash of its seed first and reveals the seed afterwards, so you can confirm the mines weren't moved after your choice. Our guide on <a href="../how-provably-fair-works/">how provably fair works</a> walks through that check step by step.</p>
+      <p>Everything else is about protecting your money. Set a session budget you're happy to lose, pick a stake that makes it last, and decide your mine count and cash-out point before you start, so you aren't changing plans in the middle of a losing run.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Questions about mines strategy</h2>
+      <h3>Is there a winning mines casino game strategy?</h3>
+      <p>No. When every cash-out multiplier equals the game's return divided by the chance of reaching it, each round returns that same share of your stake on average, whatever you do. At a 97% return you lose 3 cents per dollar staked over time. A strategy can only change how bumpy the ride is and how much you stake in total.</p>
+      <h3>What is the best pattern for mines game?</h3>
+      <p>There isn't one. The mines are placed at random before your first click, so every hidden tile carries the same risk. In a million simulated rounds per pattern with 3 mines and 5 clicks, corners, centre, diagonal, row-by-row and random order all survived between 49.52% and 49.60% of the time, against an exact 49.57%.</p>
+      <h3>How many mines should I play with?</h3>
+      <p>The mine count sets the swing, not the price. With 1 mine and one click you win 96% of rounds at x1.0104; with 24 mines and one click you win 4% of rounds at x24.25. Both return 97 cents per dollar on average. Pick the swing you can live with, and size the stake so a losing run doesn't hurt.</p>
+      <h3>When should you cash out in mines?</h3>
+      <p>Any time gives the same expected return, because each extra click raises the multiplier by exactly as much as it raises the chance of losing everything. Cashing out early gives frequent small wins; going deep gives rare large ones. Deciding the cash-out point before the round starts mainly helps you stick to a budget.</p>
+      <h3>Does the martingale work in a mines gambling game strategy?</h3>
+      <p>No. In our simulation of 200,000 sessions with a 100-unit bankroll, doubling after each loss lost 2.98 cents per unit staked, the same as flat betting. It nearly doubled the total staked, so the average loss nearly doubled too, and 45.5% of sessions ended down 50 units or more.</p>
+
+      <p>For the maths behind other games on this site, go back to the <a href="../index.html">Provably Fair Guide</a> home page.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script id="mines-sim">
+  // exact math for one round: n tiles, m mines, k safe clicks, return R
+  function pSafe(n, m, k) { var p = 1; for (var i = 0; i < k; i++) p *= (n - m - i) / (n - i); return p; }
+  function stats(n, m, k, R) {
+    var p = pSafe(n, m, k), mult = R / p;
+    return { p: p, mult: mult, ev: p * mult - 1, sd: R * Math.sqrt(1 / p - 1) };
+  }
+  // exact chance that N rounds of 1 unit end strictly ahead: wins W ~ Binomial(N, p), ahead if W * mult > N
+  function pAhead(N, p, mult) {
+    if (p >= 1) return mult > 1 ? 1 : 0;
+    var s = 0, lp = Math.log(p), lq = Math.log(1 - p), lc = 0;
+    for (var w = 0; w <= N; w++) {
+      if (w > 0) lc += Math.log(N - w + 1) - Math.log(w);
+      if (w * mult > N + 1e-9) s += Math.exp(lc + w * lp + (N - w) * lq);
+    }
+    return s;
+  }
+  var PATTERNS = {
+    corners: [0,4,20,24,2,10,14,22,6,8,16,18,12,1,3,5,9,15,19,21,23,7,11,13,17],
+    center: [12,7,11,13,17,6,8,16,18,2,10,14,22,1,3,5,9,15,19,21,23,0,4,20,24],
+    diagonal: [0,6,12,18,24,4,8,16,20,1,2,3,5,7,9,10,11,13,14,15,17,19,21,22,23],
+    rows: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24]
+  };
+  // one simulated round: place m mines uniformly, click in the chosen order until k safe tiles or a mine
+  function playRound(m, k, mult, pattern, rnd) {
+    var t = [], mine = [], i, j, x;
+    for (i = 0; i < 25; i++) { t.push(i); mine.push(false); }
+    for (i = 0; i < m; i++) { j = i + Math.floor(rnd() * (25 - i)); x = t[i]; t[i] = t[j]; t[j] = x; mine[t[i]] = true; }
+    var ord = PATTERNS[pattern];
+    if (!ord) {
+      ord = [];
+      for (i = 0; i < 25; i++) ord.push(i);
+      for (i = 24; i > 0; i--) { j = Math.floor(rnd() * (i + 1)); x = ord[i]; ord[i] = ord[j]; ord[j] = x; }
+    }
+    for (i = 0; i < k; i++) if (mine[ord[i]]) return 0;
+    return mult;
+  }
+  function simulate(m, k, R, pattern, rounds, sessions, rnd) {
+    var st = stats(25, m, k, R), ret = 0, ahead = 0, worst = Infinity;
+    for (var s = 0; s < sessions; s++) {
+      var net = 0;
+      for (var r = 0; r < rounds; r++) { var x = playRound(m, k, st.mult, pattern, rnd); ret += x; net += x - 1; }
+      if (net > 1e-9) ahead++;
+      if (net < worst) worst = net;
+    }
+    return { perDollar: ret / (rounds * sessions), ahead: ahead / sessions, worst: worst };
+  }
+  if (typeof module !== 'undefined') module.exports = { pSafe: pSafe, stats: stats, pAhead: pAhead, playRound: playRound, simulate: simulate, PATTERNS: PATTERNS };
+
+  if (typeof document !== 'undefined') (function () {
+    var buf = new Uint32Array(4096), pos = buf.length;
+    function rnd() { if (pos >= buf.length) { crypto.getRandomValues(buf); pos = 0; } return buf[pos++] / 4294967296; }
+    var $ = function (id) { return document.getElementById(id); };
+    var minesSel = $('mines'), tilesSel = $('tiles'), log = $('log'), first = true;
+    for (var m = 1; m <= 24; m++) minesSel.add(new Option(m, m, m === 3, m === 3));
+    function fillTiles() {
+      var m = +minesSel.value, keep = +tilesSel.value || 5;
+      tilesSel.innerHTML = '';
+      for (var k = 1; k <= 25 - m; k++) tilesSel.add(new Option(k, k));
+      tilesSel.value = Math.min(keep, 25 - m);
+    }
+    function pct(x) { return x > 0 && x < 0.0001 ? 'about 1 in ' + Math.round(1 / x).toLocaleString('en-CA') : (100 * x).toFixed(2) + '%'; }
+    function money(x) { return (x < 0 ? '−$' : '$') + Math.abs(x).toFixed(2); }
+    function readR() { var r = parseFloat($('ret').value); return isFinite(r) && r > 0 && r <= 100 ? r / 100 : null; }
+    function showExact() {
+      var m = +minesSel.value, k = +tilesSel.value, R = readR(), N = +$('rounds').value;
+      if (R === null) { $('exact').innerHTML = '<dt>Enter a return between 80 and 100</dt>'; return; }
+      var s = stats(25, m, k, R);
+      $('exact').innerHTML =
+        '<dt>Chance the round pays</dt><dd>' + pct(s.p) + '</dd>' +
+        '<dt>Cash-out multiplier</dt><dd>x' + s.mult.toFixed(4) + '</dd>' +
+        '<dt>Average return per $1</dt><dd>$' + (s.p * s.mult).toFixed(4) + '</dd>' +
+        '<dt>Swing of one $1 round (standard deviation)</dt><dd>$' + s.sd.toFixed(2) + '</dd>' +
+        '<dt>Expected result of ' + N + ' rounds</dt><dd>' + money(N * s.ev) + '</dd>' +
+        '<dt>Chance of being ahead after ' + N + ' rounds</dt><dd>' + pct(pAhead(N, s.p, s.mult)) + '</dd>';
+    }
+    minesSel.addEventListener('change', function () { fillTiles(); showExact(); });
+    ['tiles', 'ret', 'rounds'].forEach(function (id) { $(id).addEventListener('input', showExact); $(id).addEventListener('change', showExact); });
+    $('run').addEventListener('click', function () {
+      var m = +minesSel.value, k = +tilesSel.value, R = readR(), N = +$('rounds').value, S = +$('sessions').value, pat = $('pattern').value;
+      if (R === null) return;
+      $('run').disabled = true; $('note').textContent = 'Running ' + (N * S).toLocaleString('en-CA') + ' rounds…';
+      setTimeout(function () {
+        var r = simulate(m, k, R, pat, N, S, rnd), s = stats(25, m, k, R);
+        if (first) { log.innerHTML = ''; first = false; }
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td>' + m + ' mines, ' + k + ' tiles, ' + $('pattern').selectedOptions[0].text.toLowerCase() + ', ' + N + ' rounds</td>' +
+          '<td>$' + r.perDollar.toFixed(4) + '</td><td>' + pct(r.ahead) + ' / ' + pct(pAhead(N, s.p, s.mult)) + '</td><td>' + money(r.worst) + '</td>';
+        log.appendChild(tr);
+        var wins = s.p * N * S;
+        $('note').textContent = 'Done: ' + S.toLocaleString('en-CA') + ' sessions of ' + N + ' rounds. Exact return per $1 is $' + R.toFixed(4) + '.' +
+          (wins < 100 ? ' Only about ' + Math.max(1, Math.round(wins)) + ' winning rounds are expected in a run this size, so the simulated return can land far from the exact one.' : '');
+        $('run').disabled = false;
+      }, 30);
+    });
+    $('clear').addEventListener('click', function () { log.innerHTML = '<tr><td colspan="4">Run a simulation to fill this table.</td></tr>'; first = true; $('note').textContent = ''; });
+    fillTiles(); showExact();
+  })();
+  </script>
+</body>
+</html>

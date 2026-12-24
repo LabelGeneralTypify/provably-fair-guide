@@ -124,6 +124,14 @@ An [aviator game](docs/aviator-game/index.html) guide: Spribe's multiplayer cras
 
 [Is Aviator game real or fake?](docs/is-aviator-game-real/index.html): what the round check proves, why predictor apps and signals can't work, and the chance of being ahead after a session at 97% RTP.
 
+## Aviator game algorithm
+
+[Aviator game algorithm](docs/aviator-game-algorithm/index.html): the SHA-512 round hash, the multiplier formula matched on 20 demo rounds and a browser checker.
+
+## Aviator strategy
+
+[Aviator strategy](docs/aviator-strategy/index.html): cash-out systems and martingale simulated at 97% RTP.
+
 [Aviator en español](docs/es/aviator/index.html) is the same plane game in Spanish.
 
 ## How to play keno
@@ -146,6 +154,10 @@ A [keno smart pick](docs/keno-smart-pick/index.html) built from hot or overdue n
 
 [Provably fair dice](docs/provably-fair-dice/index.html): the roll formula from HMAC-SHA256 worked by hand, both roll ranges and a browser checker for a whole run of bets.
 
+## Provably fair seed
+
+[Provably fair seed](docs/provably-fair-seed/index.html): server seed, client seed, nonce and rotation, and what to check after the reveal.
+
 ## Best crypto casino
 
 [Best crypto casino: how to choose](docs/best-crypto-casino/index.html) is a weighted checklist and scorecard instead of a ranking: three pass/fail conditions, six weighted criteria and a worked example.
@@ -161,6 +173,10 @@ A [keno smart pick](docs/keno-smart-pick/index.html) built from hot or overdue n
 ## Mines game
 
 A mines game opens tiles on a grid and pays a multiplier if you cash out before a mine. With 3 mines on 25 tiles, the first safe tile has chance 22/25. At a 97% return the multiplier is 97/88, and cashing out later does not raise that return. Spribe's Mines card lists max win x5044291, which is 0.97 times C(25, 12).
+
+## Mines strategy
+
+[Mines strategy](docs/mines-strategy/index.html): click patterns, mine count and cash-out timing compared by exact math and simulation.
 
 [Mines game: rules, probabilities and payout math](docs/mines-game/index.html).
 
