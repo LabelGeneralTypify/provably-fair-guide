@@ -106,6 +106,10 @@ A [plinko game](docs/plinko-game/index.html) you run in the browser, with no sta
 
 A crypto casino takes a cryptocurrency deposit and pays a withdrawal as a new blockchain transaction. The balance you bet from is an account credit, not coins still in your wallet. On a model even-money bet that wins with probability 99/200, expected profit is -1/100 per 1 staked. A matching fairness hash does not move that figure.
 
+## Crypto wallet for gambling
+
+[Best crypto wallet for online gambling: how to choose](docs/crypto-wallet-for-gambling/index.html): key control, networks and fees, with worked fee math and an address checker that runs in the browser.
+
 [Crypto casino: how it works, risks and real math](docs/crypto-casino/index.html).
 
 ## Aviator
@@ -115,6 +119,10 @@ An [aviator game](docs/aviator-game/index.html) guide: Spribe's multiplayer cras
 ## Aviator game demo
 
 [Aviator game demo](docs/aviator-game-demo/index.html) covers Spribe's official free demo and what it leaves out, with a round statistics panel at the 97% RTP and a SHA-256 check for the revealed server seed.
+
+## Is Aviator game real?
+
+[Is Aviator game real or fake?](docs/is-aviator-game-real/index.html): what the round check proves, why predictor apps and signals can't work, and the chance of being ahead after a session at 97% RTP.
 
 [Aviator en español](docs/es/aviator/index.html) is the same plane game in Spanish.
 
@@ -133,6 +141,10 @@ A [keno smart pick](docs/keno-smart-pick/index.html) built from hot or overdue n
 ## Dice odds calculator
 
 [Dice odds calculator](docs/dice-odds-calculator/index.html): exact odds for any number of dice and any target, plus win chance, multiplier and expected return for roll-under crypto dice.
+
+## Provably fair dice
+
+[Provably fair dice](docs/provably-fair-dice/index.html): the roll formula from HMAC-SHA256 worked by hand, both roll ranges and a browser checker for a whole run of bets.
 
 ## Best crypto casino
 

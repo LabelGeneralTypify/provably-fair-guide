@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Provably Fair Dice: Roll-Under Math and Verification</title>
+  <meta name="description" content="Provably fair dice turns a hash into a roll from 0.00 to 99.99. See the formula step by step and verify your rolls with a free checker in your browser.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-dice/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Provably Fair Dice: Roll-Under Math and Verification">
+  <meta property="og:description" content="Provably fair dice turns a hash into a roll from 0.00 to 99.99. See the formula step by step and verify your rolls with a free checker in your browser.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-dice/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-dice/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-dice/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <style>
+    form.calc select {
+      display: block;
+      width: 100%;
+      margin-top: 0.3rem;
+      font: 0.92rem/1.4 "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 0.45rem 0.55rem;
+    }
+    #rolls td, #rolls th { font-variant-numeric: tabular-nums; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Provably Fair Dice: Roll-Under Math and Verification",
+        "description": "Provably fair dice turns a hash into a roll from 0.00 to 99.99. See the formula step by step and verify your rolls with a free checker in your browser.",
+        "datePublished": "2026-12-24",
+        "dateModified": "2026-12-24",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-dice/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-dice/",
+        "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+        "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Provably fair dice checker",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any modern web browser",
+        "browserRequirements": "JavaScript and the Web Crypto API",
+        "url": "https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-dice/#checker",
+        "description": "Recomputes dice rolls from a revealed server seed, a client seed and a range of nonces with HMAC-SHA256, on 10,000 or 10,001 outcomes, and marks each roll as a win or a loss for a roll-under or roll-over target.",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CAD" },
+        "inLanguage": "en-CA"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is provably fair dice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It's a dice game where every roll comes from seeds you can check afterwards. The site commits to a secret server seed by publishing its SHA-256 hash, you add a client seed, and each bet's nonce makes the roll unique. Once the server seed is revealed, you can recompute every roll and see that none was changed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I verify a provably fair dice roll?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Rotate your seed pair so the old server seed is revealed. Check that its SHA-256 hash equals the hash you were shown before betting, then compute HMAC-SHA256 of your client seed and nonce with the server seed as the key, read the first four bytes as a number and scale it to the game's range. The roll you get should equal the one in your bet history."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can provably fair dice be predicted or hacked?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not from the player's side. While you bet you only see the SHA-256 hash of the server seed, and SHA-256 can't be run backwards to recover it, so the next roll stays unknown. Tools that promise to predict provably fair dice can't do what they claim."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does provably fair dice still have a house edge?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The edge sits in the multiplier, not in the roll. On a 1% edge, a 50% chance pays 1.98x instead of 2x, so you get back 0.99 per unit staked on average whatever target you choose. Verifying rolls proves they weren't altered, not that you'll come out ahead."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../provably-fair-calculator/">Provably fair calculator</a>
+        <a href="../crash-game-algorithm/">Crash game algorithm</a>
+        <a href="../provably-fair-games/">Provably fair games</a>
+        <span aria-current="page">Provably fair dice</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 24 December 2026</p>
+      <h1>Provably Fair Dice: Roll-Under Math and Verification</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Provably fair dice: two glowing dice above a roll-under track and a grid of hash bytes">
+      <p class="lead">Provably fair dice draws each roll from a hash of two seeds and a bet counter, so once the site reveals its seed you can recompute every roll yourself. The common recipe runs HMAC-SHA256, reads the first four bytes of the result as a number and scales it to a roll from 0.00 to 99.99 (or 0.00 to 100.00 on some games).</p>
+      <p>Below, the recipe is worked through by hand, and a checker replays a whole run of your bets in the browser. If you're new to seeds and commitments, our <a href="../how-provably-fair-works/">walkthrough of how provably fair works</a> covers the idea behind them in more depth.</p>
+
+      <h2>From seeds to a dice roll</h2>
+      <p>Three inputs decide every roll. The server seed is the site's secret, and before you bet it shows you only its SHA-256 hash, which locks the seed in. The client seed is yours, and you can change it whenever you like. The nonce counts your bets on the current seed pair: 0 for the first bet, 1 for the next, and so on.</p>
+      <p>For bet number <em>nonce</em>, the roll comes out like this:</p>
+      <pre><code>message = clientSeed + ":" + nonce + ":0"
+digest  = HMAC-SHA256(key = serverSeed, data = message)
+n       = first 4 bytes of digest, read as one number (0 to 4,294,967,295)
+roll    = floor(n × N ÷ 4,294,967,296) ÷ 100</code></pre>
+      <p>N is the number of possible rolls. It's 10,000 when the game rolls from 0.00 to 99.99 and 10,001 when it rolls from 0.00 to 100.00. Dividing n by 2<sup>32</sup> gives a fraction between 0 and 1, and multiplying by N spreads that fraction over the hundredths. The trailing <code>:0</code> is a cursor. Dice needs only four bytes, so it never moves past the first digest. HMAC itself is the keyed hash defined in <a href="https://www.rfc-editor.org/rfc/rfc2104">RFC 2104</a>, and our <a href="../hmac-sha256/">HMAC-SHA256 guide</a> shows what it does with the key.</p>
+      <p>Sites don't all write the message the same way. Some leave out the cursor, some put the nonce first, and a few start counting at 1. The arithmetic after the digest is the part most dice games share.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>One roll, worked by hand</h2>
+      <p>Take server seed <code>algorithm-reference-server-seed</code>, client seed <code>algorithm-reference-client-seed</code> and nonce 0. These are demo seeds, not a real bet.</p>
+      <table>
+        <thead>
+          <tr><th>Step</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Commitment, SHA-256 of the server seed</td><td><code>fc553cac61042c600b16de56567fcb69cbed99c9a7521f2ccf231fbfc22f5906</code></td></tr>
+          <tr><td>Message</td><td><code>algorithm-reference-client-seed:0:0</code></td></tr>
+          <tr><td>HMAC-SHA256 digest</td><td><code>22ecf0c7b57184d6569f5ac485268f7605772dc8744f87bdb7d8c5cc8d7ebda7</code></td></tr>
+          <tr><td>First 4 bytes</td><td><code>22 ec f0 c7</code> = 585,953,479</td></tr>
+          <tr><td>n ÷ 2<sup>32</sup></td><td>0.136428 (rounded)</td></tr>
+          <tr><td>Roll, 10,000 outcomes</td><td>floor(1,364.28) = 1,364, shown as 13.64</td></tr>
+        </tbody>
+      </table>
+      <p>A roll-under bet on 49.50 would win here. On a 0.00 to 100.00 game the same seeds give 13.64 as well, since the two scales differ by less than one hundredth. That isn't always the case. With nonce 1 the digest starts <code>76a4fcce</code>, n is 1,990,524,110, and the roll is 46.34 on 10,000 outcomes but 46.35 on 10,001. So if your history is off by exactly 0.01 on some bets, you've probably picked the wrong range.</p>
+      <p>You can repeat the digest with OpenSSL on any computer that has it installed:</p>
+      <pre><code>printf '%s' 'algorithm-reference-client-seed:0:0' | openssl dgst -sha256 -hmac 'algorithm-reference-server-seed'</code></pre>
+
+      <h2>0.00 to 99.99 or 0.00 to 100.00?</h2>
+      <p>Both ranges are in use, and the difference is small but real. With 10,000 outcomes, a roll under 50.00 wins on the 5,000 rolls from 0.00 to 49.99, which is exactly 50%. With 10,001 outcomes the same 5,000 winning rolls sit among one extra roll, so the chance drops a hair.</p>
+      <table>
+        <thead>
+          <tr><th>Range</th><th>Possible rolls</th><th>Roll under 50.00 wins on</th><th>Win chance</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0.00 to 99.99</td><td>10,000</td><td>5,000</td><td>50.000%</td></tr>
+          <tr><td>0.00 to 100.00</td><td>10,001</td><td>5,000</td><td>49.995%</td></tr>
+        </tbody>
+      </table>
+      <p>A game's rules or its own verifier normally say which range it uses. If the highest roll you've ever seen is 100.00, it's the second one.</p>
+
+      <h2 id="checker">Verify your provably fair dice rolls</h2>
+      <p>Paste the revealed server seed, your client seed and the nonces you want to check. The checker replays every bet in that span, compares the server seed with the hash you saved, and marks wins and losses if you enter your target. It runs in your browser and sends nothing anywhere. The boxes open with the demo seeds from the worked example above.</p>
+      <form id="calc" class="calc">
+        <label>Server seed (revealed)
+          <input name="server" value="algorithm-reference-server-seed" autocomplete="off" spellcheck="false">
+        </label>
+        <label>Read the server seed as
+          <select name="keymode">
+            <option value="text" selected>Text, as typed</option>
+            <option value="hex">Hex bytes</option>
+          </select>
+        </label>
+        <label>Hashed server seed you were shown, optional
+          <input name="published" value="fc553cac61042c600b16de56567fcb69cbed99c9a7521f2ccf231fbfc22f5906" autocomplete="off" spellcheck="false">
+        </label>
+        <label>Client seed
+          <input name="client" value="algorithm-reference-client-seed" autocomplete="off" spellcheck="false">
+        </label>
+        <label>First nonce
+          <input name="from" value="0" inputmode="numeric" autocomplete="off">
+        </label>
+        <label>Last nonce
+          <input name="to" value="9" inputmode="numeric" autocomplete="off">
+        </label>
+        <p class="hint">Up to 1,000 bets at a time.</p>
+        <label>Message template
+          <input name="template" value="{client}:{nonce}:0" autocomplete="off" spellcheck="false">
+        </label>
+        <p class="hint">Write <code>{client}</code> and <code>{nonce}</code> where your game puts them. Everything else is copied as is.</p>
+        <label>Range
+          <select name="range">
+            <option value="10000" selected>0.00 to 99.99 (10,000 rolls)</option>
+            <option value="10001">0.00 to 100.00 (10,001 rolls)</option>
+          </select>
+        </label>
+        <label>Bet side, optional
+          <select name="side">
+            <option value="under" selected>Roll under</option>
+            <option value="over">Roll over</option>
+          </select>
+        </label>
+        <label>Target, optional
+          <input name="target" value="49.50" inputmode="decimal" autocomplete="off">
+        </label>
+        <button type="submit">Check the rolls</button>
+      </form>
+      <dl class="out" id="out" aria-live="polite">
+        <dt>Waiting</dt>
+        <dd>Checking the demo seeds.</dd>
+      </dl>
+      <div id="rolls"></div>
+      <noscript><p>The checker needs JavaScript. Without it, the OpenSSL line above gives you the digest for one bet at a time.</p></noscript>
+      <p>Compare each roll with the one in your bet history. Check every bet in the span, not just one that looked odd. When the hash matches and all the rolls agree, the whole session came from the seed the site committed to before you played. When the hash check fails on a seed you copied correctly, switch "Read the server seed as" and try again. For layouts that also need a cursor, or for other games on the same seeds, use the general <a href="../provably-fair-calculator/">provably fair calculator</a>.</p>
+
+      <h2>Roll under, roll over and the payout</h2>
+      <p>A roll-under bet on target t wins on every roll below t, so on a 0.00 to 99.99 game it wins on t × 100 of the 10,000 rolls. A roll-over bet wins on everything above t. Roll over 50.49 wins on 50.50 to 99.99, which is 4,950 rolls or 49.5%. Whether a roll exactly equal to the target wins depends on the game's rules, and the checker treats it as a loss on both sides.</p>
+      <p>The house edge doesn't touch the roll at all. It lives in the multiplier, which is usually (1 − edge) ÷ win chance, so a 1% edge pays 1.98x on a 50% chance and 9.9x on a 10% chance. Every target then returns 0.99 per unit staked on average. On a 10,001-outcome game that still pays 1.98x at 50.00, the return falls to about 0.9899 per unit. Plug in your own target and edge with the <a href="../dice-odds-calculator/">dice odds calculator</a>, and see how roll-under bets play out over many rounds in our <a href="../dice-gambling/">guide to dice gambling</a>.</p>
+
+      <h2>When the rolls don't match</h2>
+      <ul>
+        <li><strong>The seed pair is wrong.</strong> Bets made before your last rotation belong to the previous server seed. Bet details usually show which pair was in use.</li>
+        <li><strong>The nonce is off by one.</strong> If your first bet matches the checker's second row, the game counts from 1. Shift both nonce boxes up by one.</li>
+        <li><strong>The message is laid out differently.</strong> Try <code>{client}:{nonce}</code> or <code>{nonce}:{client}</code>, or copy the exact layout from the game's fairness page.</li>
+        <li><strong>The range is different.</strong> Rolls that differ by exactly 0.01 point to 10,000 versus 10,001 outcomes.</li>
+        <li><strong>The game reads the digest another way.</strong> Some older dice games take a few hex characters at a time and use a remainder instead of scaling. No template change fixes that, and the game's own formula is the only reference.</li>
+      </ul>
+      <p>If the commitment you saved doesn't match the revealed seed, the problem isn't in the layout. That's the one result worth taking up with the site, with your saved hash as evidence.</p>
+
+      <h2>Is every roll equally likely?</h2>
+      <p>Almost exactly. The four bytes give 4,294,967,296 possible values of n, and that number doesn't divide evenly by the number of rolls, so scaling hands some rolls one extra value of n.</p>
+      <table>
+        <thead>
+          <tr><th>Range</th><th>Rolls with one extra value</th><th>Values of n per roll</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>10,000 outcomes</td><td>7,296 of 10,000</td><td>429,497 or 429,496</td></tr>
+          <tr><td>10,001 outcomes</td><td>7,843 of 10,001</td><td>429,454 or 429,453</td></tr>
+        </tbody>
+      </table>
+      <p>That makes the most likely roll about 0.00023% more likely than the least likely one, a gap no player could ever measure. Scaling also spreads the favoured rolls evenly across the range. A game that took n modulo 10,000 instead would pile all of them onto the lowest rolls.</p>
+
+      <h2>Can you predict the next roll?</h2>
+      <p>No. While the seed pair is active you only see the SHA-256 hash of the server seed, and SHA-256 can't be run backwards to recover it. Without the seed, the next digest is unknowable, so apps and scripts sold as provably fair dice predictors can't do what they promise.</p>
+      <p>Verification also has limits. It shows that your rolls came from the committed seed, not that the multiplier is generous or that withdrawals work. Some on-chain dice games take their randomness from a smart contract or an oracle instead of a server seed, and those are checked on the blockchain rather than with a tool like this one.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Provably fair dice questions</h2>
+      <h3>What is provably fair dice?</h3>
+      <p>It's a dice game where every roll comes from seeds you can check afterwards. The site commits to a secret server seed by publishing its SHA-256 hash, you add a client seed, and each bet's nonce makes the roll unique. Once the server seed is revealed, you can recompute every roll and see that none was changed.</p>
+      <h3>How do I verify a provably fair dice roll?</h3>
+      <p>Rotate your seed pair so the old server seed is revealed. Check that its SHA-256 hash equals the hash you were shown before betting, then compute HMAC-SHA256 of your client seed and nonce with the server seed as the key, read the first four bytes as a number and scale it to the game's range. The roll you get should equal the one in your bet history.</p>
+      <h3>Can provably fair dice be predicted or hacked?</h3>
+      <p>Not from the player's side. While you bet you only see the SHA-256 hash of the server seed, and SHA-256 can't be run backwards to recover it, so the next roll stays unknown. Tools that promise to predict provably fair dice can't do what they claim.</p>
+      <h3>Does provably fair dice still have a house edge?</h3>
+      <p>Yes. The edge sits in the multiplier, not in the roll. On a 1% edge, a 50% chance pays 1.98x instead of 2x, so you get back 0.99 per unit staked on average whatever target you choose. Verifying rolls proves they weren't altered, not that you'll come out ahead.</p>
+      <p>The browser checker relies on the Web Crypto API, the same <a href="https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/sign">SubtleCrypto.sign()</a> call any modern browser uses for HMAC. More games built on the same seeds are on the <a href="../index.html">Provably Fair Guide</a> home page.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      var enc = new TextEncoder();
+      var TWO32 = 4294967296;
+
+      function toHex(buf) {
+        return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+      }
+      function fromHex(h) {
+        h = h.trim();
+        if (!/^([0-9a-fA-F]{2})*$/.test(h)) return null;
+        var out = new Uint8Array(h.length / 2);
+        for (var i = 0; i < out.length; i++) out[i] = parseInt(h.substr(i * 2, 2), 16);
+        return out;
+      }
+      function hundredths(text) {
+        var m = /^\s*(\d{1,3})(?:[.,](\d{0,2}))?\s*$/.exec(String(text));
+        return m ? Number(m[1]) * 100 + Number((m[2] || '').padEnd(2, '0')) : null;
+      }
+      function fmt(r) { return Math.floor(r / 100) + '.' + ('0' + (r % 100)).slice(-2); }
+      function message(tpl, client, nonce) { return tpl.split('{client}').join(client).split('{nonce}').join(String(nonce)); }
+      function rollOf(bytes, outcomes) {
+        var n = ((bytes[0] * 256 + bytes[1]) * 256 + bytes[2]) * 256 + bytes[3];
+        return { n: n, roll: Math.floor((n * outcomes) / TWO32) };
+      }
+      async function importKey(keyBytes) {
+        return crypto.subtle.importKey('raw', keyBytes, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+      }
+      async function check(o) {
+        var keyBytes = o.keymode === 'hex' ? fromHex(o.server) : enc.encode(o.server);
+        if (!keyBytes || !keyBytes.length) throw new Error('The server seed is empty or isn\u2019t valid hex.');
+        var commit = toHex(await crypto.subtle.digest('SHA-256', keyBytes));
+        var key = await importKey(keyBytes);
+        var rows = [];
+        for (var nonce = o.from; nonce <= o.to; nonce++) {
+          var msg = message(o.template, o.client, nonce);
+          var d = new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(msg)));
+          var r = rollOf(d, o.outcomes);
+          var win = o.target === null ? null : (o.side === 'under' ? r.roll < o.target : r.roll > o.target);
+          rows.push({ nonce: nonce, msg: msg, digest: toHex(d), bytes: toHex(d.slice(0, 4)), n: r.n, roll: r.roll, win: win });
+        }
+        return { commit: commit, rows: rows };
+      }
+      window.pfDice = { check: check, rollOf: rollOf, hundredths: hundredths, fmt: fmt, message: message };
+
+      var form = document.getElementById('calc');
+      if (!form) return;
+      var out = document.getElementById('out');
+      var table = document.getElementById('rolls');
+      function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function line(dt, dd, cls) { return '<dt>' + esc(dt) + '</dt><dd' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(dd) + '</dd>'; }
+
+      async function run(ev) {
+        if (ev) ev.preventDefault();
+        var f = form.elements;
+        var from = parseInt(f.from.value, 10), to = parseInt(f.to.value, 10);
+        var outcomes = Number(f.range.value);
+        var target = f.target.value.trim() === '' ? null : hundredths(f.target.value);
+        table.innerHTML = '';
+        if (!crypto || !crypto.subtle) { out.innerHTML = line('Not available', 'This browser has no Web Crypto API. Open the page over https in a current browser.', 'bad'); return; }
+        if (!(from >= 0) || !(to >= from) || to - from >= 1000) { out.innerHTML = line('Check the nonces', 'Enter whole numbers, last nonce not below the first, at most 1,000 bets.', 'bad'); return; }
+        if (f.target.value.trim() !== '' && (target === null || target < 1 || target > outcomes - 2)) { out.innerHTML = line('Check the target', 'Use a number such as 49.50, between 0.01 and 99.98.', 'bad'); return; }
+        try {
+          var res = await check({ server: f.server.value, keymode: f.keymode.value, client: f.client.value, template: f.template.value,
+            from: from, to: to, outcomes: outcomes, side: f.side.value, target: target });
+          var html = '';
+          var pub = f.published.value.trim().toLowerCase();
+          if (pub) html += line('Hashed server seed', pub === res.commit ? 'Matches the revealed seed.' : 'Does NOT match. SHA-256 of the seed is ' + res.commit, pub === res.commit ? 'ok' : 'bad');
+          else html += line('SHA-256 of the server seed', res.commit);
+          var first = res.rows[0];
+          html += line('Nonce ' + first.nonce + ', message', first.msg);
+          html += line('Digest', first.digest);
+          html += line('First 4 bytes \u2192 n \u2192 roll', first.bytes + ' \u2192 ' + first.n.toLocaleString('en-CA') + ' \u2192 ' + fmt(first.roll));
+          if (target !== null) {
+            var wins = res.rows.filter(function (r) { return r.win; }).length;
+            var winRolls = f.side.value === 'under' ? target : outcomes - 1 - target;
+            html += line('Roll ' + f.side.value + ' ' + fmt(target), wins + ' wins in ' + res.rows.length + ' bets. Chance per bet ' + (winRolls / outcomes * 100).toFixed(3) + '%.');
+          }
+          out.innerHTML = html;
+          var t = '<table><thead><tr><th>Nonce</th><th>First 4 bytes</th><th>n</th><th>Roll</th>' + (target !== null ? '<th>Result</th>' : '') + '</tr></thead><tbody>';
+          res.rows.forEach(function (r) {
+            t += '<tr><td>' + r.nonce + '</td><td><code>' + r.bytes + '</code></td><td>' + r.n.toLocaleString('en-CA') + '</td><td>' + fmt(r.roll) + '</td>' +
+              (target !== null ? '<td>' + (r.win ? 'win' : 'loss') + '</td>' : '') + '</tr>';
+          });
+          table.innerHTML = t + '</tbody></table>';
+        } catch (e) {
+          out.innerHTML = line('Error', e.message, 'bad');
+        }
+      }
+      form.addEventListener('submit', run);
+      run();
+    })();
+  </script>
+</body>
+</html>
