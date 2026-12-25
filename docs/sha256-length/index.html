@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SHA256 Length: 256 Bits, 64 Hex Characters Explained</title>
+  <meta name="description" content="SHA256 length in every format: 256 bits, 32 bytes, 64 hex or 44 Base64 characters, the input limit, database columns and a checker that runs in your browser.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/sha256-length/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="SHA256 Length: 256 Bits, 64 Hex Characters Explained">
+  <meta property="og:description" content="SHA256 length in every format: 256 bits, 32 bytes, 64 hex or 44 Base64 characters, the input limit, database columns and a checker that runs in your browser.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/sha256-length/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/sha256-length/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/sha256-length/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <style>
+    form.calc input, form.calc textarea { font-family: "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; }
+    dl.out dd { word-break: break-all; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "SHA256 Length: 256 Bits, 64 Hex Characters Explained",
+      "description": "SHA256 length in every format: 256 bits, 32 bytes, 64 hex or 44 Base64 characters, the input limit, database columns and a checker that runs in your browser.",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "en-CA",
+      "image": "https://labelgeneraltypify.github.io/provably-fair-guide/sha256-length/cover.webp",
+      "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/sha256-length/",
+      "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+      "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How long is a SHA256 hash?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A SHA-256 hash is 256 bits, which is 32 bytes. Written as hexadecimal it takes 64 characters, and in Base64 it takes 44 characters including one = at the end." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a SHA256 hash always 64 characters?",
+          "acceptedAnswer": { "@type": "Answer", "text": "In hex, yes. Every input, from an empty string to a large file, gives exactly 32 bytes, so the hex form is always 64 characters. If you see 66, the string probably starts with 0x. Other lengths mean a different encoding or a different algorithm." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the maximum input length for SHA256?",
+          "acceptedAnswer": { "@type": "Answer", "text": "FIPS 180-4 accepts any message shorter than 2^64 bits. That is 2^61 bytes, about 2.3 million terabytes, far more than any real file." }
+        },
+        {
+          "@type": "Question",
+          "name": "How long is SHA256 in Base64?",
+          "acceptedAnswer": { "@type": "Answer", "text": "44 characters in standard Base64, the last of which is a single = padding sign. The URL-safe variant usually drops the padding and is 43 characters long." }
+        },
+        {
+          "@type": "Question",
+          "name": "What column type should I use for a SHA256 hash?",
+          "acceptedAnswer": { "@type": "Answer", "text": "BINARY(32) if you store the raw bytes, or CHAR(64) with an ASCII character set if you store hex text. Both are fixed length, so a unique index works on either. The binary column takes half the space." }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../provably-fair-calculator/">Provably fair calculator</a>
+        <a href="../crash-game-algorithm/">Crash game algorithm</a>
+        <a href="../provably-fair-games/">Provably fair games</a>
+        <span aria-current="page">SHA256 length</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 25 December 2026</p>
+      <h1>SHA256 Length: 256 Bits, 32 Bytes, 64 Hex Characters</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="SHA256 length: eight rows of 32 cyan and violet cells, all the same length, on a dark navy grid">
+      <p class="lead">The SHA256 length is fixed at 256 bits, which is 32 bytes or 64 hexadecimal characters. It doesn't matter whether you hash one letter or a 4&nbsp;GB video, the result always has exactly that size.</p>
+      <p>How many characters you actually see depends on how those 32 bytes are written out. Hex is the usual form, but Base64, a <code>0x</code> prefix or a raw binary column all change the count. The table covers the common ones, and the checker further down tells you what an unknown string is likely to be.</p>
+      <table>
+        <caption>One SHA-256 hash in different encodings</caption>
+        <thead><tr><th>Form</th><th>Length</th><th>Example for "abc"</th></tr></thead>
+        <tbody>
+          <tr><td>Bits</td><td>256</td><td>raw output</td></tr>
+          <tr><td>Bytes</td><td>32</td><td>raw output</td></tr>
+          <tr><td>Hex</td><td>64 characters</td><td><code>ba7816bf…f20015ad</code></td></tr>
+          <tr><td>Hex with <code>0x</code></td><td>66 characters</td><td><code>0xba7816bf…f20015ad</code></td></tr>
+          <tr><td>Base64</td><td>44 characters</td><td><code>ungWv48Bz+pBQUDeXa4iI7ADYaOWF3qctBD/YfIAFa0=</code></td></tr>
+          <tr><td>Base64url, no padding</td><td>43 characters</td><td><code>ungWv48Bz-pBQUDeXa4iI7ADYaOWF3qctBD_YfIAFa0</code></td></tr>
+        </tbody>
+      </table>
+      <p>Hex spends two characters per byte, so 32 bytes become 64. Base64, defined in <a href="https://www.rfc-editor.org/rfc/rfc4648">RFC 4648</a>, packs every 3 bytes into 4 characters. Thirty-two bytes is ten full groups plus 2 leftover bytes, which gives 40 + 4 = 44 characters with one <code>=</code> to fill the last group.</p>
+
+      <h2>Why the output never changes size</h2>
+      <p>SHA-256 finishes by writing out its eight 32-bit hash words, and 8 × 32 = 256 bits. Nothing about the input feeds into that number. The empty string hashes to <code>e3b0c442…7852b855</code> and the sentence "The quick brown fox jumps over the lazy dog" to <code>d7a8fbb3…37c9e592</code>, both 64 characters. If you want to see how the rounds get there, our <a href="../sha256/">step-by-step SHA-256 explainer</a> walks through them.</p>
+      <p>A fixed size also means a fixed number of possible outputs, 2<sup>256</sup> or about 1.16 × 10<sup>77</sup>. There are vastly more possible inputs than that, so some of them must share a hash. Knowing that collisions exist is very different from finding one, and the numbers behind that gap are on our page on <a href="../is-sha256-secure/">whether SHA-256 is still secure</a>.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>The maximum input length</h2>
+      <p>The output is fixed, but the input has a ceiling too. The US Secure Hash Standard, <a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final">FIPS 180-4</a>, accepts messages shorter than 2<sup>64</sup> bits for SHA-1, SHA-224 and SHA-256. That works out to 2<sup>61</sup> bytes, roughly 2.3 million terabytes, so you'll never meet the limit with real data.</p>
+      <p>The limit comes from padding. Before hashing, the message gets a 1 bit, enough zeros, and its own length written as a 64-bit number, all rounded up to a multiple of the 512-bit block. A 64-bit field can't hold a length of 2<sup>64</sup> bits or more. The same arithmetic shows that anything up to 55 bytes fits in one block, while 56 to 119 bytes take two. SHA-384 and SHA-512 use 1024-bit blocks and a 128-bit length field, which is why their limit is 2<sup>128</sup> bits.</p>
+
+      <h2>Check a hash's length in your browser</h2>
+      <p>Paste a hash and the checker reports how many characters it has, how it's encoded, how many bytes that decodes to and which algorithms produce a digest of that size. You can also type plain text and hash it with SHA-256 to see the 64-character result. Everything runs locally through the browser's Web Crypto, and nothing is sent anywhere.</p>
+      <form id="len" class="calc">
+        <label>Hash or text
+          <input name="s" value="ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad" autocomplete="off" spellcheck="false">
+          <span class="hint">Spaces around the value are ignored. A leading 0x is accepted for hex.</span>
+        </label>
+        <button type="submit">Check length</button>
+        <button type="button" id="hashit">Hash it with SHA-256</button>
+      </form>
+      <dl class="out" id="lenout" aria-live="polite">
+        <dt>Waiting</dt>
+        <dd>Press Check length.</dd>
+      </dl>
+      <noscript><p>The checker needs JavaScript. The Node.js snippet further down prints the same lengths.</p></noscript>
+
+      <h2>Telling hashes apart by length</h2>
+      <p>Length is a quick first filter for an unknown hash. In hex, the common sizes look like this.</p>
+      <table>
+        <caption>Hex length and the algorithms that produce it</caption>
+        <thead><tr><th>Hex characters</th><th>Bytes</th><th>Algorithms</th></tr></thead>
+        <tbody>
+          <tr><td>32</td><td>16</td><td>MD5</td></tr>
+          <tr><td>40</td><td>20</td><td>SHA-1</td></tr>
+          <tr><td>56</td><td>28</td><td>SHA-224, SHA3-224</td></tr>
+          <tr><td>64</td><td>32</td><td>SHA-256, SHA3-256, SHA-512/256, BLAKE2s-256</td></tr>
+          <tr><td>96</td><td>48</td><td>SHA-384, SHA3-384</td></tr>
+          <tr><td>128</td><td>64</td><td>SHA-512, SHA3-512, BLAKE2b-512</td></tr>
+        </tbody>
+      </table>
+      <p>The 64-character row is the catch. A SHA3-256 or SHA-512/256 hash is just as long as a SHA-256 one, so length alone can't prove which algorithm made it. The only real test is to hash the original input with SHA-256 and compare. How SHA-256 stacks up against MD5, SHA-1 and SHA-512 beyond size is covered in our <a href="../md5-vs-sha256/">MD5 vs SHA256 comparison</a>.</p>
+      <p>This matters when you check a provably fair game. Before you bet, the game shows the hash of its server seed. A 64-character hex string usually means SHA-256, and 128 characters points to SHA-512. Once the seed is revealed, hash it yourself and compare the two strings in full. Our guide to <a href="../provably-fair-seed/">server and client seeds</a> explains what each seed does, and the walkthrough of <a href="../how-provably-fair-works/">how provably fair works</a> covers the whole commit and reveal cycle. Keep in mind that the server seed itself is often a random 64-character hex string too, so don't mix up the seed and its hash just because they're the same length.</p>
+
+      <h2>Storing a SHA256 hash in a database</h2>
+      <p>Because the length never changes, use a fixed-length column. You have two sensible options.</p>
+      <ul>
+        <li><strong>BINARY(32)</strong> keeps the raw bytes. It's half the size of the hex form, and indexes on it are smaller and faster. In MySQL, <code>SHA2(x, 256)</code> returns a 64-character hex string, so wrap it in <code>UNHEX()</code> before you insert. In PostgreSQL the equivalent column is <code>bytea</code>, and the built-in <code>sha256()</code> already returns bytes.</li>
+        <li><strong>CHAR(64)</strong> keeps hex text you can read in any query tool. Give it an ASCII character set so every character takes exactly one byte, and store everything in lowercase so the same hash always compares equal.</li>
+      </ul>
+      <p>Avoid VARCHAR(255) or a text blob. They hide wrong-length values that should have been rejected, and some engines won't put a unique index on a blob without an explicit key length.</p>
+
+      <h2>Getting the length in code</h2>
+      <p>Most libraries tell you the size directly. In Node.js:</p>
+      <pre><code>const { createHash } = require("crypto");
+const d = createHash("sha256").update("abc").digest();
+console.log(d.length);                      // 32 bytes
+console.log(d.toString("hex").length);      // 64
+console.log(d.toString("base64").length);   // 44
+console.log(d.toString("base64url").length); // 43</code></pre>
+      <p>In Python, <code>hashlib.sha256().digest_size</code> is 32 and <code>block_size</code> is 64 bytes. For complete examples that hash strings and files, see <a href="../python-sha256/">SHA-256 in Python with hashlib</a> and <a href="../javascript-sha256/">SHA-256 in JavaScript with Web Crypto</a>.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>SHA256 length questions</h2>
+      <h3>How long is a SHA256 hash?</h3>
+      <p>A SHA-256 hash is 256 bits, which is 32 bytes. Written as hexadecimal it takes 64 characters, and in Base64 it takes 44 characters including one = at the end.</p>
+      <h3>Is a SHA256 hash always 64 characters?</h3>
+      <p>In hex, yes. Every input, from an empty string to a large file, gives exactly 32 bytes, so the hex form is always 64 characters. If you see 66, the string probably starts with 0x. Other lengths mean a different encoding or a different algorithm.</p>
+      <h3>What is the maximum input length for SHA256?</h3>
+      <p>FIPS 180-4 accepts any message shorter than 2^64 bits. That is 2^61 bytes, about 2.3 million terabytes, far more than any real file.</p>
+      <h3>How long is SHA256 in Base64?</h3>
+      <p>44 characters in standard Base64, the last of which is a single = padding sign. The URL-safe variant usually drops the padding and is 43 characters long.</p>
+      <h3>What column type should I use for a SHA256 hash?</h3>
+      <p>BINARY(32) if you store the raw bytes, or CHAR(64) with an ASCII character set if you store hex text. Both are fixed length, so a unique index works on either. The binary column takes half the space.</p>
+    </article>
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var SIZES = {
+      16: "MD5",
+      20: "SHA-1",
+      28: "SHA-224, SHA3-224",
+      32: "SHA-256, SHA3-256, SHA-512/256, BLAKE2s-256",
+      48: "SHA-384, SHA3-384",
+      64: "SHA-512, SHA3-512, BLAKE2b-512"
+    };
+    function inspect(raw) {
+      var s = String(raw).trim();
+      var r = { chars: s.length, encoding: null, bytes: null, algos: null };
+      var h = s.replace(/^0x/i, "");
+      if (h.length && /^[0-9a-f]+$/i.test(h) && h.length % 2 === 0) {
+        r.encoding = s.length !== h.length ? "hex with 0x prefix" : "hex";
+        r.bytes = h.length / 2;
+      } else if (s.length && /^[A-Za-z0-9+\/_-]+={0,2}$/.test(s) && !(/[+\/]/.test(s) && /[_-]/.test(s))) {
+        var body = s.replace(/=+$/, "");
+        var pad = s.length - body.length;
+        if (body.length % 4 === 1 || (pad && s.length % 4 !== 0)) return r;
+        r.encoding = /[_-]/.test(s) ? "Base64url" : (!pad && body.length % 4 ? "Base64 without padding" : "Base64");
+        r.bytes = Math.floor(body.length * 3 / 4);
+      }
+      if (r.bytes !== null) r.algos = SIZES[r.bytes] || null;
+      return r;
+    }
+    if (typeof module !== "undefined") { module.exports = inspect; return; }
+    var form = document.getElementById("len");
+    var out = document.getElementById("lenout");
+    function show(r, extra) {
+      var html = (extra || "") + "<dt>Characters</dt><dd>" + r.chars + "</dd>";
+      if (r.encoding) {
+        html += "<dt>Looks like</dt><dd>" + r.encoding + ", " + r.bytes + " bytes (" + (r.bytes * 8) + " bits)</dd>";
+        html += "<dt>Algorithms with this size</dt><dd>" + (r.algos || "none of the common hash functions") + "</dd>";
+        if (r.bytes === 32) html += '<dt>SHA-256?</dt><dd><span class="ok">Right size for SHA-256.</span> Hash the original input to confirm the algorithm.</dd>';
+        else html += '<dt>SHA-256?</dt><dd><span class="bad">No.</span> A SHA-256 hash is 32 bytes.</dd>';
+      } else {
+        html += "<dt>Looks like</dt><dd>Not hex or Base64. If this is plain text, press Hash it with SHA-256.</dd>";
+      }
+      out.innerHTML = html;
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      show(inspect(form.s.value));
+    });
+    document.getElementById("hashit").addEventListener("click", async function () {
+      if (!(window.crypto && crypto.subtle)) {
+        out.innerHTML = "<dt>Note</dt><dd>This browser blocks Web Crypto here, so the text can't be hashed.</dd>";
+        return;
+      }
+      var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(form.s.value));
+      var hex = Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+      var esc = form.s.value.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+      show(inspect(hex), "<dt>Input</dt><dd>" + (esc || "(empty string)") + "</dd><dt>SHA-256</dt><dd>" + hex + "</dd>");
+    });
+  })();
+  </script>
+</body>
+
+</html>

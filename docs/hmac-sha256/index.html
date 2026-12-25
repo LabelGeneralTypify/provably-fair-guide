@@ -144,7 +144,7 @@
         </tbody>
       </table>
       <p>HMAC-SHA256 is the one you'll meet most often. JSON Web Tokens name three of the four as HS256, HS384 and HS512 in <a href="https://www.rfc-editor.org/rfc/rfc7518.html#section-3.2">RFC 7518</a>, and HS256 is the one implementations are required to support.</p>
-      <p>The key can be any length, but RFC 2104 strongly discourages keys shorter than the tag, and RFC 7518 turns that into a rule for tokens: an HS256 key must be at least 256 bits. In practice that means 32 random bytes from a secure generator, not a password, and our page on choosing and generating an HMAC key shows how to make one. A key longer than the 64-byte block is hashed down to 32 bytes before use.</p>
+      <p>The key can be any length, but RFC 2104 strongly discourages keys shorter than the tag, and RFC 7518 turns that into a rule for tokens: an HS256 key must be at least 256 bits. In practice that means 32 random bytes from a secure generator, not a password, and our page on <a href="../hmac-key/">choosing and generating an HMAC key</a> shows how to make one. A key longer than the 64-byte block is hashed down to 32 bytes before use.</p>
       <p>HMAC-SHA256 isn't encryption. The message stays readable, and the tag can't be turned back into the message or the key, which is why sites promising to decrypt an HMAC can only guess inputs and compare.</p>
 
       <h2>How an HMAC SHA256 signature is made and checked</h2>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crypto Casino Minimum Deposit: Fees and Network Math</title>
+  <meta name="description" content="A crypto casino minimum deposit is set per coin, and the network fee comes on top. See how much a small deposit loses to fees and find a sensible floor.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/crypto-casino-minimum-deposit/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Crypto Casino Minimum Deposit: Fees and Network Math">
+  <meta property="og:description" content="A crypto casino minimum deposit is set per coin, and the network fee comes on top. See how much a small deposit loses to fees and find a sensible floor.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/crypto-casino-minimum-deposit/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/crypto-casino-minimum-deposit/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/crypto-casino-minimum-deposit/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <style>
+    form.calc select { display: block; width: 100%; margin-top: 0.3rem; padding: 0.45rem; font: inherit; }
+    form.calc fieldset { border: 0; padding: 0; margin: 0; }
+    form.calc fieldset[hidden] { display: none; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Crypto Casino Minimum Deposit: Fees and Network Math",
+        "description": "A crypto casino minimum deposit is set per coin, and the network fee comes on top. See how much a small deposit loses to fees and find a sensible floor.",
+        "datePublished": "2026-12-25",
+        "dateModified": "2026-12-25",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/crypto-casino-minimum-deposit/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/crypto-casino-minimum-deposit/",
+        "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+        "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the minimum deposit at a crypto casino?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each cashier sets its own minimum, usually per coin and per network, and shows it next to the deposit address. That number is what must arrive. The network fee is paid on top by the sender, so the amount leaving your wallet has to be the minimum plus the fee."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a no minimum deposit crypto casino?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Some cashiers advertise no fixed minimum, but the blockchain still sets a floor. On Bitcoin, Bitcoin Core treats a native SegWit output under 294 satoshis as dust and won't relay it, and every transfer pays a fee that doesn't shrink with the amount. A $0.63 fee alone takes 12.69% of a $5 deposit before you place a bet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much of a small crypto deposit goes to fees?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The share lost is the conversion cost plus the network fee divided by the deposit. With a 1% conversion cost and a $3.81 network fee, a $20 deposit loses 20.04% and a $100 deposit loses 4.81%. The fee stays the same while the deposit grows, so its share falls."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I work out a sensible minimum deposit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pick the largest share you're willing to lose to costs, subtract the conversion cost, and divide the network fee by what's left. With the $3.807 fee from our 30 sat/vB example, 1% conversion and a 5% limit, that's $3.807 / 0.04 = $95.18. The calculator on this page runs the same formula with your own numbers."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../crypto-wallet-for-gambling/">Crypto wallet for gambling</a>
+        <a href="../is-crypto-casino-legit/">Is a crypto casino legit?</a>
+        <a href="../crypto-gambling/">Crypto gambling</a>
+        <span aria-current="page">Minimum deposit</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 25 December 2026</p>
+      <h1>Crypto Casino Minimum Deposit: Fees and Network Math</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Crypto casino minimum deposit: a small cyan coin stack beside a larger violet one, with a fee band cutting across both">
+      <p class="lead">A crypto casino minimum deposit is the smallest amount the cashier will credit for a given coin and network, and you pay the network fee on top. Because that fee is roughly the same whether you send $10 or $1,000, the real question is how much of a small deposit the fee eats, and that's simple arithmetic.</p>
+      <p>Below you'll find the formula, worked examples on Bitcoin and Ethereum-style networks, what "no minimum deposit" means once the blockchain gets a say, and a calculator that tells you the smallest deposit that keeps costs under a limit you choose. All amounts are in dollars; the math is the same in Canadian or US dollars as long as you stay in one.</p>
+
+      <h2>Three numbers decide what a small deposit costs</h2>
+      <p>The first is the cashier's minimum. It's usually listed per coin and often per network, so the floor for USDT on one chain can differ from USDT on another. Cashiers commonly warn that a transfer under the minimum may not be credited, so read the line under the deposit address before you send anything.</p>
+      <p>The second is the network fee. The blockchain charges it, not the casino, and the sender pays it. If the cashier asks for at least 0.0002 BTC to arrive, your wallet has to send 0.0002 BTC plus the fee. A promotion can carry its own minimum as well, separate from the cashier's floor, so the smallest deposit that's accepted and the smallest one that qualifies for an offer aren't always the same number.</p>
+      <p>The third is the cost of getting crypto in the first place. Buying coins with dollars on an exchange or in an app costs a trading fee, a spread between the buy and sell price, or both. Call the total <code>c</code>, as a fraction of what you spend. Unlike the network fee, it scales with the amount.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>The formula: what share of a deposit is lost</h2>
+      <p>Say you spend <code>D</code> dollars on crypto, the conversion costs <code>c</code>, and the network fee is worth <code>F</code> dollars when you send it. What reaches the cashier is:</p>
+      <pre><code>credited = D × (1 − c) − F
+share lost = (D − credited) / D = c + F / D</code></pre>
+      <p>The conversion share is the same at every size. The fee share, <code>F / D</code>, halves every time the deposit doubles. That's the whole reason small crypto deposits feel expensive and larger ones don't.</p>
+      <p>Turn it around and you get a floor of your own. If you don't want to lose more than a share <code>p</code> of the deposit to costs, you need:</p>
+      <pre><code>D ≥ F / (p − c)</code></pre>
+      <p>If <code>p</code> is no bigger than <code>c</code>, no deposit size works, because conversion alone already uses up your limit. In that case the fix is a cheaper way to buy, not a bigger deposit.</p>
+
+      <h2>Bitcoin: why the fee ignores the amount</h2>
+      <p>A Bitcoin fee is the transaction's size in virtual bytes times the fee rate in satoshis per virtual byte, and one satoshi is 0.00000001 BTC. Size depends on how many coins your wallet combines and how many outputs it creates, not on the value sent, so a $10 payment and a $10,000 payment of the same shape pay the same fee. Our guide to a <a href="../crypto-wallet-for-gambling/">crypto wallet for gambling</a> breaks a typical one-input SegWit payment down to about 141 vB; we'll use that size here.</p>
+      <p>At an illustrative price of $90,000 per BTC (not a quote, enter today's price in the calculator):</p>
+      <table class="small">
+        <thead><tr><th>Fee rate</th><th>Fee for 141 vB</th><th>In dollars</th></tr></thead>
+        <tbody>
+          <tr><td>5 sat/vB</td><td>705 sat</td><td>$0.63</td></tr>
+          <tr><td>30 sat/vB</td><td>4,230 sat</td><td>$3.81</td></tr>
+        </tbody>
+      </table>
+      <p>Bitcoin also has a floor of its own that no cashier can lower. In Bitcoin Core's <a href="https://github.com/bitcoin/bitcoin/blob/master/src/policy/policy.cpp">relay policy</a>, an output worth less than it would cost to spend is "dust" and nodes refuse to relay it. At the default setting that's 294 satoshis for a native SegWit output and 546 for an older legacy one, or about $0.26 and $0.49 at our example price. In practice the fee share kills a tiny Bitcoin deposit long before dust does.</p>
+
+      <h2>Ethereum and other EVM networks: gas times price</h2>
+      <p>On Ethereum the fee is gas used times the gas price, where the price is the base fee plus your priority tip, quoted in gwei (one billionth of an ETH). <a href="https://ethereum.org/en/developers/docs/gas/">Ethereum's gas documentation</a> puts a plain ETH transfer at 21,000 gas. A token transfer such as USDT or USDC runs contract code and needs more, and your wallet shows the estimate before you confirm.</p>
+      <p>Take a wallet estimate of 65,000 gas for a token transfer, a gas price of 3 gwei and ETH at an illustrative $3,000. The fee is 65,000 × 3 = 195,000 gwei, which is 0.000195 ETH or $0.585. A plain ETH transfer at the same price would be 0.000063 ETH, about $0.19. The fee is paid in ETH even when you're sending a token, so you need a little ETH beside your USDT. Other EVM chains use the same gas formula with their own coin and their own price levels, so the calculator works for them too.</p>
+
+      <h2>How the fee share shrinks as the deposit grows</h2>
+      <p>Here are the three fees from above with a 1% conversion cost, run through the formula. Each cell shows what's credited and the share lost.</p>
+      <table>
+        <thead><tr><th>You spend</th><th>BTC, $0.63 fee</th><th>BTC, $3.81 fee</th><th>EVM token, $0.585 fee</th></tr></thead>
+        <tbody>
+          <tr><td>$10</td><td>$9.27 · 7.35%</td><td>$6.09 · 39.07%</td><td>$9.32 · 6.85%</td></tr>
+          <tr><td>$20</td><td>$19.17 · 4.17%</td><td>$15.99 · 20.04%</td><td>$19.22 · 3.93%</td></tr>
+          <tr><td>$50</td><td>$48.87 · 2.27%</td><td>$45.69 · 8.61%</td><td>$48.92 · 2.17%</td></tr>
+          <tr><td>$100</td><td>$98.37 · 1.63%</td><td>$95.19 · 4.81%</td><td>$98.42 · 1.59%</td></tr>
+          <tr><td>$250</td><td>$246.87 · 1.25%</td><td>$243.69 · 2.52%</td><td>$246.92 · 1.23%</td></tr>
+        </tbody>
+      </table>
+      <p>At 30 sat/vB a $10 Bitcoin deposit loses almost two fifths of its value in transit, while at $250 the same fee costs 1.52% and the total settles at 2.52%. And the smallest deposit that keeps the total under a chosen limit, from <code>D ≥ F / (p − c)</code>:</p>
+      <table class="small">
+        <thead><tr><th>Limit on costs</th><th>BTC, $0.63 fee</th><th>BTC, $3.81 fee</th><th>EVM token, $0.585 fee</th></tr></thead>
+        <tbody>
+          <tr><td>2%</td><td>$63.45</td><td>$380.70</td><td>$58.50</td></tr>
+          <tr><td>5%</td><td>$15.86</td><td>$95.18</td><td>$14.63</td></tr>
+          <tr><td>10%</td><td>$7.05</td><td>$42.30</td><td>$6.50</td></tr>
+        </tbody>
+      </table>
+      <p>The column that matters is the one matching the fee your wallet actually shows you, which is why the calculator below asks for it rather than assuming one.</p>
+
+      <h2>No minimum deposit crypto casino: what it means in practice</h2>
+      <p>When a cashier says it has no minimum, it means the cashier won't reject a deposit for being small. The blockchain still has a say. Every transfer pays a fee, Bitcoin won't relay dust, and on a chain like Ethereum the gas for a tiny token transfer costs about the same as for a large one. A $5 Bitcoin deposit with a $0.63 fee and 1% conversion loses 13.69% before the first bet, and with a $3.81 fee you'd lose 77.14%.</p>
+      <p>The other side to check is the way out. A withdrawal usually has its own minimum and can carry a fee set by the site on top of the network fee, so a balance that's easy to deposit can be awkward to withdraw. If you'd also sell the coins back for dollars, the conversion cost applies a second time. Before choosing a site at all, our checklist on <a href="../is-crypto-casino-legit/">how to tell if a crypto casino is legit</a> covers licensing and withdrawals, and if you're in Canada, the page on <a href="../crypto-casino-canada/">crypto casinos in Canada</a> covers what's specific to playing from here.</p>
+
+      <h2>Minimum deposit calculator</h2>
+      <p>Enter what you plan to spend, the network, and the fee details your wallet shows. The calculator gives the fee in dollars, what reaches the cashier, the share lost, and the smallest deposit that keeps costs under your limit. It runs in your browser and sends nothing anywhere.</p>
+      <form class="calc" id="mindep" onsubmit="return false">
+        <label>You spend ($)
+          <input id="d" type="number" min="0" step="any" value="20" inputmode="decimal">
+        </label>
+        <label>Network
+          <select id="net">
+            <option value="btc" selected>Bitcoin (size × sat/vB)</option>
+            <option value="evm">Ethereum or other EVM (gas × gwei)</option>
+            <option value="flat">Other: fee in dollars</option>
+          </select>
+        </label>
+        <fieldset id="f-btc">
+          <label>Transaction size (vB)
+            <input id="vb" type="number" min="0" step="any" value="141">
+          </label>
+          <label>Fee rate (sat/vB)
+            <input id="rate" type="number" min="0" step="any" value="5">
+          </label>
+          <label>BTC price ($)
+            <input id="pbtc" type="number" min="0" step="any" value="90000">
+          </label>
+        </fieldset>
+        <fieldset id="f-evm" hidden>
+          <label>Gas used
+            <input id="gas" type="number" min="0" step="any" value="65000">
+          </label>
+          <label>Gas price (gwei, base fee plus tip)
+            <input id="gwei" type="number" min="0" step="any" value="3">
+          </label>
+          <label>Price of the network's coin ($)
+            <input id="pevm" type="number" min="0" step="any" value="3000">
+          </label>
+        </fieldset>
+        <fieldset id="f-flat" hidden>
+          <label>Network fee ($)
+            <input id="flat" type="number" min="0" step="any" value="1">
+          </label>
+        </fieldset>
+        <label>Conversion cost (%)
+          <input id="c" type="number" min="0" step="any" value="1">
+          <span class="hint">Trading fee plus spread when you buy the coins.</span>
+        </label>
+        <label>Most you'll accept losing to costs (%)
+          <input id="p" type="number" min="0" step="any" value="5">
+        </label>
+        <button type="button" id="go">Calculate</button>
+      </form>
+      <dl class="out" id="res" aria-live="polite">
+        <dt>Result</dt><dd>Press Calculate.</dd>
+      </dl>
+      <p>Behind the button is the same arithmetic as the tables. With the defaults ($20, 141 vB at 5 sat/vB, BTC at $90,000, 1% conversion, 5% limit) it shows a $0.63 fee, $19.17 credited, 4.17% lost and a floor of $15.86. Fee rates change by the hour, so run it with the rate your wallet quotes at the moment you send.</p>
+
+      <h2>A floor for the fees, a ceiling for the budget</h2>
+      <p>The formula gives you a lower bound that makes a deposit worth its fee. It says nothing about how much you should play with, and that number should come from your budget, set before you open the cashier. A deposit that's large enough to make the fee small is not a reason to deposit more than you meant to.</p>
+      <p>Deposit size doesn't change the odds either. Every casino game returns less than it takes on average, and a bigger or smaller first deposit leaves that house edge exactly where it was. Provably fair games let you check that each result came from the committed seed, which our explainer on <a href="../how-provably-fair-works/">how provably fair works</a> walks through, but verification proves the round wasn't altered, not that it favours you. For the wider picture of paying with coins, see our guide to <a href="../crypto-gambling/">crypto gambling</a>.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Questions about crypto casino minimum deposits</h2>
+      <h3>What is the minimum deposit at a crypto casino?</h3>
+      <p>Each cashier sets its own minimum, usually per coin and per network, and shows it next to the deposit address. That number is what must arrive. The network fee is paid on top by the sender, so the amount leaving your wallet has to be the minimum plus the fee.</p>
+      <h3>Is there a no minimum deposit crypto casino?</h3>
+      <p>Some cashiers advertise no fixed minimum, but the blockchain still sets a floor. On Bitcoin, Bitcoin Core treats a native SegWit output under 294 satoshis as dust and won't relay it, and every transfer pays a fee that doesn't shrink with the amount. A $0.63 fee alone takes 12.69% of a $5 deposit before you place a bet.</p>
+      <h3>How much of a small crypto deposit goes to fees?</h3>
+      <p>The share lost is the conversion cost plus the network fee divided by the deposit. With a 1% conversion cost and a $3.81 network fee, a $20 deposit loses 20.04% and a $100 deposit loses 4.81%. The fee stays the same while the deposit grows, so its share falls.</p>
+      <h3>How do I work out a sensible minimum deposit?</h3>
+      <p>Pick the largest share you're willing to lose to costs, subtract the conversion cost, and divide the network fee by what's left. With the $3.807 fee from our 30 sat/vB example, 1% conversion and a 5% limit, that's $3.807 / 0.04 = $95.18. The calculator on this page runs the same formula with your own numbers.</p>
+      <p>More guides to the math behind crypto games are on the <a href="../index.html">Provably Fair Guide</a> home page.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    function btcFee(vb, rate, price) { return vb * rate / 1e8 * price; }
+    function evmFee(gas, gwei, price) { return gas * gwei / 1e9 * price; }
+    function cost(D, c, F) { var credited = D * (1 - c) - F; return { credited: credited, share: (D - credited) / D }; }
+    function minD(F, c, p) { return p > c ? F / (p - c) : Infinity; }
+    var $ = function (id) { return document.getElementById(id); };
+    var num = function (id) { var v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : NaN; };
+    var r2 = function (x) { return Math.round(x * 100 + 1e-7) / 100; };
+    var usd = function (x) { return '$' + r2(x).toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    $('net').addEventListener('change', function () {
+      ['btc', 'evm', 'flat'].forEach(function (k) { $('f-' + k).hidden = $('net').value !== k; });
+    });
+    $('go').addEventListener('click', function () {
+      var net = $('net').value, F;
+      if (net === 'btc') F = btcFee(num('vb'), num('rate'), num('pbtc'));
+      else if (net === 'evm') F = evmFee(num('gas'), num('gwei'), num('pevm'));
+      else F = num('flat');
+      var D = num('d'), c = num('c') / 100, p = num('p') / 100, out = $('res');
+      if (!(D > 0) || isNaN(F) || isNaN(c) || isNaN(p) || c >= 1) {
+        out.innerHTML = '<dt>Result</dt><dd class="bad">Fill every field with a number; the amount must be above zero.</dd>';
+        return;
+      }
+      var r = cost(D, c, F), m = minD(F, c, p);
+      var html = '<dt>Network fee</dt><dd>' + usd(F) + '</dd>';
+      html += '<dt>Reaches the cashier</dt><dd' + (r.credited <= 0 ? ' class="bad">Nothing: the fee is larger than the deposit' : '>' + usd(r.credited)) + '</dd>';
+      html += '<dt>Share lost to costs</dt><dd class="' + (r.share <= p ? 'ok' : 'bad') + '">' + r2(r.share * 100).toFixed(2) + '%</dd>';
+      html += '<dt>Smallest deposit within your limit</dt><dd>' + (isFinite(m) ? usd(m) : 'None: conversion alone is at or above your limit') + '</dd>';
+      out.innerHTML = html;
+    });
+  })();
+  </script>
+</body>
+</html>

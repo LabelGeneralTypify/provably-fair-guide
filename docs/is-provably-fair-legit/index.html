@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is Provably Fair Legit? What It Proves and What It Doesn't</title>
+  <meta name="description" content="Is provably fair legit? The math is real. It proves a result wasn't swapped after you bet. It doesn't prove payouts, a licence or a fair paytable. 7 checks.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/is-provably-fair-legit/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Is Provably Fair Legit? What It Proves and What It Doesn't">
+  <meta property="og:description" content="Is provably fair legit? The math is real. It proves a result wasn't swapped after you bet. It doesn't prove payouts, a licence or a fair paytable. 7 checks.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/is-provably-fair-legit/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/is-provably-fair-legit/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/is-provably-fair-legit/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Is Provably Fair Legit? What It Proves and What It Doesn't",
+        "description": "Is provably fair legit? The math is real. It proves a result wasn't swapped after you bet. It doesn't prove payouts, a licence or a fair paytable. 7 checks.",
+        "datePublished": "2026-12-25",
+        "dateModified": "2026-12-25",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/is-provably-fair-legit/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/is-provably-fair-legit/",
+        "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+        "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is provably fair legit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The method is legit when it's built properly. A hash published before your bet lets you prove afterwards that the result wasn't changed. It doesn't prove the site pays withdrawals, holds a licence or offers a fair paytable, so those need separate checks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can provably fair be exploited?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not by a player trying to guess the next result. The server seed is hidden behind SHA-256, and predictor apps can't reverse it. Badly built systems can be broken, though. Server seeds drawn from a non-cryptographic generator can be predicted from revealed ones, and a site that knows your client seed before it commits can search for a server seed that suits it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a provably fair casino still cheat?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, in the places the proof doesn't reach. It can pick your client seed for you, lower a payout multiplier, skip nonces, never reveal a seed, or refuse a withdrawal. Every one of those can sit next to a result that verifies perfectly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does provably fair mean the casino is licensed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Provably fair is a feature of the games, and a licence is a separate legal status you confirm on the regulator's own register. A site can have one without the other."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../provably-fair-calculator/">Provably fair calculator</a>
+        <a href="../crash-game-algorithm/">Crash game algorithm</a>
+        <a href="../provably-fair-games/">Provably fair games</a>
+        <span aria-current="page">Is provably fair legit?</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 25 December 2026</p>
+      <h1>Is Provably Fair Legit? What It Proves and What It Doesn't</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Is provably fair legit: a sealed cyan hash block beside an open violet one, linked by a thin chain">
+      <p class="lead">Is provably fair legit? The cryptography behind it is, and when a game is built correctly it gives you real proof that the result of your bet was fixed before you placed it and wasn't swapped afterwards. What it can't do is vouch for the rest of the site, so payouts, the licence and the price of each bet still need checks of their own.</p>
+      <p>That gap is where most of the confusion comes from. A badge reading "provably fair" tells you a site uses a commit-and-reveal scheme. It doesn't tell you the scheme was set up honestly, and it says nothing at all about money leaving your account. Below is a plain split of what the proof covers, the ways it has actually been broken, and a short list you can run through before you trust a site that advertises it.</p>
+
+      <h2>What a passed check actually proves</h2>
+      <p>Every provably fair game rests on one promise. Before you bet, the site shows you the SHA-256 hash of a secret server seed. Your result is then calculated from that server seed, a client seed and a nonce (the bet counter). When the seed is revealed, you hash it yourself, compare it with the hash you were shown, and recompute your results. If you want the full walk-through with demo values, our guide on <a href="../how-provably-fair-works/">how provably fair works</a> does it step by step.</p>
+      <p>A match on both counts proves three things. The server seed existed before your bet, because finding a different seed with the same SHA-256 hash is not practical. The result follows from the published formula, not from a decision made after you clicked. And the site couldn't quietly redo a single losing roll, since changing one result would mean changing the seed, which would break the hash.</p>
+      <p>That's a genuine guarantee, and it's stronger than "trust our random number generator". It just covers one thing, which is the integrity of each result against the formula the site published.</p>
+
+      <h2>What provably fair doesn't prove</h2>
+      <table>
+        <thead>
+          <tr><th>Question you might ask</th><th>Does a passed check answer it?</th><th>Where the answer lives</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Was this roll changed after I bet?</td><td>Yes</td><td>Hash and recomputed result</td></tr>
+          <tr><td>Will the site pay my withdrawal?</td><td>No</td><td>Terms, a small test withdrawal</td></tr>
+          <tr><td>Is the site licensed?</td><td>No</td><td>The regulator's public register</td></tr>
+          <tr><td>Is the payout fair?</td><td>No</td><td>The paytable or multiplier, and your own arithmetic</td></tr>
+          <tr><td>Was my client seed really mine?</td><td>Only if you set it after seeing the hash</td><td>Your seed settings and bet history</td></tr>
+        </tbody>
+      </table>
+      <p>The payout row deserves a closer look, because it's the one players most often assume is covered. Take a dice bet that wins when the roll is under 49.50, using the common formula where rolls run from 0.00 to 100.00. That's 4,950 winning rolls out of 10,001. At a 1.98x payout, $1 returns $0.9800 on average. Quietly lower the payout to 1.96x and the average return drops to $0.9702. The rolls are identical in both cases, so every bet still verifies. The proof checks the dice, not the price you're paid when they land your way.</p>
+      <p>Licences and withdrawals sit even further from the cryptography. A site can run flawless provably fair games and still be unlicensed or slow to pay. How to check those parts is covered in our <a href="../is-crypto-casino-legit/">12-point check for a crypto casino</a>.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>Can provably fair be exploited?</h2>
+      <p>It depends who is doing the exploiting. From the player's side, no. Apps and bots that promise to predict the next result from the hashed server seed would need to reverse SHA-256, and nobody can do that. Our page on <a href="../is-sha256-secure/">whether SHA-256 is secure</a> explains why. A "predictor" that seems to work is either guessing or showing you results it already knows.</p>
+      <p>From the site's side, the scheme can fail in a few well-understood ways, and each one leaves the familiar "verified" tick in place.</p>
+      <h3>A weak generator behind the server seed</h3>
+      <p>The hash hides a seed, but it can't make a predictable seed unpredictable. Python's documentation warns that its standard <a href="https://docs.python.org/3/library/random.html">random module</a> should not be used for security purposes. That generator is the Mersenne Twister, whose internal state in CPython is 624 numbers of 32 bits each. If a game made its server seeds that way and revealed them in full, someone who collected 624 consecutive seeds could rebuild the generator and work out every seed still to come. A properly built game draws server seeds from a cryptographic source, so revealed seeds say nothing about the next one.</p>
+      <h3>A client seed the site knew in advance</h3>
+      <p>Your client seed is there so the site can't choose a server seed with your results already in mind. That only works if the site commits to its hash before it knows your seed. Reverse the order and the site can try server seeds until it finds one that suits it, a search known as seed grinding.</p>
+      <p>Here's how little effort that takes. The script below plays the site's role. It knows the client seed ahead of time and tries server seeds until the first rolls all land at 49.50 or above, which means a player betting "under 49.50" loses every one.</p>
+<pre><code>import hashlib, hmac
+
+def roll(server_seed, client_seed, nonce):
+    msg = f"{client_seed}:{nonce}:0".encode()
+    d = hmac.new(server_seed.encode(), msg, hashlib.sha256).digest()
+    n = int.from_bytes(d[:4], "big")
+    return (n * 10001 // 2**32) / 100
+
+def grind(client_seed, losses_wanted):
+    tries = 0
+    while True:
+        seed = f"server-{tries}"
+        tries += 1
+        if all(roll(seed, client_seed, i) &gt;= 49.50 for i in range(losses_wanted)):
+            return seed, tries
+
+for k in (5, 10):
+    seed, tries = grind("my-own-client-seed", k)
+    print(k, seed, tries, [roll(seed, "my-own-client-seed", i) for i in range(k)])</code></pre>
+      <p>It prints:</p>
+<pre><code>5 server-16 17 [56.45, 69.07, 91.88, 80.41, 87.36]
+10 server-19 20 [95.84, 55.07, 68.54, 56.08, 51.24, 51.04, 93.71, 79.94, 72.95, 81.06]</code></pre>
+      <p>This run got lucky, finding ten straight losses after 20 tries. On average it takes about 30 tries for five losses in a row and about 926 for ten, since each roll lands at 49.50 or above with a probability of 5,051 in 10,001. A computer gets through that many hashes in a blink. Every one of those rolls would still pass verification, because the hash would match the seed the site picked. The only defence is the order of events, which is why the checklist below starts there. Our page on the <a href="../provably-fair-seed/">server seed, client seed and nonce</a> covers how rotating a seed pair is meant to work.</p>
+      <h3>Gaps the player never sees</h3>
+      <p>A few more weak spots don't involve any math. A site can skip nonces so that some results are never shown to you, keep a server seed "active" forever so it's never revealed, or offer a verify button that runs on its own page and simply reports success. None of these breaks SHA-256, and all of them make the proof empty.</p>
+
+      <h2>How to spot a fake "provably fair" claim</h2>
+      <p>Some sites use the phrase as decoration. You can usually tell within a minute by asking two questions. Did you see a hash before the bet? And can you recompute the result without the site's help? If either answer is no, the game isn't provably fair in any meaningful sense.</p>
+      <ul>
+        <li>No hashed server seed appears in your settings before you play, or it only shows up after the round.</li>
+        <li>There's no written formula, so you have nothing to recompute with except the site's own button.</li>
+        <li>The server seed is never revealed, or the site says it can't be revealed for your session.</li>
+        <li>The client seed is fixed or reset by the site, and you can't type your own.</li>
+        <li>The badge sits on slots from outside studios that show no seeds or hashes at all. Those games usually rely on a lab-tested random number generator, which is a different kind of assurance and not provably fair.</li>
+      </ul>
+      <p>Different games turn the same digest into results in different ways, so a genuine site publishes the mapping for each one. Our overview of <a href="../provably-fair-games/">which games can be verified</a> shows how dice, limbo, plinko, mines and others read the numbers.</p>
+
+      <h2>A seven-point checklist before you trust it</h2>
+      <ol>
+        <li><strong>Copy the hash first.</strong> Before your first bet, save the hashed server seed somewhere outside the site, even as a screenshot.</li>
+        <li><strong>Set your own client seed after that.</strong> Type a new one once you've seen the hash, then confirm the same seed appears in your bet history.</li>
+        <li><strong>Watch the nonce.</strong> It should go up by exactly one per bet, starting where the seed pair began, with no gaps.</li>
+        <li><strong>Rotate and compare.</strong> Change the seed pair, take the revealed server seed and check that its SHA-256 matches the hash you saved.</li>
+        <li><strong>Recompute outside the site.</strong> Run a few bets through an independent tool such as our <a href="../provably-fair-calculator/">provably fair calculator</a> or your own short script. Formulas differ between sites, so use the one the site publishes.</li>
+        <li><strong>Work out the return yourself.</strong> Take the win chance and the payout, multiply them, and you have the return per $1. Anything under $1 is the house edge, and no betting pattern changes it.</li>
+        <li><strong>Check what the proof can't.</strong> Look the licence up on the regulator's register and try a small withdrawal before you deposit more.</li>
+      </ol>
+      <p>Points 1 to 5 take a few minutes once and protect every bet in that seed pair. Points 6 and 7 aren't about cryptography at all, but they're where most of your money is actually decided.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Is provably fair legit? Questions people ask</h2>
+      <h3>Is provably fair legit?</h3>
+      <p>The method is legit when it's built properly. A hash published before your bet lets you prove afterwards that the result wasn't changed. It doesn't prove the site pays withdrawals, holds a licence or offers a fair paytable, so those need separate checks.</p>
+      <h3>Can provably fair be exploited?</h3>
+      <p>Not by a player trying to guess the next result. The server seed is hidden behind SHA-256, and predictor apps can't reverse it. Badly built systems can be broken, though. Server seeds drawn from a non-cryptographic generator can be predicted from revealed ones, and a site that knows your client seed before it commits can search for a server seed that suits it.</p>
+      <h3>Can a provably fair casino still cheat?</h3>
+      <p>Yes, in the places the proof doesn't reach. It can pick your client seed for you, lower a payout multiplier, skip nonces, never reveal a seed, or refuse a withdrawal. Every one of those can sit next to a result that verifies perfectly.</p>
+      <h3>Does provably fair mean the casino is licensed?</h3>
+      <p>No. Provably fair is a feature of the games, and a licence is a separate legal status you confirm on the regulator's own register. A site can have one without the other.</p>
+      <p>Verification protects each result, never your bankroll, and every game here still returns less than you stake on average. For more on how the pieces fit together, start from the <a href="../index.html">Provably Fair Guide</a> home page.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+</body>
+</html>

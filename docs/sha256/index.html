@@ -146,7 +146,7 @@
 
       <h2>The fixed sizes inside the SHA256 hash function</h2>
       <p>SHA-256 works with fixed sizes: messages shorter than 2^64 bits, 512-bit blocks, 32-bit words and a 256-bit digest (Figure 1 of the standard). Its siblings in the family differ in exactly these numbers. SHA-224 (section 6.3) runs the same computation from a different starting value and keeps only the left-most 224 bits. SHA-512 (section 6.4) is wider: messages under 2^128 bits, 1024-bit blocks, 64-bit words and 80 rounds. A checker that mixes these up won't agree with a SHA-256 seed hash, however carefully you compare the hex.</p>
-      <p>256 bits is 32 bytes, which is why a SHA256 digest is always 64 hex characters long. If you see a shorter string on screen, it's a truncated display, not a different hash function.</p>
+      <p>256 bits is 32 bytes, which is why a SHA256 digest is always <a href="../sha256-length/">64 hex characters long</a>. If you see a shorter string on screen, it's a truncated display, not a different hash function.</p>
       <p>Before the first block is processed, the hash starts from eight fixed words called H(0), set in section 5.3.3. They are the first 32 bits of the fractional parts of the square roots of the first eight prime numbers:</p>
       <table>
         <thead>

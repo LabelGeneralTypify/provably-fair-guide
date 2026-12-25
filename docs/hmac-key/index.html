@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HMAC Key: How Long It Should Be and How to Generate It</title>
+  <meta name="description" content="An HMAC key should be random bytes at least as long as the hash output: 32 for HMAC-SHA256. Generate one in your browser, see hex and Base64 forms.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/hmac-key/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="HMAC Key: How Long It Should Be and How to Generate It">
+  <meta property="og:description" content="An HMAC key should be random bytes at least as long as the hash output: 32 for HMAC-SHA256. Generate one in your browser, see hex and Base64 forms.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/hmac-key/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/hmac-key/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/hmac-key/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <style>
+    form.calc select {
+      display: block;
+      width: 100%;
+      margin-top: 0.3rem;
+      font: 0.92rem/1.4 "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 0.45rem 0.55rem;
+    }
+    dl.out dd { word-break: break-all; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "HMAC Key: How Long It Should Be and How to Generate It",
+      "description": "An HMAC key should be random bytes at least as long as the hash output: 32 for HMAC-SHA256. Generate one in your browser, see hex and Base64 forms.",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "en-CA",
+      "image": "https://labelgeneraltypify.github.io/provably-fair-guide/hmac-key/cover.webp",
+      "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/hmac-key/",
+      "author": {
+        "@type": "Organization",
+        "name": "Provably Fair Guide"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Provably Fair Guide"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "HMAC key generator",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Any (web browser)",
+      "url": "https://labelgeneraltypify.github.io/provably-fair-guide/hmac-key/",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CAD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is an HMAC key?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An HMAC key is the secret, shared by sender and receiver, that HMAC mixes into a hash function such as SHA-256 to produce an authentication tag. Anyone with the key can create and check tags, so it has to be random, long enough and kept away from everyone who shouldn't sign."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long should an HMAC key be?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At least the length of the hash output: 32 bytes for HMAC-SHA256, 48 for HMAC-SHA384 and 64 for HMAC-SHA512. RFC 2104 strongly discourages shorter keys, NIST's draft SP 800-224 sets an absolute floor of 128 bits, and keys longer than the hash block size are hashed down before use, so they add nothing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I generate an HMAC key?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use a cryptographically secure random generator, never Math.random or a password. openssl rand -hex 32, secrets.token_bytes(32) in Python, crypto.randomBytes(32) in Node and crypto.subtle.generateKey in the browser all give a suitable 32-byte key for HMAC-SHA256."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should an HMAC key be hex or Base64?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Either works, since both are just text forms of the same bytes. A 32-byte key is 64 hex characters or 44 Base64 characters. What matters is that the signer and the verifier both decode it to bytes, or both use the text as it is."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should I rotate an HMAC key?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "RFC 2104 recommends periodic refreshment but sets no interval. Pick a schedule your system can handle, put a key ID next to each tag, accept the old key for a short overlap after the switch and rotate at once if a leak is suspected."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../provably-fair-seed/">Provably fair seed</a>
+        <a href="../hmac/">HMAC</a>
+        <a href="../hmac-sha256/">HMAC SHA256</a>
+        <span aria-current="page">HMAC key</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 25 December 2026</p>
+      <h1>HMAC Key: How Long It Should Be and How to Generate It</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="HMAC key: a cyan key shape made of byte blocks on a dark grid">
+      <p class="lead">An HMAC key should be random bytes from a cryptographically secure generator, at least as long as the hash output: 32 bytes for HMAC-SHA256, 48 for HMAC-SHA384 and 64 for HMAC-SHA512. Generate it with <code>crypto.subtle.generateKey</code>, <code>secrets.token_bytes(32)</code> or <code>openssl rand -hex 32</code>, keep it out of your code and logs, and plan from day one how you'll replace it.</p>
+      <p>The key is the only secret in HMAC. The hash function is public and the tag is meant to be seen, so everything an attacker can't forge rests on those few bytes. Below are the length rules with their sources, a generator that runs in your browser, the hex and Base64 forms keys usually travel in, and a short routine for storing and rotating them.</p>
+
+      <h2>What an HMAC key is</h2>
+      <p>An HMAC key is a shared secret, a string of bytes that both the signer and the verifier hold. The sender runs HMAC over the message with the key and attaches the tag, and the receiver repeats the calculation with its own copy. If the tags match, the message wasn't changed and it came from someone who has the key. How the key is mixed into the hash with the ipad and opad constants is shown step by step in our <a href="../hmac/">HMAC explainer</a>.</p>
+      <p>Because the same key signs and verifies, HMAC is symmetric. Anyone who can check a tag can also make one, which is why the key has to stay with the parties that are allowed to sign. It's also why an HMAC key isn't a password. A password is something a person remembers and a server stores as a slow hash. An HMAC key is machine-generated, never typed, and has to be stored where the software can read it in full.</p>
+
+      <h2>How long should an HMAC key be?</h2>
+      <p>RFC 2104, the original HMAC specification, allows a key of any length but says that a key shorter than L bytes, the length of the hash output, is "strongly discouraged" because it lowers the strength of the function. Longer keys are acceptable, though the extra length adds little. A key longer than the block size B is hashed first, so it shrinks to L bytes before HMAC uses it.</p>
+      <table>
+        <thead>
+          <tr><th>Algorithm</th><th>Recommended key (L)</th><th>Block size (B)</th><th>Web Crypto default</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>HMAC-SHA256</td><td>32 bytes (256 bits)</td><td>64 bytes</td><td>64 bytes</td></tr>
+          <tr><td>HMAC-SHA384</td><td>48 bytes (384 bits)</td><td>128 bytes</td><td>128 bytes</td></tr>
+          <tr><td>HMAC-SHA512</td><td>64 bytes (512 bits)</td><td>128 bytes</td><td>128 bytes</td></tr>
+        </tbody>
+      </table>
+      <p>So the sensible range for an HMAC-SHA256 key is 32 to 64 bytes. Shorter keys weaken it, keys past the 64-byte block are hashed down to 32 bytes anyway, and 32 random bytes is already far beyond what brute force can reach.</p>
+      <p>NIST says much the same in more formal language. <a href="https://csrc.nist.gov/pubs/sp/800/224/ipd">SP 800-224</a>, the June 2024 draft meant to replace FIPS 198-1, sets a floor of 128 bits for any HMAC key, tells you to avoid keys longer than the block size, and requires keys to be generated as described in SP 800-133. NIST's older guidance, SP 800-107 Rev. 1, asks for a key whose security strength meets or exceeds the strength needed to protect the data. NIST has announced that SP 800-107 Rev. 1 will be withdrawn, and SP 800-224 is still a draft, so check their status before citing either in a compliance document.</p>
+      <p>Some protocols turn the recommendation into a hard rule. For JSON Web Tokens, RFC 7518 requires an HS256 key of at least 256 bits, the same 32 bytes RFC 2104 recommends for SHA-256. How these tags are built and checked in practice is covered in the <a href="../hmac-sha256/">HMAC-SHA256 guide</a>.</p>
+
+      <h2>Generate an HMAC key in your browser</h2>
+      <p>This HMAC key generator asks your browser's Web Crypto API for a new HMAC key, exports the raw bytes and shows them in the format you pick. It then signs a short test message with the key, so you can see it's a working key and not just random text. Everything happens on your device and nothing is sent anywhere.</p>
+      <form id="keyform" class="calc">
+        <label>Hash function
+          <select name="hash">
+            <option value="SHA-256" selected>SHA-256 (HMAC-SHA256)</option>
+            <option value="SHA-384">SHA-384 (HMAC-SHA384)</option>
+            <option value="SHA-512">SHA-512 (HMAC-SHA512)</option>
+          </select>
+        </label>
+        <label>Key length in bytes
+          <input name="len" type="number" min="16" max="128" step="1" value="32">
+        </label>
+        <label>Output format
+          <select name="fmt">
+            <option value="hex" selected>Hex</option>
+            <option value="base64">Base64</option>
+            <option value="base64url">Base64url (no padding)</option>
+          </select>
+        </label>
+        <button type="submit">Generate key</button>
+      </form>
+      <dl class="out" id="keyout" aria-live="polite">
+        <dt>Waiting</dt>
+        <dd>A key appears here once the page has loaded.</dd>
+      </dl>
+      <p>Already have a key and want to know how long it really is? Paste it here. The checker decodes it, counts the bytes and compares the length with the rules above.</p>
+      <form id="checkform" class="calc">
+        <label>Existing key
+          <input name="key" value="4a656665" autocomplete="off" spellcheck="false">
+        </label>
+        <label>It is written in
+          <select name="fmt">
+            <option value="hex" selected>Hex</option>
+            <option value="base64">Base64 or Base64url</option>
+          </select>
+        </label>
+        <label>Used with
+          <select name="hash">
+            <option value="SHA-256" selected>HMAC-SHA256</option>
+            <option value="SHA-384">HMAC-SHA384</option>
+            <option value="SHA-512">HMAC-SHA512</option>
+          </select>
+        </label>
+        <button type="submit">Check key length</button>
+      </form>
+      <dl class="out" id="checkout" aria-live="polite"></dl>
+      <noscript><p>The generator needs JavaScript. The command-line options below give the same kind of key.</p></noscript>
+      <p>The sample in the checker is <code>4a656665</code>, the four-byte key "Jefe" from RFC 4231 test case 2. It's a fine test vector and a bad real key, and the checker says so.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>Generating a key from code or the command line</h2>
+      <p>Every option below reads from the operating system's secure random source. Each one produces 32 bytes, the right size for HMAC-SHA256. Change 32 to 64 for HMAC-SHA512.</p>
+      <pre><code># OpenSSL
+openssl rand -hex 32        # 64 hex characters
+openssl rand -base64 32     # 44 Base64 characters
+
+# Python 3
+python3 -c "import secrets; print(secrets.token_hex(32))"
+
+# Node.js
+node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"</code></pre>
+      <p>In a browser, or anywhere else with Web Crypto, you can let the API make the key object for you:</p>
+      <pre><code>const key = await crypto.subtle.generateKey(
+  { name: "HMAC", hash: "SHA-256", length: 256 },
+  true,                // extractable, so the raw bytes can be exported
+  ["sign", "verify"]
+);
+const raw = new Uint8Array(await crypto.subtle.exportKey("raw", key));
+console.log(raw.length); // 32</code></pre>
+      <p>Leave out <code>length</code> and the Web Crypto specification falls back to the block size of the hash, so an HMAC-SHA256 key comes out at 64 bytes and an HMAC-SHA512 key at 128. That's still valid, just longer than it needs to be. Set the length explicitly when the key has to match a system that expects 32 bytes. If the key never has to leave the browser, pass <code>false</code> for extractable and the raw bytes can't be read back out at all.</p>
+      <p>What doesn't work is <code>Math.random()</code>, a timestamp, a UUID used as a secret, or a phrase someone made up. None of them comes from a cryptographic generator. A typical 12-character password drawn from the 94 printable ASCII characters carries at most about 79 bits of randomness, below NIST's 128-bit floor, and real human choices carry far less. If a person has to supply the secret, run it through a key derivation function first instead of using it as the key directly.</p>
+
+      <h2>HMAC keys in hex and Base64</h2>
+      <p>A key is raw bytes, and most of those bytes aren't printable, so keys are passed around as text in hex or Base64. The encoding changes how long the string looks, not how strong the key is.</p>
+      <table>
+        <thead>
+          <tr><th>Key size</th><th>Hex</th><th>Base64</th><th>Base64url, no padding</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>16 bytes</td><td>32 characters</td><td>24 characters</td><td>22 characters</td></tr>
+          <tr><td>32 bytes</td><td>64 characters</td><td>44 characters</td><td>43 characters</td></tr>
+          <tr><td>48 bytes</td><td>96 characters</td><td>64 characters</td><td>64 characters</td></tr>
+          <tr><td>64 bytes</td><td>128 characters</td><td>88 characters</td><td>86 characters</td></tr>
+        </tbody>
+      </table>
+      <p>Hex uses two characters per byte. Base64 uses four characters for every three bytes and pads the end with <code>=</code>, while Base64url swaps <code>+</code> and <code>/</code> for <code>-</code> and <code>_</code> and usually drops the padding, which is the form JSON Web Keys use.</p>
+      <p>The classic bug is decoding on one side and not the other. If one service decodes the 64-character hex string into 32 bytes and the other feeds the same string to HMAC as 64 bytes of ASCII text, both have "the same key" and every tag disagrees. Decide in writing whether the key is the decoded bytes or the text, and stick to it. Our <a href="../hmac-python/">HMAC examples in Python</a> show both cases side by side with the tags they produce.</p>
+
+      <h2>Storing and rotating an HMAC key</h2>
+      <p>A leaked HMAC key lets whoever has it produce valid tags for any message, so where the key lives matters as much as how it was made. A few rules hold almost everywhere:</p>
+      <ul>
+        <li>Keep it out of source code, Git history, front-end bundles and log lines. Load it at runtime from a secrets manager or an environment variable that only the signing service can read.</li>
+        <li>Use one key per purpose. The key that signs webhooks shouldn't also sign session tokens, so a leak in one place stays there.</li>
+        <li>Where you can, keep the key inside a key management service or hardware module and send it messages to sign, so the raw bytes never reach your application. Some managed services, AWS KMS among them, keep HMAC key material inside their hardware but don't rotate HMAC keys automatically, so the schedule is still yours to run.</li>
+        <li>Compare tags in constant time when you verify them, with <code>crypto.timingSafeEqual</code> in Node or <code>hmac.compare_digest</code> in Python.</li>
+      </ul>
+      <p>RFC 2104 asks for keys to be "periodically refreshed". It names no interval, because known attacks don't call for one, but a regular change limits the damage if a key ever leaks unnoticed. Rotation is easiest if each tag carries a key ID, such as the <code>kid</code> header in a JWT or a version prefix on a webhook signature. Start signing with the new key, keep accepting the old one for a fixed overlap period while tags made with it drain out, then delete the old key. If you suspect a leak, skip the overlap and revoke the old key at once.</p>
+
+      <h2>The HMAC key in provably fair games</h2>
+      <p>The same rules apply in a less obvious place. In the usual provably fair scheme the game result is HMAC-SHA256 with the server seed as the key and your client seed and the nonce as the message. The server seed is the HMAC key in everything but name, so it has to be random, stay secret until it's revealed and be replaced on a schedule.</p>
+      <p>Two things are different. In most versions, before any bet the game publishes the SHA-256 hash of the server seed, a commitment that fixes the key without revealing it. And when the seed is rotated, the old key is published rather than destroyed, so you can rerun HMAC over every bet it signed and confirm each result. How the seed pair, the commitment and the reveal fit together is on our <a href="../provably-fair-seed/">provably fair seed</a> page, and you can recompute a revealed bet in the <a href="../provably-fair-calculator/">provably fair calculator</a>.</p>
+      <p>A strong key proves the results weren't changed after you bet. It doesn't change the odds. The game's payouts are set so that the house keeps a share of every bet on average, and your expected result is a loss whichever seed is in use.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>HMAC key questions</h2>
+      <h3>What is an HMAC key?</h3>
+      <p>An HMAC key is the secret, shared by sender and receiver, that HMAC mixes into a hash function such as SHA-256 to produce an authentication tag. Anyone with the key can create and check tags, so it has to be random, long enough and kept away from everyone who shouldn't sign.</p>
+      <h3>How long should an HMAC key be?</h3>
+      <p>At least the length of the hash output: 32 bytes for HMAC-SHA256, 48 for HMAC-SHA384 and 64 for HMAC-SHA512. RFC 2104 strongly discourages shorter keys, NIST's draft SP 800-224 sets an absolute floor of 128 bits, and keys longer than the hash block size are hashed down before use, so they add nothing.</p>
+      <h3>How do I generate an HMAC key?</h3>
+      <p>Use a cryptographically secure random generator, never Math.random or a password. openssl rand -hex 32, secrets.token_bytes(32) in Python, crypto.randomBytes(32) in Node and crypto.subtle.generateKey in the browser all give a suitable 32-byte key for HMAC-SHA256.</p>
+      <h3>Should an HMAC key be hex or Base64?</h3>
+      <p>Either works, since both are just text forms of the same bytes. A 32-byte key is 64 hex characters or 44 Base64 characters. What matters is that the signer and the verifier both decode it to bytes, or both use the text as it is.</p>
+      <h3>How often should I rotate an HMAC key?</h3>
+      <p>RFC 2104 recommends periodic refreshment but sets no interval. Pick a schedule your system can handle, put a key ID next to each tag, accept the old key for a short overlap after the switch and rotate at once if a leak is suspected.</p>
+      <p>More on hashes, seeds and verification is on the <a href="../index.html">Provably Fair Guide</a> home page.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+  var HASH = {
+    "SHA-256": { out: 32, block: 64 },
+    "SHA-384": { out: 48, block: 128 },
+    "SHA-512": { out: 64, block: 128 }
+  };
+  function toHex(b) {
+    var s = "";
+    for (var i = 0; i < b.length; i++) s += (b[i] < 16 ? "0" : "") + b[i].toString(16);
+    return s;
+  }
+  function toB64(b, url) {
+    var bin = "";
+    for (var i = 0; i < b.length; i++) bin += String.fromCharCode(b[i]);
+    var s = btoa(bin);
+    return url ? s.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "") : s;
+  }
+  function encodeKey(b, fmt) {
+    if (fmt === "hex") return toHex(b);
+    if (fmt === "base64") return toB64(b, false);
+    return toB64(b, true);
+  }
+  function decodeKey(str, fmt) {
+    str = str.trim();
+    if (fmt === "hex") {
+      if (!/^([0-9a-fA-F]{2})*$/.test(str)) throw new Error("not hex: use pairs of 0-9 and a-f");
+      var out = new Uint8Array(str.length / 2);
+      for (var i = 0; i < out.length; i++) out[i] = parseInt(str.substr(i * 2, 2), 16);
+      return out;
+    }
+    var s = str.replace(/-/g, "+").replace(/_/g, "/");
+    if (!/^[A-Za-z0-9+\/]*={0,2}$/.test(s) || s.replace(/=+$/, "").length % 4 === 1) throw new Error("not valid base64");
+    while (s.length % 4) s += "=";
+    var bin = atob(s), b = new Uint8Array(bin.length);
+    for (var j = 0; j < bin.length; j++) b[j] = bin.charCodeAt(j);
+    return b;
+  }
+  async function generateKey(hash, bytes) {
+    var key = await crypto.subtle.generateKey({ name: "HMAC", hash: hash, length: bytes * 8 }, true, ["sign", "verify"]);
+    return new Uint8Array(await crypto.subtle.exportKey("raw", key));
+  }
+  async function tagWith(raw, hash, text) {
+    var key = await crypto.subtle.importKey("raw", raw, { name: "HMAC", hash: hash }, false, ["sign"]);
+    return new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(text)));
+  }
+  function judge(len, hash) {
+    var h = HASH[hash];
+    if (len < 16) return { ok: false, text: len + " bytes is below the 128-bit floor in NIST's draft SP 800-224 and shorter than the " + h.out + "-byte length RFC 2104 recommends." };
+    if (len < h.out) return { ok: false, text: len + " bytes clears 128 bits but is shorter than the " + h.out + "-byte " + hash + " output, which RFC 2104 strongly discourages." };
+    if (len > h.block) return { ok: true, text: len + " bytes is longer than the " + h.block + "-byte block, so HMAC hashes it down to " + h.out + " bytes first. It works, but it adds nothing." };
+    return { ok: true, text: len + " bytes matches or beats the " + h.out + "-byte floor RFC 2104 recommends for HMAC-" + hash.replace("-", "") + "." };
+  }
+
+    var kf = document.getElementById("keyform"), ko = document.getElementById("keyout");
+    var cf = document.getElementById("checkform"), co = document.getElementById("checkout");
+    function row(dl, t, d, cls) {
+      var dt = document.createElement("dt"), dd = document.createElement("dd");
+      dt.textContent = t; dd.textContent = d;
+      if (cls) dd.className = cls;
+      dl.appendChild(dt); dl.appendChild(dd);
+    }
+    async function gen() {
+      ko.textContent = "";
+      if (!window.crypto || !crypto.subtle) { row(ko, "Not available", "This browser has no Web Crypto. Open the page over HTTPS in a current browser.", "bad"); return; }
+      var hash = kf.hash.value, fmt = kf.fmt.value, n = parseInt(kf.len.value, 10);
+      if (!(n >= 16 && n <= 128)) { row(ko, "Length", "Pick a length from 16 to 128 bytes.", "bad"); return; }
+      var raw = await generateKey(hash, n);
+      var s = encodeKey(raw, fmt);
+      row(ko, "Key (" + n + " bytes, " + fmt + ", " + s.length + " characters)", s);
+      var j = judge(raw.length, hash);
+      row(ko, "Length check", j.text, j.ok ? "ok" : "bad");
+      var tag = await tagWith(raw, hash, "test");
+      row(ko, "HMAC-" + hash.replace("-", "") + " of \"test\" with this key", toHex(tag));
+    }
+    function check() {
+      co.textContent = "";
+      var raw;
+      try { raw = decodeKey(cf.key.value, cf.fmt.value); }
+      catch (e) { row(co, "Can't read the key", e.message, "bad"); return; }
+      row(co, "Decoded length", raw.length + " bytes (" + raw.length * 8 + " bits)");
+      var j = judge(raw.length, cf.hash.value);
+      row(co, "Verdict", j.text, j.ok ? "ok" : "bad");
+    }
+    kf.addEventListener("submit", function (e) { e.preventDefault(); gen(); });
+    cf.addEventListener("submit", function (e) { e.preventDefault(); check(); });
+    gen(); check();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gambling vs Investing: The Expected Value Difference</title>
+  <meta name="description" content="Gambling vs investing comes down to the sign of expected value. Compare a casino game's house edge with a broad stock index, and run both in a simulator.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/gambling-vs-investing/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Gambling vs Investing: The Expected Value Difference">
+  <meta property="og:description" content="Gambling vs investing comes down to the sign of expected value. Compare a casino game's house edge with a broad stock index, and run both in a simulator.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/gambling-vs-investing/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/gambling-vs-investing/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/gambling-vs-investing/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Gambling vs Investing: The Expected Value Difference",
+        "description": "Gambling vs investing comes down to the sign of expected value. Compare a casino game's house edge with a broad stock index, and run both in a simulator.",
+        "datePublished": "2026-12-25",
+        "dateModified": "2026-12-25",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/gambling-vs-investing/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/gambling-vs-investing/",
+        "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+        "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is gambling the same as investing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Both put money at risk, but a casino game is built with a negative expected value, so the house edge is taken from every bet and the expected loss grows with every round. A broad stock index has had a positive long-run return because companies earn profits and pay dividends, although it can fall hard in any single year and past returns guarantee nothing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is crypto considered gambling?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on how you use it, and legal definitions vary from country to country. Mathematically, a coin with no cash flows only returns what the next buyer pays, and frequent trading pays a fee on every trade, which works like a house edge. A 2021 study also linked problem gambling scores to how intensely people trade crypto."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is crypto trading like gambling?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Short-term crypto trading shares a lot with gambling, from fast results and high volatility to a fixed cost on every trade. With a fee of 0.5% per trade and a flat price, 100 round trips leave about 36.7% of the starting money. Leverage adds the chance of losing the whole position in one move."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a betting strategy turn gambling into investing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A betting system changes how wins and losses are spread over a session, not the expected value of each bet. On a European roulette wheel every even-money bet loses 1/37, or about 2.70%, of the stake on average, whatever sequence of bet sizes you use."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../provably-fair-calculator/">Provably fair calculator</a>
+        <a href="../crash-game-algorithm/">Crash game algorithm</a>
+        <a href="../provably-fair-games/">Provably fair games</a>
+        <span aria-current="page">Gambling vs investing</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 25 December 2026</p>
+      <h1>Gambling vs Investing: The Expected Value Difference</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Gambling vs investing: a falling cyan line of chips beside a rising violet curve on a dark grid">
+      <p class="lead">Gambling vs investing comes down to the sign of the expected value. A casino game is designed so that every bet loses a fixed share on average, while a broad stock market has historically paid a positive return over long periods, with deep drops along the way and no promise that the past will repeat.</p>
+      <p>Below we set the house edge of a roulette bet against the long-run record of a world stock index, then look at how far each swings in the short run, what time does to each, and where crypto trading fits. Everything here is arithmetic and history, not investment advice. We don't recommend any asset, fund or coin.</p>
+
+      <h2>Expected value: the sign that separates them</h2>
+      <p>Take an even-money bet on red at a European roulette wheel. There are 37 pockets and 18 of them are red, so a $10 bet wins $10 with probability 18/37 and loses $10 with probability 19/37. The expected result is 10 × (18 − 19) / 37 = −$0.27 per bet, a house edge of 1/37, or 2.70%. That figure is fixed by the wheel. It doesn't care how long you sit, what came up last or how you size your bets.</p>
+      <p>The edge is charged on what you bet, not on what you bring. Play $10 a spin for 1,000 spins and you've wagered $10,000, so the expected loss is $270.27, more than a quarter of a $1,000 bankroll, in one long evening. Other games only change the rate. Our <a href="../dice-odds-calculator/">dice odds calculator</a> shows a 1% edge eating the same way, more slowly, and the worked paytable in our <a href="../keno/">keno game guide</a> leaves an edge between 22.82% and 28.65%.</p>
+      <p>For the investing side we need a yardstick with a public record. The MSCI World index tracks 1,249 large and mid-sized companies across 23 developed markets. According to the <a href="https://www.msci.com/documents/10199/178e6643-6ae6-47b9-82be-e1fc565ededb">MSCI World factsheet</a>, its gross return in US dollars compounded at 8.87% a year from 31 December 1987 to 30 November 2026. Gross means dividends are reinvested and nothing is taken off for fund fees or taxes. MSCI itself warns that past performance is no guarantee of future performance.</p>
+      <p>There is a reason that number is positive. Companies in the index sell things, earn profits and pay part of them out, and the shareholder owns a slice of that. A roulette bet owns nothing. The only cash flow is the payout table, and the table is set below fair odds.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>Variance: why a short run can fool you</h2>
+      <p>Expected value describes the average over many tries. In a short session, luck is far bigger than the edge, which is why a night at the table can feel like a smart trade. We calculated the exact binomial odds for repeated $10 bets on red:</p>
+      <table>
+        <thead><tr><th>Bets on red</th><th>Expected result</th><th>Chance you're ahead</th><th>Chance you're behind</th></tr></thead>
+        <tbody>
+          <tr><td>10</td><td>−$2.70</td><td>34.4%</td><td>41.1%</td></tr>
+          <tr><td>100</td><td>−$27.03</td><td>35.5%</td><td>56.8%</td></tr>
+          <tr><td>1,000</td><td>−$270.27</td><td>18.8%</td><td>79.5%</td></tr>
+          <tr><td>10,000</td><td>−$2,702.70</td><td>0.3%</td><td>99.6%</td></tr>
+        </tbody>
+      </table>
+      <p>With an even number of bets you can also end exactly level, which is why the two right-hand columns don't add up to 100%. After 10 bets a third of players are up. After 10,000, almost nobody is.</p>
+      <p>Stocks swing too. Over the 10 years to 30 November 2026, MSCI World's annualized standard deviation was 14.92%. The largest drawdown on the factsheet is 57.46%, from 31 October 2007 to 9 March 2009. In the 14 calendar years from 2012 to 2025 it lost money in three: 2015 (−0.32%), 2018 (−8.20%) and 2022 (−17.73%), and its best year was 2019 at +28.40%. So over a single year both sides can lose money. The gap opens as the clock runs.</p>
+
+      <h2>What time does to each side</h2>
+      <p>Over n bets the expected loss grows in step with n, while the typical swing around it grows only with the square root of n. A hundred times more bets means a hundred times the expected loss but only ten times the spread, so the loss becomes the most likely outcome and then a near-certain one. No betting system escapes this, as the <a href="../mines-strategy/">Mines strategy breakdown</a> shows for click patterns and cash-out rules.</p>
+      <p>A positive expectation runs the same mechanism in reverse. Compounding at 8.87% a year, $1,000 grows to $2,339.28 after 10 years, $5,472.23 after 20 and $12,801.08 after 30. That's a calculation on a past average, not a forecast.</p>
+      <p>To see how the swings interact with time, we built a deliberately simple model: yearly returns drawn at random around the 8.87% yearly rate with the 14.92% spread. In that model the chance of ending below your starting amount is:</p>
+      <table>
+        <thead><tr><th>Holding period</th><th>Chance of a loss in the model</th></tr></thead>
+        <tbody>
+          <tr><td>1 year</td><td>28.5%</td></tr>
+          <tr><td>5 years</td><td>10.1%</td></tr>
+          <tr><td>10 years</td><td>3.6%</td></tr>
+          <tr><td>20 years</td><td>0.5%</td></tr>
+        </tbody>
+      </table>
+      <p>Treat the long-horizon figures with care. Real markets have crashes that a bell curve underrates, like the 57.46% fall above. The model shows the direction of the effect, not a safe holding period.</p>
+
+      <h2>Is crypto trading like gambling?</h2>
+      <p>Often, yes, when it means frequent short-term trades. Results arrive within minutes and prices jump around, much like spins at a table, and every trade carries a cost. Say an app charges 0.5% per trade, buying and selling included. If the price ends exactly where it started, 100 round trips (200 trades) leave 0.995<sup>200</sup> ≈ 36.7% of your money. The fee does the job of the house edge, and like the edge it's charged on turnover.</p>
+      <p>Researchers see the overlap in behaviour too. A <a href="https://doi.org/10.1016/j.addbeh.2021.107021">2021 study in Addictive Behaviors</a> surveyed 543 people who bet on sports, traded crypto, or both, at least monthly. Problem gambling scores were significantly related to how much time, how many trades and how much money people put into crypto trading.</p>
+      <h3>Is investing in crypto gambling?</h3>
+      <p>The honest answer turns on what you can say about the expected value. A share's long-run return rests on company profits and dividends. A coin with no cash flow only pays what the next buyer is willing to give for it, so there's no earnings stream to anchor a positive expectation. That doesn't mean the price must fall, but it makes the outcome closer to a bet on other people's future demand. Leverage pushes it further toward gambling, because one sharp move can close the whole position.</p>
+      <h3>Is crypto considered gambling?</h3>
+      <p>Legal definitions vary from country to country, and some people call crypto basically gambling while others see it as a new asset class. A more useful test is your own behaviour. If you trade many times a day, can't state why the expected value is positive, and top up after losses, the math and the psychology look like a casino session. If you're curious how crypto casinos themselves differ from regular ones, see our guide to <a href="../crypto-gambling/">crypto gambling</a>.</p>
+
+      <h2>Run both side by side</h2>
+      <p>This simulator plays an even-money game with the house edge you choose, and grows the same starting amount in a market model with the return and spread you choose. Each side runs 2,000 random paths. The defaults are the roulette bet and the MSCI World figures above. The market side is a toy model built on past averages and can't predict anything.</p>
+      <form class="calc" id="simform">
+        <label>Starting amount, $
+          <input name="start" type="number" min="10" step="1" value="1000" inputmode="numeric">
+        </label>
+        <label>Bet per round, $
+          <input name="stake" type="number" min="1" step="1" value="10" inputmode="numeric">
+        </label>
+        <label>Rounds played
+          <input name="rounds" type="number" min="1" max="20000" step="1" value="1000" inputmode="numeric">
+        </label>
+        <label>House edge, %
+          <input name="edge" type="number" min="0" max="50" step="0.01" value="2.70" inputmode="decimal">
+        </label>
+        <label>Years invested
+          <input name="years" type="number" min="1" max="50" step="1" value="20" inputmode="numeric">
+        </label>
+        <label>Average yearly return, %
+          <input name="ret" type="number" min="-20" max="30" step="0.01" value="8.87" inputmode="decimal">
+        </label>
+        <label>Yearly spread (std dev), %
+          <input name="vol" type="number" min="0" max="80" step="0.01" value="14.92" inputmode="decimal">
+        </label>
+        <button type="submit">Run simulation</button>
+      </form>
+      <dl class="out" id="simout" aria-live="polite">
+        <dt>Waiting</dt>
+        <dd>Press the button to run 2,000 paths on each side.</dd>
+      </dl>
+      <p>With the defaults, about 79% of game paths end below $1,000 and the average lands near $734, close to the exact expected $729.73 (a few players run out of money early, which nudges the average). The market side ends with a median near $5,470 and well under 1% of paths below the start. Set the house edge to 0 and the game's average sits at $1,000, yet about half the players still end behind. A fair game spreads money around without growing it.</p>
+      <p>Provably fair games let you check that a result wasn't altered after you bet. As <a href="../how-provably-fair-works/">how provably fair works</a> explains, that proves honesty, not profitability. The house edge is still in the paytable.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Questions people ask</h2>
+      <h3>Is gambling the same as investing?</h3>
+      <p>No. Both put money at risk, but a casino game is built with a negative expected value, so the house edge is taken from every bet and the expected loss grows with every round. A broad stock index has had a positive long-run return because companies earn profits and pay dividends, although it can fall hard in any single year and past returns guarantee nothing.</p>
+      <h3>Is crypto considered gambling?</h3>
+      <p>It depends on how you use it, and legal definitions vary from country to country. Mathematically, a coin with no cash flows only returns what the next buyer pays, and frequent trading pays a fee on every trade, which works like a house edge. A 2021 study also linked problem gambling scores to how intensely people trade crypto.</p>
+      <h3>Is crypto trading like gambling?</h3>
+      <p>Short-term crypto trading shares a lot with gambling, from fast results and high volatility to a fixed cost on every trade. With a fee of 0.5% per trade and a flat price, 100 round trips leave about 36.7% of the starting money. Leverage adds the chance of losing the whole position in one move.</p>
+      <h3>Can a betting strategy turn gambling into investing?</h3>
+      <p>No. A betting system changes how wins and losses are spread over a session, not the expected value of each bet. On a European roulette wheel every even-money bet loses 1/37, or about 2.70%, of the stake on average, whatever sequence of bet sizes you use.</p>
+
+      <p class="note">This page explains probability and historical data. It isn't financial or investment advice, and it doesn't suggest buying or selling any asset. Investments can lose value, and past returns don't predict future ones. For more on the math behind casino games, go back to the <a href="../index.html">Provably Fair Guide</a> home page.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+    function gauss(rnd){var u=0,v=0;while(u===0)u=rnd();v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+    function stats(arr,start){arr.sort(function(a,b){return a-b;});var n=arr.length,s=0,below=0;for(var i=0;i<n;i++){s+=arr[i];if(arr[i]<start)below++;}
+      var q=function(p){return arr[Math.min(n-1,Math.floor(p*n))];};return{mean:s/n,p5:q(0.05),median:q(0.5),p95:q(0.95),below:below/n};}
+    function simGame(start,stake,rounds,edgePct,paths,seed){var rnd=mulberry32(seed),p=(1-edgePct/100)/2,out=[],bust=0;
+      for(var k=0;k<paths;k++){var b=start;for(var i=0;i<rounds;i++){if(b<stake){bust++;break;}b+=rnd()<p?stake:-stake;}out.push(b);}
+      var st=stats(out,start);st.bust=bust/paths;return st;}
+    function simMarket(start,years,retPct,volPct,paths,seed){var rnd=mulberry32(seed),mu=Math.log(1+retPct/100),sg=volPct/100,out=[];
+      for(var k=0;k<paths;k++){var lr=0;for(var y=0;y<years;y++)lr+=mu+sg*gauss(rnd);out.push(start*Math.exp(lr));}return stats(out,start);}
+
+    var form = document.getElementById('simform');
+    var out = document.getElementById('simout');
+    function money(x){return '$' + x.toLocaleString('en-CA', {maximumFractionDigits: 0});}
+    function pct(x){return (x * 100).toFixed(1) + '%';}
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = form.elements;
+      var start = +f.start.value, stake = +f.stake.value, rounds = Math.floor(+f.rounds.value);
+      var edge = +f.edge.value, years = Math.floor(+f.years.value), ret = +f.ret.value, vol = +f.vol.value;
+      if (!(start > 0 && stake > 0 && rounds >= 1 && rounds <= 20000 && edge >= 0 && edge <= 50 && years >= 1 && years <= 50 && ret > -100 && vol >= 0)) {
+        out.innerHTML = '<dt>Check the inputs</dt><dd>Use positive amounts, 1 to 20,000 rounds, an edge from 0 to 50% and 1 to 50 years.</dd>';
+        return;
+      }
+      var seed = (Date.now() & 0x7fffffff);
+      var g = simGame(start, stake, rounds, edge, 2000, seed);
+      var m = simMarket(start, years, ret, vol, 2000, seed + 1);
+      out.innerHTML =
+        '<dt>Game: ' + rounds.toLocaleString('en-CA') + ' rounds of ' + money(stake) + '</dt>' +
+        '<dd>Expected loss if every round is played: ' + money(stake * rounds * edge / 100) + '</dd>' +
+        '<dd>Average end: ' + money(g.mean) + ' · median: ' + money(g.median) + ' · middle 90%: ' + money(g.p5) + ' to ' + money(g.p95) + '</dd>' +
+        '<dd>Paths ending below the start: ' + pct(g.below) + ' · ran out of money early: ' + pct(g.bust) + '</dd>' +
+        '<dt>Market model: ' + years + ' years</dt>' +
+        '<dd>Average end: ' + money(m.mean) + ' · median: ' + money(m.median) + ' · middle 90%: ' + money(m.p5) + ' to ' + money(m.p95) + '</dd>' +
+        '<dd>Paths ending below the start: ' + pct(m.below) + '</dd>';
+    });
+  })();
+  </script>
+</body>
+</html>

@@ -36,6 +36,10 @@ The script builds a three-link demo chain and checks the 0.99 bound for every ca
 
 A crypto casino is legit when its licence shows up as current on the regulator's own register under the same company and number the site gives you, and when it pays a small test withdrawal to your wallet. A footer seal, a company registration number or a provably fair badge is only a claim until you check it.
 
+## Is provably fair legit?
+
+[Is provably fair legit?](docs/is-provably-fair-legit/index.html): what the check proves, how it can fail and a checklist.
+
 The page [Is a crypto casino legit? A 12-point check](docs/is-crypto-casino-legit/index.html) walks through the 12 checks, explains how to read a row on the Curaçao licence register and what to do when the status says Expired, and includes a browser checker for a licence row.
 
 ## Server seed, client seed, and nonce
@@ -118,6 +122,14 @@ A crypto casino takes a cryptocurrency deposit and pays a withdrawal as a new bl
 
 [Best crypto wallet for online gambling: how to choose](docs/crypto-wallet-for-gambling/index.html): key control, networks and fees, with worked fee math and an address checker that runs in the browser.
 
+## Crypto casino minimum deposit
+
+[Crypto casino minimum deposit](docs/crypto-casino-minimum-deposit/index.html): what network fees take from small deposits, with a calculator.
+
+## Gambling vs investing
+
+[Gambling vs investing](docs/gambling-vs-investing/index.html): expected value, variance and time for a casino bet and a stock index.
+
 [Crypto casino: how it works, risks and real math](docs/crypto-casino/index.html).
 
 ## Aviator
@@ -153,6 +165,10 @@ A [keno smart pick](docs/keno-smart-pick/index.html) built from hot or overdue n
 ## Keno odds
 
 [Keno odds](docs/keno-odds/index.html) lists every catch for 1 to 10 spots on a 20-of-80 draw as a percentage, a 1-in figure and an exact fraction, from 1 in 4 on a single spot to 1 in 8,911,711 for 10 of 10. The table is also a CC0 CSV ([keno-odds.csv](docs/keno-odds/keno-odds.csv)) with the Python script that builds it.
+
+## Video keno odds
+
+[Video keno odds](docs/video-keno-odds/index.html): paytables, return, variance and a paytable calculator.
 
 ## Dice odds calculator
 
@@ -200,9 +216,17 @@ SHA256 is the search name for the SHA-256 hash in [FIPS 180-4](https://doi.org/1
 
 [Python SHA256](docs/python-sha256/index.html) and [JavaScript SHA256](docs/javascript-sha256/index.html): working examples for strings, files and seed commitments. [Is SHA256 secure?](docs/is-sha256-secure/index.html) covers the published attacks and what they mean in practice.
 
+## SHA256 length
+
+[SHA256 length](docs/sha256-length/index.html): 32 bytes, 64 hex characters, the input limit and database storage.
+
 ## HMAC in Python
 
 [HMAC in Python](docs/hmac-python/index.html): hmac and hashlib examples, compare_digest and webhook checks.
+
+## HMAC key
+
+[HMAC key](docs/hmac-key/index.html): length rules from RFC 2104 and NIST, a browser key generator, storage and rotation.
 
 [How the SHA256 hash function works](docs/sha256/index.html)
 
