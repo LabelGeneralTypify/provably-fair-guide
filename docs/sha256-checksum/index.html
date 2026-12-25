@@ -197,7 +197,7 @@ other-file.iso: FAILED open or read</code></pre>
       <p>When the publisher gives you just a hash on a web page, you don't need a SHA256SUMS file. Pipe one line into check mode, with two spaces between the hash and the name:</p>
       <pre><code>$ echo "37ccfa04c32cb51435bca456330df9718e37123407d9432a9a15e15c1be6fb71  seed-hashes.txt" | sha256sum -c
 seed-hashes.txt: OK</code></pre>
-      <p>The binary and text flags make no difference on GNU systems, so a line with <code>*</code> before the name checks the same way. <code>sha256sum --tag</code> prints the BSD layout, <code>SHA256 (seed-hashes.txt) = 37cc…</code>, which names the algorithm and is handy when a list mixes hash types. For hashing strings and seeds in the terminal, PowerShell one-liners and more, see our SHA256 command line guide.</p>
+      <p>The binary and text flags make no difference on GNU systems, so a line with <code>*</code> before the name checks the same way. <code>sha256sum --tag</code> prints the BSD layout, <code>SHA256 (seed-hashes.txt) = 37cc…</code>, which names the algorithm and is handy when a list mixes hash types. For hashing strings and seeds in the terminal, PowerShell one-liners and more, see our <a href="../sha256-command-line/">SHA256 command line guide</a>.</p>
 
       <h2>Verifying a published list of seed hashes</h2>
       <p>Provably fair games rest on a commitment: the site publishes the SHA-256 hash of a server seed before you play and reveals the seed afterwards, so you can confirm it wasn't swapped. A site can also commit to a whole batch at once by publishing a list of upcoming seed hashes, plus a single checksum of the list file. That gives you two separate checks, and our three-line demo list shows both.</p>

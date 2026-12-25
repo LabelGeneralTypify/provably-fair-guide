@@ -122,6 +122,10 @@ A crypto casino takes a cryptocurrency deposit and pays a withdrawal as a new bl
 
 [Best crypto wallet for online gambling: how to choose](docs/crypto-wallet-for-gambling/index.html): key control, networks and fees, with worked fee math and an address checker that runs in the browser.
 
+## Apuestas con criptomonedas
+
+[Apuestas con criptomonedas](docs/es/apuestas-con-criptomonedas/index.html): momios, comisiones de red y una calculadora en pesos.
+
 ## Crypto casino minimum deposit
 
 [Crypto casino minimum deposit](docs/crypto-casino-minimum-deposit/index.html): what network fees take from small deposits, with a calculator.
@@ -151,6 +155,10 @@ An [aviator game](docs/aviator-game/index.html) guide: Spribe's multiplayer cras
 ## Aviator strategy
 
 [Aviator strategy](docs/aviator-strategy/index.html): cash-out systems and martingale simulated at 97% RTP.
+
+## Aviator game odds
+
+[Aviator game odds](docs/aviator-game-odds/index.html): the chance to reach every multiplier from 1.01x to 10,000x, with a calculator.
 
 [Aviator en español](docs/es/aviator/index.html) is the same plane game in Spanish.
 
@@ -220,6 +228,10 @@ SHA256 is the search name for the SHA-256 hash in [FIPS 180-4](https://doi.org/1
 
 [SHA256 length](docs/sha256-length/index.html): 32 bytes, 64 hex characters, the input limit and database storage.
 
+## SHA256 command line
+
+[SHA256 command line](docs/sha256-command-line/index.html): strings, files and folders on Linux, macOS and PowerShell.
+
 ## HMAC in Python
 
 [HMAC in Python](docs/hmac-python/index.html): hmac and hashlib examples, compare_digest and webhook checks.
@@ -227,6 +239,10 @@ SHA256 is the search name for the SHA-256 hash in [FIPS 180-4](https://doi.org/1
 ## HMAC key
 
 [HMAC key](docs/hmac-key/index.html): length rules from RFC 2104 and NIST, a browser key generator, storage and rotation.
+
+## HMAC vs hash
+
+[HMAC vs hash](docs/hmac-vs-hash/index.html): what each one proves and why sha256(key+msg) can be forged.
 
 [How the SHA256 hash function works](docs/sha256/index.html)
 

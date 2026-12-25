@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SHA256 Command Line: Linux, macOS and PowerShell</title>
+  <meta name="description" content="SHA256 command line guide: hash strings, files and folders on Linux, macOS and PowerShell, avoid the echo newline trap, run HMAC and check a server seed.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/sha256-command-line/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="SHA256 Command Line: Linux, macOS and PowerShell">
+  <meta property="og:description" content="SHA256 command line guide: hash strings, files and folders on Linux, macOS and PowerShell, avoid the echo newline trap, run HMAC and check a server seed.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/sha256-command-line/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/sha256-command-line/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/sha256-command-line/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <style>
+    form.calc select {
+      display: block;
+      width: 100%;
+      margin-top: 0.3rem;
+      font: 0.92rem/1.4 "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 0.45rem 0.55rem;
+    }
+    td code, dl.out dd { word-break: break-all; }
+    #cmdline { white-space: pre-wrap; word-break: break-all; min-height: 3rem; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "SHA256 Command Line: Linux, macOS and PowerShell",
+      "description": "SHA256 command line guide: hash strings, files and folders on Linux, macOS and PowerShell, avoid the echo newline trap, run HMAC and check a server seed.",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "en-CA",
+      "image": "https://labelgeneraltypify.github.io/provably-fair-guide/sha256-command-line/cover.webp",
+      "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/sha256-command-line/",
+      "author": {
+        "@type": "Organization",
+        "name": "Provably Fair Guide"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Provably Fair Guide"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "SHA256 command builder",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CAD"
+      },
+      "url": "https://labelgeneraltypify.github.io/provably-fair-guide/sha256-command-line/",
+      "description": "Turns a string into a ready SHA-256 or HMAC-SHA256 command for Linux, macOS, OpenSSL or PowerShell, shows the hash it should print and explains a hash that came out different. Runs locally in the browser."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I get the SHA256 of a string on the Linux command line?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run printf '%s' 'your text' | sha256sum. The hash is the 64 characters before the dash. Plain echo adds a newline to the text and gives a different hash, so use printf, or echo -n in bash."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the SHA256 command in PowerShell?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For a file, run Get-FileHash followed by the path; SHA256 is the default algorithm. There is no ready-made cmdlet for a string, so convert the text to UTF-8 bytes and pass them to the .NET SHA256 class."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I run SHA256 on a Mac?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open Terminal and run shasum -a 256 followed by the file name, or pipe a string into it with printf. Don't leave out -a 256, because shasum on its own prints a SHA-1 hash of 40 characters."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does echo give a different SHA256 hash?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "echo ends its output with a newline, and that extra byte is hashed along with your text. For the word hello, the hash starts with 5891b5b5 with the newline and 2cf24dba without it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I check a list with sha256sum -c?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Save the list as lines holding a hash, two spaces and a file name, then run sha256sum -c followed by the name of the list from the folder the names refer to. Each file gets OK or FAILED, and the exit status is 0 only if every file matched."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../provably-fair-calculator/">Provably fair calculator</a>
+        <a href="../sha256/">SHA256</a>
+        <a href="../hmac-sha256/">HMAC SHA256</a>
+        <span aria-current="page">SHA256 command line</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 25 December 2026</p>
+      <h1>SHA256 on the Command Line: Linux, macOS and PowerShell</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="SHA256 command line: a terminal window turning one short line of input into a grid of hash blocks">
+      <p class="lead">To get a SHA256 hash on the command line, run <code>sha256sum file</code> on Linux, <code>shasum -a 256 file</code> on macOS or <code>Get-FileHash file</code> in PowerShell. To hash a string on Linux or macOS, pipe it in with <code>printf '%s' 'text'</code> rather than <code>echo</code>, which adds a newline and changes the result.</p>
+
+      <table>
+        <caption>SHA256 commands by system</caption>
+        <thead>
+          <tr><th>System</th><th>File</th><th>String</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Linux</td><td><code>sha256sum f.txt</code></td><td><code>printf '%s' 'hello' | sha256sum</code></td></tr>
+          <tr><td>macOS</td><td><code>shasum -a 256 f.txt</code></td><td><code>printf '%s' 'hello' | shasum -a 256</code></td></tr>
+          <tr><td>OpenSSL</td><td><code>openssl dgst -sha256 f.txt</code></td><td><code>printf '%s' 'hello' | openssl dgst -sha256</code></td></tr>
+          <tr><td>PowerShell</td><td><code>Get-FileHash f.txt</code></td><td>Three lines of .NET, shown below</td></tr>
+          <tr><td>Windows cmd</td><td><code>certutil -hashfile f.txt SHA256</code></td><td>Files only</td></tr>
+        </tbody>
+      </table>
+      <p>If you only need to compare a download with the hash on its website, our guide to <a href="../sha256-checksum/">verifying a SHA256 checksum</a> is the shorter route. This one is about strings, scripts and keyed hashes.</p>
+
+      <h2>Build a SHA256 command for your string</h2>
+      <p>Type a string, choose your system and copy the command, with quotes and special characters already escaped. Underneath is the hash the command should print. If your terminal gave you something else, paste that hash in the last box and the tool will test it against the usual slips, such as a stray newline or UTF-16 text. Everything runs in your browser.</p>
+      <form id="cmdform" class="calc">
+        <label>String to hash
+          <input name="text" value="hello" autocomplete="off" spellcheck="false">
+        </label>
+        <label>System
+          <select name="os">
+            <option value="linux" selected>Linux (sha256sum)</option>
+            <option value="macos">macOS (shasum)</option>
+            <option value="openssl">OpenSSL on Linux or macOS</option>
+            <option value="powershell">Windows PowerShell 5.1 or PowerShell 7</option>
+          </select>
+        </label>
+        <label>HMAC key (optional)
+          <input name="key" autocomplete="off" spellcheck="false">
+          <span class="hint">Leave it empty for a plain SHA-256. With a key, Linux and macOS commands use openssl.</span>
+        </label>
+        <label>Key format
+          <select name="keyfmt">
+            <option value="text" selected>Text: use the characters as typed</option>
+            <option value="hex">Hex: use the bytes the hex stands for</option>
+          </select>
+        </label>
+        <label>Hash your terminal printed (optional)
+          <input name="got" autocomplete="off" spellcheck="false" placeholder="64 hex characters">
+        </label>
+        <button type="button" id="cmdcopy">Copy command</button>
+      </form>
+      <pre><code id="cmdline">printf '%s' 'hello' | sha256sum</code></pre>
+      <dl class="out" id="cmdout" aria-live="polite">
+        <dt>Expected SHA-256</dt>
+        <dd>2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824</dd>
+      </dl>
+      <noscript><p>The command builder needs JavaScript. The commands in the rest of this guide work without it.</p></noscript>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>Hashing a string on Linux and macOS: printf or echo</h2>
+      <p>SHA-256 works on bytes, so it sees characters you don't. Plain <code>echo</code> ends its output with a newline, and that byte gets hashed too:</p>
+      <pre><code>$ printf '%s' 'hello' | sha256sum
+2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824  -
+
+$ echo 'hello' | sha256sum
+5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03  -</code></pre>
+      <p>The dash at the end stands for standard input, where a file name would normally go. Add <code>| cut -c1-64</code> to keep just the hash.</p>
+      <p>Many answers suggest <code>echo -n</code>, which drops the newline. It works in bash and in the zsh that macOS opens by default, but a macOS script that starts with <code>#!/bin/sh</code> prints the <code>-n</code> as text:</p>
+      <pre><code>$ /bin/sh -c "echo -n hello | shasum -a 256"
+1428360b4af98bce66b16e40727110404148c47890a27e4a7e5972a2850686fa  -</code></pre>
+      <p>That's the hash of <code>-n hello</code> plus a newline. <code>printf '%s'</code> behaves the same in every shell. Keep the <code>'%s'</code>, because a bare <code>printf '100% fair'</code> treats the percent sign as a formatting code and hashes something else. Use single quotes around the text as well, since double quotes let the shell expand <code>$</code> and backticks.</p>
+      <p>When a hash of a short string looks wrong, the wrong value itself usually tells you what happened. These are the hashes of <code>hello</code> after the most common slips:</p>
+      <table>
+        <caption>What was really hashed instead of hello</caption>
+        <thead>
+          <tr><th>Hash starts with</th><th>Bytes that were hashed</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>2cf24dba</code></td><td>hello, the correct result</td></tr>
+          <tr><td><code>5891b5b5</code></td><td>hello and a newline (plain echo)</td></tr>
+          <tr><td><code>cd2eca35</code></td><td>hello and a Windows line ending, CR LF</td></tr>
+          <tr><td><code>06e44dc1</code></td><td>hello in UTF-16, two bytes per letter</td></tr>
+          <tr><td><code>5aa762ae</code></td><td>"hello" with the quotes included</td></tr>
+          <tr><td><code>e3b0c442</code></td><td>Nothing at all: the input was empty</td></tr>
+        </tbody>
+      </table>
+      <p>On a Mac, <code>shasum</code> without <code>-a 256</code> gives you SHA-1, which is easy to spot because it has 40 characters instead of <a href="../sha256-length/">the 64 a SHA-256 hash always has</a>. Recent macOS versions also include a <code>sha256sum</code> command that prints the same format as the Linux one, but <code>shasum -a 256</code> is the safer choice for a script that has to run on older Macs.</p>
+
+      <h2>PowerShell SHA256 for files and strings</h2>
+      <p><code>Get-FileHash</code> uses SHA256 unless you name another algorithm, and prints the hash in capitals. Take the <code>Hash</code> property when a script needs the bare value:</p>
+      <pre><code>(Get-FileHash .\f.txt).Hash.ToLower()</code></pre>
+      <p>PowerShell has no cmdlet that hashes a string. <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash">Microsoft's Get-FileHash page</a> suggests writing the text to a memory stream first; calling the .NET class directly is shorter and works in both Windows PowerShell 5.1 and PowerShell 7:</p>
+      <pre><code>$b = [Text.Encoding]::UTF8.GetBytes('hello')
+$h = [Security.Cryptography.SHA256]::Create().ComputeHash($b)
+[BitConverter]::ToString($h).Replace('-','').ToLower()</code></pre>
+      <p>The result should be the same <code>2cf24dba…938b9824</code> you get on Linux. The part to watch is <code>UTF8</code>. In .NET, <code>[Text.Encoding]::Unicode</code> means UTF-16, which stores <code>hello</code> as ten bytes instead of five and leads to the <code>06e44dc1</code> hash in the table above.</p>
+      <p>The same encoding problem catches people who save the string to a file first. In Windows PowerShell 5.1, <code>'hello' &gt; s.txt</code> writes UTF-16 with a byte-order mark and a line ending, so the file's hash has nothing to do with the hash of the word. PowerShell 7 writes UTF-8 but still adds the line ending. To get a file with exactly your text in it, write it through .NET:</p>
+      <pre><code>[IO.File]::WriteAllText("$PWD\s.txt", 'hello')
+certutil -hashfile s.txt SHA256</code></pre>
+      <p>That is also the way to use <code>certutil</code> on a string, since it only reads files. Always put <code>SHA256</code> at the end, because the algorithm name is optional and certutil can also produce MD5, SHA1 and other hashes.</p>
+
+      <h2>Hash a folder and check it later with -c</h2>
+      <p><code>sha256sum</code> refuses a folder with the message "Is a directory". What you can do is hash every file inside it and keep the list. Run this from inside the folder, and save the list outside it so it doesn't end up hashing itself:</p>
+      <pre><code>$ find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum &gt; ../folder.sha256
+$ cat ../folder.sha256
+2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806  ./a.txt
+f6936912184481f5edd4c304ce27c5a1a827804fc7f329f43d273b8621870776  ./c d.txt
+27dd8ed44a83ff94d557f9fd0412ed5a8cbca69ea04922d88c01184a07300a5a  ./src/b.txt</code></pre>
+      <p>The <code>-print0</code>, <code>-z</code> and <code>-0</code> options keep file names with spaces in one piece, and <code>LC_ALL=C</code> fixes the sort order so two computers list the files the same way. On a Mac, swap in <code>shasum -a 256</code>; the list comes out identical. For a single fingerprint of the whole folder, hash the list itself with <code>sha256sum ../folder.sha256</code>. It changes if any file is edited, renamed, added or removed, though empty folders and file permissions aren't covered.</p>
+      <p>Later, <code>-c</code> rereads the files and compares. Here one of them has been edited:</p>
+      <pre><code>$ sha256sum -c ../folder.sha256
+./a.txt: OK
+./c d.txt: OK
+./src/b.txt: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match</code></pre>
+      <p>The exit status is 0 when everything matches and 1 when something doesn't, so a script can act on it. Add <code>--status</code> to silence the output:</p>
+      <pre><code>if sha256sum -c --status ../folder.sha256; then echo "unchanged"; else echo "something changed"; fi</code></pre>
+      <p>One gap to know about is that <code>-c</code> only looks at the files on the list. A file added since then goes unnoticed unless you build a fresh list and compare the two.</p>
+      <p>In PowerShell, <code>Get-ChildItem -Recurse -File | Get-FileHash</code> hashes every file under the current folder.</p>
+
+      <h2>HMAC-SHA256 with openssl</h2>
+      <p><code>sha256sum</code> has no option for a key. For <a href="../hmac-sha256/">HMAC-SHA256, the keyed version of the hash</a>, use <code>openssl</code>, which gives the same answer on Linux and with the version built into macOS:</p>
+      <pre><code>$ printf '%s' 'client-seed:1' | openssl dgst -sha256 -r -hmac 'server-seed'
+7cf6bf5d0d1cd9de77c4d5a0b750f71167b5606e55118f21649361383da68e33 *stdin</code></pre>
+      <p>The <code>-r</code> flag puts the hash first, as <code>sha256sum</code> does. Without it, OpenSSL 3 prints <code>SHA2-256(stdin)= </code> in front, which breaks scripts that expect a bare hash.</p>
+      <p>Decide whether your key is text or hex. A 64-character hex key can be used as 64 characters or as the 32 bytes they represent, and the two give unrelated results:</p>
+      <pre><code>$ KEY=000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+
+$ printf '%s' 'client-seed:1' | openssl dgst -sha256 -r -hmac "$KEY"
+95b430336c5d17fae7b455a1931557230f4080d40fee5df6c47fb9298982b730 *stdin
+
+$ printf '%s' 'client-seed:1' | openssl dgst -sha256 -r -mac HMAC -macopt hexkey:$KEY
+efacc0602bcda00e13aa7a15c221cc69ec6cf685a5b0f98fc9397ebf59bc18b1 *stdin</code></pre>
+      <p>The <a href="https://docs.openssl.org/3.5/man1/openssl-dgst/">OpenSSL manual</a> now recommends the newer <code>openssl mac</code> command over these options. It prints the result in capitals, and the LibreSSL that Apple ships as <code>/usr/bin/openssl</code> doesn't have it, so <code>dgst</code> remains the form that works on both systems.</p>
+      <p>In PowerShell, the matching .NET class is <code>HMACSHA256</code>:</p>
+      <pre><code>$k = [Text.Encoding]::UTF8.GetBytes('server-seed')
+$b = [Text.Encoding]::UTF8.GetBytes('client-seed:1')
+$h = [Security.Cryptography.HMACSHA256]::new($k).ComputeHash($b)
+[BitConverter]::ToString($h).Replace('-','').ToLower()</code></pre>
+      <p>A key typed into a command stays in your shell history, and other users on the same machine may see it in the process list while the command runs. That doesn't matter for a server seed that has already been revealed, but don't do it with a live API key.</p>
+
+      <h2>Check a server seed hash in the terminal</h2>
+      <p>A provably fair game shows you the SHA-256 hash of its server seed before you bet and <a href="../provably-fair-seed/">reveals the seed itself once it's retired</a>. Checking that promise takes one command: hash the revealed seed and compare it with the hash you saved. Many seeds are long hex strings, so the text-or-bytes question comes up again. This script tries both:</p>
+      <pre><code>#!/usr/bin/env bash
+# usage: ./check-seed.sh &lt;published-hash&gt; &lt;revealed-seed&gt;
+set -eu
+want=$(printf '%s' "$1" | tr 'A-F' 'a-f')
+seed=$2
+sha() { if command -v sha256sum &gt;/dev/null; then sha256sum; else shasum -a 256; fi | cut -c1-64; }
+
+if [ "$(printf '%s' "$seed" | sha)" = "$want" ]; then
+  echo "MATCH (seed hashed as text)"
+elif printf '%s' "$seed" | grep -Eq '^([0-9a-fA-F]{2})+$' &amp;&amp;
+     [ "$(printf '%s' "$seed" | xxd -r -p | sha)" = "$want" ]; then
+  echo "MATCH (seed hashed as raw bytes)"
+else
+  echo "NO MATCH"
+  exit 1
+fi</code></pre>
+      <p>Save it as <code>check-seed.sh</code> and pass it the published hash, then the seed. With our sample seed, once hashed as text and once as bytes:</p>
+      <pre><code>$ SEED=000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+
+$ bash check-seed.sh 6c86c6aac5fb24bcf5d9939cb7d7d5645ce39418f449e03b262dd4fa14b4b92b $SEED
+MATCH (seed hashed as text)
+
+$ bash check-seed.sh 630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd $SEED
+MATCH (seed hashed as raw bytes)</code></pre>
+      <p>If you saved the hash before betting, a match means the seed wasn't swapped afterwards. To go on and recompute the result, run the HMAC command above with the server seed as the key and the message format from the game's fairness page, often the client seed and nonce joined by a colon. Then turn the output into a roll or multiplier with the <a href="../provably-fair-calculator/">provably fair calculator</a>. For checking many bets at once, a short <a href="../python-sha256/">Python script with hashlib</a> is easier to maintain than shell.</p>
+      <p>None of this improves your odds. The house edge is built into the payouts, so the expected return on each bet stays negative even when every hash checks out.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>SHA256 command line questions</h2>
+      <h3>How do I get the SHA256 of a string on the Linux command line?</h3>
+      <p>Run printf '%s' 'your text' | sha256sum. The hash is the 64 characters before the dash. Plain echo adds a newline to the text and gives a different hash, so use printf, or echo -n in bash.</p>
+      <h3>What is the SHA256 command in PowerShell?</h3>
+      <p>For a file, run Get-FileHash followed by the path; SHA256 is the default algorithm. There is no ready-made cmdlet for a string, so convert the text to UTF-8 bytes and pass them to the .NET SHA256 class.</p>
+      <h3>How do I run SHA256 on a Mac?</h3>
+      <p>Open Terminal and run shasum -a 256 followed by the file name, or pipe a string into it with printf. Don't leave out -a 256, because shasum on its own prints a SHA-1 hash of 40 characters.</p>
+      <h3>Why does echo give a different SHA256 hash?</h3>
+      <p>echo ends its output with a newline, and that extra byte is hashed along with your text. For the word hello, the hash starts with 5891b5b5 with the newline and 2cf24dba without it.</p>
+      <h3>How do I check a list with sha256sum -c?</h3>
+      <p>Save the list as lines holding a hash, two spaces and a file name, then run sha256sum -c followed by the name of the list from the folder the names refer to. Each file gets OK or FAILED, and the exit status is 0 only if every file matched.</p>
+      <p>You'll find more guides to hashes, seeds and game math on the <a href="../index.html">Provably Fair Guide home page</a>.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  var ShaCli = (function () {
+    var enc = new TextEncoder();
+    function join() {
+      var parts = Array.prototype.slice.call(arguments), n = 0, at = 0;
+      parts.forEach(function (p) { n += p.length; });
+      var out = new Uint8Array(n);
+      parts.forEach(function (p) { out.set(p, at); at += p.length; });
+      return out;
+    }
+    function utf16le(s) {
+      var out = new Uint8Array(s.length * 2);
+      for (var i = 0; i < s.length; i++) {
+        out[i * 2] = s.charCodeAt(i) & 255;
+        out[i * 2 + 1] = s.charCodeAt(i) >> 8;
+      }
+      return out;
+    }
+    function hexToBytes(s) {
+      if (!s || s.length % 2 || /[^0-9a-f]/i.test(s)) return null;
+      var out = new Uint8Array(s.length / 2);
+      for (var i = 0; i < out.length; i++) out[i] = parseInt(s.substr(i * 2, 2), 16);
+      return out;
+    }
+    // Single quotes switch off every special character in both kinds of shell.
+    // POSIX shells need ' written as '\''; PowerShell wants the quote doubled,
+    // and it also treats curly single quotes as quotes.
+    function sh(s) { return "'" + s.replace(/'/g, "'\\''") + "'"; }
+    function ps(s) { return "'" + s.replace(/['\u2018\u2019\u201A\u201B]/g, "$&$&") + "'"; }
+
+    function command(os, text, key, keyHex) {
+      var bytes = function (s) { return "[Text.Encoding]::UTF8.GetBytes(" + ps(s) + ")"; };
+      if (os === "powershell") {
+        if (!key) {
+          return "$b = " + bytes(text) + "\n" +
+            "$h = [Security.Cryptography.SHA256]::Create().ComputeHash($b)\n" +
+            "[BitConverter]::ToString($h).Replace('-','').ToLower()";
+        }
+        var k = keyHex
+          ? "[byte[]](" + key.match(/../g).map(function (x) { return "0x" + x; }).join(",") + ")"
+          : bytes(key);
+        return "$k = " + k + "\n$b = " + bytes(text) + "\n" +
+          "$h = [Security.Cryptography.HMACSHA256]::new($k).ComputeHash($b)\n" +
+          "[BitConverter]::ToString($h).Replace('-','').ToLower()";
+      }
+      var pipe = "printf '%s' " + sh(text) + " | ";
+      if (key) {
+        return pipe + "openssl dgst -sha256 -r " +
+          (keyHex ? "-mac HMAC -macopt hexkey:" + key : "-hmac " + sh(key));
+      }
+      return pipe + { linux: "sha256sum", macos: "shasum -a 256", openssl: "openssl dgst -sha256 -r" }[os];
+    }
+
+    async function digest(bytes, keyBytes) {
+      var subtle = globalThis.crypto.subtle, buf;
+      if (keyBytes) {
+        var k = await subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+        buf = await subtle.sign("HMAC", k, bytes);
+      } else {
+        buf = await subtle.digest("SHA-256", bytes);
+      }
+      return Array.from(new Uint8Array(buf), function (x) { return x.toString(16).padStart(2, "0"); }).join("");
+    }
+
+    // The same text as it reaches the hash after the usual slips.
+    function slips(text) {
+      var u = enc.encode(text);
+      var list = [
+        ["a newline was added at the end, which is what plain echo does", join(u, [10])],
+        ["a Windows line ending (CR LF) was added at the end", join(u, [13, 10])],
+        ["the text was encoded as UTF-16 instead of UTF-8", utf16le(text)],
+        ["the text came from a file written with > in Windows PowerShell 5.1 (UTF-16, byte-order mark, CR LF)", join([255, 254], utf16le(text + "\r\n"))],
+        ["the file starts with a UTF-8 byte-order mark", join([239, 187, 191], u)],
+        ["double quotes were hashed as part of the text", enc.encode('"' + text + '"')],
+        ["single quotes were hashed as part of the text", enc.encode("'" + text + "'")],
+        ["there is a space at the end of the text", join(u, [32])],
+        ["echo printed -n as text, which macOS does in sh scripts", enc.encode("-n " + text + "\n")]
+      ];
+      if (text !== text.trim()) list.push(["the spaces around the text were dropped", enc.encode(text.trim())]);
+      var raw = hexToBytes(text);
+      if (raw) list.push(["the hex was turned into raw bytes before hashing", raw]);
+      return list;
+    }
+
+    async function explain(text, keyBytes, got) {
+      if (got === await digest(enc.encode(text), keyBytes)) return "ok";
+      var list = slips(text);
+      for (var i = 0; i < list.length; i++) {
+        if (got === await digest(list[i][1], keyBytes)) return list[i][0];
+      }
+      return null;
+    }
+    return { enc: enc, command: command, digest: digest, explain: explain, hexToBytes: hexToBytes };
+  })();
+  if (typeof document !== "undefined") (function () {
+    var form = document.getElementById("cmdform"), out = document.getElementById("cmdout");
+    var pre = document.getElementById("cmdline"), copy = document.getElementById("cmdcopy"), run = 0;
+    function row(dt, dd, cls) {
+      var a = document.createElement("dt"), b = document.createElement("dd");
+      a.textContent = dt; b.textContent = dd;
+      if (cls) b.className = cls;
+      out.append(a, b);
+    }
+    async function update() {
+      var id = ++run, f = form.elements;
+      var text = f.text.value, key = f.key.value, hex = f.keyfmt.value === "hex";
+      var got = (f.got.value.toLowerCase().match(/[0-9a-f]{64}/) || [])[0];
+      if (hex) key = key.trim();
+      var keyBytes = key ? (hex ? ShaCli.hexToBytes(key) : ShaCli.enc.encode(key)) : null;
+      if (key && !keyBytes) {
+        pre.textContent = "";
+        out.textContent = "";
+        row("Check the key", "A hex key needs an even number of characters, 0-9 and a-f only.", "bad");
+        return;
+      }
+      if (!(globalThis.crypto && crypto.subtle)) {
+        pre.textContent = ShaCli.command(f.os.value, text, key, hex);
+        out.textContent = "";
+        row("Expected hash", "Your browser only computes hashes on a secure (https) page.", "bad");
+        return;
+      }
+      var want = await ShaCli.digest(ShaCli.enc.encode(text), keyBytes);
+      var why = got ? await ShaCli.explain(text, keyBytes, got) : "";
+      if (id !== run) return;
+      pre.textContent = ShaCli.command(f.os.value, text, key, hex);
+      out.textContent = "";
+      row(key ? "Expected HMAC-SHA256" : "Expected SHA-256", want);
+      if (why === "ok") row("Your hash", "Match. The command hashed exactly this text.", "ok");
+      else if (why) row("Your hash", "Different, because " + why + ".", "bad");
+      else if (got) row("Your hash", "Different, and none of the common slips explains it. Check the text itself, capital letters included.", "bad");
+      else if (f.got.value.trim()) row("Your hash", "No 64-character hash found in that box.", "bad");
+    }
+    form.addEventListener("input", update);
+    form.addEventListener("submit", function (e) { e.preventDefault(); update(); });
+    copy.addEventListener("click", function () {
+      navigator.clipboard.writeText(pre.textContent).then(function () {
+        copy.textContent = "Copied";
+        setTimeout(function () { copy.textContent = "Copy command"; }, 1500);
+      });
+    });
+    update();
+  })();
+  </script>
+</body>
+</html>

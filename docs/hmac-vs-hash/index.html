@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HMAC vs Hash: Why sha256(key+msg) Is Not Enough</title>
+  <meta name="description" content="HMAC vs hash: a hash shows data is unchanged, HMAC shows who made it. Compare both live, see sha256(key+msg) forged in Python, and learn when to use each.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/hmac-vs-hash/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="HMAC vs Hash: Why sha256(key+msg) Is Not Enough">
+  <meta property="og:description" content="HMAC vs hash: a hash shows data is unchanged, HMAC shows who made it. Compare both live, see sha256(key+msg) forged in Python, and learn when to use each.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/hmac-vs-hash/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/hmac-vs-hash/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/hmac-vs-hash/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <style>
+    form.calc select {
+      display: block;
+      width: 100%;
+      margin-top: 0.3rem;
+      font: 0.92rem/1.4 "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 0.45rem 0.55rem;
+    }
+    dl.out dd { word-break: break-all; }
+    pre { overflow-x: auto; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "HMAC vs Hash: Why sha256(key+msg) Is Not Enough",
+      "description": "HMAC vs hash: a hash shows data is unchanged, HMAC shows who made it. Compare both live, see sha256(key+msg) forged in Python, and learn when to use each.",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "en-CA",
+      "image": "https://labelgeneraltypify.github.io/provably-fair-guide/hmac-vs-hash/cover.webp",
+      "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/hmac-vs-hash/",
+      "author": {
+        "@type": "Organization",
+        "name": "Provably Fair Guide"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Provably Fair Guide"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between HMAC and a hash?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A hash takes only the data, so anyone can compute it, and it tells you whether the data matches a known fingerprint. HMAC takes the data and a secret key, so only someone holding the key can create or check the result. HMAC is built from a hash function such as SHA-256, which it runs twice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is HMAC more secure than SHA-256?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They do different jobs. HMAC-SHA256 stops an attacker from forging a tag for a changed message, which plain SHA-256 was never meant to do. If you only need a fingerprint of a file and you get that fingerprint from a source you trust, SHA-256 is enough and a key would add nothing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use sha256(key + message) instead of HMAC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. With SHA-256, anyone who sees one message and its sha256(key + message) value can append some padding plus any text they like and compute the matching value without knowing the key. HMAC blocks this, and Python, Java, Go and Node.js all ship with it, so there is rarely a reason to build your own version."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is HMAC-SHA1 broken like SHA-1?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No practical forgery of HMAC-SHA1 is known. The attacks on SHA-1 find two files with the same hash, and that doesn't help someone who lacks the HMAC key. NIST still wants SHA-1 phased out by 31 December 2030, so choose HMAC-SHA256 for anything new."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is HMAC a digital signature?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. HMAC uses one shared key, so everyone who can check a tag can also create one. A digital signature is made with a private key and checked with a public key, which lets a third party see who signed. People often say HMAC signature, but it can't settle a dispute between two holders of the same key."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../sha256/">SHA256</a>
+        <a href="../hmac/">HMAC</a>
+        <a href="../hmac-sha256/">HMAC SHA256</a>
+        <span aria-current="page">HMAC vs hash</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 25 December 2026</p>
+      <h1>HMAC vs Hash: Why sha256(key+msg) Is Not Enough</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="HMAC vs hash: an open chain of blocks that can be extended beside a chain sealed inside a second ring">
+      <p class="lead">The difference in HMAC vs hash comes down to a secret key. A plain hash such as SHA-256 can be computed by anyone, so it shows only that data matches a fingerprint, while an HMAC can be computed only by someone who holds the key, so it also shows that the data came from a key holder.</p>
+      <p>It's tempting to get the same effect by gluing a key to the front of the message and hashing the lot. With SHA-256 that can be forged without the key, and further down you can run the forgery yourself in under 60 lines of Python.</p>
+
+      <h2>What a hash proves and what an HMAC proves</h2>
+      <p>Say you download a file and its SHA-256 matches the one on the publisher's site. You now know the file is the one that fingerprint describes. If an attacker can replace both the file and the fingerprint, though, the match means nothing, because they computed the new hash the same way you would.</p>
+      <p>HMAC closes that gap. The sender and the receiver share a key, the sender attaches a tag computed from the key and the message, and the receiver computes it again. Someone who changes the message in transit can't make a new tag to go with it. <a href="https://csrc.nist.gov/pubs/fips/198-1/final">FIPS 198-1</a>, the US standard for HMAC, describes the purpose as authenticating both the source of a message and its integrity.</p>
+      <p>Inside, HMAC is still an ordinary hash, run twice with the key mixed in each time. If you'd like to see those two passes byte by byte, we walk through them in our <a href="../hmac/">explanation of how HMAC is built</a>.</p>
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>Try both on the same text</h2>
+      <p>Type any text and a key. The tool plays two people, you and a stranger who can read your text but has to guess the key. All of it runs in your browser and nothing is sent anywhere.</p>
+      <form id="cmpform" class="calc">
+        <label>Text (both of you can see it)
+          <input name="text" value="seat=14C&amp;class=economy" autocomplete="off" spellcheck="false">
+        </label>
+        <label>Your secret key
+          <input name="key" value="toy-key-for-this-page" autocomplete="off" spellcheck="false">
+        </label>
+        <label>The stranger's guess at your key
+          <input name="guess" value="toy-key-for-this-pagE" autocomplete="off" spellcheck="false">
+        </label>
+        <label>Hash function
+          <select name="alg">
+            <option value="SHA-256" selected>SHA-256</option>
+            <option value="SHA-1">SHA-1</option>
+            <option value="SHA-512">SHA-512</option>
+          </select>
+        </label>
+        <button type="submit">Compare</button>
+      </form>
+      <dl class="out" id="cmpout" aria-live="polite">
+        <dt>Waiting</dt>
+        <dd>The hashes and tags appear here once the page has loaded.</dd>
+      </dl>
+      <p>The default guess is wrong by a single capital letter, and the tag still comes out completely different. Fix that letter and the stranger's tag becomes yours. All the protection sits in the key, so it should be long and random, as covered in our guide to <a href="../hmac-key/">choosing and generating an HMAC key</a>.</p>
+
+      <h2>When to use a hash and when to use HMAC</h2>
+      <table>
+        <thead><tr><th>What you need</th><th>Use</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Check a download against a trusted fingerprint</td><td>Hash</td><td>The fingerprint comes from a place the attacker doesn't control</td></tr>
+          <tr><td>Find duplicate files or name content by its bytes</td><td>Hash</td><td>Everyone should get the same value</td></tr>
+          <tr><td>Commit to a secret now and reveal it later</td><td>Hash of a long random value</td><td>Anyone must be able to check it after the reveal</td></tr>
+          <tr><td>Check that a webhook or API request is genuine</td><td>HMAC</td><td>Sender and receiver share a key</td></tr>
+          <tr><td>Spot changes to a cookie or token you issued</td><td>HMAC</td><td>Only your server needs to check it</td></tr>
+          <tr><td>Prove to outsiders who signed something</td><td>Digital signature</td><td>They can check it without being able to sign</td></tr>
+          <tr><td>Store passwords</td><td>Argon2id, scrypt or bcrypt</td><td>Plain hashes and HMAC are too fast to slow down guessing</td></tr>
+        </tbody>
+      </table>
+      <p>Provably fair games use both. Before you play, the site typically publishes a plain hash of its server seed, which you can check once the seed is revealed. The results themselves usually come from HMAC with the server seed as the key, so nobody outside can work them out early. The life of that <a href="../provably-fair-seed/">server seed from commitment to reveal</a> has a page of its own. None of this changes the house edge. It only lets you check that a result wasn't altered.</p>
+
+      <h2>How sha256(key+msg) gets forged</h2>
+      <p>SHA-256 reads its input in 64-byte blocks. It keeps a 256-bit internal state, updates it after every block, and prints that state as the digest when the input ends. So the digest of <code>key+msg</code> is also a save point. Load it back in and you can keep hashing from there, as if the message had never stopped.</p>
+      <p>That is a length extension attack. The only complication is the padding SHA-256 adds before the last block, which depends on the total length. The attacker leaves that padding in the middle of the new message and tries key lengths until one fits.</p>
+      <p>The script below is a self-contained lab. The booking message and the key are made up, and the "server" is two lambda functions. Note that <code>extend()</code> receives the tag, the message and a guessed length, and never sees <code>KEY</code>.</p>
+      <pre><code>import hashlib, hmac, struct
+
+def primes(n):
+    found, c = [], 2
+    while len(found) &lt; n:
+        if all(c % p for p in found): found.append(c)
+        c += 1
+    return found
+
+K = [int(p ** (1 / 3) % 1 * 2**32) for p in primes(64)]
+rotr = lambda x, n: (x &gt;&gt; n | x &lt;&lt; (32 - n)) &amp; 0xffffffff
+
+def compress(state, block):                      # feed one 64-byte block
+    w = list(struct.unpack("&gt;16I", block))
+    for i in range(16, 64):
+        s0 = rotr(w[i-15], 7) ^ rotr(w[i-15], 18) ^ w[i-15] &gt;&gt; 3
+        s1 = rotr(w[i-2], 17) ^ rotr(w[i-2], 19) ^ w[i-2] &gt;&gt; 10
+        w.append((w[i-16] + s0 + w[i-7] + s1) &amp; 0xffffffff)
+    a, b, c, d, e, f, g, h = state
+    for i in range(64):
+        t1 = h + (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) + (e &amp; f ^ ~e &amp; g) + K[i] + w[i]
+        t2 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) + (a &amp; b ^ a &amp; c ^ b &amp; c)
+        a, b, c, d, e, f, g, h = (t1 + t2) &amp; 0xffffffff, a, b, c, (d + t1) &amp; 0xffffffff, e, f, g
+    return [(x + y) &amp; 0xffffffff for x, y in zip(state, (a, b, c, d, e, f, g, h))]
+
+def padding(n):                                  # what SHA-256 adds after n bytes
+    return b"\x80" + b"\0" * ((55 - n) % 64) + struct.pack("&gt;Q", n * 8)
+
+def extend(tag_hex, msg, extra, key_len):        # uses the tag, never the key
+    glue = padding(key_len + len(msg))
+    done = key_len + len(msg) + len(glue)        # bytes already hashed
+    state = list(struct.unpack("&gt;8I", bytes.fromhex(tag_hex)))
+    tail = extra + padding(done + len(extra))
+    for i in range(0, len(tail), 64):
+        state = compress(state, tail[i:i+64])
+    return msg + glue + extra, struct.pack("&gt;8I", *state).hex()
+
+# The server's side: the key lives only here
+KEY = b"toy-key-for-this-page"
+plain_tag = lambda m: hashlib.sha256(KEY + m).hexdigest()
+hmac_tag = lambda m: hmac.new(KEY, m, hashlib.sha256).hexdigest()
+
+msg, extra = b"seat=14C&amp;class=economy", b"&amp;class=first"
+
+for name, tag in (("sha256(key+msg)", plain_tag), ("HMAC-SHA256", hmac_tag)):
+    print(name, tag(msg))
+    for key_len in range(1, 65):                 # key length unknown: try them all
+        forged_msg, forged_tag = extend(tag(msg), msg, extra, key_len)
+        if hmac.compare_digest(tag(forged_msg), forged_tag):
+            print("  forged tag", forged_tag)
+            print("  ACCEPTED at key length", key_len)
+            print("  message", forged_msg)
+            break
+    else:
+        print("  64 forgeries tried, all REJECTED")</code></pre>
+      <p>Save it as <code>extend.py</code>, run <code>python3 extend.py</code> and you get this.</p>
+      <pre><code>sha256(key+msg) 1be1325826e6ff6039153aa1232b89c546d211c7b51eb0ae7684f87a0017deac
+  forged tag f5fda4d7c8667139e9658980f69e156d399efc553497ce3deb48bce97ce34953
+  ACCEPTED at key length 21
+  message b'seat=14C&amp;class=economy\x80\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01X&amp;class=first'
+HMAC-SHA256 cb947270fbaac8af8010d273a353c0908d3657138b06d0f70e6c9ff99ed562ff
+  64 forgeries tried, all REJECTED</code></pre>
+      <p>The first scheme accepted a first-class booking that the key holder never signed. The bytes in the middle are the padding, a <code>0x80</code>, a run of zeros and the length 344 in bits (<code>\x01X</code>), which is the 21-byte key plus the 22-byte message. A parser that takes the last <code>class</code> value would now seat this passenger up front.</p>
+      <p>The same trick got nowhere with HMAC. Its tag is the output of a second hash over the key and the first digest, so continuing from it doesn't lead to the tag of any longer message. The save point an attacker would need is the inner digest, and HMAC never shows it.</p>
+      <p>What about <code>sha256(msg+key)</code>, with the key last? Length extension no longer works, but the scheme then depends on nobody finding collisions in the hash. The next section shows it failing with SHA-1. <a href="https://www.rfc-editor.org/rfc/rfc2104">RFC 2104</a>, the original HMAC specification, avoids both problems by nesting one hash inside another.</p>
+
+      <h2>HMAC-SHA1 vs SHA-1</h2>
+      <p>SHA-1 is broken for collisions, meaning people can build two different files with the same hash. The best-known pair is two PDFs made for the 2017 <a href="https://eprint.iacr.org/2017/190">SHAttered collision</a>. HMAC-SHA1 uses the same function, yet it isn't broken in the same way. The first 320 bytes of each PDF already collide, which is enough to show the difference.</p>
+      <pre><code>import hashlib, hmac
+
+# First 320 bytes of the two SHAttered PDFs: a shared start, then 128 bytes that differ
+start = bytes.fromhex("""
+    255044462d312e330a25e2e3cfd30a0a0a312030206f626a0a3c3c2f57696474
+    682032203020522f4865696768742033203020522f547970652034203020522f
+    537562747970652035203020522f46696c7465722036203020522f436f6c6f72
+    53706163652037203020522f4c656e6774682038203020522f42697473506572
+    436f6d706f6e656e7420383e3e0a73747265616d0affd8fffe00245348412d31
+    20697320646561642121212121852fec092339759c39b1a1c63c4c97e1fffe01
+""")
+one = bytes.fromhex("""
+    7346dc9166b67e118f029ab621b2560ff9ca67cca8c7f85ba84c79030c2b3de2
+    18f86db3a90901d5df45c14f26fedfb3dc38e96ac22fe7bd728f0e45bce046d2
+    3c570feb141398bb552ef5a0a82be331fea48037b8b5d71f0e332edf93ac3500
+    eb4ddc0decc1a864790c782c76215660dd309791d06bd0af3f98cda4bc4629b1
+""")
+two = bytes.fromhex("""
+    7f46dc93a6b67e013b029aaa1db2560b45ca67d688c7f84b8c4c791fe02b3df6
+    14f86db1690901c56b45c1530afedfb76038e972722fe7ad728f0e4904e046c2
+    30570fe9d41398abe12ef5bc942be33542a4802d98b5d70f2a332ec37fac3514
+    e74ddc0f2cc1a874cd0c78305a21566461309789606bd0bf3f98cda8044629a1
+""")
+a, b = start + one, start + two
+key = b"toy-key-for-this-page"
+
+print("same data?     ", a == b)
+for name, f in (
+    ("sha1(data)     ", lambda m: hashlib.sha1(m)),
+    ("sha1(data+key) ", lambda m: hashlib.sha1(m + key)),
+    ("HMAC-SHA1      ", lambda m: hmac.new(key, m, hashlib.sha1)),
+):
+    print(name, f(a).hexdigest())
+    print(" " * 15, f(b).hexdigest())</code></pre>
+      <pre><code>same data?      False
+sha1(data)      f92d74e3874587aaf443d1db961d4e26dde13e9c
+                f92d74e3874587aaf443d1db961d4e26dde13e9c
+sha1(data+key)  6049cdac43a030f96bb2c3b6b4aa11df91614eb2
+                6049cdac43a030f96bb2c3b6b4aa11df91614eb2
+HMAC-SHA1       5d31d90853d8c29aa5024defff67a6a9d49c3ce3
+                58118479c370c0e2dd30efefb0497e154a359b85</code></pre>
+      <p>Plain SHA-1 can't tell the two inputs apart. Neither can <code>sha1(data+key)</code>, even though the key is secret, because both inputs leave SHA-1 in the same state before the key arrives. HMAC-SHA1 starts from the key, so a collision prepared without it falls apart and the two tags differ.</p>
+      <p>To attack HMAC through collisions, someone would need a huge number of tags made with your key. RFC 2104 puts it at about 2<sup>80</sup> messages for a 160-bit hash like SHA-1, and none of that work can be done offline. <a href="https://www.rfc-editor.org/rfc/rfc6194">RFC 6194</a>, the 2011 review of SHA-1's security, found no sign that the attacks on SHA-1 carry over to HMAC-SHA1.</p>
+      <p>That makes an old system on HMAC-SHA1 a job for planned migration rather than an emergency. NIST wants SHA-1 <a href="https://www.nist.gov/news-events/news/2022/12/nist-retires-sha-1-cryptographic-algorithm">phased out by 31 December 2030</a>, so new code should start with <a href="../hmac-sha256/">HMAC-SHA256</a>. For how the plain functions compare, see our <a href="../md5-vs-sha256/">comparison of MD5, SHA-1, SHA-256 and SHA-512</a>.</p>
+
+      <h2>Why SHA-3 and SHA-512/256 can't be extended</h2>
+      <p>Length extension needs the whole internal state. Some hash functions print all of it and others hold part of it back, so the sizes tell you which ones are exposed.</p>
+      <table>
+        <thead><tr><th>Function</th><th>State, bits</th><th>Digest, bits</th><th>Held back, bits</th></tr></thead>
+        <tbody>
+          <tr><td>SHA-1</td><td>160</td><td>160</td><td>0, extendable</td></tr>
+          <tr><td>SHA-256</td><td>256</td><td>256</td><td>0, extendable</td></tr>
+          <tr><td>SHA-512</td><td>512</td><td>512</td><td>0, extendable</td></tr>
+          <tr><td>SHA-224</td><td>256</td><td>224</td><td>32, weak margin</td></tr>
+          <tr><td>SHA-384</td><td>512</td><td>384</td><td>128</td></tr>
+          <tr><td>SHA-512/256</td><td>512</td><td>256</td><td>256</td></tr>
+          <tr><td>SHA3-256</td><td>1,600</td><td>256</td><td>1,344</td></tr>
+        </tbody>
+      </table>
+      <p>SHA-512/256 is SHA-512 with different starting values and the final result cut to its left 256 bits, as set out in <a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final">FIPS 180-4</a>. An attacker would have to guess the missing 256 bits before continuing. SHA-224 holds back only 32 bits, about 4.3 billion possibilities, which a computer can work through.</p>
+      <p>SHA-3 is a different design, a sponge that keeps most of its 1,600-bit state to itself. Its <a href="https://keccak.team/keccak_strengths.html">designers say</a> it doesn't need HMAC's nested construction and that putting the key in front of the message is enough. In practice, use KMAC, the keyed mode NIST standardized for this family, or HMAC if your library doesn't offer it. Both have fixed rules for where the key ends and the message begins, which a homemade <code>key+msg</code> doesn't.</p>
+      <p>Being extendable doesn't make SHA-256 a weak hash. It still does everything a fingerprint should, and the question of <a href="../is-sha256-secure/">whether SHA-256 is secure</a> has a reassuring answer.</p>
+
+      <h2>How HMAC differs from a digital signature</h2>
+      <p>API documentation often calls an HMAC tag a signature. The two differ in who can make one.</p>
+      <table>
+        <thead><tr><th></th><th>Hash</th><th>HMAC</th><th>Digital signature</th></tr></thead>
+        <tbody>
+          <tr><td>Key</td><td>None</td><td>One shared secret</td><td>Private and public pair</td></tr>
+          <tr><td>Who can create it</td><td>Anyone</td><td>Every key holder</td><td>Private key holder only</td></tr>
+          <tr><td>Who can check it</td><td>Anyone</td><td>Every key holder</td><td>Anyone with the public key</td></tr>
+          <tr><td>Evidence for a third party</td><td>No</td><td>No</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+      <p>Suppose a shop and a payment service share an HMAC key and later disagree about an order. A valid tag can't settle it, since either side could have made it. With a digital signature only one side holds the private key, so the signature can be shown to a third party as evidence. FIPS 186-5, the US signature standard, calls this non-repudiation. HMAC is the simpler and faster choice when both ends trust each other and only outsiders are the problem.</p>
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>HMAC vs hash questions</h2>
+      <h3>What is the difference between HMAC and a hash?</h3>
+      <p>A hash takes only the data, so anyone can compute it, and it tells you whether the data matches a known fingerprint. HMAC takes the data and a secret key, so only someone holding the key can create or check the result. HMAC is built from a hash function such as SHA-256, which it runs twice.</p>
+      <h3>Is HMAC more secure than SHA-256?</h3>
+      <p>They do different jobs. HMAC-SHA256 stops an attacker from forging a tag for a changed message, which plain SHA-256 was never meant to do. If you only need a fingerprint of a file and you get that fingerprint from a source you trust, SHA-256 is enough and a key would add nothing.</p>
+      <h3>Can I use sha256(key + message) instead of HMAC?</h3>
+      <p>No. With SHA-256, anyone who sees one message and its sha256(key + message) value can append some padding plus any text they like and compute the matching value without knowing the key. HMAC blocks this, and Python, Java, Go and Node.js all ship with it, so there is rarely a reason to build your own version.</p>
+      <h3>Is HMAC-SHA1 broken like SHA-1?</h3>
+      <p>No practical forgery of HMAC-SHA1 is known. The attacks on SHA-1 find two files with the same hash, and that doesn't help someone who lacks the HMAC key. NIST still wants SHA-1 phased out by 31 December 2030, so choose HMAC-SHA256 for anything new.</p>
+      <h3>Is HMAC a digital signature?</h3>
+      <p>No. HMAC uses one shared key, so everyone who can check a tag can also create one. A digital signature is made with a private key and checked with a public key, which lets a third party see who signed. People often say HMAC signature, but it can't settle a dispute between two holders of the same key.</p>
+      <p>More on hashes, seeds and checking results is on the <a href="../index.html">Provably Fair Guide</a> home page.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var subtle = (globalThis.crypto || {}).subtle;
+    var enc = new TextEncoder();
+    function toHex(buf) {
+      return Array.from(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+    }
+    async function plainHash(alg, text) { return toHex(await subtle.digest(alg, enc.encode(text))); }
+    async function hmacTag(alg, keyText, text) {
+      var key = await subtle.importKey("raw", enc.encode(keyText), { name: "HMAC", hash: alg }, false, ["sign"]);
+      return toHex(await subtle.sign("HMAC", key, enc.encode(text)));
+    }
+    // Everything both sides would see for one text
+    async function compare(alg, text, key, guess) {
+      var r = {
+        ownerHash: await plainHash(alg, text), strangerHash: await plainHash(alg, text),
+        ownerTag: await hmacTag(alg, key, text), strangerTag: await hmacTag(alg, guess, text)
+      };
+      r.hashMatch = r.ownerHash === r.strangerHash;
+      r.tagMatch = r.ownerTag === r.strangerTag;
+      return r;
+    }
+    if (typeof module !== "undefined" && module.exports) module.exports = { compare: compare };
+    if (typeof document === "undefined") return;
+
+    var form = document.getElementById("cmpform"), out = document.getElementById("cmpout"), run = 0;
+    function row(title, text, cls) {
+      var t = document.createElement("dt"), d = document.createElement("dd");
+      t.textContent = title; d.textContent = text;
+      if (cls) d.className = cls;
+      out.appendChild(t); out.appendChild(d);
+    }
+    async function show() {
+      var f = form.elements, alg = f.alg.value, mine = ++run;
+      if (!subtle) { out.textContent = ""; row("Not available", "This browser blocks Web Crypto on this page.", "bad"); return; }
+      if (!f.key.value || !f.guess.value) { out.textContent = ""; row("Key", "Web Crypto refuses an empty key. Type at least one character in both key fields.", "bad"); return; }
+      var r = await compare(alg, f.text.value, f.key.value, f.guess.value);
+      if (mine !== run) return;
+      out.textContent = "";
+      row(alg + ", computed by you", r.ownerHash);
+      row(alg + ", computed by a stranger", r.strangerHash);
+      row("Plain hash", "Identical. The stranger needed only the text.", "bad");
+      row("HMAC, your key", r.ownerTag);
+      row("HMAC, the stranger's guess", r.strangerTag);
+      row("HMAC", r.tagMatch ? "Identical, because the guess is your key. Whoever has the key can sign as you."
+        : "Different. Without your key the stranger can't produce your tag.", r.tagMatch ? "bad" : "ok");
+    }
+    form.addEventListener("submit", function (e) { e.preventDefault(); show(); });
+    form.addEventListener("input", show);
+    show();
+  })();
+  </script>
+</body>
+</html>
