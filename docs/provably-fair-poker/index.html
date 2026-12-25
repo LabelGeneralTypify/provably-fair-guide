@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Provably Fair Poker: Can a Card Shuffle Be Verified?</title>
+  <meta name="description" content="Provably fair poker commits to a shuffled deck before the deal. See an unbiased Fisher–Yates shuffle, check a hand in your browser and learn its limits.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-poker/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Provably Fair Poker: Can a Card Shuffle Be Verified?">
+  <meta property="og:description" content="Provably fair poker commits to a shuffled deck before the deal. See an unbiased Fisher–Yates shuffle, check a hand in your browser and learn its limits.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-poker/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-poker/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-poker/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Provably Fair Poker: Can a Card Shuffle Be Verified?",
+      "description": "Provably fair poker commits to a shuffled deck before the deal. See an unbiased Fisher–Yates shuffle, check a hand in your browser and learn its limits.",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "en-CA",
+      "image": "https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-poker/cover.webp",
+      "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-poker/",
+      "author": {
+        "@type": "Organization",
+        "name": "Provably Fair Guide"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Provably Fair Guide"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Provably fair poker shuffle checker",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any modern web browser",
+      "url": "https://labelgeneraltypify.github.io/provably-fair-guide/provably-fair-poker/#checker",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is provably fair poker possible?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Partly. A server can commit to a shuffled deck before the hand and reveal the seed afterwards, so you can prove the 52 cards were in the promised order. That fully covers poker-style games against the house. At a table of real players the server still sees every card during the hand, so keeping cards private from the dealer needs mental poker protocols, where the players shuffle and encrypt the deck themselves."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the deck shuffled in provably fair poker?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A common design computes HMAC-SHA256 with the server seed as the key and client seed, nonce and a round counter as the message, cuts each 32-byte result into 4-byte numbers and feeds them to a Fisher–Yates shuffle. For each step it needs a position from 0 to i, and it throws away any number in the small leftover range above the largest multiple of i + 1, so every position is exactly equally likely."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I verify a poker hand myself?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, once the server seed is revealed. Hash it with SHA-256 and compare it with the commitment you saw before the hand, then rebuild the deck from the server seed, your client seed and the hand number with the game's documented shuffle. Your hole cards, the other players' cards and the board should all match the hand history."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is mental poker?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mental poker is the problem of dealing cards fairly over messages without a trusted dealer, first set out by Adi Shamir, Ronald Rivest and Leonard Adleman in an MIT technical memo dated February 1979. Their protocol has each player encrypt the cards with a secret key using a cipher where the order of encryption doesn't matter, so no single player knows where any card is until the keys are used."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a verified shuffle mean the poker game can't be rigged?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It proves the deck wasn't changed after the commitment. It doesn't stop the server or an insider from seeing hole cards during the hand, players from colluding or sharing cards, or bots from playing seats. Those risks come from who can see the cards, not from how they were shuffled."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../provably-fair-calculator/">Provably fair calculator</a>
+        <a href="../provably-fair-games/">Provably fair games</a>
+        <a href="../provably-fair-hi-lo/">Hi-lo</a>
+        <span aria-current="page">Poker</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 25 December 2026</p>
+      <h1>Provably Fair Poker: Can a Card Shuffle Be Verified?</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Provably fair poker: a fan of face-down cards linked to a chain of hash blocks">
+      <p class="lead">Yes, the shuffle can be verified. In provably fair poker the server fixes the order of all 52 cards with seeds before the hand starts, shows you a hash of its secret seed, and reveals the seed later so you can rebuild the deck and compare it with every card that was dealt.</p>
+      <p>What a verified shuffle can't do on its own is keep the cards hidden from whoever runs the table. Against the house that doesn't matter. In a game against other people it does, and that problem has its own branch of cryptography called mental poker. Below you'll find a shuffle that gives every deck order the same chance, a checker that runs in your browser, the same code for Node.js, and an honest account of what a match does and doesn't prove.</p>
+
+      <h2>What the commitment covers in a poker hand</h2>
+      <p>Dice or crash games need one number per bet. Poker needs a whole permutation, one deck order from which the hole cards, the flop, the turn and the river are all taken. The commit-and-reveal scheme is the same one explained in our guide to <a href="../how-provably-fair-works/">how provably fair works</a>. The server picks a secret server seed and shows you its SHA-256 hash. You set a client seed of your own. Each hand has a number, the nonce. Those three inputs decide the deck, and because the hash was published first, the server can't swap the seed after seeing your bets.</p>
+      <p>There are a lot of possible decks to choose from. The number of orderings of 52 cards is 52!, about 8.07 × 10<sup>67</sup>, or 2<sup>225.6</sup>. A good shuffle has to reach every one of them with the same probability, and that is harder to get right than it sounds.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>From an HMAC stream to a shuffled deck</h2>
+      <p>The standard way to shuffle a list is the Fisher–Yates method, published by Ronald Fisher and Frank Yates in 1938 for shuffling by hand and turned into the in-place computer version by Richard Durstenfeld in <a href="https://doi.org/10.1145/364520.364540">Algorithm 235, Communications of the ACM, July 1964</a>. Walk from the last card to the second, and swap each card with a randomly chosen card at or before it. If every choice is uniform, every one of the 52! orders comes out equally often.</p>
+      <p>The random choices come from the seeds. One common layout, and the one used throughout this page, works like this:</p>
+      <ol class="steps">
+        <li>Compute HMAC-SHA256 with the server seed as the key and <code>clientSeed:nonce:round</code> as the message, with <code>round</code> starting at 0. Our <a href="../hmac-sha256/">HMAC-SHA256 explainer</a> covers the function itself.</li>
+        <li>Read the 32-byte result as eight unsigned 32-bit numbers, big-endian. When they run out, raise <code>round</code> by one and compute the next HMAC.</li>
+        <li>Start with the deck in a fixed order: 2♣ to A♣, then diamonds, hearts and spades, positions 0 to 51.</li>
+        <li>For <code>i</code> from 51 down to 1, let <code>n = i + 1</code> and take the next number <code>x</code>. If <code>x</code> is at or above <code>floor(2³² / n) × n</code>, discard it and take another. Otherwise swap the card at position <code>i</code> with the card at position <code>x mod n</code>.</li>
+        <li>The finished list is the deck, top card first. In our examples, with N players, seat k gets cards k and N + k, and the next five cards are the board, with no burn cards.</li>
+      </ol>
+      <p>A full shuffle needs 51 numbers, so seven HMAC calls almost always cover it. A real game may join the message differently, order the starting deck another way or deal in a different pattern. Those details belong in the game's published fairness notes, and your rebuilt deck will only match if you follow them exactly.</p>
+
+      <h2>Why x mod 52 isn't good enough</h2>
+      <p>The discard rule in step 4 is there because of modulo bias. Suppose a shuffle took one byte, a number from 0 to 255, and used <code>byte mod 52</code> to pick a card. 256 isn't a multiple of 52, so the remainders don't come out evenly:</p>
+      <table>
+        <thead><tr><th>Result of byte mod 52</th><th>Bytes that produce it</th><th>Chance</th></tr></thead>
+        <tbody>
+          <tr><td>0 to 47</td><td>5 each</td><td>5/256 ≈ 1.95%</td></tr>
+          <tr><td>48 to 51</td><td>4 each</td><td>4/256 ≈ 1.56%</td></tr>
+        </tbody>
+      </table>
+      <p>Results 0 to 47 are 25% more likely than 48 to 51. With 32-bit numbers the gap shrinks a lot, since 2³² leaves a remainder of 48 when divided by 52, but it never disappears. Throwing away numbers in that leftover range removes it completely. The cost is tiny. At any of the 51 steps, the chance that a number gets discarded is at most about 1.1 in 100 million.</p>
+      <p>A second classic mistake is swapping each card with a random position anywhere in the deck instead of at or before it. With three cards that gives 3 × 3 × 3 = 27 equally likely paths spread over only 6 orders, and 27 can't be split into six equal parts. Counting all 27 paths, three of the orders come up 5 times and three come up 4 times, so some decks are 25% more likely than others. The same thing happens at 52 cards, only it's hidden in numbers too large to count by hand.</p>
+
+      <h2 id="checker">Check a poker hand in your browser</h2>
+      <p>Paste the revealed server seed, your client seed and the hand number. The checker hashes the server seed so you can compare it with the commitment, rebuilds the deck with the shuffle above, and deals it out for the number of seats you choose. Everything runs on your device with the browser's built-in Web Crypto, and nothing is sent anywhere. The fields are filled with demo seeds, not a real hand.</p>
+      <form id="pokercheck" class="calc">
+        <label>Server seed (revealed)
+          <input name="server" value="demo-poker-server-seed" autocomplete="off" spellcheck="false">
+        </label>
+        <label>Hashed server seed, optional
+          <input name="published" value="5f7523d356b793ef1ee1786bfea0fb440de5b3c7907b517854a2855b366d678f" autocomplete="off" spellcheck="false">
+        </label>
+        <label>Client seed
+          <input name="client" value="demo-poker-client-seed" autocomplete="off" spellcheck="false">
+        </label>
+        <label>Nonce (hand number)
+          <input name="nonce" value="0" inputmode="numeric" autocomplete="off" spellcheck="false">
+        </label>
+        <label>Players at the table
+          <input name="seats" value="6" inputmode="numeric" autocomplete="off" spellcheck="false">
+        </label>
+        <p class="hint">The seed is read as text, exactly as typed. The message is <code>{client}:{nonce}:{round}</code>. If your game documents a different format or deck order, its own cards won't match this checker.</p>
+        <button type="submit">Rebuild the deck</button>
+      </form>
+      <dl class="out" id="pokerout" aria-live="polite">
+        <dt>SHA-256 of the server seed</dt><dd id="o-hash">Press the button to calculate.</dd>
+        <dt>Commitment</dt><dd id="o-commit">–</dd>
+        <dt>Hole cards</dt><dd id="o-seats">–</dd>
+        <dt>Board</dt><dd id="o-board">–</dd>
+        <dt>Full deck, top card first</dt><dd id="o-deck">–</dd>
+      </dl>
+
+      <h2>The same check in Node.js</h2>
+      <p>If you'd rather check offline, this script does the same work with Node's built-in crypto module, with nothing to install. Save it as <code>verify-poker.mjs</code> and run <code>node verify-poker.mjs</code>:</p>
+      <pre><code>import { createHash, createHmac } from "node:crypto";
+
+const RANKS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"];
+const SUITS = ["♣", "♦", "♥", "♠"];
+const DECK = SUITS.flatMap((s) =&gt; RANKS.map((r) =&gt; r + s));
+
+function* words(server, client, nonce) {
+  for (let round = 0; ; round++) {
+    const d = createHmac("sha256", server).update(`${client}:${nonce}:${round}`).digest();
+    for (let i = 0; i &lt; 32; i += 4) yield d.readUInt32BE(i);
+  }
+}
+
+function shuffle(server, client, nonce) {
+  const deck = DECK.slice();
+  const w = words(server, client, nonce);
+  for (let i = deck.length - 1; i &gt; 0; i--) {
+    const n = i + 1;
+    const limit = Math.floor(2 ** 32 / n) * n;
+    let x;
+    do x = w.next().value; while (x &gt;= limit);
+    const j = x % n;
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  return deck;
+}
+
+const [server, client, nonce, seats] =
+  ["demo-poker-server-seed", "demo-poker-client-seed", 0, 6];
+console.log("commitment", createHash("sha256").update(server).digest("hex"));
+const deck = shuffle(server, client, nonce);
+console.log(deck.join(" "));
+for (let k = 0; k &lt; seats; k++) console.log(`seat ${k + 1}:`, deck[k], deck[seats + k]);
+console.log("board:", deck.slice(2 * seats, 2 * seats + 5).join(" "));</code></pre>
+      <p>It prints:</p>
+      <pre><code>commitment 5f7523d356b793ef1ee1786bfea0fb440de5b3c7907b517854a2855b366d678f
+10♠ 6♣ 9♥ J♦ 6♥ Q♣ 6♠ K♥ 3♥ K♠ A♦ 10♦ 3♣ 7♦ 3♠ 8♠ 8♣ A♥ 2♦ 9♠ K♣ 9♦ 5♠ 10♣ 9♣ A♣ 4♠ 5♣ A♠ 7♥ 7♣ 2♠ J♣ 8♥ 4♥ 3♦ Q♠ 10♥ 2♣ 2♥ 5♦ 8♦ K♦ 4♦ 6♦ J♥ J♠ 4♣ Q♦ Q♥ 7♠ 5♥
+seat 1: 10♠ 6♠
+seat 2: 6♣ K♥
+seat 3: 9♥ 3♥
+seat 4: J♦ K♠
+seat 5: 6♥ A♦
+seat 6: Q♣ 10♦
+board: 3♣ 7♦ 3♠ 8♠ 8♣</code></pre>
+      <p>In this demo hand seat 4 holds J♦ K♠ and seat 5 holds 6♥ A♦, and the board pairs both threes and eights. Change the four values on the <code>const</code> line to your own and the output should match your hand history card for card, including cards that were never shown at showdown. A Python version of the same function gives the identical deck, which is a quick way to confirm the logic isn't tied to one language. For other games that read the same kind of number stream, see the overview of <a href="../provably-fair-games/">provably fair games</a>, and for the roles of the three inputs, our page on the <a href="../provably-fair-seed/">server seed, client seed and nonce</a>.</p>
+
+      <h2>What a matching deck doesn't prove at a table of real players</h2>
+      <p>In a poker-style game against the house, such as a video poker hand or a hold'em variant where you play only the dealer, the commitment does nearly everything you need. There is nobody else at the table to hide your cards from, and the server can't change the deck after you act.</p>
+      <p>Poker against other people is different, because the danger isn't only a rigged deck. Somebody has to hold the full deck while the hand is played so it can send each player their own two cards. In the usual setup that's the server, and the seed it commits to describes every card at the table. A verified shuffle proves the order wasn't changed afterwards. It can't show that nobody looked at your hole cards in the middle of the hand. An operator who can read the server seed during the hand could in principle see every hole card, and commit-and-reveal does nothing against that.</p>
+      <p>Two more risks sit outside the shuffle entirely. Players can collude by sharing their hole cards over a chat app, and seats can be played by bots. Both are matters for the room's security team. Rake is outside it too. It comes out of every pot whether the deck is fair or not, so even a perfectly verified game takes money out of the table over time.</p>
+
+      <h2>Mental poker: dealing without a trusted dealer</h2>
+      <p>The question of how to deal cards when nobody trusts anybody is older than online casinos. In a technical memo dated February 1979, <a href="https://dspace.mit.edu/handle/1721.1/148953">"Mental Poker" by Adi Shamir, Ronald Rivest and Leonard Adleman (MIT/LCS/TM-125)</a>, the three authors of RSA asked whether two players could play a fair game over the telephone, with no physical cards. They gave two answers that look contradictory. First, a proof that no exchange of messages can deal two disjoint hands while giving each player no information at all about the other's hand. Second, a protocol that does it anyway, by relying on encryption that is easy to compute and practically impossible to break rather than on information theory.</p>
+      <p>The protocol needs a cipher where the order of encryption doesn't matter, so that locking with key A and then key B gives the same result as B then A. Michael Rabin's analogy in the memo is a box with two padlocks. Bob locks each of the 52 cards in identical boxes with his own padlock, shuffles them and sends them all to Alice. Alice sends five boxes back, and Bob unlocks those as his hand. She adds her own padlock to five more and sends them over. Bob removes his padlock and returns them, and only Alice can open them. At the end both players reveal their keys, and each can check the other's cards.</p>
+      <p>Getting the details right turned out to be hard. Don Coppersmith's paper "Cheating at Mental Poker" at CRYPTO '85 showed that a careless choice of the prime in the original scheme lets a player learn something about encrypted cards, building on an earlier trick credited to Richard Lipton, and it recommended safer parameters. Later protocols extend the idea to many players and use modern elliptic-curve encryption and zero-knowledge proofs, so that each player can prove they shuffled and decrypted honestly without revealing their key. These protocols cost more computing and more messages per hand, which is why most online poker rooms still rely on a trusted server with an audited random number generator.</p>
+
+      <h2>Checking fairness over many hands</h2>
+      <p>One verified hand says nothing about the next one if seeds aren't revealed for every hand. If your game reveals them only when you rotate the seed pair, rotate it often and check a sample of hands from each pair. Statistics can add a rough second check. In hold'em, your first card leaves 51, and 3 of them match its rank, so you should be dealt a pocket pair 3/51 ≈ 5.88% of the time. 12 of the 51 share its suit, so suited hole cards come 12/51 ≈ 23.53% of the time. Over a few thousand hands your own figures should land close to those. Matching averages can't prove a deck honest, but a large gap is a reason to look harder.</p>
+      <p>Whatever the checks show, a fair deal only means the cards weren't stacked. It doesn't make poker a source of income, so set a budget before you sit down. To run the same hash steps for other games, the <a href="../provably-fair-calculator/">provably fair calculator</a> takes a custom message format, and more guides are on the <a href="../">Provably Fair Guide home page</a>.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Provably fair poker: questions</h2>
+      <h3>Is provably fair poker possible?</h3>
+      <p>Partly. A server can commit to a shuffled deck before the hand and reveal the seed afterwards, so you can prove the 52 cards were in the promised order. That fully covers poker-style games against the house. At a table of real players the server still sees every card during the hand, so keeping cards private from the dealer needs mental poker protocols, where the players shuffle and encrypt the deck themselves.</p>
+      <h3>How is the deck shuffled in provably fair poker?</h3>
+      <p>A common design computes HMAC-SHA256 with the server seed as the key and client seed, nonce and a round counter as the message, cuts each 32-byte result into 4-byte numbers and feeds them to a Fisher–Yates shuffle. For each step it needs a position from 0 to i, and it throws away any number in the small leftover range above the largest multiple of i + 1, so every position is exactly equally likely.</p>
+      <h3>Can I verify a poker hand myself?</h3>
+      <p>Yes, once the server seed is revealed. Hash it with SHA-256 and compare it with the commitment you saw before the hand, then rebuild the deck from the server seed, your client seed and the hand number with the game's documented shuffle. Your hole cards, the other players' cards and the board should all match the hand history.</p>
+      <h3>What is mental poker?</h3>
+      <p>Mental poker is the problem of dealing cards fairly over messages without a trusted dealer, first set out by Adi Shamir, Ronald Rivest and Leonard Adleman in an MIT technical memo dated February 1979. Their protocol has each player encrypt the cards with a secret key using a cipher where the order of encryption doesn't matter, so no single player knows where any card is until the keys are used.</p>
+      <h3>Does a verified shuffle mean the poker game can't be rigged?</h3>
+      <p>No. It proves the deck wasn't changed after the commitment. It doesn't stop the server or an insider from seeing hole cards during the hand, players from colluding or sharing cards, or bots from playing seats. Those risks come from who can see the cards, not from how they were shuffled.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var RANKS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"];
+    var SUITS = ["♣", "♦", "♥", "♠"];
+    var DECK = [];
+    SUITS.forEach(function (s) { RANKS.forEach(function (r) { DECK.push(r + s); }); });
+    var enc = new TextEncoder();
+
+    function hex(buf) {
+      return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+    }
+
+    async function shuffleDeck(server, client, nonce) {
+      var key = await crypto.subtle.importKey("raw", enc.encode(server), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+      var round = 0, view = null, pos = 8;
+      async function next() {
+        if (pos === 8) {
+          view = new DataView(await crypto.subtle.sign("HMAC", key, enc.encode(client + ":" + nonce + ":" + round)));
+          round++;
+          pos = 0;
+        }
+        return view.getUint32(4 * pos++, false);
+      }
+      var deck = DECK.slice();
+      for (var i = deck.length - 1; i > 0; i--) {
+        var n = i + 1, limit = Math.floor(4294967296 / n) * n, x;
+        do { x = await next(); } while (x >= limit);
+        var j = x % n, t = deck[i];
+        deck[i] = deck[j];
+        deck[j] = t;
+      }
+      return deck;
+    }
+
+    var form = document.getElementById("pokercheck");
+    if (!form || !window.crypto || !crypto.subtle) return;
+    function out(id, text, cls) {
+      var el = document.getElementById(id);
+      el.textContent = text;
+      el.className = cls || "";
+    }
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var server = form.server.value, client = form.client.value;
+      var nonce = form.nonce.value.trim(), seats = form.seats.value.trim();
+      var published = form.published.value.trim().toLowerCase();
+      if (!server) { out("o-hash", "Enter the revealed server seed.", "bad"); return; }
+      if (!/^\d+$/.test(nonce)) { out("o-hash", "The nonce must be a whole number, such as 0 or 17.", "bad"); return; }
+      if (!/^\d+$/.test(seats) || +seats < 2 || +seats > 10) { out("o-hash", "Choose between 2 and 10 players.", "bad"); return; }
+      try {
+        var h = hex(await crypto.subtle.digest("SHA-256", enc.encode(server)));
+        out("o-hash", h);
+        if (!published) out("o-commit", "No commitment entered.");
+        else if (published === h) out("o-commit", "Matches the hashed server seed.", "ok");
+        else out("o-commit", "Does not match. This seed is not the one that was committed.", "bad");
+        var deck = await shuffleDeck(server, client, nonce);
+        var k = +seats, lines = [];
+        for (var s = 0; s < k; s++) lines.push("Seat " + (s + 1) + ": " + deck[s] + " " + deck[k + s]);
+        out("o-seats", lines.join(" · "));
+        out("o-board", deck.slice(2 * k, 2 * k + 5).join(" "));
+        out("o-deck", deck.map(function (c, i) { return (i + 1) + ". " + c; }).join("  "));
+      } catch (err) {
+        out("o-hash", "Your browser could not run Web Crypto here: " + err.message, "bad");
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

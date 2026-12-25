@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript SHA256: Web Crypto and Node.js Examples</title>
+  <meta name="description" content="JavaScript SHA256 without a library: Web Crypto API and node:crypto examples, hex and Base64 output, file hashing and fixes for hashes that don't match.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/javascript-sha256/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="JavaScript SHA256: Web Crypto and Node.js Examples">
+  <meta property="og:description" content="JavaScript SHA256 without a library: Web Crypto API and node:crypto examples, hex and Base64 output, file hashing and fixes for hashes that don't match.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/javascript-sha256/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/javascript-sha256/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/javascript-sha256/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <style>
+    form.calc textarea, form.calc select {
+      display: block;
+      width: 100%;
+      margin-top: 0.3rem;
+      font: 0.92rem/1.4 "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 0.45rem 0.55rem;
+      box-sizing: border-box;
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "JavaScript SHA256: Web Crypto and Node.js Examples",
+        "description": "JavaScript SHA256 without a library: Web Crypto API and node:crypto examples, hex and Base64 output, file hashing and fixes for hashes that don't match.",
+        "datePublished": "2026-12-25",
+        "dateModified": "2026-12-25",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/javascript-sha256/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/javascript-sha256/",
+        "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+        "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I create a SHA256 hash in JavaScript?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Encode the string to bytes with new TextEncoder().encode(text), pass them to await crypto.subtle.digest(\"SHA-256\", bytes) and turn the returned ArrayBuffer into hex. The same code runs in current browsers and in Node.js 19 or later. In Node you can also call createHash(\"sha256\").update(text).digest(\"hex\") from node:crypto."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use SHA256 in JavaScript without a library?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Browsers ship SHA-256 in the Web Crypto API as crypto.subtle.digest, and Node.js has it in the built-in node:crypto module. A library such as js-sha256 is only worth adding if you need a synchronous call, a page served over plain HTTP, or hashing a large input in pieces inside the browser."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is crypto.subtle undefined?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The page isn't a secure context. Browsers expose crypto.subtle only on HTTPS pages and on local addresses such as localhost or 127.0.0.1, so a page opened over plain HTTP on another host gets undefined. In older Node.js versions it can also be missing from the global scope; there, import webcrypto from node:crypto or upgrade to Node 19 or later."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is SHA256 in JavaScript synchronous?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not in the browser. crypto.subtle.digest returns a Promise, so you need await or .then(), and printing the result without await shows [object Promise]. In Node.js, createHash and crypto.hash return the digest synchronously."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does my JavaScript SHA256 differ from the command line?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Almost always the two sides hashed different bytes: a trailing newline added by echo, a hex string hashed as text instead of decoded to bytes, or accented letters stored in a different Unicode form. Comparing an uppercase digest with a lowercase one also reports a false mismatch, so lowercase both before comparing."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../sha256/">SHA256</a>
+        <a href="../hmac-sha256/">HMAC SHA256</a>
+        <span aria-current="page">JavaScript SHA256</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 25 December 2026</p>
+      <h1>JavaScript SHA256 with the Web Crypto API and Node.js</h1>
+      <p class="lead">For JavaScript SHA256 you don't need a library any more. Browsers have <code>crypto.subtle.digest("SHA-256", bytes)</code>, and Node.js has the same call plus <code>createHash("sha256")</code> in <code>node:crypto</code>. You encode the text to bytes, await the digest and turn the 32-byte result into 64 hex characters.</p>
+      <p>Below you'll find a copy-paste function, a hasher that runs on this page, the Node.js equivalents, file hashing, and the five mistakes behind almost every "my hash doesn't match" question. Each digest on the page comes with the code that prints it, so you can reproduce it yourself.</p>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="JavaScript SHA256: a stream of bytes folding into a single 256-bit digest">
+
+      <h2>A SHA256 function for the browser</h2>
+      <p>This is the version most people need. It works in every current browser and, unchanged, in Node.js 19 or later, where <code>crypto</code> is a global object:</p>
+      <pre><code>async function sha256Hex(text) {
+  const bytes = new TextEncoder().encode(text);              // UTF-8 bytes
+  const buffer = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(buffer),
+    b =&gt; b.toString(16).padStart(2, "0")).join("");
+}
+
+console.log(await sha256Hex("hello world"));
+// b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9</code></pre>
+      <p><code>TextEncoder</code> always produces UTF-8, which is what other tools hash when you give them a string. <code>digest</code> takes bytes, not a string, and answers with a Promise that resolves to an <code>ArrayBuffer</code>. The last step writes each byte as two hex digits; without <code>padStart</code>, a byte like <code>0x0e</code> would come out as a single <code>e</code> and the digest would be shorter than 64 characters.</p>
+      <p>The Web Crypto API SHA256 call is documented on <a href="https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest">MDN's SubtleCrypto.digest() page</a>. It also accepts <code>"SHA-384"</code> and <code>"SHA-512"</code>, and <code>"SHA-1"</code>, which MDN warns you off for anything security-related. Two limits matter in practice. <code>crypto.subtle</code> exists only in a secure context, meaning an HTTPS page or a local address such as <code>localhost</code>. And the function can't hash in pieces, so the whole input has to be in memory first.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>Hash a string with Web Crypto right here</h2>
+      <p>The form calls the same <code>crypto.subtle.digest</code> as the function above, so you can check your own code against it. Pick "Hex bytes" when your input is a hex string that stands for raw bytes, such as a revealed seed you want to hash the way the game hashed it. Paste a published digest into the last field to compare.</p>
+      <form id="jsform" class="calc">
+        <label for="js-input">Input</label>
+        <textarea id="js-input" name="input" rows="3" spellcheck="false">hello world</textarea>
+        <label for="js-mode">Treat the input as</label>
+        <select id="js-mode" name="mode">
+          <option value="text" selected>Text, encoded as UTF-8</option>
+          <option value="hex">Hex bytes, two characters per byte</option>
+        </select>
+        <label for="js-expected">Digest to compare (optional)</label>
+        <input id="js-expected" name="expected" autocomplete="off" spellcheck="false" placeholder="64 hex characters">
+        <p class="hint">Upper or lower case is fine; spaces around it are ignored.</p>
+        <button type="submit">Hash with crypto.subtle</button>
+      </form>
+      <dl class="out" id="jsout" aria-live="polite">
+        <dt>Waiting</dt>
+        <dd>Press the button to hash the input.</dd>
+      </dl>
+      <noscript><p>The hasher needs JavaScript. The Node.js lines below print the same digests.</p></noscript>
+      <p>Type <code>café</code> as text and you'll get <code>850f7dc4…a9bf4e</code> from 5 bytes, because <code>é</code> takes two bytes in UTF-8 (<code>c3 a9</code>). For a file instead of text, our <a href="../sha256-checksum/">SHA256 checksum checker for downloads and seed lists</a> reads the file in the browser the same way.</p>
+
+      <h2>Hex and Base64 output from an ArrayBuffer</h2>
+      <p>Web Crypto hands back raw bytes, and you choose how to print them. Hex is what command-line tools and most seed commitments show. Base64 is shorter, 44 characters instead of 64, and turns up in HTTP headers such as Subresource Integrity values.</p>
+      <p>Browsers have recently added native methods for both. <code>Uint8Array.prototype.toHex()</code> and <code>toBase64()</code> reached Baseline in September 2025, so older browsers still lack them. Feature-detect and fall back:</p>
+      <pre><code>function toHex(buffer) {
+  const bytes = new Uint8Array(buffer);
+  return typeof bytes.toHex === "function"
+    ? bytes.toHex()
+    : Array.from(bytes, b =&gt; b.toString(16).padStart(2, "0")).join("");
+}
+
+function toBase64(buffer) {
+  const bytes = new Uint8Array(buffer);
+  if (typeof bytes.toBase64 === "function") return bytes.toBase64();
+  let s = "";
+  for (const b of bytes) s += String.fromCharCode(b);
+  return btoa(s);
+}
+
+const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("abc"));
+toHex(buf);    // ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+toBase64(buf); // ungWv48Bz+pBQUDeXa4iI7ADYaOWF3qctBD/YfIAFa0=</code></pre>
+      <p>The <code>abc</code> digest is NIST's published example for SHA-256, so it makes a quick sanity check for any new helper. The empty string is the other one worth remembering: <code>e3b0c442…7852b855</code>. If your function returns that for real input, the input never arrived and you hashed nothing.</p>
+
+      <h2>SHA256 in Node.js with node:crypto</h2>
+      <p>Node.js hashes through OpenSSL in its built-in <code>node:crypto</code> module, so there's nothing to install. The classic form is synchronous and chainable:</p>
+      <pre><code>import { createHash, hash } from "node:crypto";
+
+createHash("sha256").update("hello world").digest("hex");
+// b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9
+
+createHash("sha256").update("hello world").digest("base64");
+// uU0nuZNNPgilLlLX2n2r+sSE7+N6U4DukIj3rOLvzek=
+
+hash("sha256", "hello world"); // one-shot, hex by default</code></pre>
+      <p>According to the <a href="https://nodejs.org/api/crypto.html">Node.js crypto documentation</a>, a string passed to <code>update()</code> without an encoding is read as UTF-8, so this matches the browser function byte for byte. The one-shot <code>crypto.hash()</code> was added in Node 21.7.0 and 20.12.0; the docs suggest it for small inputs that are already in memory and <code>createHash()</code> for large or streamed data. A <code>Hash</code> object can be digested only once, and a second <code>digest()</code> call throws.</p>
+      <p>The global <code>crypto</code> object, the same Web Crypto API as in the browser, appeared in Node 17.6.0 and 16.15.0 behind a flag and has been on by default since Node 19.0.0. If you write code that runs in both places, <code>crypto.subtle.digest</code> is the shared choice. For a keyed hash such as an HMAC tag you need <code>createHmac</code> or <code>crypto.subtle.sign</code> rather than digest; that's covered in our page on <a href="../hmac-sha256/">HMAC-SHA256 signatures and test vectors</a>.</p>
+
+      <h2>Hashing a file in JavaScript</h2>
+      <p>In the browser, a <code>File</code> from an <code>&lt;input type="file"&gt;</code> gives you its bytes with <code>arrayBuffer()</code>, and those go straight into <code>digest</code>:</p>
+      <pre><code>async function sha256OfFile(file) {
+  const buffer = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+  return toHex(buffer);
+}
+
+document.querySelector("input[type=file]").addEventListener("change", async e =&gt; {
+  console.log(await sha256OfFile(e.target.files[0]));
+});</code></pre>
+      <p>Because Web Crypto has no streaming mode, a 2 GB video means 2 GB in memory. For downloads of normal size that's fine. For very large files in the browser, a pure-JS hasher that accepts chunks is the practical route.</p>
+      <p>Node can stream, so file size stops mattering:</p>
+      <pre><code>import { createHash } from "node:crypto";
+import { createReadStream } from "node:fs";
+import { pipeline } from "node:stream/promises";
+
+async function sha256File(path) {
+  const h = createHash("sha256");
+  await pipeline(createReadStream(path), h);
+  return h.digest("hex");
+}
+
+// a file containing exactly "hello world", no newline:
+await sha256File("sample.txt");
+// b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9</code></pre>
+
+      <h2>Why your JavaScript SHA256 doesn't match</h2>
+      <p>SHA-256 is deterministic, so two different digests always mean two different inputs. When a hash from your code disagrees with a terminal, another language or a published value, one of these is nearly always the reason.</p>
+      <table>
+        <thead>
+          <tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>[object Promise]</code> or <code>{}</code> in the output</td><td><code>digest</code> is async and wasn't awaited</td><td>Use <code>await</code> inside an async function, or <code>.then()</code></td></tr>
+          <tr><td><code>Cannot read properties of undefined (reading 'digest')</code></td><td>Page served over plain HTTP from a non-local host</td><td>Serve over HTTPS or test on <code>localhost</code></td></tr>
+          <tr><td>Terminal gives <code>a948904f…a192a447</code> for "hello world"</td><td><code>echo</code> added a newline, so 12 bytes were hashed</td><td><code>printf 'hello world'</code> or <code>echo -n</code></td></tr>
+          <tr><td>Hex seed hashes differently from the game's value</td><td>The hex string was hashed as 32 text characters, not as 16 bytes</td><td>Decode the hex to bytes first</td></tr>
+          <tr><td>Same-looking word, different digest</td><td>Unicode normal form differs (NFC vs NFD)</td><td>Call <code>text.normalize("NFC")</code> on both sides</td></tr>
+        </tbody>
+      </table>
+      <p>The hex trap is the one that catches people checking seeds. Take the demo value <code>3f9a1c0e7b52d4a86e1f0c9b2d7a5e43</code>. Hashed as text it gives <code>3510939c…adebae68</code>; decoded to 16 bytes first it gives <code>bc25004c…a30d1fb9</code>. Neither is wrong; they're different inputs, so you need to know which one the other side used. In Node, <code>Buffer.from(seed, "hex")</code> does the decoding; in the browser, the hasher above has the "Hex bytes" option.</p>
+      <p>The accent trap is rarer but harder to see. <code>café</code> typed on one keyboard is 5 UTF-8 bytes with a single <code>é</code>; pasted from somewhere else it can be 6 bytes, a plain <code>e</code> followed by a combining accent, and the digest changes from <code>850f7dc4…</code> to <code>81ef060b…</code>. Both strings look identical on screen. Comparison of the final hex should also be case-insensitive, because some tools print uppercase.</p>
+
+      <h2>Checking a revealed server seed in JavaScript</h2>
+      <p>In a provably fair game the site publishes the SHA-256 digest of a server seed before you bet and reveals the seed afterwards. To check it, you hash the revealed seed in the form the game used, text or hex bytes, and compare all 64 characters with the commitment:</p>
+      <pre><code>async function seedMatches(revealedSeed, publishedHash) {
+  const digest = await sha256Hex(revealedSeed);
+  return digest === publishedHash.trim().toLowerCase();
+}
+
+await seedMatches("3f9a1c0e7b52d4a86e1f0c9b2d7a5e43",
+  "3510939c725945d18ce40a4e20ebe6a2da9fa9c2de3733dfae218526adebae68"); // true</code></pre>
+      <p>A match proves the seed wasn't swapped after the hash went out. It doesn't check how a roll or multiplier was computed from the seed, client seed and nonce, and it doesn't change the odds. The game still carries a house edge, so the expected return on each bet stays below your stake. How the three inputs fit together is explained in our guide to the <a href="../provably-fair-seed/">server seed, client seed and nonce</a>, and the <a href="../provably-fair-calculator/">provably fair calculator</a> runs the full check of a bet in your browser. Formulas differ from game to game, so compare yours with the rules the game publishes.</p>
+
+      <h2>When a library like js-sha256 still makes sense</h2>
+      <p>Search for JS SHA256 and most of the first results are npm packages, yet the built-in API is enough for nearly all code today. A pure-JavaScript package such as js-sha256 still has a few real uses. It returns synchronously, which helps inside code that can't become async. It works on plain-HTTP pages and in old runtimes where <code>crypto.subtle</code> is missing. And it accepts input in chunks, so a browser can hash a huge file without loading it whole. Outside those cases the native API is the better default, since there's no dependency to download, audit or update.</p>
+      <p>Whichever you use, remember that SHA-256 is a one-way hash, not encryption, with no key and no way to turn the digest back into the input. Our page on <a href="../sha256-encryption/">why SHA256 hashing isn't encryption</a> covers what to use when you do need to decrypt, and the <a href="../sha256/">step-by-step look at how SHA256 works</a> opens up the 64 rounds behind <code>digest()</code>.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>JavaScript SHA256 questions</h2>
+      <h3>How do I create a SHA256 hash in JavaScript?</h3>
+      <p>Encode the string to bytes with new TextEncoder().encode(text), pass them to await crypto.subtle.digest("SHA-256", bytes) and turn the returned ArrayBuffer into hex. The same code runs in current browsers and in Node.js 19 or later. In Node you can also call createHash("sha256").update(text).digest("hex") from node:crypto.</p>
+      <h3>Can I use SHA256 in JavaScript without a library?</h3>
+      <p>Yes. Browsers ship SHA-256 in the Web Crypto API as crypto.subtle.digest, and Node.js has it in the built-in node:crypto module. A library such as js-sha256 is only worth adding if you need a synchronous call, a page served over plain HTTP, or hashing a large input in pieces inside the browser.</p>
+      <h3>Why is crypto.subtle undefined?</h3>
+      <p>The page isn't a secure context. Browsers expose crypto.subtle only on HTTPS pages and on local addresses such as localhost or 127.0.0.1, so a page opened over plain HTTP on another host gets undefined. In older Node.js versions it can also be missing from the global scope; there, import webcrypto from node:crypto or upgrade to Node 19 or later.</p>
+      <h3>Is SHA256 in JavaScript synchronous?</h3>
+      <p>Not in the browser. crypto.subtle.digest returns a Promise, so you need await or .then(), and printing the result without await shows [object Promise]. In Node.js, createHash and crypto.hash return the digest synchronously.</p>
+      <h3>Why does my JavaScript SHA256 differ from the command line?</h3>
+      <p>Almost always the two sides hashed different bytes: a trailing newline added by echo, a hex string hashed as text instead of decoded to bytes, or accented letters stored in a different Unicode form. Comparing an uppercase digest with a lowercase one also reports a false mismatch, so lowercase both before comparing.</p>
+    </article>
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+      <p>This site is not directed at residents of the United States, the United Kingdom, France, the Netherlands, Slovakia, Brazil, Germany, Japan, India, Argentina, Kazakhstan, or Australia.</p>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      var form = document.getElementById("jsform");
+      var out = document.getElementById("jsout");
+
+      function toHex(bytes) {
+        var s = "";
+        for (var i = 0; i < bytes.length; i++) s += (bytes[i] < 16 ? "0" : "") + bytes[i].toString(16);
+        return s;
+      }
+      function toBase64(bytes) {
+        var s = "";
+        for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+        return btoa(s);
+      }
+      function hexToBytes(hex) {
+        var clean = hex.replace(/\s+/g, "");
+        if (clean.length % 2 !== 0 || /[^0-9a-fA-F]/.test(clean)) return null;
+        var bytes = new Uint8Array(clean.length / 2);
+        for (var i = 0; i < bytes.length; i++) bytes[i] = parseInt(clean.substr(i * 2, 2), 16);
+        return bytes;
+      }
+      function esc(t) {
+        return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+      function show(rows) {
+        out.innerHTML = rows.map(function (r) {
+          return "<dt>" + esc(r[0]) + "</dt><dd" + (r[2] ? " class=\"" + r[2] + "\"" : "") + ">" + esc(r[1]) + "</dd>";
+        }).join("");
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!window.crypto || !window.crypto.subtle) {
+          show([["crypto.subtle is not available", "This page isn't in a secure context, so the browser hides the Web Crypto API. Open it over HTTPS.", "bad"]]);
+          return;
+        }
+        var input = form.input.value;
+        var mode = form.mode.value;
+        var bytes = mode === "hex" ? hexToBytes(input) : new TextEncoder().encode(input);
+        if (!bytes) {
+          show([["Not valid hex", "Use only 0-9 and a-f, two characters per byte.", "bad"]]);
+          return;
+        }
+        crypto.subtle.digest("SHA-256", bytes).then(function (buf) {
+          var d = new Uint8Array(buf);
+          var hex = toHex(d);
+          var rows = [
+            ["Bytes hashed", bytes.length + (mode === "text" ? " (UTF-8)" : " (decoded from hex)")],
+            ["SHA-256, hex", hex],
+            ["SHA-256, Base64", toBase64(d)]
+          ];
+          var expected = form.expected.value.trim().toLowerCase();
+          if (expected) {
+            rows.push(expected === hex
+              ? ["Comparison", "Match: all 64 characters agree.", "ok"]
+              : ["Comparison", "No match. Check the input mode, trailing spaces or newlines, and the encoding.", "bad"]);
+          }
+          show(rows);
+        });
+      });
+    }());
+  </script>
+</body>
+</html>

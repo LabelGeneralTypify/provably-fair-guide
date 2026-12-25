@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is SHA256 Secure? What Would It Take to Break It</title>
+  <meta name="description" content="Is SHA256 secure? Yes: no attack beats brute force on all 64 steps. See real costs, the latest research, quantum limits and what it means for passwords.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/is-sha256-secure/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Is SHA256 Secure? What Would It Take to Break It">
+  <meta property="og:description" content="Is SHA256 secure? Yes: no attack beats brute force on all 64 steps. See real costs, the latest research, quantum limits and what it means for passwords.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/is-sha256-secure/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/is-sha256-secure/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/is-sha256-secure/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Is SHA256 Secure? What Would It Take to Break It",
+        "description": "Is SHA256 secure? Yes: no attack beats brute force on all 64 steps. See real costs, the latest research, quantum limits and what it means for passwords.",
+        "datePublished": "2026-12-25",
+        "dateModified": "2026-12-25",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/is-sha256-secure/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/is-sha256-secure/",
+        "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+        "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is SHA256 secure?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. NIST rates SHA-256 at 128 bits of collision resistance and 256 bits of preimage resistance, and every published shortcut works only on a cut-down version with fewer than its 64 steps. Against the full function, the cheapest known way to find a collision is still about 2^128 hash computations, which would keep 10^21 hashes a second busy for roughly 10.8 billion years."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is SHA256 broken?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A hash counts as broken when someone finds collisions or preimages faster than brute force on the full function, as happened to MD5 and SHA-1. For SHA-256 the best collision attacks reach 38 of 64 steps at a cost of about 2^104 operations, and the best preimage attack reaches 45 steps at 2^255.5, barely under brute force."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can quantum computers break SHA256?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not in any practical sense. Grover's algorithm gives a quadratic speed-up, so a preimage search drops from 2^256 to about 2^128 steps, but those steps have to run one after another. NIST uses a SHA-256 collision search as the benchmark for its second post-quantum security category, which ranks it above AES-128 key search."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is SHA256 secure for storing passwords?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not on its own. SHA-256 is fast, so a single graphics card can test billions of guesses a second against a leaked hash. NIST SP 800-63B requires passwords to be salted and run through a password hashing scheme with a cost factor, and OWASP recommends deliberately slow ones such as Argon2id, scrypt, bcrypt or PBKDF2 with a high iteration count."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Could a game swap its server seed after publishing the hash?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only by finding two seeds with the same SHA-256 hash, which is a collision search at about 2^128 work. No collision for the full function has ever been published, so a published hash ties the game to one seed. The weak points of a provably fair system lie elsewhere, such as a seed revealed too early, a seed with too little randomness, or a result formula you can't check."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../provably-fair-calculator/">Provably fair calculator</a>
+        <a href="../crash-game-algorithm/">Crash game algorithm</a>
+        <a href="../provably-fair-games/">Provably fair games</a>
+        <span aria-current="page">Is SHA256 secure</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 25 December 2026</p>
+      <h1>Is SHA256 Secure? What Would It Take to Break It</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Is SHA256 secure: rings of 64 rounds around a locked core, with a grid of input bits beside them">
+      <p class="lead">Yes, SHA256 is secure. After more than two decades of public cryptanalysis, no published attack finds a collision or a preimage for the full 64-step function faster than brute force. The best attacks so far work on 38 of the 64 steps, and the generic cost of a collision, about 2<sup>128</sup> hashes, would occupy hardware doing 10<sup>21</sup> hashes a second for some 10.8 billion years.</p>
+      <p>That answer comes with two caveats you should know about. SHA-256 is the wrong tool for storing passwords on its own, because being fast is exactly what a password hash must not be. And in a provably fair game, the hash is rarely the part that fails. Below you'll find the numbers behind both points, starting with what NIST actually promises.</p>
+
+      <h2>What "secure" means for a hash</h2>
+      <p>A cryptographic hash is judged on three separate jobs, and each has its own price tag. The U.S. standard that defines the function, FIPS 180-4, gives SHA-256 a 256-bit output, and NIST's <a href="https://csrc.nist.gov/projects/hash-functions">security strength table for approved hash functions</a> turns that into the figures below.</p>
+      <table>
+        <caption>Security strength of SHA-256 according to NIST</caption>
+        <thead>
+          <tr><th>Property</th><th>What an attacker must do</th><th>Strength</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Preimage resistance</td><td>Find any input for a given hash</td><td>256 bits</td></tr>
+          <tr><td>Second preimage resistance</td><td>Find a different input with the same hash as a given input</td><td>256 bits, slightly less for very long messages</td></tr>
+          <tr><td>Collision resistance</td><td>Find any two inputs with the same hash</td><td>128 bits</td></tr>
+        </tbody>
+      </table>
+      <p>Collisions are cheaper because of the birthday effect. When you can choose both inputs freely, matches start to appear after roughly the square root of the number of possible outputs, and the square root of 2<sup>256</sup> is 2<sup>128</sup>. That makes 128 bits the honest headline number for SHA-256. NIST assigns the same 128-bit security strength to AES-128.</p>
+
+      <h2>How long brute force would take</h2>
+      <p>Bits are easier to grasp as time. Take a deliberately generous attacker running 10<sup>21</sup> SHA-256 computations a second. That's roughly the scale of the whole Bitcoin mining network in 2026, all of it pointed at a single target. A year here is 365.25 days.</p>
+      <table>
+        <caption>Generic attacks on full SHA-256 at 10<sup>21</sup> hashes a second</caption>
+        <thead>
+          <tr><th>Goal</th><th>Work</th><th>Time</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>One collision</td><td>2<sup>128</sup> ≈ 3.4 × 10<sup>38</sup></td><td>about 10.8 billion years</td></tr>
+          <tr><td>Reverse one hash of a random 256-bit value</td><td>2<sup>256</sup> ≈ 1.16 × 10<sup>77</sup></td><td>about 3.7 × 10<sup>48</sup> years</td></tr>
+        </tbody>
+      </table>
+      <p>Making hardware a thousand times faster cuts the first row to about 10.8 million years and barely dents the second. For what reversing looks like on short inputs, where it does work, see our page on <a href="../sha256-decrypt/">why a SHA256 hash can't be decrypted</a>. It walks through the guessing tables for PINs, short words and random seeds.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>Is SHA256 broken? What the research has reached</h2>
+      <p>No. In cryptography, a hash is called broken once an attack on the full function beats brute force. MD5 and SHA-1 both crossed that line, and real SHA-1 collisions have been public since 2017. Our <a href="../md5-vs-sha256/">comparison of MD5, SHA-1 and SHA-256</a> shows an MD5 collision you can check yourself. SHA-256 has not crossed it.</p>
+      <p>Cryptographers measure progress by attacking weakened versions with fewer steps and counting how far they get. SHA-256 runs its compression function for 64 steps, and you can follow each of them in our <a href="../sha256/">step-by-step explainer of the SHA256 hash function</a>. Here's where the published attacks stood in December 2026.</p>
+      <table>
+        <caption>Best published attacks on reduced-step SHA-256</caption>
+        <thead>
+          <tr><th>Attack</th><th>Steps reached (of 64)</th><th>Work</th><th>Published</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Collision, theoretical</td><td>38</td><td>2<sup>104.3</sup></td><td>2026 preprint</td></tr>
+          <tr><td>Collision, actual colliding pair found</td><td>36</td><td>2<sup>57</sup></td><td>2026 preprint</td></tr>
+          <tr><td>Semi-free-start collision (attacker also picks the starting state)</td><td>39</td><td>practical</td><td>EUROCRYPT 2024</td></tr>
+          <tr><td>Preimage</td><td>45</td><td>2<sup>255.5</sup></td><td>FSE 2012</td></tr>
+        </tbody>
+      </table>
+      <p>For ordinary collisions the record sat at 31 steps for twelve years and then moved fast in 2026. A EUROCRYPT 2026 paper reached 37 steps in theory, a CRYPTO 2026 paper made 35-step collisions practical, and a <a href="https://eprint.iacr.org/2026/1120">2026 preprint by Li and co-authors</a> pushed the theoretical attack to 38 steps and produced an actual collision for 36. That's real progress and worth watching, yet it still leaves 26 of the 64 steps untouched. The same preprint reports that its method does not give an effective attack on 39 steps.</p>
+      <p>The semi-free-start result sounds alarming but doesn't touch real use. It lets the attacker choose the internal starting value, while the real function always begins from the fixed constants written into the standard. The preimage row is close to useless for an attacker. At 45 steps it saves half a bit against brute force on a version that skips 19 steps.</p>
+
+      <h2>SHA256 and quantum computers</h2>
+      <p>Quantum computers change the numbers less than many people expect. Grover's algorithm gives a quadratic speed-up on blind search, which in principle turns a 2<sup>256</sup> preimage search into about 2<sup>128</sup> steps. Those steps must run one after another, and NIST's post-quantum <a href="https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria)">security evaluation criteria</a> point out that such long serial computations are hard to build, and splitting them across many smaller machines reduces the gain. Even a hypothetical machine running a billion Grover steps a second would need about 10<sup>22</sup> years for 2<sup>128</sup>.</p>
+      <p>For collisions, NIST goes further. Its second post-quantum security category is defined as "collision search on a 256-bit hash function (e.g. SHA256/ SHA3-256)" and ranks above the first category, key search on AES-128. In other words, NIST uses a SHA-256 collision as one of its yardsticks for post-quantum strength.</p>
+
+      <h2>Is SHA256 secure for passwords?</h2>
+      <p>The function is fine. The way it gets used for passwords often isn't. A password isn't a random 256-bit value. It's something a person chose, so an attacker who steals a database of plain SHA-256 hashes doesn't attack the hash at all. They guess passwords and hash each guess, and SHA-256 is built to be fast. A single high-end graphics card running a cracking tool such as <a href="https://hashcat.net/hashcat/">hashcat</a> tests SHA-256 guesses in the tens of billions per second. We use 2 × 10<sup>10</sup> below.</p>
+      <p>The fix is a scheme that makes each guess expensive. NIST SP 800-63B requires passwords to be salted and hashed with a suitable password hashing scheme, with a salt of at least 32 bits and a cost factor "as high as practical". The OWASP password storage guidance names concrete settings, such as Argon2id with 19 MiB of memory, or PBKDF2-HMAC-SHA256 with 600,000 iterations. Each PBKDF2 iteration costs two SHA-256 compressions, so one guess costs about 1.2 million, which drops the same card to roughly 16,700 guesses a second.</p>
+      <table>
+        <caption>Time to try every password of a shape on one graphics card</caption>
+        <thead>
+          <tr><th>Password</th><th>Possible values</th><th>Plain SHA-256</th><th>PBKDF2, 600,000 iterations</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>8 lowercase letters</td><td>2.09 × 10<sup>11</sup></td><td>10 seconds</td><td>145 days</td></tr>
+          <tr><td>8 printable characters</td><td>6.63 × 10<sup>15</sup></td><td>3.8 days</td><td>12,600 years</td></tr>
+          <tr><td>10 printable characters</td><td>5.99 × 10<sup>19</sup></td><td>95 years</td><td>114 million years</td></tr>
+          <tr><td>12 printable characters</td><td>5.40 × 10<sup>23</sup></td><td>856,000 years</td><td>1 trillion years</td></tr>
+        </tbody>
+      </table>
+      <p>The table assumes random passwords. Real ones fall much faster because crackers start with leaked password lists and common patterns, which is why the slow scheme and the salt matter more than the hash inside them. The salt makes every account a separate job, so one precomputed table can't crack them all at once. Argon2id also demands memory for every guess, which blunts cracking on graphics cards and custom chips. A slow scheme turns a random eight-character password from a few days of work into thousands of years, but it can't save a password that already sits on a leaked list.</p>
+
+      <h2>What this means for a provably fair game</h2>
+      <p>A provably fair game leans on SHA-256 twice, and the two uses rely on different properties. Before you play, the game shows you SHA-256 of a secret server seed. That's a commitment, and our guide to <a href="../how-provably-fair-works/">how provably fair commitments work</a> covers the full flow. Results are then usually computed with HMAC-SHA256 from the server seed, your client seed and a nonce.</p>
+      <ul>
+        <li><strong>Hiding the seed.</strong> You can't recover the seed from the hash in advance, and that's preimage resistance. A seed of 32 random bytes is one of 2<sup>256</sup> values, the second row of the brute-force table above.</li>
+        <li><strong>Binding the game to the seed.</strong> The operator picks the seed, so to cheat it would need two seeds with the same hash, one to publish and one to swap in later. That's a collision search at 2<sup>128</sup>, and no collision for the full function has ever been published.</li>
+        <li><strong>Mixing in your seed.</strong> HMAC wraps SHA-256 in two keyed passes, which also shuts out the length extension trick that plain SHA-256 allows when someone hashes a secret followed by a message. Our <a href="../hmac-sha256/">walkthrough of HMAC-SHA256 with official test vectors</a> shows exactly how.</li>
+      </ul>
+      <p>So when a provably fair system goes wrong, look elsewhere first. A server seed with too little randomness can be guessed whatever hash protects it. A seed revealed before the bets it covers are settled gives the result away. A game that hides its result formula leaves you nothing to check against. And no hash changes the math of the game itself, because every bet still carries a negative expected value for the player. Checking that your round matches the published seeds tells you the result wasn't altered, not that you'll come out ahead.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Is SHA256 secure? Short answers</h2>
+      <h3>Is SHA256 secure?</h3>
+      <p>Yes. NIST rates SHA-256 at 128 bits of collision resistance and 256 bits of preimage resistance, and every published shortcut works only on a cut-down version with fewer than its 64 steps. Against the full function, the cheapest known way to find a collision is still about 2^128 hash computations, which would keep 10^21 hashes a second busy for roughly 10.8 billion years.</p>
+      <h3>Is SHA256 broken?</h3>
+      <p>No. A hash counts as broken when someone finds collisions or preimages faster than brute force on the full function, as happened to MD5 and SHA-1. For SHA-256 the best collision attacks reach 38 of 64 steps at a cost of about 2^104 operations, and the best preimage attack reaches 45 steps at 2^255.5, barely under brute force.</p>
+      <h3>Can quantum computers break SHA256?</h3>
+      <p>Not in any practical sense. Grover's algorithm gives a quadratic speed-up, so a preimage search drops from 2^256 to about 2^128 steps, but those steps have to run one after another. NIST uses a SHA-256 collision search as the benchmark for its second post-quantum security category, which ranks it above AES-128 key search.</p>
+      <h3>Is SHA256 secure for storing passwords?</h3>
+      <p>Not on its own. SHA-256 is fast, so a single graphics card can test billions of guesses a second against a leaked hash. NIST SP 800-63B requires passwords to be salted and run through a password hashing scheme with a cost factor, and OWASP recommends deliberately slow ones such as Argon2id, scrypt, bcrypt or PBKDF2 with a high iteration count.</p>
+      <h3>Could a game swap its server seed after publishing the hash?</h3>
+      <p>Only by finding two seeds with the same SHA-256 hash, which is a collision search at about 2^128 work. No collision for the full function has ever been published, so a published hash ties the game to one seed. The weak points of a provably fair system lie elsewhere, such as a seed revealed too early, a seed with too little randomness, or a result formula you can't check.</p>
+
+      <h2>Run the numbers yourself</h2>
+      <p>Every figure in the brute-force and password tables comes from this short Python 3 script. Change the speeds to test your own assumptions.</p>
+      <pre><code>YEAR = 365.25 * 24 * 3600
+
+def years(work, per_second):
+    return work / per_second / YEAR
+
+# generic attacks on full SHA-256, at 10**21 hashes a second
+print(f"collision  2^128: {years(2**128, 1e21):.3g} years")
+print(f"preimage   2^256: {years(2**256, 1e21):.3g} years")
+
+# password guessing: one fast card vs PBKDF2-HMAC-SHA256 at 600,000 iterations
+fast = 2e10
+slow = fast / (600_000 * 2)   # two SHA-256 compressions per iteration
+for name, space in [("8 lowercase", 26**8), ("8 printable", 95**8),
+                    ("10 printable", 95**10), ("12 printable", 95**12)]:
+    print(f"{name:13} {space:.3g}  {space/fast:.3g} s  {space/slow:.3g} s")</code></pre>
+      <p>It prints:</p>
+      <pre><code>collision  2^128: 1.08e+10 years
+preimage   2^256: 3.67e+48 years
+8 lowercase   2.09e+11  10.4 s  1.25e+07 s
+8 printable   6.63e+15  3.32e+05 s  3.98e+11 s
+10 printable  5.99e+19  2.99e+09 s  3.59e+15 s
+12 printable  5.4e+23  2.7e+13 s  3.24e+19 s</code></pre>
+      <p>The password lines are in seconds. Divide by 86,400 for days or by 31,557,600 for years to get the table values. If you want to confirm a revealed seed against its hash, our <a href="../provably-fair-calculator/">provably fair calculator</a> does it in your browser, and the <a href="../">Provably Fair Guide home page</a> collects the rest of the maths behind these games.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+</body>
+</html>

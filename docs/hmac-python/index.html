@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HMAC in Python: hmac + hashlib Examples That Work</title>
+  <meta name="description" content="HMAC Python code with the standard hmac and hashlib modules: HMAC-SHA256 tags, bytes keys, compare_digest, webhook checks and seed checks, all tested.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/hmac-python/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="HMAC in Python: hmac + hashlib Examples That Work">
+  <meta property="og:description" content="HMAC Python code with the standard hmac and hashlib modules: HMAC-SHA256 tags, bytes keys, compare_digest, webhook checks and seed checks, all tested.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/hmac-python/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/hmac-python/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/hmac-python/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <style>
+    td code { word-break: break-all; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "HMAC in Python: hmac + hashlib Examples That Work",
+        "description": "HMAC Python code with the standard hmac and hashlib modules: HMAC-SHA256 tags, bytes keys, compare_digest, webhook checks and seed checks, all tested.",
+        "datePublished": "2026-12-25",
+        "dateModified": "2026-12-25",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/hmac-python/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/hmac-python/",
+        "author": { "@type": "Organization", "name": "Provably Fair Guide" },
+        "publisher": { "@type": "Organization", "name": "Provably Fair Guide" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I generate an HMAC SHA256 in Python 3?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Import hmac and hashlib, then call hmac.new(key, message, hashlib.sha256).hexdigest() with the key and message as bytes. For raw bytes use .digest(), or the one-shot hmac.digest(key, message, \"sha256\") on Python 3.7 and later. Both modules ship with Python, so there is nothing to install."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does hmac.new raise a TypeError?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Usually because the key or the message is a str. Both must be bytes, so call .encode(\"utf-8\") on text, or bytes.fromhex() if the secret is given in hex. Since Python 3.8 the same error appears when digestmod is left out."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I compare two HMAC values in Python?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use hmac.compare_digest(a, b), not ==. Its running time doesn't depend on where the first difference is, so an attacker can't recover a valid tag byte by byte. Both arguments must be the same type, either two ASCII strings or two bytes objects."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between hmac and hashlib in Python?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "hashlib computes plain hashes such as SHA-256, which have no key, so anyone can produce them. hmac wraps one of those hashes with a secret key, so only a key holder can produce or check the tag. In practice you use both, because hmac takes the hash from hashlib."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../provably-fair-calculator/">Provably fair calculator</a>
+        <a href="../hmac/">HMAC</a>
+        <a href="../hmac-sha256/">HMAC SHA256</a>
+        <span aria-current="page">HMAC in Python</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 25 December 2026</p>
+      <h1>HMAC in Python: hmac and hashlib Examples</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="HMAC in Python: blocks of message bytes flowing through two overlapping hexagons into a 32-byte tag">
+      <p class="lead">HMAC Python code needs only two standard-library modules. <code>hmac</code> builds the keyed tag and <code>hashlib</code> supplies the hash, so <code>hmac.new(key, msg, hashlib.sha256).hexdigest()</code> gives you an HMAC-SHA256 in one line. The key and the message have to be bytes, and a received tag should be checked with <code>hmac.compare_digest</code>, never with <code>==</code>.</p>
+      <p>Every snippet below runs as is on current Python 3 and prints the output shown. If you want the theory first, our <a href="../hmac/">explainer on how HMAC is built</a> covers the construction, and the guide to <a href="../hmac-sha256/">HMAC SHA256 and its test vectors</a> lists all seven official RFC 4231 cases. Here the focus is on writing the Python, including a webhook check and a check of a game result from revealed seeds.</p>
+
+      <h2>HMAC-SHA256 in Python 3, the short version</h2>
+      <pre><code>import hashlib
+import hmac
+
+key = b"my-webhook-secret"
+message = b'{"event":"payment.completed","id":1042}'
+
+h = hmac.new(key, message, hashlib.sha256)
+print(h.hexdigest())
+print(len(h.digest()), h.digest_size, h.block_size, h.name)
+
+# one-shot, Python 3.7+
+print(hmac.digest(key, message, "sha256").hex())</code></pre>
+      <p>Output:</p>
+      <pre><code>8165a2b1996fa7abeff1ebb3db4f667472aacb488d18398315ed1ab0d8ee46f5
+32 32 64 hmac-sha256
+8165a2b1996fa7abeff1ebb3db4f667472aacb488d18398315ed1ab0d8ee46f5</code></pre>
+      <p><code>hmac.new()</code> returns an HMAC object. Its <code>digest()</code> method gives the 32 raw bytes, and <code>hexdigest()</code> gives the same bytes as 64 lowercase hex characters, which is the form most APIs print and send. The object also tells you what it's doing. <code>digest_size</code> is the tag length in bytes, <code>block_size</code> is the internal block of SHA-256 (64 bytes, which matters for long keys), and <code>name</code> is <code>hmac-sha256</code>.</p>
+      <p>The module-level <code>hmac.digest(key, msg, "sha256")</code>, added in Python 3.7, does the whole job in one call. According to the <a href="https://docs.python.org/3/library/hmac.html">Python documentation for the hmac module</a>, CPython runs it through an optimized C path when the hash is given as a name string that OpenSSL supports, so prefer the string <code>"sha256"</code> there over <code>hashlib.sha256</code>.</p>
+      <p>The third argument, <code>digestmod</code>, can be a name such as <code>"sha256"</code>, a constructor such as <code>hashlib.sha256</code>, or a module. Since Python 3.8 it's required. Leave it out and you get <code>TypeError: Missing required argument 'digestmod'.</code>, which is what older tutorials that relied on the MD5 default now run into.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>Keys and messages must be bytes</h2>
+      <p>The most common error when porting HMAC code from another language is passing a <code>str</code>. Python refuses rather than guessing an encoding.</p>
+      <pre><code>&gt;&gt;&gt; hmac.new("secret", b"msg", hashlib.sha256)
+TypeError: key: expected bytes or bytearray, but got 'str'
+&gt;&gt;&gt; hmac.new(b"secret", "msg", hashlib.sha256)
+TypeError: Strings must be encoded before hashing</code></pre>
+      <p>How you turn a secret into bytes depends on how it was handed to you, and getting it wrong gives a valid-looking tag that matches nothing.</p>
+      <table>
+        <caption>Turning a secret into the bytes HMAC expects</caption>
+        <thead>
+          <tr><th>The secret arrives as</th><th>Convert with</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Plain text</td><td><code>.encode("utf-8")</code></td><td><code>"clé-secrète"</code> is 11 characters but 13 bytes</td></tr>
+          <tr><td>A hex string</td><td><code>bytes.fromhex()</code></td><td><code>bytes.fromhex("0b" * 20)</code> is 20 bytes of 0x0b</td></tr>
+          <tr><td>Base64</td><td><code>base64.b64decode()</code></td><td><code>"c2VjcmV0LWtleQ=="</code> decodes to <code>b"secret-key"</code></td></tr>
+          <tr><td>Already bytes</td><td>nothing</td><td>a key read with <code>open(path, "rb")</code> or from <code>secrets.token_bytes(32)</code></td></tr>
+        </tbody>
+      </table>
+      <p>The hex case trips people up most. The text <code>"0b0b"</code> encoded as UTF-8 is four bytes of ASCII, while <code>bytes.fromhex("0b0b")</code> is two bytes, and the two keys give completely different tags (<code>4cd6208a…</code> against <code>d2a0e34c…</code> for the message <code>Hi There</code>). When a service shows you a hex secret, check its docs for whether it signs with the hex text or with the decoded bytes. For keys you create yourself, <code>secrets.token_bytes(32)</code> gives a random 32-byte key, the same length as the SHA-256 output.</p>
+
+      <h2>Feeding data in pieces with update() and copy()</h2>
+      <p>An HMAC object doesn't need the whole message at once. Each <code>update()</code> call appends bytes, and the result is the same as hashing the joined message.</p>
+      <pre><code>h = hmac.new(b"Jefe", digestmod=hashlib.sha256)
+h.update(b"what do ya want ")
+h.update(b"for nothing?")
+print(h.hexdigest())
+# 5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843</code></pre>
+      <p>Pass <code>digestmod</code> as a keyword when you start without a message, as the documentation suggests. This form is what you want for large files, where reading everything into memory would be wasteful.</p>
+      <pre><code>def hmac_file(path, key, chunk=65536):
+    h = hmac.new(key, digestmod=hashlib.sha256)
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(chunk), b""):
+            h.update(block)
+    return h.hexdigest()</code></pre>
+      <p>The tag is identical to one <code>hmac.new()</code> call over the whole file. <code>copy()</code> clones an object mid-stream, which saves work when many messages share the same prefix. Hash the prefix once, then copy and finish each message separately.</p>
+
+      <h2>Test your code against RFC 4231</h2>
+      <p>Before trusting a helper that wraps HMAC, run it on the published vectors from <a href="https://www.rfc-editor.org/rfc/rfc4231">RFC 4231</a>. The four cases below use a short text key, binary key and data, a key longer than the 64-byte block, and a tag truncated to 128 bits, and between them they catch most mistakes in Python wrappers.</p>
+      <pre><code>import hashlib
+import hmac
+
+# RFC 4231 test cases 2, 3, 6 and 5 (5 is truncated to 128 bits)
+VECTORS = [
+    ("4a656665",
+     "7768617420646f2079612077616e7420666f72206e6f7468696e673f",
+     "5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843", 32),
+    ("aa" * 20, "dd" * 50,
+     "773ea91e36800e46854db8ebd09181a72959098b3ef8c122d9635514ced565fe", 32),
+    ("aa" * 131,
+     "54657374205573696e67204c6172676572205468616e20426c6f636b2d53697a65204b6579202d2048617368204b6579204669727374",
+     "60e431591ee0b67f0d8a26aacbf5b77f8e0bc6213728c5140546040f0ee37f54", 32),
+    ("0c" * 20, "546573742057697468205472756e636174696f6e",
+     "a3b6167473100ee06e0c796c2955552b", 16),
+]
+
+for key_hex, msg_hex, expected, size in VECTORS:
+    tag = hmac.new(bytes.fromhex(key_hex), bytes.fromhex(msg_hex), hashlib.sha256).digest()
+    ok = hmac.compare_digest(tag[:size].hex(), expected)
+    print(len(key_hex) // 2, "byte key:", "OK" if ok else "FAIL")</code></pre>
+      <p>All four print <code>OK</code>. The RFC gives keys and data in hex, so everything goes through <code>bytes.fromhex()</code>, which also tests that your helper doesn't silently encode text where it should take raw bytes. Case 5 shows how truncation works. You compute the full 32-byte tag and compare only its first 16 bytes.</p>
+
+      <h2>Comparing tags with hmac.compare_digest</h2>
+      <p>Checking a tag means computing it yourself and comparing with the one you received. The comparison is where the security sits. Ordinary <code>==</code> on strings or bytes stops at the first mismatching byte, so it returns slightly faster for a wrong first byte than for a wrong last one. With enough requests, an attacker can measure that difference and build a valid tag one byte at a time. <code>hmac.compare_digest(a, b)</code> avoids short-circuiting on content, so the time doesn't depend on where the bytes differ.</p>
+      <p>It has a few rules of its own.</p>
+      <ul>
+        <li>Both arguments must be the same type. Mixing a <code>str</code> and <code>bytes</code> raises <code>TypeError</code> instead of returning <code>False</code>.</li>
+        <li>Strings must be ASCII. Hex and Base64 always are, but a non-ASCII string raises <code>TypeError: comparing strings with non-ASCII characters is not supported</code>.</li>
+        <li>Case matters. A tag sent in uppercase hex must be lowercased first, or compare the decoded bytes with <code>bytes.fromhex()</code> on both sides.</li>
+        <li>Different lengths can leak the length and type, not the content, which the documentation spells out. For a fixed-size HMAC that's no secret anyway.</li>
+      </ul>
+
+      <h2>Verifying a webhook signature in Python</h2>
+      <p>Most webhook providers sign the raw request body, often together with a timestamp, and send the tag in a header. The exact string, header name and prefix differ between providers, so read your provider's docs, but the Python side usually looks like this.</p>
+      <pre><code>import hashlib
+import hmac
+import time
+
+SECRET = b"whsec_example_only"   # load it from an env var or secret store
+TOLERANCE = 300                  # seconds
+
+def sign(raw_body: bytes, timestamp: int) -&gt; str:
+    signed = str(timestamp).encode() + b"." + raw_body
+    return "sha256=" + hmac.new(SECRET, signed, hashlib.sha256).hexdigest()
+
+def verify(raw_body: bytes, timestamp: str, signature: str) -&gt; bool:
+    if abs(time.time() - int(timestamp)) &gt; TOLERANCE:
+        return False
+    expected = sign(raw_body, int(timestamp))
+    return hmac.compare_digest(expected, signature)
+
+body = b'{"event":"order.paid","order":"A-7731","amount":"49.00","currency":"CAD"}'
+ts = int(time.time())
+header = sign(body, ts)
+
+print(verify(body, str(ts), header))                             # True
+print(verify(body.replace(b"49.00", b"4.90"), str(ts), header))  # False
+print(verify(body, str(ts - 3600), header))                      # False</code></pre>
+      <p>Two details decide whether this works in a real app. First, sign the body exactly as it arrived. In Flask that's <code>request.get_data()</code>, in Django <code>request.body</code>, and in FastAPI <code>await request.body()</code>. If you parse the JSON and dump it again, key order and spacing change, and so does the tag. Second, the timestamp check stops someone from replaying a captured request an hour later, which a bare body signature can't prevent. Reject the request before doing any work if <code>verify</code> returns <code>False</code>.</p>
+
+      <h2>The HMAC algorithm in Python, written out by hand</h2>
+      <p>The <code>hmac</code> module is the right choice in production, but writing the algorithm yourself in a dozen lines shows what the module does with your key. This version follows RFC 2104 for SHA-256.</p>
+      <pre><code>import hashlib
+import hmac
+
+def hmac_sha256(key: bytes, msg: bytes) -&gt; bytes:
+    block = 64                                   # SHA-256 block size in bytes
+    if len(key) &gt; block:
+        key = hashlib.sha256(key).digest()       # long keys are hashed first
+    key = key.ljust(block, b"\x00")              # then padded with zeros
+    ipad = bytes(b ^ 0x36 for b in key)
+    opad = bytes(b ^ 0x5C for b in key)
+    inner = hashlib.sha256(ipad + msg).digest()
+    return hashlib.sha256(opad + inner).digest()
+
+for key in (b"Jefe", b"\xaa" * 131):
+    msg = b"what do ya want for nothing?"
+    print(hmac_sha256(key, msg) == hmac.new(key, msg, hashlib.sha256).digest())</code></pre>
+      <p>Both lines print <code>True</code>, for a short key and for one longer than the block. The function also reproduces the RFC 4231 case 2 tag <code>5bdcc146…ec3843</code>. Why the key is mixed in twice, and why simply hashing key plus message isn't safe, is covered step by step in the <a href="../hmac/">HMAC explainer</a>. Keep the hand-written version for learning. The library version is faster, and it's the one the rest of your code and your tests should call.</p>
+
+      <h2>Checking a provably fair result from seeds in Python</h2>
+      <p>Provably fair games use the same call with the roles of a bet. The server seed is the key, your client seed and a bet counter called the nonce form the message, and the first bytes of the tag become the result. Before you play, the game shows only the SHA-256 hash of the server seed. Once you switch seeds and the old one is revealed, you can check every bet with a short script.</p>
+      <pre><code>import hashlib
+import hmac
+
+server_seed = "4b1e0c9f2a7d63e85b0f91c4d2a6e7f3"   # revealed after you rotate seeds
+commitment  = hashlib.sha256(server_seed.encode()).hexdigest()  # shown before betting
+client_seed = "maple-leaf-42"
+
+def result(server_seed: str, client_seed: str, nonce: int) -&gt; float:
+    msg = f"{client_seed}:{nonce}".encode()
+    tag = hmac.new(server_seed.encode(), msg, hashlib.sha256).digest()
+    return int.from_bytes(tag[:4], "big") / 2**32   # a number from 0 up to 1
+
+print(commitment)
+for nonce in range(1, 4):
+    print(nonce, result(server_seed, client_seed, nonce))</code></pre>
+      <p>The seeds here are made up. The commitment comes out as <code>7d3ce8ee0be8a1b3392c734d164121f17b1b3c9d2809eb8eec3b42b18085ed40</code>, and if the hash you saw before betting is different, the revealed seed isn't the one the game committed to, and none of its bets can be verified. The three bets give these values.</p>
+      <table>
+        <caption>Three bets from the same seeds</caption>
+        <thead>
+          <tr><th>Nonce</th><th>First 4 bytes of the tag</th><th>Number from 0 to 1</th><th>As a roll from 0 to 99.99</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><code>1a823c0b</code></td><td>0.1035497214</td><td>10.35</td></tr>
+          <tr><td>2</td><td><code>684b11a4</code></td><td>0.4073954606</td><td>40.73</td></tr>
+          <tr><td>3</td><td><code>4af16bfd</code></td><td>0.2927463048</td><td>29.27</td></tr>
+        </tbody>
+      </table>
+      <p>The last column multiplies the number by 10,000, drops the fraction and divides by 100, which is one simple way to make a dice roll. Games differ in how they join the client seed and nonce, how many bytes they read and how the number becomes a roll, a card or a multiplier, so copy the exact steps from the game's fairness page into <code>result()</code> before you treat a different number as a problem. How the seed pair, commitment and nonce fit together is laid out in <a href="../how-provably-fair-works/">how provably fair works</a>, and if you'd rather not run code, the <a href="../provably-fair-calculator/">provably fair calculator</a> does the same check in your browser.</p>
+      <p>A script that confirms every result can't make the game pay better. It proves that the outcome came from the committed seed and your inputs, while the payout table still keeps a share of each bet for the house. Your expected result over many bets is a loss, and no client seed, nonce or bet size changes that.</p>
+
+      <h2>Five mistakes that make Python HMAC tags disagree</h2>
+      <ol>
+        <li><strong>Hashing the wrong text.</strong> A trailing <code>\n</code> from a file or <code>input()</code>, or a JSON body rebuilt with <code>json.dumps()</code>, changes the bytes. Print <code>repr(message)</code> when tags disagree.</li>
+        <li><strong>Hex key used as text.</strong> Decide between <code>key.encode()</code> and <code>bytes.fromhex(key)</code> from the other side's docs, not by trying both until something matches.</li>
+        <li><strong>Plain SHA-256 instead of HMAC.</strong> <code>hashlib.sha256(key + msg)</code> is not an HMAC and is open to length extension. The <a href="../sha256/">SHA-256 guide</a> explains what a bare hash does and doesn't prove.</li>
+        <li><strong>Comparing different encodings.</strong> <code>hexdigest()</code> next to a Base64 header, or lowercase next to uppercase hex, never match. Decode both to bytes first.</li>
+        <li><strong>Arguments in the wrong order.</strong> <code>hmac.new(message, key, …)</code> runs without complaint and returns a wrong tag. The key always comes first.</li>
+      </ol>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>HMAC in Python questions</h2>
+      <h3>How do I generate an HMAC SHA256 in Python 3?</h3>
+      <p>Import hmac and hashlib, then call hmac.new(key, message, hashlib.sha256).hexdigest() with the key and message as bytes. For raw bytes use .digest(), or the one-shot hmac.digest(key, message, "sha256") on Python 3.7 and later. Both modules ship with Python, so there is nothing to install.</p>
+      <h3>Why does hmac.new raise a TypeError?</h3>
+      <p>Usually because the key or the message is a str. Both must be bytes, so call .encode("utf-8") on text, or bytes.fromhex() if the secret is given in hex. Since Python 3.8 the same error appears when digestmod is left out.</p>
+      <h3>How do I compare two HMAC values in Python?</h3>
+      <p>Use hmac.compare_digest(a, b), not ==. Its running time doesn't depend on where the first difference is, so an attacker can't recover a valid tag byte by byte. Both arguments must be the same type, either two ASCII strings or two bytes objects.</p>
+      <h3>What is the difference between hmac and hashlib in Python?</h3>
+      <p>hashlib computes plain hashes such as SHA-256, which have no key, so anyone can produce them. hmac wraps one of those hashes with a secret key, so only a key holder can produce or check the tag. In practice you use both, because hmac takes the hash from hashlib.</p>
+      <p>More on hashes, seeds and the math behind casino games is on the <a href="../index.html">Provably Fair Guide home page</a>.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+</body>
+</html>

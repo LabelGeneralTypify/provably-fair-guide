@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decentralized Crypto Casino: On-Chain Games Explained</title>
+  <meta name="description" content="A decentralized crypto casino settles every bet in a smart contract. See where its randomness comes from, what gas adds and which contract risks to check.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/decentralized-crypto-casino/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Decentralized Crypto Casino: On-Chain Games Explained">
+  <meta property="og:description" content="A decentralized crypto casino settles every bet in a smart contract. See where its randomness comes from, what gas adds and which contract risks to check.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/decentralized-crypto-casino/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/decentralized-crypto-casino/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/decentralized-crypto-casino/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Decentralized Crypto Casino: On-Chain Games Explained",
+        "description": "A decentralized crypto casino settles every bet in a smart contract. See where its randomness comes from, what gas adds and which contract risks to check.",
+        "datePublished": "2026-12-25",
+        "dateModified": "2026-12-25",
+        "inLanguage": "en-CA",
+        "image": "https://labelgeneraltypify.github.io/provably-fair-guide/decentralized-crypto-casino/cover.webp",
+        "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/decentralized-crypto-casino/",
+        "author": {
+          "@type": "Organization",
+          "name": "Provably Fair Guide"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Provably Fair Guide"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a blockchain casino?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A blockchain casino is a gambling site whose bets are placed, decided and paid by smart contracts on a public blockchain. You bet from your own wallet, each bet is a transaction, and the contract code and every result can be read on a block explorer. A site that only takes crypto deposits and keeps your balance in its own database is an ordinary crypto casino, not a blockchain casino in this sense."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a blockchain casino real?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Contracts that take a stake, draw a random number and pay out run on public blockchains, and you can read their code and transactions. Being on-chain doesn't make a game fair or safe, though. Check the randomness source, what the owner can change and what happens to a bet that never settles."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What blockchain casino games are there?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Games with one random draw per bet fit a contract best: dice, coin flip, roulette, lotteries and raffles. Games with decisions inside a round, such as mines, blackjack or crash, need a transaction for every step or a server off the chain, so many of them are hybrids."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a decentralized crypto casino provably fair?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only if its randomness is. Commit-reveal with a reveal deadline, or a VRF oracle used the way its documentation requires, lets you verify each result. A game that rolls on blockhash or block.timestamp can be predicted or steered. Either way the house edge stays in the payout formula, and gas adds to the cost of every bet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you pay gas on every on-chain bet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Each bet is a transaction, so you pay the network fee even when you lose, and even when the transaction reverts. In our test a dice bet used 227,722 gas. At 2 gwei that's 0.000455444 ETH, or 4.55% of a 0.01 ETH stake, on top of the 1% house edge."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../provably-fair-calculator/">Provably fair calculator</a>
+        <a href="../crash-game-algorithm/">Crash game algorithm</a>
+        <a href="../provably-fair-games/">Provably fair games</a>
+        <span aria-current="page">Decentralized crypto casino</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 25 December 2026</p>
+      <h1>Decentralized Crypto Casino: On-Chain Games Explained</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Decentralized crypto casino: a chain of cyan blocks feeding a violet die-shaped smart contract">
+      <p class="lead">A decentralized crypto casino is a set of smart contracts that takes your bet, draws the result and pays you on a blockchain, with no company account holding your balance in between. You bet straight from your own wallet, every bet is a transaction anyone can look up, and the rules sit in contract code you can read before you play.</p>
+      <p>That changes where trust goes rather than removing it. Instead of trusting a company's ledger, you're trusting a piece of code, the way it gets its random numbers, and whoever still holds the admin keys. Below we walk through each of those, build a small commit-reveal dice contract, and work out what network fees do to a small bet.</p>
+
+      <h2>What is a blockchain casino, and how is it different?</h2>
+      <p>At an ordinary <a href="../crypto-casino/">crypto casino</a> the blockchain only touches the cashier. You send coins to a deposit address, the site credits a balance in its own database, and every spin after that happens on the operator's servers until you ask for a withdrawal. A blockchain casino in the strict sense keeps the whole bet on-chain: the stake leaves your wallet in a transaction, the contract decides the outcome, and the payout comes back in the same or a later transaction.</p>
+      <table>
+        <thead><tr><th></th><th>Ordinary crypto casino</th><th>On-chain casino</th></tr></thead>
+        <tbody>
+          <tr><td>Your balance</td><td>A number in the operator's database</td><td>Your wallet, plus whatever the contract owes you</td></tr>
+          <tr><td>Who draws the result</td><td>The operator's server</td><td>The contract, from a randomness source written into it</td></tr>
+          <tr><td>How you check a bet</td><td>Seeds the site shows you, if it offers them</td><td>Contract code, events and transactions on a block explorer</td></tr>
+          <tr><td>Cost per bet</td><td>House edge</td><td>House edge plus the network fee (gas)</td></tr>
+          <tr><td>Main thing that can go wrong</td><td>The company won't pay or freezes the account</td><td>A bug, a weak random source or an admin key</td></tr>
+        </tbody>
+      </table>
+      <p>Plenty of sites call themselves a blockchain online casino while working like the left-hand column. The quickest test is to place one small bet and look at your wallet history. If the bet created a transaction to a contract, you're on-chain. If nothing moved after the deposit, the "blockchain" part is the payment rail, and the guide to <a href="../crypto-gambling/">how crypto gambling differs from regular casinos</a> fits that setup better.</p>
+      <p>So is a blockchain casino real? Yes, in the sense that contracts which take a stake, draw a number and pay out do exist on public chains, and you can read them. Being on-chain says nothing about whether a given contract is fair, solvent or bug-free, though. That part you check yourself, and the rest of this page is about how.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>Where the random number comes from</h2>
+      <p>A blockchain is deterministic: every node has to reach the same result from the same inputs, so a contract can't simply call a random function. Whatever it uses as randomness is either visible on the chain, supplied by someone, or both. Three approaches cover most on-chain games.</p>
+
+      <h3>Block data: blockhash and prevrandao</h3>
+      <p>The cheapest option is to hash something from the block itself. The Solidity documentation warns against relying on <code>block.timestamp</code> or <code>blockhash</code> for randomness, because whoever builds the block has some influence over both. Two more problems come up in real code. A contract can only read the hashes of the 256 most recent blocks, and for anything older <code>blockhash</code> returns zero, so a game that settles "later" against a stored block number can end up rolling against a known value of zero if nobody settles in time. And any value a contract can read during a transaction, another contract can read in that same transaction, compute the outcome and only go through with the bet when it wins.</p>
+      <p>On Ethereum since the move to proof of stake, the old <code>DIFFICULTY</code> opcode returns <code>PREVRANDAO</code>, the beacon chain's randomness. It's harder to steer than a block hash, but <a href="https://eips.ethereum.org/EIPS/eip-4399">EIP-4399</a> says each block proposer still gets one bit of influence per slot, by proposing or skipping a block, and it advises apps to use randomness from a block well in the future rather than the current one. For a casino where a validator might also be a player, that bit is real money.</p>
+
+      <h3>Commit-reveal</h3>
+      <p>Commit-reveal is the same idea as the server seed hash in <a href="../how-provably-fair-works/">provably fair games</a>, moved into a contract. The house picks a secret and publishes only its hash. You then bet and add a seed of your own. Finally the house reveals the secret, the contract checks that it hashes to the published value, and the result comes from hashing the secret together with your seed. The house couldn't choose its secret to suit your seed, because it committed first, and you couldn't aim your seed at an unknown secret.</p>
+      <p>The weak spot is the reveal. Once your seed is on-chain the house can work out the result before revealing, and if it loses it might simply never reveal. A contract handles that with a deadline: no reveal within a set number of blocks and the player is paid as if they'd won. Without that rule commit-reveal isn't fair at all.</p>
+
+      <h3>Verifiable random functions (VRF)</h3>
+      <p>The third route is an oracle such as Chainlink VRF. The game contract requests randomness, an off-chain node produces random words together with a cryptographic proof, and a coordinator contract checks that proof on-chain before passing the numbers to the game. The node can't pick a convenient number without the proof failing, though it can fail to answer. The <a href="https://docs.chain.link/vrf/v2-5/security">VRF security guidance</a> lists rules a game has to follow on its side: don't allow a request to be re-requested or cancelled, stop accepting bets or other inputs once randomness has been requested, wait a safe number of block confirmations, and make sure the callback that receives the random words can't revert, because it won't be called a second time.</p>
+      <p>Those rules are where on-chain games usually break. A contract that lets the owner cancel a pending request can throw away results it doesn't like, and that's visible in the code if you look for it.</p>
+
+      <h2>A commit-reveal dice contract, step by step</h2>
+      <p>Here is a short Solidity contract that puts the pieces together for a dice game: you win if a roll from 0 to 99 is below your number. It's a teaching sketch, not audited code, and it isn't meant to hold real money. We compiled it with solc 0.8.28 and ran it in a local EVM before publishing.</p>
+      <pre><code>// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+// Teaching sketch of a commit-reveal dice game. Not audited. Do not use with real funds.
+contract CommitRevealDice {
+    struct Bet {
+        address player;
+        uint256 stake;
+        uint256 payout;      // paid if roll &lt; under
+        bytes32 houseCommit; // sha256(houseSecret), published before the bet
+        bytes32 playerSeed;  // chosen by the player when betting
+        uint256 placedAt;    // block number
+        uint8 under;         // win if roll (0-99) is below this
+        bool settled;
+    }
+
+    address public immutable house;
+    uint256 public constant REVEAL_WINDOW = 200; // blocks the house has to reveal
+    uint256 public constant EDGE_BPS = 100;      // 1% house edge
+    uint256 public locked;                       // payouts the contract may still owe
+
+    mapping(bytes32 =&gt; bool) public commitOpen;
+    Bet[] public bets;
+
+    event CommitAdded(bytes32 commit);
+    event BetPlaced(uint256 indexed id, address indexed player, uint8 under, bytes32 houseCommit, bytes32 playerSeed);
+    event BetSettled(uint256 indexed id, uint256 roll, uint256 paid);
+
+    constructor() payable { house = msg.sender; }
+
+    function payoutFor(uint256 stake, uint8 under) public pure returns (uint256) {
+        return stake * (10000 - EDGE_BPS) / (uint256(under) * 100);
+    }
+
+    // 1. The house publishes the hash of a secret it will reveal later.
+    function addCommit(bytes32 commit) external {
+        require(msg.sender == house, "only house");
+        commitOpen[commit] = true;
+        emit CommitAdded(commit);
+    }
+
+    // 2. The player bets against one open commit and adds a seed of their own.
+    function placeBet(bytes32 houseCommit, bytes32 playerSeed, uint8 under) external payable returns (uint256 id) {
+        require(commitOpen[houseCommit], "commit not open");
+        require(under &gt;= 1 &amp;&amp; under &lt;= 95, "under 1-95");
+        require(msg.value &gt; 0, "no stake");
+        commitOpen[houseCommit] = false;
+        uint256 payout = payoutFor(msg.value, under);
+        locked += payout;
+        require(locked &lt;= address(this).balance, "bankroll too small");
+        id = bets.length;
+        bets.push(Bet(msg.sender, msg.value, payout, houseCommit, playerSeed, block.number, under, false));
+        emit BetPlaced(id, msg.sender, under, houseCommit, playerSeed);
+    }
+
+    // 3. Anyone can reveal the secret; the contract checks it against the commit.
+    function reveal(uint256 id, bytes32 houseSecret) external {
+        Bet storage b = bets[id];
+        require(!b.settled, "settled");
+        require(sha256(abi.encodePacked(houseSecret)) == b.houseCommit, "wrong secret");
+        uint256 roll = uint256(sha256(abi.encodePacked(houseSecret, b.playerSeed, id))) % 100;
+        uint256 paid = roll &lt; b.under ? b.payout : 0;
+        _settle(b, paid);
+        emit BetSettled(id, roll, paid);
+    }
+
+    // 4. If the house never reveals, the player is paid as a winner.
+    function claimTimeout(uint256 id) external {
+        Bet storage b = bets[id];
+        require(!b.settled, "settled");
+        require(block.number &gt; b.placedAt + REVEAL_WINDOW, "too early");
+        _settle(b, b.payout);
+        emit BetSettled(id, type(uint256).max, b.payout);
+    }
+
+    function withdraw(uint256 amount) external {
+        require(msg.sender == house, "only house");
+        require(address(this).balance - amount &gt;= locked, "funds owed to players");
+        (bool ok, ) = house.call{value: amount}("");
+        require(ok, "transfer failed");
+    }
+
+    function _settle(Bet storage b, uint256 paid) private {
+        b.settled = true;
+        locked -= b.payout;
+        if (paid &gt; 0) {
+            (bool ok, ) = b.player.call{value: paid}("");
+            require(ok, "transfer failed");
+        }
+    }
+}</code></pre>
+      <p>Four rules carry the fairness here. A commit can be used for only one bet, so the house can't reuse a secret it already knows the effect of. The bet records the block it was placed in, and after 200 blocks without a reveal <code>claimTimeout</code> pays the full win. The <code>locked</code> counter tracks every payout the contract might still owe, so a bet is refused if the bankroll couldn't cover it, and <code>withdraw</code> can't touch that money. And the payout is fixed when you bet: on a stake of 0.01 ETH with <code>under = 50</code>, the contract stores 0.0198 ETH, which is 1.98 times the stake.</p>
+      <p>That multiplier is where the house edge lives. With a target of <var>u</var>, you win with probability <var>u</var>/100 and are paid 0.99 × 100/<var>u</var> times your stake, so the expected return is 0.99 of every unit staked whatever target you pick. Changing the target only changes how often you win and how much, never the 1% the contract keeps.</p>
+      <p>In our test run the house committed to a secret, a player bet 0.01 ETH at under 50, and the reveal produced a roll of 90, a loss. A second bet was left unrevealed. Calling <code>claimTimeout</code> early reverted, and after the 200-block window it paid the player 0.0198 ETH. Reusing a spent commit and withdrawing more than the free bankroll both reverted, as they should.</p>
+
+      <h2>Check a roll yourself</h2>
+      <p>Everything the contract used to decide a bet is public once the house reveals: the commit and your seed are in the <code>BetPlaced</code> event, the secret is in the reveal transaction's input, and the roll is in <code>BetSettled</code>. Paste them below and your browser repeats the contract's two SHA-256 checks. The fields are filled in with the bet from our test run.</p>
+      <form class="calc" id="roll-form">
+        <label>House secret (32 bytes, hex)
+          <input id="roll-secret" type="text" value="0x94ba3eea3090927ec1387ff0160db36eeeb00690bf0cbae11da0f2873cfe9bc3" spellcheck="false">
+        </label>
+        <label>House commit from BetPlaced (hex)
+          <input id="roll-commit" type="text" value="0x1d3428cef7cdad7d85fde80273448ac32dee39f387b4591d989d6da277db05ed" spellcheck="false">
+        </label>
+        <label>Player seed (32 bytes, hex)
+          <input id="roll-seed" type="text" value="0x7efa9b064a86e6a99f9cff6c838e61c005ad9aac30e74efc50a0b9ec8270e7ad" spellcheck="false">
+        </label>
+        <label>Bet id
+          <input id="roll-id" type="text" inputmode="numeric" value="0" spellcheck="false">
+        </label>
+        <label>Win if roll is under
+          <input id="roll-under" type="text" inputmode="numeric" value="50" spellcheck="false">
+        </label>
+        <p class="hint">Hex values need 64 characters after an optional 0x. This repeats the formula of the sketch above; a live contract may combine its inputs differently, so read its code first.</p>
+        <button type="button" id="roll-calc">Check the roll</button>
+      </form>
+      <dl class="out" id="roll-out"></dl>
+      <p>The same check in Python 3:</p>
+      <pre><code>import hashlib
+
+secret = bytes.fromhex("94ba3eea3090927ec1387ff0160db36eeeb00690bf0cbae11da0f2873cfe9bc3")
+commit = "1d3428cef7cdad7d85fde80273448ac32dee39f387b4591d989d6da277db05ed"
+seed = bytes.fromhex("7efa9b064a86e6a99f9cff6c838e61c005ad9aac30e74efc50a0b9ec8270e7ad")
+bet_id = 0
+
+print(hashlib.sha256(secret).hexdigest() == commit)
+digest = hashlib.sha256(secret + seed + bet_id.to_bytes(32, "big")).digest()
+print(int.from_bytes(digest, "big") % 100)</code></pre>
+      <pre><code>True
+90</code></pre>
+      <p>The bet id goes in as a 32-byte number because that's how Solidity's <code>abi.encodePacked</code> lays out a <code>uint256</code>.</p>
+
+      <h2>Gas: a fee on top of the house edge</h2>
+      <p>Every on-chain bet is a transaction, and the network charges for it in gas: the units of computation a transaction uses, times the price per unit you pay at that moment. In our local run, <code>placeBet</code> used 227,722 gas. A reverted transaction still pays for the gas it burned before failing, so a bet rejected for a closed commit or a small bankroll costs you money too.</p>
+      <p>Here is what that one call costs on a 0.01 ETH stake at a few gas prices, next to the 1% edge of the sketch. The gas prices are examples, not a forecast for any network.</p>
+      <table>
+        <thead><tr><th>Gas price (gwei)</th><th>Fee for placeBet (ETH)</th><th>Fee as % of stake</th><th>Fee plus 1% edge</th></tr></thead>
+        <tbody>
+          <tr><td>0.5</td><td>0.000113861</td><td>1.14%</td><td>2.14%</td></tr>
+          <tr><td>2</td><td>0.000455444</td><td>4.55%</td><td>5.55%</td></tr>
+          <tr><td>10</td><td>0.00227722</td><td>22.77%</td><td>23.77%</td></tr>
+          <tr><td>30</td><td>0.00683166</td><td>68.32%</td><td>69.32%</td></tr>
+        </tbody>
+      </table>
+      <p>On small stakes the fee can cost you far more than the house edge does. The fee doesn't grow with the stake, so a bet ten times larger pays the same gas and the percentage drops tenfold. Cheaper networks shrink the fee, but the arithmetic is identical: fee divided by stake, added to the edge. A VRF-based game also pays for every randomness request, so check whether the contract charges you for it on top of the stake. Fees on deposits and withdrawals, and how to pick a network, are covered in the guide to <a href="../crypto-wallet-for-gambling/">choosing a wallet for gambling</a>.</p>
+
+      <h2>Blockchain casino games that fit a contract</h2>
+      <p>Games with one random draw per bet sit naturally on-chain: dice, coin flip, roulette, a lottery draw or a raffle. One transaction places the bet, one random value settles it, and the payout rule fits in a few lines. Games with many decisions inside a round, such as mines, blackjack or a crash round where you cash out at the right moment, need either a transaction per decision or an off-chain part that only reports the final result. Each extra transaction adds gas and waiting time, and each off-chain part brings back some of the trust the contract was meant to remove.</p>
+      <p>That's why many blockchain casino games are hybrids. The fair way to read them is step by step: which part runs in the contract, which part runs on a server, and what the server could change without the contract noticing.</p>
+
+      <h2>Contract risks the chain won't warn you about</h2>
+      <ul>
+        <li><strong>Bugs.</strong> Once deployed, a contract does exactly what its code says, including the mistakes. A payout sent before the bet is marked settled, or an integer rounding in the payout formula, can drain the bankroll or underpay winners.</li>
+        <li><strong>Admin keys.</strong> Look for functions only the owner can call: withdraw, pause, change the edge, change the oracle, set payout limits. Our sketch's <code>withdraw</code> can't touch owed money; plenty of real contracts have no such limit.</li>
+        <li><strong>Upgradeable proxies.</strong> A contract can be a proxy that forwards every call to a separate implementation the owner can swap. The code you audited today may not be the code that settles tomorrow. Explorers usually flag proxies, and EIP-1967 fixes where the implementation address is stored, so you can see when it changes.</li>
+        <li><strong>Bankroll.</strong> Some games let outsiders deposit into the bankroll and share the edge. Those depositors take the other side of every bet, so a run of player wins or a bug comes out of their funds. Check that the contract caps a single payout against the bankroll it holds.</li>
+        <li><strong>Unanswered randomness.</strong> A VRF request can sit unfilled if the game's subscription runs out of funds, and a commit-reveal game can stall if the house stops revealing. Check what the contract does with a bet that never settles.</li>
+        <li><strong>The website in front of the contract.</strong> The site you click through can ask your wallet to sign anything, including an unlimited token approval. A fair contract behind a malicious front end won't protect your wallet.</li>
+      </ul>
+      <p>None of this touches the expected return: a bug-free contract with honest randomness still keeps its edge on every bet, and no betting pattern changes that.</p>
+
+      <h2>What you can check on a block explorer</h2>
+      <ol class="steps">
+        <li>The contract has verified source code, so you're reading the code that actually runs rather than a description of it.</li>
+        <li>Where the randomness comes from: a VRF request, a commit-reveal pair, or block data. If it reads <code>blockhash</code> or <code>block.timestamp</code> on the bet itself, treat the game as predictable.</li>
+        <li>Owner-only functions and whether the contract is a proxy. Note who holds the owner address: one wallet, a multisig, or nobody.</li>
+        <li>What happens to a bet that's never settled: a timeout, a refund, or nothing.</li>
+        <li>The order of events for a bet you placed: commit or randomness request first, your bet, then the settlement, each with its block number.</li>
+        <li>That the payout in the settlement event matches the contract's formula. With commit-reveal you can recompute the roll as shown above.</li>
+        <li>The contract's balance next to what it owes on open bets.</li>
+      </ol>
+      <p>An audit report helps, but read which commit or address it covered. Licences, terms and how withdrawals work at a site with a company behind it are a separate checklist, covered in <a href="../is-crypto-casino-legit/">how to tell if a crypto casino is legit</a>.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Decentralized crypto casino questions</h2>
+      <h3>What is a blockchain casino?</h3>
+      <p>A blockchain casino is a gambling site whose bets are placed, decided and paid by smart contracts on a public blockchain. You bet from your own wallet, each bet is a transaction, and the contract code and every result can be read on a block explorer. A site that only takes crypto deposits and keeps your balance in its own database is an ordinary crypto casino, not a blockchain casino in this sense.</p>
+      <h3>Is a blockchain casino real?</h3>
+      <p>Yes. Contracts that take a stake, draw a random number and pay out run on public blockchains, and you can read their code and transactions. Being on-chain doesn't make a game fair or safe, though. Check the randomness source, what the owner can change and what happens to a bet that never settles.</p>
+      <h3>What blockchain casino games are there?</h3>
+      <p>Games with one random draw per bet fit a contract best: dice, coin flip, roulette, lotteries and raffles. Games with decisions inside a round, such as mines, blackjack or crash, need a transaction for every step or a server off the chain, so many of them are hybrids.</p>
+      <h3>Is a decentralized crypto casino provably fair?</h3>
+      <p>Only if its randomness is. Commit-reveal with a reveal deadline, or a VRF oracle used the way its documentation requires, lets you verify each result. A game that rolls on blockhash or block.timestamp can be predicted or steered. Either way the house edge stays in the payout formula, and gas adds to the cost of every bet.</p>
+      <h3>Do you pay gas on every on-chain bet?</h3>
+      <p>Yes. Each bet is a transaction, so you pay the network fee even when you lose, and even when the transaction reverts. In our test a dice bet used 227,722 gas. At 2 gwei that's 0.000455444 ETH, or 4.55% of a 0.01 ETH stake, on top of the 1% house edge.</p>
+      <p>For more on seeds, hashes and checking games yourself, start from the <a href="../index.html">Provably Fair Guide</a> home page.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var out = document.getElementById('roll-out');
+    function hex(id) {
+      var v = document.getElementById(id).value.trim().toLowerCase().replace(/^0x/, '');
+      if (!/^[0-9a-f]{64}$/.test(v)) return null;
+      var b = new Uint8Array(32);
+      for (var i = 0; i < 32; i++) b[i] = parseInt(v.substr(i * 2, 2), 16);
+      return b;
+    }
+    function toHex(buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+    }
+    function show(rows) {
+      out.innerHTML = '';
+      rows.forEach(function (r) {
+        var dt = document.createElement('dt'); dt.textContent = r[0];
+        var dd = document.createElement('dd'); dd.textContent = r[1];
+        if (r[2]) dd.className = r[2];
+        out.appendChild(dt); out.appendChild(dd);
+      });
+    }
+    async function run() {
+      var secret = hex('roll-secret'), commit = hex('roll-commit'), seed = hex('roll-seed');
+      var idText = document.getElementById('roll-id').value.trim();
+      var under = Number(document.getElementById('roll-under').value.trim());
+      if (!secret || !commit || !seed) { show([['Error', 'Each hex field needs exactly 64 hex characters.', 'bad']]); return; }
+      if (!/^\d+$/.test(idText)) { show([['Error', 'The bet id must be a whole number.', 'bad']]); return; }
+      if (!(under >= 1 && under <= 95 && Math.floor(under) === under)) { show([['Error', 'The target must be a whole number from 1 to 95.', 'bad']]); return; }
+      if (!window.crypto || !crypto.subtle) { show([['Error', 'This browser does not offer SHA-256 here. Open the page over https.', 'bad']]); return; }
+      var hashed = toHex(await crypto.subtle.digest('SHA-256', secret));
+      var match = hashed === toHex(commit);
+      var id = BigInt(idText), idBytes = new Uint8Array(32);
+      for (var i = 31; i >= 0; i--) { idBytes[i] = Number(id & 255n); id >>= 8n; }
+      var all = new Uint8Array(96);
+      all.set(secret, 0); all.set(seed, 32); all.set(idBytes, 64);
+      var digest = toHex(await crypto.subtle.digest('SHA-256', all));
+      var roll = Number(BigInt('0x' + digest) % 100n);
+      show([
+        ['sha256(secret)', '0x' + hashed],
+        ['Matches the commit', match ? 'Yes' : 'No: this secret is not the one the house committed to', match ? 'ok' : 'bad'],
+        ['Roll (0 to 99)', String(roll)],
+        ['Result', roll < under ? 'Win: ' + roll + ' is below ' + under : 'Loss: ' + roll + ' is not below ' + under]
+      ]);
+    }
+    document.getElementById('roll-calc').addEventListener('click', run);
+  })();
+  </script>
+</body>
+</html>

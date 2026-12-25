@@ -84,6 +84,10 @@ Provably fair does not prove a house edge of zero, a banner RTP figure, a licenc
 
 Keno marks spots on a fixed pool, draws 20 numbers, and pays by how many of those spots were caught. On an 80-number board the catch count follows the hypergeometric distribution. Catching all 10 spots is 1 in 8,911,711.1765. The house edge is the paytable, not the numbers marked.
 
+## Provably fair poker
+
+[Provably fair poker](docs/provably-fair-poker/index.html): a seed-based deck shuffle without modulo bias and a hand checker.
+
 [Keno: rules, real odds and house edge](docs/keno/index.html) works through the catch odds and a $1 teaching paytable: the expected return is between $0.7135 and $0.7718 per $1 depending on the spot count, so no row reaches $1. The script on the page reprints the table.
 
 ## Plinko
@@ -105,6 +109,10 @@ A [plinko game](docs/plinko-game/index.html) you run in the browser, with no sta
 ## Crypto casino
 
 A crypto casino takes a cryptocurrency deposit and pays a withdrawal as a new blockchain transaction. The balance you bet from is an account credit, not coins still in your wallet. On a model even-money bet that wins with probability 99/200, expected profit is -1/100 per 1 staked. A matching fairness hash does not move that figure.
+
+## Decentralized crypto casino
+
+[Decentralized crypto casino](docs/decentralized-crypto-casino/index.html): on-chain games, randomness sources and a commit-reveal dice contract.
 
 ## Crypto wallet for gambling
 
@@ -187,6 +195,14 @@ A mines game opens tiles on a grid and pays a multiplier if you cash out before 
 ## SHA256
 
 SHA256 is the search name for the SHA-256 hash in [FIPS 180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The function pads a message into 512-bit blocks and mixes each block for 64 rounds. The demo seed `pf-server-seed-demo` hashes to `db7c72760fd40ed6d97eb1b178f16111bebc06904d510b665b0b050d89f9ce1e`, the same digest Python hashlib prints. The page shows the padding, round 0, and a slider for the other rounds.
+
+## SHA256 in Python and JavaScript
+
+[Python SHA256](docs/python-sha256/index.html) and [JavaScript SHA256](docs/javascript-sha256/index.html): working examples for strings, files and seed commitments. [Is SHA256 secure?](docs/is-sha256-secure/index.html) covers the published attacks and what they mean in practice.
+
+## HMAC in Python
+
+[HMAC in Python](docs/hmac-python/index.html): hmac and hashlib examples, compare_digest and webhook checks.
 
 [How the SHA256 hash function works](docs/sha256/index.html)
 

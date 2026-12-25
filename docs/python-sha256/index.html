@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python SHA256: hashlib Examples for Strings and Files</title>
+  <meta name="description" content="Python SHA256 with hashlib: hash a string, encode text the right way, read a file in chunks, get hex or bytes, and check a server seed commitment.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/python-sha256/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Python SHA256: hashlib Examples for Strings and Files">
+  <meta property="og:description" content="Python SHA256 with hashlib: hash a string, encode text the right way, read a file in chunks, get hex or bytes, and check a server seed commitment.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/python-sha256/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/python-sha256/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/python-sha256/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <style>
+    form.calc select {
+      display: block;
+      width: 100%;
+      margin-top: 0.3rem;
+      font: 0.92rem/1.4 "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 0.45rem 0.55rem;
+    }
+    td code, dl.out dd { word-break: break-all; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Python SHA256: hashlib Examples for Strings and Files",
+      "description": "Python SHA256 with hashlib: hash a string, encode text the right way, read a file in chunks, get hex or bytes, and check a server seed commitment.",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "en-CA",
+      "image": "https://labelgeneraltypify.github.io/provably-fair-guide/python-sha256/cover.webp",
+      "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/python-sha256/",
+      "author": {
+        "@type": "Organization",
+        "name": "Provably Fair Guide"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Provably Fair Guide"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I hash a string with SHA256 in Python?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Import hashlib, encode the string to bytes and call hexdigest: hashlib.sha256(text.encode(\"utf-8\")).hexdigest(). The result is a 64-character lowercase hex string. Passing the str without encoding it raises TypeError: Strings must be encoded before hashing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between digest() and hexdigest() in hashlib?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "digest() returns the raw 32 bytes of the SHA-256 value as a bytes object. hexdigest() returns the same value written as 64 hexadecimal characters in a str. They always agree: digest().hex() equals hexdigest(). Use bytes when you feed the hash into more code and hex when you show it, store it or compare it with a published value."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get the SHA256 of a file in Python?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open the file in binary mode and pass it to hashlib.file_digest(f, \"sha256\") on Python 3.11 or newer. On older versions, read it in chunks of 64 KiB and call update() for each chunk. Both give the same hex value as sha256sum or Get-FileHash, without loading the whole file into memory."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my Python SHA256 not match another tool?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Almost always the input bytes differ. Look for a trailing newline (echo adds one, and a line read from a file keeps its own), a different text encoding, accented letters stored in a different Unicode form, uppercase versus lowercase hex in the comparison, or a hex string hashed as text in one tool and as raw bytes in the other."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use hashlib SHA256 to store passwords?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not on its own. SHA-256 is built to be fast, which helps anyone guessing passwords. For passwords use a slow, salted function: hashlib.scrypt or hashlib.pbkdf2_hmac in the standard library, or a maintained Argon2 or bcrypt package."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../provably-fair-calculator/">Provably fair calculator</a>
+        <a href="../sha256/">SHA256</a>
+        <a href="../hmac-sha256/">HMAC SHA256</a>
+        <span aria-current="page">Python SHA256</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 25 December 2026</p>
+      <h1>Python SHA256: hashlib Examples for Strings and Files</h1>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="Python SHA256 with hashlib: streams of data blocks folding into one glowing 256-bit digest">
+      <p class="lead">To get a SHA256 hash in Python, use the built-in <code>hashlib</code> module: <code>hashlib.sha256(data).hexdigest()</code> returns the 64-character hex value, as long as <code>data</code> is bytes. A string has to be encoded first, so the everyday one-liner is <code>hashlib.sha256(text.encode("utf-8")).hexdigest()</code>.</p>
+      <p>Nothing needs installing: SHA-256 is one of the algorithms the <a href="https://docs.python.org/3/library/hashlib.html">official hashlib documentation</a> lists as always present. Below you'll find tested examples for strings, files read in chunks, raw bytes versus hex, and the check that matters most in provably fair games, confirming that a revealed server seed really matches the hash you were shown before you played. The output under each example is exactly what it prints.</p>
+
+      <h2>Hash a string with hashlib sha256</h2>
+      <p>The hash works on bytes, never on Python's <code>str</code>. Turn the text into bytes with <code>.encode()</code>, or write a bytes literal with a <code>b</code> prefix when the value is fixed in your code:</p>
+      <pre><code>import hashlib
+
+h = hashlib.sha256("hello world".encode("utf-8"))
+print(h.hexdigest())
+print(hashlib.sha256(b"hello world").hexdigest())</code></pre>
+      <pre><code>b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9
+b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9</code></pre>
+      <p>Both lines print the same value because <code>"hello world"</code> is plain ASCII, so UTF-8 encoding gives exactly the bytes of the literal. If you forget to encode, Python stops you rather than guessing:</p>
+      <pre><code>&gt;&gt;&gt; hashlib.sha256("hello world")
+TypeError: Strings must be encoded before hashing</code></pre>
+      <p>Python refuses on purpose. A hash is only comparable when both sides hashed the same bytes, and the encoding step is where those bytes are decided. If you want to see what happens inside the 64 compression rounds, our <a href="../sha256/">step-by-step SHA-256 explainer</a> rebuilds them in plain Python; for day-to-day work, <code>hashlib</code> is the right tool because it calls a compiled implementation.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>SHA256 encode in Python: why the bytes matter</h2>
+      <p>The encoding call is the step that trips most people up. The same word can turn into different bytes, and different bytes give a completely different hash. Here is <code>café</code> three ways:</p>
+      <pre><code>import hashlib, unicodedata
+
+word = "café"
+print(hashlib.sha256(word.encode("utf-8")).hexdigest())
+print(hashlib.sha256(word.encode("latin-1")).hexdigest())
+
+nfd = unicodedata.normalize("NFD", word)   # é stored as e + combining accent
+print(nfd == word, len(word), len(nfd))
+print(hashlib.sha256(nfd.encode("utf-8")).hexdigest())</code></pre>
+      <pre><code>850f7dc43910ff890f8879c0ed26fe697c93a067ad93a7d50f466a7028a9bf4e
+dafd66c0b98965e688be1fc12942c09f0350e6be0685017c3f234e97d0adc92e
+False 4 5
+81ef060bcd98adc7824eb5c1ada83c32491b16018e11e79f00ab9d09e04b015a</code></pre>
+      <p>The NFD string looks identical on screen but holds five code points instead of four, so its hash shares nothing with the first one. Text from different keyboards, file systems and web forms can arrive in either form. When you hash user-typed text and need the result to be reproducible, pick UTF-8 and call <code>unicodedata.normalize("NFC", text)</code> first.</p>
+      <p>The other classic is the invisible newline. <code>echo hello world | sha256sum</code> hashes <code>b"hello world\n"</code>, which gives <code>a948904f…a192a447</code>, not the <code>b94d27b9…e2efcde9</code> above. Reading a line from a file or from <code>input()</code> can bring the same <code>\n</code> along, so strip it when the value is meant to be a single token such as a seed.</p>
+
+      <h2>hexdigest, digest and other output formats</h2>
+      <p>A hash object gives you the same 256-bit value in two shapes. <code>hexdigest()</code> returns a <code>str</code> of 64 lowercase hex characters, while <code>digest()</code> returns the 32 raw bytes. The object also reports its own sizes:</p>
+      <pre><code>import base64, hashlib
+
+h = hashlib.sha256(b"hello world")
+print(h.name, h.digest_size, h.block_size)
+
+raw = h.digest()
+print(type(raw).__name__, len(raw))
+print(raw.hex() == h.hexdigest())
+print(base64.b64encode(raw).decode())
+print(h.hexdigest().upper()[:16])</code></pre>
+      <pre><code>sha256 32 64
+bytes 32
+True
+uU0nuZNNPgilLlLX2n2r+sSE7+N6U4DukIj3rOLvzek=
+B94D27B9934D3E08</code></pre>
+      <table>
+        <thead>
+          <tr><th>You need</th><th>Call</th><th>Length</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Hex text to print, store or compare</td><td><code>h.hexdigest()</code></td><td>64 characters</td></tr>
+          <tr><td>Raw bytes for further hashing or HMAC</td><td><code>h.digest()</code></td><td>32 bytes</td></tr>
+          <tr><td>Base64, as many APIs and headers expect</td><td><code>base64.b64encode(h.digest())</code></td><td>44 characters</td></tr>
+          <tr><td>A number, for example to derive a result</td><td><code>int.from_bytes(h.digest(), "big")</code></td><td>up to 2<sup>256</sup> − 1</td></tr>
+        </tbody>
+      </table>
+      <p>Base64 of the hex string is a different thing from base64 of the bytes, and it is a common source of mismatches between a Python script and a web API. Uppercase hex, such as the output of PowerShell's <code>Get-FileHash</code>, holds the same value; lowercase both sides before you compare.</p>
+
+      <h2>Feed data in pieces with update()</h2>
+      <p>You don't have to hand all the data to the constructor. Each call to <code>update()</code> appends more bytes, and the final digest equals the hash of everything joined together. <code>copy()</code> clones the state, which saves work when many inputs share a long prefix:</p>
+      <pre><code>import hashlib
+
+h = hashlib.sha256()
+h.update(b"hello ")
+h.update(b"world")
+print(h.hexdigest() == hashlib.sha256(b"hello world").hexdigest())
+
+prefix = hashlib.sha256(b"seed-list-v1:")
+a = prefix.copy(); a.update(b"0")
+b = prefix.copy(); b.update(b"1")
+print(a.hexdigest()[:16], b.hexdigest()[:16])
+print(hashlib.sha256(b"seed-list-v1:0").hexdigest()[:16])</code></pre>
+      <pre><code>True
+5b9482c44279e7aa 57d725bf8910b3fd
+5b9482c44279e7aa</code></pre>
+      <p>Because the pieces are simply joined, <code>update(b"ab"); update(b"c")</code> and <code>update(b"a"); update(b"bc")</code> give the same hash. When you hash several fields, put a separator between them, the way provably fair schemes write <code>client_seed:nonce</code>, so that two different field splits can't collide.</p>
+      <p>If the algorithm name comes from a setting, <code>hashlib.new("sha256", data)</code> builds the same object, and <code>"sha256" in hashlib.algorithms_guaranteed</code> returns <code>True</code> on every Python build. Since Python 3.9 every constructor also accepts <code>usedforsecurity=False</code>, which matters only on locked-down systems that block weak algorithms; you never need it for SHA-256.</p>
+
+      <h2>Python get SHA256 of a file, chunk by chunk</h2>
+      <p>Reading a large file with <code>f.read()</code> pulls all of it into memory. Hash it in chunks instead. On Python 3.11 and newer, <code>hashlib.file_digest()</code> does the loop for you; the manual loop works on any version and gives the same answer:</p>
+      <pre><code>import hashlib
+
+def sha256_file(path, chunk_size=1 &lt;&lt; 16):          # 64 KiB per read
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(chunk_size), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+def sha256_file_311(path):                             # Python 3.11+
+    with open(path, "rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+with open("test.bin", "wb") as f:                      # 5,000,000 bytes
+    f.write(b"0123456789" * 500_000)
+
+print(sha256_file("test.bin"))
+print(sha256_file_311("test.bin"))</code></pre>
+      <pre><code>cacbb71601fac4c79dd15527b7006b9066733567baeb1999cd95df16a6b65ed9
+cacbb71601fac4c79dd15527b7006b9066733567baeb1999cd95df16a6b65ed9</code></pre>
+      <p><code>shasum -a 256 test.bin</code> prints the same value, so the result can be compared directly with a checksum published next to a download. Open the file with <code>"rb"</code>: text mode would decode it and, on Windows, translate line endings, which changes the bytes. Comparing that value with a published one, and doing it from the terminal on each operating system, is covered in our guide to <a href="../sha256-checksum/">verifying a SHA256 checksum</a>.</p>
+      <p>Chunk size affects speed a little and the result not at all. The docs add one useful detail for threaded code: hashlib releases the GIL when it hashes more than 2047 bytes in one call, so several threads can hash files in parallel.</p>
+      <p>For a quick hash without writing a script, pipe the data into a one-liner. <code>sys.stdin.buffer</code> gives bytes, so no encoding step is involved:</p>
+      <pre><code>$ printf 'hello world' | python3 -c "import hashlib,sys; print(hashlib.sha256(sys.stdin.buffer.read()).hexdigest())"
+b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9</code></pre>
+
+      <h2>Check a server seed commitment in Python</h2>
+      <p>In a provably fair game the site picks a secret server seed, shows you only its SHA-256 hash, and reveals the seed itself once you rotate to a new pair. If the revealed seed hashes to the value you saw earlier, the site could not have swapped it after seeing your bets. Our <a href="../provably-fair-seed/">guide to server seeds, client seeds and nonces</a> explains the whole cycle; here is the check itself.</p>
+      <p>The one decision you have to get right is what gets hashed. Many sites hash the seed as text, the 64 characters you see; others hash the 32 bytes that the hex stands for. The function below tries both and tells you which one matched:</p>
+      <pre><code>import hashlib
+import hmac
+
+
+def check_commitment(server_seed, published_hash):
+    """Return how the seed was hashed ("text" or "hex bytes"), or None."""
+    published = published_hash.strip().lower()
+    candidates = {"text": server_seed.encode("utf-8")}
+    try:
+        candidates["hex bytes"] = bytes.fromhex(server_seed)
+    except ValueError:
+        pass  # not a hex string, so only the text form applies
+    for label, data in candidates.items():
+        if hmac.compare_digest(hashlib.sha256(data).hexdigest(), published):
+            return label
+    return None
+
+
+seed = "a7c3e91f04b25d68c1f0e37a9b46d2850c9e1a3f7b28d4e6105a9c3e7f12b84d"
+shown_before = "609AB4F4D1B1D62A28B6E6C888713154A34CE2D99B40D3A8DF1D8119DFFD2094"
+
+print(check_commitment(seed, shown_before))
+print(check_commitment(seed, "1695f51e87a659a4d5021d968c03feb73e1ad19e5b01b7b3cf0aff647abadbc9"))
+print(check_commitment(seed[:-1] + "e", shown_before))</code></pre>
+      <pre><code>text
+hex bytes
+None</code></pre>
+      <p>The demo seed is made up, so try it with your own pair from a game's fairness page. The published hash is lowercased first because some sites display it in capitals. <code>hmac.compare_digest</code> compares in constant time; for a seed you check by hand an ordinary <code>==</code> would do, but it's a good habit for any code that compares secrets. Changing the last character of the seed gives <code>None</code>, and that is what makes the commitment binding, since nobody can practically find a different seed with the same hash.</p>
+      <p>A match proves only that the seed is the one the site committed to. The result of each bet comes from a second step, usually <a href="../hmac-sha256/">HMAC-SHA256 keyed with the server seed</a> over your client seed and nonce, and you can recompute that in the <a href="../provably-fair-calculator/">provably fair calculator</a>. Neither check changes the odds. The payouts still include a house edge, so the expected return of every bet stays below the stake.</p>
+
+      <h3>Checking a hash chain</h3>
+      <p>Some crash-style games publish one hash and then play rounds from a long chain in which each value is the SHA-256 of the next one to be revealed. Checking it is a short loop:</p>
+      <pre><code>import hashlib
+
+
+def sha256_hex(text):
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+chain = ["start-of-chain-demo"]
+for _ in range(5):
+    chain.append(sha256_hex(chain[-1]))
+
+played = list(reversed(chain[1:]))         # the last value computed is published first
+print("published first:", played[0][:16])
+
+
+def check_chain(values):
+    """Each later value must hash to the value revealed just before it."""
+    return all(sha256_hex(values[i + 1]) == values[i] for i in range(len(values) - 1))
+
+
+print(check_chain(played))
+played[2] = sha256_hex("swapped")
+print(check_chain(played))</code></pre>
+      <pre><code>published first: 2c291979fce5bc15
+True
+False</code></pre>
+      <p>One replaced value breaks the link on both sides of it, so the check fails. Whether a given game hashes the chain values as text or as bytes is stated on its fairness page; the <code>text.encode()</code> line is the place to change if it's bytes.</p>
+
+      <h2>Compare with your Python output in the browser</h2>
+      <p>When a script and another tool disagree, it helps to see a third opinion. This box hashes with your browser's built-in Web Crypto and prints the same formats as the examples above. Nothing is sent anywhere.</p>
+      <form id="pyform" class="calc">
+        <label>Input
+          <input name="data" autocomplete="off" spellcheck="false" value="hello world">
+        </label>
+        <label>Treat the input as
+          <select name="mode">
+            <option value="text" selected>Text, encoded as UTF-8 (like .encode("utf-8"))</option>
+            <option value="hex">Hex, hashed as bytes (like bytes.fromhex())</option>
+          </select>
+        </label>
+        <button type="submit">Hash</button>
+      </form>
+      <dl class="out" id="pyout" aria-live="polite">
+        <dt>Waiting</dt>
+        <dd>Press the button to hash the text above.</dd>
+      </dl>
+      <noscript><p>The box needs JavaScript. The Python one-liner above gives the same hash.</p></noscript>
+
+      <h2>When SHA-256 is the wrong tool</h2>
+      <p>SHA-256 is designed to be fast, which is good for files and seeds and bad for passwords, because it makes every guess cheap for an attacker. For stored passwords use a deliberately slow, salted function, such as <code>hashlib.scrypt</code> or <code>hashlib.pbkdf2_hmac</code> from the standard library, or a maintained Argon2 or bcrypt package. The hashlib docs suggest hundreds of thousands of PBKDF2 iterations with SHA-256.</p>
+      <p>A plain hash also can't prove who made it; for that you need a key, which is what HMAC adds. And no Python call will turn a hash back into its input. Our pages on <a href="../sha256-decrypt/">why a SHA256 hash can't be decrypted</a> and on <a href="../sha256-encryption/">hashing versus encryption</a> explain both limits.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>Python SHA256 questions</h2>
+      <h3>How do I hash a string with SHA256 in Python?</h3>
+      <p>Import hashlib, encode the string to bytes and call hexdigest: hashlib.sha256(text.encode("utf-8")).hexdigest(). The result is a 64-character lowercase hex string. Passing the str without encoding it raises TypeError: Strings must be encoded before hashing.</p>
+      <h3>What is the difference between digest() and hexdigest() in hashlib?</h3>
+      <p>digest() returns the raw 32 bytes of the SHA-256 value as a bytes object. hexdigest() returns the same value written as 64 hexadecimal characters in a str. They always agree: digest().hex() equals hexdigest(). Use bytes when you feed the hash into more code and hex when you show it, store it or compare it with a published value.</p>
+      <h3>How do I get the SHA256 of a file in Python?</h3>
+      <p>Open the file in binary mode and pass it to hashlib.file_digest(f, "sha256") on Python 3.11 or newer. On older versions, read it in chunks of 64 KiB and call update() for each chunk. Both give the same hex value as sha256sum or Get-FileHash, without loading the whole file into memory.</p>
+      <h3>Why does my Python SHA256 not match another tool?</h3>
+      <p>Almost always the input bytes differ. Look for a trailing newline (echo adds one, and a line read from a file keeps its own), a different text encoding, accented letters stored in a different Unicode form, uppercase versus lowercase hex in the comparison, or a hex string hashed as text in one tool and as raw bytes in the other.</p>
+      <h3>Can I use hashlib SHA256 to store passwords?</h3>
+      <p>Not on its own. SHA-256 is built to be fast, which helps anyone guessing passwords. For passwords use a slow, salted function: hashlib.scrypt or hashlib.pbkdf2_hmac in the standard library, or a maintained Argon2 or bcrypt package.</p>
+      <p>More guides on hashes, seeds and the math behind casino games are on the <a href="../index.html">Provably Fair Guide home page</a>.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var subtle = (globalThis.crypto || {}).subtle;
+    var form = document.getElementById("pyform");
+    var out = document.getElementById("pyout");
+
+    function esc(s) {
+      return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+    }
+    function show(pairs) {
+      out.innerHTML = pairs.map(function (p) { return "<dt>" + esc(p[0]) + "</dt><dd>" + esc(p[1]) + "</dd>"; }).join("");
+    }
+    function hexToBytes(s) {
+      s = s.replace(/\s+/g, "");
+      if (s.length % 2 || /[^0-9a-f]/i.test(s)) return null;
+      var b = new Uint8Array(s.length / 2);
+      for (var i = 0; i < b.length; i++) b[i] = parseInt(s.substr(i * 2, 2), 16);
+      return b;
+    }
+    async function run() {
+      if (!subtle) { show([["Not available", "This browser has no Web Crypto here. Open the page over https."]]); return; }
+      var raw = form.elements.data.value;
+      var bytes = form.elements.mode.value === "hex" ? hexToBytes(raw) : new TextEncoder().encode(raw);
+      if (!bytes) { show([["Input error", "Hex mode needs an even number of 0-9 and a-f characters."]]); return; }
+      var d = new Uint8Array(await subtle.digest("SHA-256", bytes));
+      var hex = Array.from(d, function (x) { return x.toString(16).padStart(2, "0"); }).join("");
+      var bin = ""; d.forEach(function (x) { bin += String.fromCharCode(x); });
+      show([
+        ["Bytes hashed", String(bytes.length)],
+        ["hexdigest()", hex],
+        ["base64 of digest()", btoa(bin)]
+      ]);
+    }
+    form.addEventListener("submit", function (e) { e.preventDefault(); run(); });
+  })();
+  </script>
+</body>
+</html>

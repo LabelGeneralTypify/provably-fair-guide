@@ -246,7 +246,7 @@ print(tag.hex())
 print(base64.b64encode(tag).decode())
 expected = "5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843"
 print(hmac.compare_digest(tag.hex(), expected))</code></pre>
-      <p>It prints the hex tag, then <code>W9zBRr9gdU5qBCQmCJV1x1oAPwidJzmDnexYuWTsOEM=</code>, then <code>True</code>. Both modules are in the standard library, and more patterns are collected in HMAC in Python.</p>
+      <p>It prints the hex tag, then <code>W9zBRr9gdU5qBCQmCJV1x1oAPwidJzmDnexYuWTsOEM=</code>, then <code>True</code>. Both modules are in the standard library, and more patterns are collected in <a href="../hmac-python/">HMAC in Python</a>.</p>
       <h3>OpenSSL on the command line</h3>
       <pre><code>printf '%s' 'what do ya want for nothing?' | openssl dgst -sha256 -hmac 'Jefe'
 SHA2-256(stdin)= 5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843
