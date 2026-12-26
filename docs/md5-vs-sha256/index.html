@@ -59,7 +59,7 @@
           "name": "Is MD5 faster than SHA256?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Only on processors without SHA-256 instructions. In our Node.js test on an AMD EPYC server with those instructions turned off, MD5 hashed 622 MB/s and SHA-256 397 MB/s. With them on, SHA-256 reached 1,474 MB/s against 628 MB/s for MD5, and an Apple M4 showed 1,528 MB/s against 437 MB/s."
+            "text": "Only on processors without SHA-256 instructions. In our Node.js test on an AMD EPYC server with those instructions turned off, MD5 hashed 622 MB/s and SHA-256 397 MB/s. With them on, SHA-256 reached 1,474 MB/s against 628 MB/s for MD5, and an Apple M4 showed 3,191 MB/s against 913 MB/s."
           }
         },
         {
@@ -185,15 +185,15 @@
           <tr><th>Hash</th><th>AMD EPYC 7302</th><th>Same, SHA instructions off</th><th>Apple M4</th></tr>
         </thead>
         <tbody>
-          <tr><td>MD5</td><td>628</td><td>622</td><td>437</td></tr>
-          <tr><td>SHA-1</td><td>1,570</td><td>816</td><td>1,531</td></tr>
-          <tr><td>SHA-224</td><td>1,474</td><td>397</td><td>1,533</td></tr>
-          <tr><td>SHA-256</td><td>1,474</td><td>397</td><td>1,528</td></tr>
-          <tr><td>SHA-384</td><td>628</td><td>573</td><td>860</td></tr>
-          <tr><td>SHA-512</td><td>606</td><td>620</td><td>857</td></tr>
+          <tr><td>MD5</td><td>628</td><td>622</td><td>913</td></tr>
+          <tr><td>SHA-1</td><td>1,570</td><td>816</td><td>3,217</td></tr>
+          <tr><td>SHA-224</td><td>1,474</td><td>397</td><td>3,212</td></tr>
+          <tr><td>SHA-256</td><td>1,474</td><td>397</td><td>3,191</td></tr>
+          <tr><td>SHA-384</td><td>628</td><td>573</td><td>1,746</td></tr>
+          <tr><td>SHA-512</td><td>606</td><td>620</td><td>1,723</td></tr>
         </tbody>
       </table>
-      <p>With the hardware instructions in use, SHA-256 ran 2.3 times as fast as MD5 on the EPYC and 3.5 times as fast on the M4. Switch them off and the old picture comes back. MD5 is ahead, SHA-256 manages about 64% of its speed, and SHA-512 overtakes SHA-256 because its 64-bit words suit a 64-bit processor. For short inputs such as a 64-character seed, the gap almost vanishes. Every algorithm hashed somewhere between 0.6 and 1.6 million seeds a second, mostly because the cost of each call in Node outweighs the hashing itself. Your numbers will differ. Repeat runs on the Mac came out up to a quarter slower across the board, with the ranking unchanged. Either way, speed is no reason to pick MD5 for anything new. For passwords, raw speed of any of these hashes is a drawback rather than a feature, and a slow password hashing scheme is the right tool.</p>
+      <p>With the hardware instructions in use, SHA-256 ran 2.3 times as fast as MD5 on the EPYC and 3.5 times as fast on the M4. Switch them off and the old picture comes back. MD5 is ahead, SHA-256 manages about 64% of its speed, and SHA-512 overtakes SHA-256 because its 64-bit words suit a 64-bit processor. For short inputs such as a 64-character seed, the gap almost vanishes. Every algorithm hashed somewhere between 0.6 and 2.2 million seeds a second, mostly because the cost of each call in Node outweighs the hashing itself. Your numbers will differ. A run on the Mac while it was busy with other work came out at about half these speeds, with the ranking unchanged. Either way, speed is no reason to pick MD5 for anything new. For passwords, raw speed of any of these hashes is a drawback rather than a feature, and a slow password hashing scheme is the right tool.</p>
 
       <div class="promo-slot" data-slot="in-article"></div>
 
@@ -202,7 +202,7 @@
       <p>Canada's federal guidance spells this out in more detail. ITSP.40.111 from the <a href="https://www.cyber.gc.ca/en/guidance/cryptographic-algorithms-unclassified-protected-protected-b-information-itsp40111">Canadian Centre for Cyber Security</a> says SHA-1 must not be used for digital signatures or anywhere collision resistance is needed, and should be phased out for HMAC, key derivation and random bit generation too. MD5 doesn't appear on its list of recommended hashes at all. On hardware with SHA instructions, SHA-1 is barely faster than SHA-256, as the table shows, so there's little left to argue for it outside old systems.</p>
 
       <h2>SHA256 vs SHA512</h2>
-      <p>Both are SHA-2 and share the same design, but SHA-512 works on 64-bit words, 1,024-bit blocks and 80 rounds, and returns 512 bits. NIST rates its collision resistance at 256 bits against 128 for SHA-256. That gap is academic, since 2<sup>128</sup> operations is already far beyond any computer, so the choice usually comes down to speed and compatibility. In our test SHA-512 came out ahead only with the SHA instructions switched off. With them on, SHA-256 was 2.4 times as fast on the EPYC and 1.8 times on the M4.</p>
+      <p>Both are SHA-2 and share the same design, but SHA-512 works on 64-bit words, 1,024-bit blocks and 80 rounds, and returns 512 bits. NIST rates its collision resistance at 256 bits against 128 for SHA-256. That gap is academic, since 2<sup>128</sup> operations is already far beyond any computer, so the choice usually comes down to speed and compatibility. In our test SHA-512 came out ahead only with the SHA instructions switched off. With them on, SHA-256 was 2.4 times as fast on the EPYC and 1.9 times on the M4.</p>
       <p>Some games use HMAC-SHA512 for results, and one call gives 64 bytes, enough for several dice rolls or card draws. SHA-384 and SHA-512/256 are SHA-512 run from their own starting values and cut to a shorter output, which can be handy where you want SHA-512's speed on a 64-bit processor with a hash the size of SHA-256. Whether SHA-256 itself could ever fall is a separate question, and we put numbers on it in <a href="../is-sha256-secure/">how secure SHA-256 really is</a>.</p>
 
       <h2>SHA224 vs SHA256</h2>
@@ -218,7 +218,7 @@
       <h3>Is SHA256 better than MD5?</h3>
       <p>For anything an attacker could tamper with, yes. Two different inputs with the same MD5 hash can be produced in seconds on an ordinary computer, while SHA-256 still meets the full collision resistance NIST expects of it. MD5 is only good enough for catching accidental errors, and on processors with SHA-256 instructions it isn&#x27;t even faster.</p>
       <h3>Is MD5 faster than SHA256?</h3>
-      <p>Only on processors without SHA-256 instructions. In our Node.js test on an AMD EPYC server with those instructions turned off, MD5 hashed 622 MB/s and SHA-256 397 MB/s. With them on, SHA-256 reached 1,474 MB/s against 628 MB/s for MD5, and an Apple M4 showed 1,528 MB/s against 437 MB/s.</p>
+      <p>Only on processors without SHA-256 instructions. In our Node.js test on an AMD EPYC server with those instructions turned off, MD5 hashed 622 MB/s and SHA-256 397 MB/s. With them on, SHA-256 reached 1,474 MB/s against 628 MB/s for MD5, and an Apple M4 showed 3,191 MB/s against 913 MB/s.</p>
       <h3>Should I use SHA1 or SHA256?</h3>
       <p>SHA-256. A real SHA-1 collision was published in 2017, and NIST wants SHA-1 phased out by 31 December 2030. SHA-256 gives a 256-bit hash with 128-bit collision resistance and costs nothing extra on modern hardware, where it hashed about as fast as SHA-1 in our test.</p>
       <h3>Is SHA512 more secure than SHA256?</h3>

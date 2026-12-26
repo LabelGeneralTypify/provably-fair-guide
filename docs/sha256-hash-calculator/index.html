@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SHA256 Hash Calculator: Hash Text Locally in Browser</title>
+  <meta name="description" content="SHA256 hash calculator that runs in your browser. Hash text, hex, Base64 or a file, get hex or Base64 output, compare hashes and check a server seed.">
+  <link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-guide/sha256-hash-calculator/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="SHA256 Hash Calculator: Hash Text Locally in Browser">
+  <meta property="og:description" content="SHA256 hash calculator that runs in your browser. Hash text, hex, Base64 or a file, get hex or Base64 output, compare hashes and check a server seed.">
+  <meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-guide/sha256-hash-calculator/">
+  <meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/sha256-hash-calculator/cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://labelgeneraltypify.github.io/provably-fair-guide/sha256-hash-calculator/cover.webp">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/promo.js" defer></script>
+  <style>
+    form.calc select, form.calc textarea {
+      display: block;
+      width: 100%;
+      margin-top: 0.3rem;
+      font: 0.92rem/1.4 "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 0.45rem 0.55rem;
+    }
+    form.calc textarea { resize: vertical; }
+    .pickers { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 0 1rem; }
+    form.calc button { margin-right: 0.5rem; }
+    form.calc button:disabled { opacity: 0.5; cursor: default; }
+    [hidden] { display: none !important; }
+    td code, dl.out dd { word-break: break-all; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "SHA256 Hash Calculator",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any modern web browser",
+      "browserRequirements": "Requires JavaScript and the Web Crypto API",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CAD"
+      },
+      "url": "https://labelgeneraltypify.github.io/provably-fair-guide/sha256-hash-calculator/",
+      "image": "https://labelgeneraltypify.github.io/provably-fair-guide/sha256-hash-calculator/cover.webp",
+      "description": "Computes SHA-256, SHA-384 and SHA-512 hashes of text, hex, Base64 or a file in the browser, compares them with an expected hash and explains common mismatches."
+    },
+    {
+      "@type": "Article",
+      "headline": "SHA256 Hash Calculator: Hash Text Locally in Browser",
+      "description": "SHA256 hash calculator that runs in your browser. Hash text, hex, Base64 or a file, get hex or Base64 output, compare hashes and check a server seed.",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "en-CA",
+      "image": "https://labelgeneraltypify.github.io/provably-fair-guide/sha256-hash-calculator/cover.webp",
+      "mainEntityOfPage": "https://labelgeneraltypify.github.io/provably-fair-guide/sha256-hash-calculator/",
+      "author": {
+        "@type": "Organization",
+        "name": "Provably Fair Guide"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Provably Fair Guide"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I convert text to a SHA256 hash?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste the text into the calculator and leave the input type on Text. The hash appears as you type, as 64 hexadecimal characters. The calculator encodes your text as UTF-8 first, so the result agrees with any other tool that does the same."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it safe to use a SHA256 generator online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It's safe when the hashing happens on your own device. You can test that by opening the page, disconnecting from the internet and hashing something: a tool that still works isn't using a server. Even so, don't paste a password or wallet key into a web page you can't inspect."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do two SHA256 calculators give different results?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They hashed different bytes. The usual reasons are an extra newline or space at the end, Windows line endings, or a hex string that one tool read as text and the other decoded into bytes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it matter if a SHA256 hash is in uppercase?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not for a hex hash. Capital and small letters stand for the same values, so BA78 and ba78 are equal. In Base64, case does matter, and so does the case of the text you're hashing."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+<script data-goatcounter="https://gh-sites-stats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>18+</span>
+      <span>Gambling involves risk. Play responsibly.</span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a href="../index.html">Provably Fair Guide</a>
+      <nav>
+        <a href="../how-provably-fair-works/">How provably fair works</a>
+        <a href="../provably-fair-calculator/">Provably fair calculator</a>
+        <a href="../sha256/">SHA256</a>
+        <a href="../hmac-sha256/">HMAC SHA256</a>
+        <span aria-current="page">SHA256 hash calculator</span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="updated">Updated 25 December 2026</p>
+      <h1>SHA256 Hash Calculator for Text and Files</h1>
+      <p class="lead">Type or paste text into this SHA256 hash calculator and the hash appears as you type. Your browser does the work, so neither the text nor a file you choose is sent anywhere.</p>
+      <form id="shaform" class="calc">
+        <div class="pickers">
+          <label>Input
+            <select id="sha-kind" autocomplete="off">
+              <option value="text" selected>Text (UTF-8)</option>
+              <option value="hex">Hex bytes</option>
+              <option value="base64">Base64 bytes</option>
+              <option value="file">File</option>
+            </select>
+          </label>
+          <label>Algorithm
+            <select id="sha-algo" autocomplete="off">
+              <option selected>SHA-256</option>
+              <option>SHA-384</option>
+              <option>SHA-512</option>
+            </select>
+          </label>
+          <label>Output
+            <select id="sha-format" autocomplete="off">
+              <option value="hex" selected>Hex</option>
+              <option value="upper">Hex, uppercase</option>
+              <option value="base64">Base64</option>
+            </select>
+          </label>
+        </div>
+        <label id="sha-textbox">What to hash
+          <textarea id="sha-text" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false">hello</textarea>
+        </label>
+        <label id="sha-filebox" hidden>File to hash
+          <input id="sha-file" type="file">
+        </label>
+        <label>Expected hash (optional)
+          <input id="sha-expected" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a hash to compare">
+        </label>
+        <button type="button" id="sha-copy">Copy hash</button>
+        <button type="button" id="sha-seed">Try a server seed</button>
+      </form>
+      <dl class="out" id="sha-out" aria-live="polite">
+        <dt>SHA-256</dt>
+        <dd id="sha-result">2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824</dd>
+        <dt>Input</dt>
+        <dd>5 bytes</dd>
+      </dl>
+      <noscript><p>The calculator needs JavaScript. Without it, you can <a href="../sha256-command-line/">hash text from the command line</a>.</p></noscript>
+      <img class="banner" src="cover.webp" width="1200" height="675" alt="SHA256 hash calculator: lines of text enter a keypad and come out as a grid of 32 coloured blocks">
+
+      <h2>Text to SHA256 hash, or hex and Base64 to hash</h2>
+      <p>SHA-256 works on bytes, so the calculator first has to know what your characters stand for. The word <code>cafe</code> shows why that matters, because it happens to be valid text, valid hex and valid Base64 all at once:</p>
+      <table>
+        <caption>One input, three SHA-256 hashes</caption>
+        <thead>
+          <tr><th>Input type</th><th>What gets hashed</th><th>SHA-256 starts with</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Text (UTF-8)</td><td>4 bytes, one per letter</td><td><code>a860b858265b22da</code></td></tr>
+          <tr><td>Hex bytes</td><td>2 bytes, <code>ca</code> and <code>fe</code></td><td><code>03346f0e7990de24</code></td></tr>
+          <tr><td>Base64 bytes</td><td>3 bytes, <code>71 a7 de</code></td><td><code>7508b451246211b4</code></td></tr>
+        </tbody>
+      </table>
+      <p>Pick Text for words, sentences, JSON or anything else you'd read as characters. Pick Hex or Base64 when the value is really binary data written out in letters, such as a key or another hash. In hex mode, spaces, colons and a leading <code>0x</code> are ignored. The byte count under the result is a quick check that you chose the right one.</p>
+      <p>File mode hashes a file exactly as it's stored. The browser loads the whole file into memory first, so for a disk image of several gigabytes a terminal is the better choice. Our guide to <a href="../sha256-checksum/">checking a download against its published checksum</a> has the commands.</p>
+
+      <div class="promo-slot" data-slot="in-article"></div>
+
+      <h2>SHA256 hex or Base64 output, and SHA-384 or SHA-512</h2>
+      <p>Hex and Base64 are two ways of writing the same 32 bytes. These three lines are all the SHA-256 hash of the text <code>cafe</code>:</p>
+      <pre><code>a860b858265b22dad3aaf1165cfc2936daf1d3d86e0b7b77e3cc07f59f96858f
+A860B858265B22DAD3AAF1165CFC2936DAF1D3D86E0B7B77E3CC07F59F96858F
+qGC4WCZbItrTqvEWXPwpNtrx09huC3t348wH9Z+WhY8=</code></pre>
+      <p>Hex is what you'll meet on download pages and in fairness panels. Base64 is shorter and turns up in web code, for example in the <code>integrity</code> attribute of a script tag. The comparison box accepts either form, so you don't have to convert anything before pasting.</p>
+      <table>
+        <caption>Hash length by algorithm</caption>
+        <thead>
+          <tr><th>Algorithm</th><th>Bytes</th><th>Hex characters</th><th>Base64 characters</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>SHA-256</td><td>32</td><td>64</td><td>44</td></tr>
+          <tr><td>SHA-384</td><td>48</td><td>96</td><td>64</td></tr>
+          <tr><td>SHA-512</td><td>64</td><td>128</td><td>88</td></tr>
+        </tbody>
+      </table>
+      <p>The three belong to the same SHA-2 family but produce unrelated values, so you can't shorten a SHA-512 hash to get the SHA-256 one. If the hash you were given has 96 or 128 hex characters, the calculator recognizes it by length and tells you which algorithm to switch to. For what happens inside the function, see <a href="../sha256/">how SHA-256 turns a message into a hash</a>.</p>
+
+      <h2>Why another SHA256 generator online shows a different hash</h2>
+      <p>The same bytes always give the same SHA-256 hash, so two results that differ come from two different inputs. The difference is often invisible. Here is <code>fair play</code> with small changes you could easily miss on screen:</p>
+      <table>
+        <caption>Small changes to "fair play"</caption>
+        <thead>
+          <tr><th>What was hashed</th><th>Bytes</th><th>SHA-256 starts with</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>fair play</td><td>9</td><td><code>ba3dbbfb</code></td></tr>
+          <tr><td>With a newline at the end</td><td>10</td><td><code>bcac0157</code></td></tr>
+          <tr><td>With a Windows line ending</td><td>11</td><td><code>d5a6ac4a</code></td></tr>
+          <tr><td>With a space at the end</td><td>10</td><td><code>af848aad</code></td></tr>
+          <tr><td>With a non-breaking space in the middle</td><td>10</td><td><code>fe06d99a</code></td></tr>
+          <tr><td>With a capital F</td><td>9</td><td><code>074c1cd0</code></td></tr>
+          <tr><td>Encoded as UTF-16</td><td>18</td><td><code>b8ba7c17</code></td></tr>
+        </tbody>
+      </table>
+      <p>You don't have to test these by hand. Paste the other tool's hash into the expected hash box, and if it doesn't match, the calculator tries more than a dozen variants of your input. They cover stray spaces and newlines, Windows line endings, UTF-16, curly quotes, accents stored in two different ways, and hex that was read as text. If one of them fits, it tells you which.</p>
+      <p>Line endings need extra care. A text box on a web page stores every line break as a single LF character, even if you copied the text from a Windows file that uses CR LF. When a multi-line file has to match exactly, choose File instead of pasting its contents.</p>
+
+      <h2>How to check that your text stays in the browser</h2>
+      <p>Hashing here uses <a href="https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest">the browser's built-in digest function</a>, which runs on your device. You can confirm that yourself in two ways:</p>
+      <ol class="steps">
+        <li>Load the page, then turn off Wi-Fi or switch your phone to airplane mode. Change the text. The hash still updates, because no server is involved.</li>
+        <li>On a computer, press F12 (Cmd+Option+I on a Mac), open the Network tab and clear the list. Then type in the box. No request appears as you type.</li>
+      </ol>
+      <p>The page itself does make requests when it opens. It loads its images and a visit counter that records details such as the page address, the referring page and your screen width. A banner image may load later, as you scroll. Your input isn't part of any of these requests, and it never goes into the page address either.</p>
+      <p>A hash isn't a safe way to hide something short. Anyone can hash every four-digit PIN and see which one gives your value, which is <a href="../sha256-decrypt/">how SHA256 "decrypt" sites find short inputs</a>.</p>
+
+      <h2>Tested against NIST values</h2>
+      <p>NIST, the US standards institute that publishes SHA-2, also publishes messages with known hashes so that software can be tested. We ran the calculator's code on all 643 short and long messages for these three algorithms in <a href="https://csrc.nist.gov/projects/cryptographic-algorithm-validation-program/secure-hashing">NIST's byte-oriented test files</a>, and every hash matched. The button repeats a smaller test in your own browser:</p>
+      <table id="nist">
+        <caption>Known hashes used in the test</caption>
+        <thead>
+          <tr><th>Algorithm</th><th>Message</th><th>Expected hash</th></tr>
+        </thead>
+        <tbody>
+          <tr data-algo="SHA-256" data-msg="abc" data-want="ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"><td>SHA-256</td><td><code>abc</code></td><td><code>ba7816bf…f20015ad</code></td></tr>
+          <tr data-algo="SHA-256" data-msg="" data-want="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"><td>SHA-256</td><td>Empty message</td><td><code>e3b0c442…7852b855</code></td></tr>
+          <tr data-algo="SHA-256" data-msg="abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq" data-want="248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1"><td>SHA-256</td><td>56 letters, two blocks</td><td><code>248d6a61…19db06c1</code></td></tr>
+          <tr data-algo="SHA-384" data-msg="abc" data-want="cb00753f45a35e8bb5a03d699ac65007272c32ab0eded1631a8b605a43ff5bed8086072ba1e7cc2358baeca134c825a7"><td>SHA-384</td><td><code>abc</code></td><td><code>cb00753f…34c825a7</code></td></tr>
+          <tr data-algo="SHA-384" data-msg="" data-want="38b060a751ac96384cd9327eb1b1e36a21fdb71114be07434c0cc7bf63f6e1da274edebfe76f65fbd51ad2f14898b95b"><td>SHA-384</td><td>Empty message</td><td><code>38b060a7…4898b95b</code></td></tr>
+          <tr data-algo="SHA-384" data-msg="abcdefghbcdefghicdefghijdefghijkefghijklfghijklmghijklmnhijklmnoijklmnopjklmnopqklmnopqrlmnopqrsmnopqrstnopqrstu" data-want="09330c33f71147e83d192fc782cd1b4753111b173b3b05d22fa08086e3b0f712fcc7c71a557e2db966c3e9fa91746039"><td>SHA-384</td><td>112 letters, two blocks</td><td><code>09330c33…91746039</code></td></tr>
+          <tr data-algo="SHA-512" data-msg="abc" data-want="ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f"><td>SHA-512</td><td><code>abc</code></td><td><code>ddaf35a1…a54ca49f</code></td></tr>
+          <tr data-algo="SHA-512" data-msg="" data-want="cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e"><td>SHA-512</td><td>Empty message</td><td><code>cf83e135…f927da3e</code></td></tr>
+          <tr data-algo="SHA-512" data-msg="abcdefghbcdefghicdefghijdefghijkefghijklfghijklmghijklmnhijklmnoijklmnopjklmnopqklmnopqrlmnopqrsmnopqrstnopqrstu" data-want="8e959b75dae313da8cf4f72814fc143f8f7779c6eb9f7fa17299aeadb6889018501d289e4900f7e4331b99dec4b5433ac7d329eeb6dd26545e96e55b874be909"><td>SHA-512</td><td>112 letters, two blocks</td><td><code>8e959b75…874be909</code></td></tr>
+        </tbody>
+      </table>
+      <form class="calc" onsubmit="return false">
+        <button type="button" id="nist-run">Run the test</button>
+        <p class="hint" id="nist-out" aria-live="polite">Nine hashes will be computed and compared.</p>
+      </form>
+
+      <h2>Check a revealed server seed</h2>
+      <p>A provably fair game shows you the SHA-256 hash of its server seed before you bet and reveals the seed later. The calculator can tell you whether the two belong together:</p>
+      <ol class="steps">
+        <li>Copy the hashed server seed before your first bet and keep it somewhere of your own.</li>
+        <li>After you change seeds, copy the revealed server seed.</li>
+        <li>Paste the seed into the calculator as text, paste the saved hash as the expected hash, and look for a match.</li>
+      </ol>
+      <p>The "Try a server seed" button loads an example. Its seed is 64 hex characters long, so a game could have hashed it as 64 characters or as the 32 bytes they stand for:</p>
+      <pre><code>Seed           7d1f0a3c5b9e2648c1d47f8a0e6b3952d8f4a17c60be2593ea0c7b41f5d26893
+Hashed as text 77ec4b1f52dccac514c0489dd2bb7f02255dfd2906a41fdb31e6981d41b7513a
+Hashed as hex  fd5655d1d356ceb5a5cecd05037c67354f5437128216997ce868c134cf257a4b</code></pre>
+      <p>If your seed matches only as hex, that's fine, and the calculator will tell you so. The game simply hashed the bytes instead of the letters. If it matches neither way, make sure you're comparing the right pair, since the panel may already show the hash of your next seed. Our guide to <a href="../provably-fair-seed/">server seeds, client seeds and nonces</a> explains when each one changes.</p>
+      <p>A match means the seed wasn't swapped after you saved the hash. It doesn't show that a particular roll or card was worked out correctly from that seed. For that, use the <a href="../provably-fair-calculator/">provably fair calculator</a>, which recomputes the result of a bet. Neither check changes the odds, and the house edge still makes the expected return on every bet negative.</p>
+
+      <div class="promo-slot" data-slot="end"></div>
+
+      <h2>SHA256 calculator questions</h2>
+      <h3>How do I convert text to a SHA256 hash?</h3>
+      <p>Paste the text into the calculator and leave the input type on Text. The hash appears as you type, as 64 hexadecimal characters. The calculator encodes your text as UTF-8 first, so the result agrees with any other tool that does the same.</p>
+      <h3>Is it safe to use a SHA256 generator online?</h3>
+      <p>It's safe when the hashing happens on your own device. You can test that by opening the page, disconnecting from the internet and hashing something: a tool that still works isn't using a server. Even so, don't paste a password or wallet key into a web page you can't inspect.</p>
+      <h3>Why do two SHA256 calculators give different results?</h3>
+      <p>They hashed different bytes. The usual reasons are an extra newline or space at the end, Windows line endings, or a hex string that one tool read as text and the other decoded into bytes.</p>
+      <h3>Does it matter if a SHA256 hash is in uppercase?</h3>
+      <p>Not for a hex hash. Capital and small letters stand for the same values, so BA78 and ba78 are equal. In Base64, case does matter, and so does the case of the text you're hashing.</p>
+      <p>To build the same function into your own page, start with our <a href="../javascript-sha256/">SHA-256 examples in JavaScript</a>. Other guides to hashes and seeds are on the <a href="../index.html">Provably Fair Guide home page</a>.</p>
+    </article>
+
+    <footer class="colophon">
+      <p>Gambling involves risk. Play responsibly. If gambling is causing harm, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers advice and support. 18+.</p>
+    </footer>
+  </main>
+  <script>
+(function () {
+  "use strict";
+  var ALGOS = ["SHA-256", "SHA-384", "SHA-512"];
+  var utf8 = function (s) { return new TextEncoder().encode(s); };
+
+  async function digest(algo, bytes) {
+    if (!globalThis.crypto || !crypto.subtle) throw new Error("Web Crypto is only available over HTTPS or on localhost.");
+    return new Uint8Array(await crypto.subtle.digest(algo, bytes));
+  }
+  function toHex(b) {
+    return Array.from(b, function (x) { return x.toString(16).padStart(2, "0"); }).join("");
+  }
+  function toBase64(b) {
+    return btoa(Array.from(b, function (x) { return String.fromCharCode(x); }).join(""));
+  }
+  function fromHex(s) {
+    var h = s.trim().replace(/^0x/i, "").replace(/[\s:]/g, "");
+    if (/[^0-9a-f]/i.test(h)) throw new Error("Hex input can only contain 0-9 and a-f. Switch the input to Text to hash these characters as typed.");
+    if (h.length % 2) throw new Error("Hex input needs an even number of digits, and this has " + h.length + ".");
+    return Uint8Array.from(h.match(/../g) || [], function (p) { return parseInt(p, 16); });
+  }
+  function fromBase64(s) {
+    var t = s.replace(/\s/g, "").replace(/-/g, "+").replace(/_/g, "/").replace(/=+$/, "");
+    if (/[^A-Za-z0-9+\/]/.test(t) || t.length % 4 === 1) throw new Error("This isn't valid Base64. Switch the input to Text to hash these characters as typed.");
+    return Uint8Array.from(atob(t), function (c) { return c.charCodeAt(0); });
+  }
+  function toBytes(kind, s) {
+    return kind === "hex" ? fromHex(s) : kind === "base64" ? fromBase64(s) : utf8(s);
+  }
+
+  // Reads a bare hash, a "hash  filename" line, a Base64 digest or an SRI value.
+  function readExpected(s) {
+    var t = s.trim().replace(/^sha(256|384|512)-/i, "");
+    var byLength = { 64: "SHA-256", 96: "SHA-384", 128: "SHA-512" };
+    var m = t.match(/(?:^|[^0-9a-f])([0-9a-f]{128}|[0-9a-f]{96}|[0-9a-f]{64})(?![0-9a-f])/i);
+    var h = m ? m[1] : t.replace(/^0x/i, "").replace(/[\s:]/g, "");
+    if (/^[0-9a-f]+$/i.test(h)) {
+      if (byLength[h.length]) return { algo: byLength[h.length], hex: h.toLowerCase() };
+      var other = { 32: " That's the length of an MD5 hash.", 40: " That's the length of a SHA-1 hash.", 56: " That's the length of a SHA-224 hash." }[h.length] || "";
+      return { error: "The expected hash has " + h.length + " hex characters. SHA-256 has 64, SHA-384 has 96 and SHA-512 has 128." + other };
+    }
+    try {
+      var b = fromBase64(t);
+      if (byLength[b.length * 2]) return { algo: byLength[b.length * 2], hex: toHex(b) };
+    } catch (e) { /* not Base64 either */ }
+    return { error: "The expected value isn't a SHA-256, SHA-384 or SHA-512 hash in hex or Base64." };
+  }
+
+  function utf16(s, bom) {
+    var b = [];
+    if (bom) b.push(255, 254);
+    for (var i = 0; i < s.length; i++) b.push(s.charCodeAt(i) & 255, s.charCodeAt(i) >> 8);
+    return Uint8Array.from(b);
+  }
+  // Other byte sequences the same input could have stood for.
+  function variants(kind, s) {
+    var out = [], crlf = s.replace(/\r?\n/g, "\r\n");
+    var add = function (label, make) { try { out.push([label, make()]); } catch (e) { /* not possible for this input */ } };
+    if (kind !== "text") add("the characters as typed, not decoded", function () { return utf8(s.trim()); });
+    if (kind !== "hex") add("the bytes the hex stands for", function () { return fromHex(s); });
+    if (kind !== "base64") add("the bytes the Base64 stands for", function () { return fromBase64(s); });
+    if (kind === "text") {
+      [["the text plus a newline at the end", s + "\n"],
+       ["the text plus a Windows line ending (CR LF)", s + "\r\n"],
+       ["the text plus a space at the end", s + " "],
+       ["the text without the spaces or line breaks around it", s.trim()],
+       ["the trimmed text plus a newline", s.trim() + "\n"],
+       ["the text with Windows line endings (CR LF)", crlf],
+       ["the text with Windows line endings and one more at the end", crlf + "\r\n"],
+       ["the text with straight quotes instead of curly ones", s.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"')],
+       ["the text with ordinary spaces instead of non-breaking ones", s.replace(/\u00a0/g, " ")],
+       ["the text in double quotes", '"' + s + '"'],
+       ["the text in lowercase", s.toLowerCase()],
+       ["the text in uppercase", s.toUpperCase()],
+       ["the text with composed accents (NFC)", s.normalize("NFC")],
+       ["the text with separate accents (NFD)", s.normalize("NFD")],
+       ["the text with a UTF-8 byte order mark", "\ufeff" + s]
+      ].forEach(function (v) { add(v[0], function () { return utf8(v[1]); }); });
+      add("the text in UTF-16", function () { return utf16(s, false); });
+      add("the text in UTF-16 with a byte order mark", function () { return utf16(s, true); });
+    }
+    return out;
+  }
+  async function explain(kind, s, want) {
+    var list = variants(kind, s);
+    for (var i = 0; i < list.length; i++) {
+      if (toHex(await digest(want.algo, list[i][1])) === want.hex) return list[i][0];
+    }
+    return null;
+  }
+
+  var core = { digest: digest, toHex: toHex, toBase64: toBase64, toBytes: toBytes, readExpected: readExpected, explain: explain };
+  if (typeof document === "undefined") { globalThis.shaCore = core; return; }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var kind = $("sha-kind"), text = $("sha-text"), file = $("sha-file"), algo = $("sha-algo"), format = $("sha-format"), expected = $("sha-expected");
+  var run = 0;
+
+  function show(rows) {
+    var out = $("sha-out");
+    out.textContent = "";
+    rows.forEach(function (r) {
+      var dt = document.createElement("dt"), dd = document.createElement("dd");
+      dt.textContent = r[0]; dd.textContent = r[1];
+      if (r[2]) dd.className = r[2];
+      if (r[3]) dd.id = r[3];
+      out.append(dt, dd);
+    });
+    $("sha-copy").disabled = !$("sha-result");
+  }
+
+  async function update() {
+    var id = ++run, k = kind.value, s = text.value, a = algo.value, want = expected.value.trim() ? readExpected(expected.value) : null;
+    var rows = [];
+    $("sha-textbox").hidden = k === "file";
+    $("sha-filebox").hidden = k !== "file";
+    try {
+      var f = file.files[0], bytes;
+      if (k === "file") {
+        if (!f) return show([["Waiting", "Choose a file to hash."]]);
+        show([["Working", "Reading " + f.name]]);
+        try { bytes = new Uint8Array(await f.arrayBuffer()); }
+        catch (e) { throw new Error("The browser couldn't read this file. It may be too large to fit in memory."); }
+      } else bytes = toBytes(k, s);
+      var d = await digest(a, bytes), hex = toHex(d);
+      rows.push([a, format.value === "base64" ? toBase64(d) : format.value === "upper" ? hex.toUpperCase() : hex, "", "sha-result"]);
+      rows.push(["Input", bytes.length.toLocaleString("en-CA") + (bytes.length === 1 ? " byte" : " bytes") + (k === "file" ? " from " + f.name : "")]);
+      if (want && want.error) rows.push(["Comparison", want.error, "bad"]);
+      else if (want) {
+        var got = want.algo === a ? hex : toHex(await digest(want.algo, bytes));
+        if (got === want.hex) rows.push(["Comparison", want.algo === a ? "Match. The input has the expected hash." : "Match, but the expected hash is " + want.algo + ". Switch the algorithm to see it.", "ok"]);
+        else {
+          var why = k === "file" ? null : await explain(k, s, want);
+          rows.push(["Comparison", "No match." + (why ? " The expected hash was made from " + why + "." : k === "file" ? "" : " None of the usual slips explains it, so the input itself is probably different."), "bad"]);
+        }
+      }
+    } catch (e) { rows = [["Can't hash this", e.message, "bad"]]; }
+    if (id === run) show(rows);
+  }
+
+  [kind, algo, format].forEach(function (el) { el.addEventListener("change", update); });
+  [text, expected].forEach(function (el) { el.addEventListener("input", update); });
+  file.addEventListener("change", update);
+  $("shaform").addEventListener("submit", function (e) { e.preventDefault(); });
+  $("sha-copy").addEventListener("click", function () {
+    var b = this, r = $("sha-result");
+    if (!r) return;
+    navigator.clipboard.writeText(r.textContent).then(function () { b.textContent = "Copied"; }, function () { b.textContent = "Select the hash and copy it"; });
+    setTimeout(function () { b.textContent = "Copy hash"; }, 1500);
+  });
+  $("sha-seed").addEventListener("click", function () {
+    kind.value = "text"; algo.value = "SHA-256";
+    text.value = "7d1f0a3c5b9e2648c1d47f8a0e6b3952d8f4a17c60be2593ea0c7b41f5d26893";
+    expected.value = "77ec4b1f52dccac514c0489dd2bb7f02255dfd2906a41fdb31e6981d41b7513a";
+    update();
+  });
+  $("nist-run").addEventListener("click", async function () {
+    var rows = document.querySelectorAll("#nist tbody tr"), good = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i], h = toHex(await digest(r.dataset.algo, utf8(r.dataset.msg)));
+      if (h === r.dataset.want) good++;
+    }
+    $("nist-out").textContent = good + " of " + rows.length + " NIST values reproduced in this browser.";
+  });
+  update();
+})();
+  </script>
+</body>
+</html>

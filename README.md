@@ -122,9 +122,17 @@ A crypto casino takes a cryptocurrency deposit and pays a withdrawal as a new bl
 
 [Best crypto wallet for online gambling: how to choose](docs/crypto-wallet-for-gambling/index.html): key control, networks and fees, with worked fee math and an address checker that runs in the browser.
 
+## Selling crypto and gambling tax in Canada
+
+[How to sell crypto in Canada](docs/how-to-sell-crypto/index.html): registers, steps and a CAD calculator. [Gambling tax in Canada](docs/gambling-tax-crypto-canada/index.html): crypto winnings and capital gains.
+
 ## Apuestas con criptomonedas
 
 [Apuestas con criptomonedas](docs/es/apuestas-con-criptomonedas/index.html): momios, comisiones de red y una calculadora en pesos.
+
+## Cambiar criptomonedas a pesos
+
+[Cómo cambiar criptomonedas a dinero real en México](docs/es/cambiar-criptomonedas-a-pesos/index.html): SPEI, P2P, cajeros y calculadora.
 
 ## Crypto casino minimum deposit
 
@@ -227,6 +235,10 @@ SHA256 is the search name for the SHA-256 hash in [FIPS 180-4](https://doi.org/1
 ## SHA256 length
 
 [SHA256 length](docs/sha256-length/index.html): 32 bytes, 64 hex characters, the input limit and database storage.
+
+## SHA256 hash calculator
+
+[SHA256 hash calculator](docs/sha256-hash-calculator/index.html): text, hex, Base64 or a file, with a comparison that explains mismatches.
 
 ## SHA256 command line
 
